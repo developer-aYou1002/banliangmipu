@@ -287,11 +287,13 @@
       if(progress.draw)return
       const {gift,price}=silkPool
       if(!s.silk.gift){
-        drawGuide('① 点「开阁礼」领 '+gift+' 文','每份存档可领一次，领完再选怎么抽',$('#welcome'))
+        drawGuide('① 点「开阁礼」领 '+gift+' 文和 2 印','每份存档可领一次，领完再选怎么抽',$('#welcome'))
+      }else if(s.challenge.stamps<2){
+        drawGuide('再得 '+(2-s.challenge.stamps)+' 枚花印就够单抽','消消乐交单得 1 印，剩三分之一步数多得 1 印',$('#earnFair'))
       }else if(s.coins<price[1]){
         drawGuide('还差 '+(price[1]-s.coins)+' 文就能单抽','交单、钓鱼或游园赚铜钱，再回来抽',$('#earnFair'))
       }else{
-        drawGuide('② 试试单抽，每次 '+price[1]+' 文','十连抽 '+price[10]+' 文，点抽卡才扣铜钱',$('.draw[data-n="1"]'))
+        drawGuide('② 试试单抽，每次 20 文和 2 印','十连要 180 文和 16 印，保底进度共享',$('.draw[data-n="1"]'))
       }
     }
     function revealed(ten,fresh){

@@ -158,6 +158,11 @@
       cakes:integer(v.cakes), bonus:integer(v.bonus), found:counts(v.found,collection),
       owned, suit:v.suit, claimed:ids(v.claimed,legacy ? 9 : 12),
       sound:flag(v.sound), silk:silkData(v.silk), home:homeData(v.home), farm:farmData(v.farm)}
+    if(v.challenge!==undefined){
+      const c=record(v.challenge)
+      const powers=list(c.powers,25).map(k=>{check(['','row','col','cross'].includes(k));return k})
+      result.challenge={used:integer(c.used,100),stamps:integer(c.stamps,Number.MAX_SAFE_INTEGER),powers}
+    }
     if (!result.home.level) check(!result.farm.plots[2] && !result.farm.guests.length)
     if (!legacy) {
       result.slow = flag(v.slow)

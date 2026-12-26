@@ -136,6 +136,16 @@
 @media(prefers-reduced-motion:reduce){
   .mb-grid .mb-chain,.mb-grid .mb-tile img,.mb-grid .mb-tile::after,.mb-grid .mb-tile::before{animation:none!important}
 }
+#moveMeter{background:#e8c288;border-radius:4cqw;position:relative;overflow:hidden;min-width:24cqw;height:6cqw;color:#573016;box-shadow:inset 0 0 0 .36cqw #974921}
+#moveMeter i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#b9eb98,#70c197);border-radius:4cqw}
+#moveMeter.lastMoves i{background:#ff8150}
+#moveMeter b{z-index:1;font-size:3.26cqw}
+#order .prize:has(#moveMeter){width:98%;gap:.55cqw}
+#moveMeter.lastMoves{background:#ffd9aa;color:#8e2015}
+.mb-tile .firework{z-index:2;display:grid;place-items:center;position:absolute;right:1%;bottom:1%;width:46%;height:46%;border-radius:50%;background:#167866;color:#fff9cb;border:.5cqw solid #fff9d8;font:900 5.7cqw/1 sans-serif;box-shadow:0 .4cqw #803719;pointer-events:none}
+.mb-tile[data-power=col] .firework{background:#4861ac}
+.mb-tile[data-power=cross] .firework{background:#c54926}
+.mb-grid .mb-tile:has(.firework){background:#ffdd7f;box-shadow:inset 0 0 0 .75cqw #d57c21}
 
 /* 玉瓷盘，空格压一朵浅色五瓣梅。 */
 .mg-board {
@@ -1009,6 +1019,11 @@ dialog[open]{animation:popin .24s ease}
  #counter .lesson-target,.silkpanel .lesson-target{animation:none!important}
 }
 
+@media(min-aspect-ratio:1/2){
+ #counter[data-mode="0"].learning #tools div.tip{display:none}
+ #counter[data-mode="0"].learning #learn{display:flex}
+}
+
 /* 订单抬头就是街坊递来的小纸条。 */
 #order #whoOrdered{padding:.3cqw 2.2cqw .5cqw 8.25cqw;top:-4.5cqw;gap:.75cqw;min-height:7.35cqw;font-size:3.43cqw;letter-spacing:0}
 #whoOrdered span,.visitor,.neighbor-face{display:grid;place-items:center;flex:none;background:linear-gradient(#fff7d2,#ffc66d);border:.48cqw solid #804022;border-radius:50%;box-shadow:0 .4cqw #b56325,inset 0 0 0 .48cqw #fffae9}
@@ -1268,22 +1283,62 @@ dialog[open]{animation:popin .24s ease}
     return {next,origin}
   }
 
-  function turn(board,i,j,wanted){
-    let grid=swap(board,i,j),hits=runs(grid)
-    if(!hits.length) return null
-    const counts={},waves=[],bag=keys.concat(wanted.filter(k=>keys.includes(k)))
-    // 罕见超长连锁在最后一轮补盘，防止异常随机序列把棋盘锁死。
-    while(hits.length && waves.length<12){
-      for(const pos of hits) counts[grid[pos]]=(counts[grid[pos]]||0)+1
-      const fall=collapse(grid,hits,bag)
-      waves.push({hits,...fall})
-      grid=fall.next
-      hits=runs(grid)
+  // 同一条长线只留一个道具，优先留在交换落点。已有道具被波及会继续引爆。
+  function resolve(grid,hits,powers,preferred){
+    const lines=[],born={},marked=new Set(hits)
+    for(const pos of hits)for(const d of [1,5]){
+      const edge=d===1?pos%5:Math.floor(pos/5)
+      if(edge&&grid[pos-d]===grid[pos])continue
+      const line=[]
+      for(let k=0;k<5-edge&&grid[pos+k*d]===grid[pos];k++)line.push(pos+k*d)
+      if(line.length>=3)lines.push({line,d})
     }
-    const reset=hits.length>0 || !bestMove(grid,wanted)
-    return {counts,waves,reset,board:reset ? rearrange(grid,wanted) : grid}
+    const linked=new Set()
+    for(const a of lines)for(const b of lines){
+      if(a.d!==1||b.d!==5)continue
+      const x=a.line.find(i=>b.line.includes(i))
+      if(x!==undefined){born[x]='cross';linked.add(a);linked.add(b)}
+    }
+    for(const l of lines){
+      const {line,d}=l
+      if(linked.has(l)||line.length<4)continue
+      const x=preferred.find(i=>line.includes(i))??line[2]
+      born[x]=line.length===5?'cross':d===1?'row':'col'
+    }
+    for(const pos of marked){
+      const type=powers[pos]
+      if(!type)continue
+      for(let k=0;k<5;k++){
+        if(type!=='col')marked.add(pos-pos%5+k)
+        if(type!=='row')marked.add(pos%5+5*k)
+      }
+    }
+    return {born,blast:[...marked]}
   }
-
+  function turn(board,i,j,wanted,old){
+    let grid=swap(board,i,j),hits=runs(grid),powers=swap(old,i,j)
+    for(const x of [i,j])if(powers[x]&&!hits.includes(x))hits.push(x)
+    if(!hits.length)return null
+    const counts={},waves=[],bag=keys.concat(wanted)
+    while(hits.length&&waves.length<12){
+      const {born,blast}=resolve(grid,hits,powers,waves.length?[]:[j,i])
+      const fired=blast.some(pos=>powers[pos])
+      for(const pos of blast)counts[grid[pos]]=(counts[grid[pos]]||0)+1
+      const fall=collapse(grid,blast,bag)
+      powers=fall.origin.map(src=>src<0?'':powers[src])
+      // 在消除中心的补位食材上附加花炮，原食材仍然计入订单。
+      for(const x in born){
+        const dst=powers[x]?fall.origin.findIndex((src,k)=>src<0&&!powers[k]):Number(x)
+        if(dst>=0)powers[dst]=born[x]
+      }
+      waves.push({hits:blast,...fall,powers,fired,created:Object.values(born)[0]})
+      grid=fall.next;hits=runs(grid)
+    }
+    const reset=hits.length>0||!bestMove(grid,wanted)
+    return {counts,waves,powers,reset,board:reset?rearrange(grid,wanted):grid}
+  }
+  const powerNames={row:'横排花炮',col:'竖列花炮',cross:'十字花炮'}
+  const glyph={row:'↔',col:'↕',cross:'✚'}
   window.mountMatch=(root,api)=>{
     const grid=document.createElement('div')
     grid.className='mb-grid'
@@ -1310,12 +1365,20 @@ dialog[open]{animation:popin .24s ease}
     const reduce=()=>!grid.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let busy=false,disposed=false,selected=-1,pointer=null,idle=0,pending=null
 
-    function draw(board){
+    const challenge=api.state.challenge
+    function draw(board,powers=challenge.powers){
       cells.forEach((el,i)=>{
-        if(el.dataset.key===board[i]) return
+        const type=powers[i]
+        if(el.dataset.key===board[i]&&el.dataset.power===type)return
+        el.dataset.power=type
+        el.querySelector('.firework')?.remove()
+        if(type){
+          const badge=document.createElement('b')
+          badge.className='firework';badge.textContent=glyph[type];el.append(badge)
+        }
         el.dataset.key=board[i]
         el.firstChild.src=api.art[board[i]]
-        el.setAttribute('aria-label','第'+(1+Math.floor(i/5))+'行第'+(1+i%5)+'列，'+labels[board[i]])
+        el.setAttribute('aria-label','第'+(1+Math.floor(i/5))+'行第'+(1+i%5)+'列，'+labels[board[i]]+(type?'，'+powerNames[type]+'，交换引爆':''))
       })
     }
     function clearHint(){
@@ -1347,7 +1410,7 @@ dialog[open]{animation:popin .24s ease}
     function schedule(){
       clearTimeout(idle)
       if(busy || disposed || pointer || teach()) return
-      if(selected<0) idle=setTimeout(()=>hint(true),5400)
+      if(selected<0&&!api.state.orders) idle=setTimeout(()=>hint(true),5400)
     }
 
     const timers=new Set()
@@ -1375,16 +1438,16 @@ dialog[open]{animation:popin .24s ease}
     async function burst(wave,n){
       api.sfx(n>1?'merge':'pop')
       for(const pos of wave.hits) cells[pos].classList.add('mb-burst')
-      if(n>1){
+      if(n>1||wave.created||wave.fired){
         const token=document.createElement('span')
         token.className='mb-chain'
-        token.textContent=n+' 连消'
+        token.textContent=wave.created?powerNames[wave.created]+' · 交换引爆':wave.fired?'花炮齐鸣':n+' 连消'
         grid.appendChild(token)
       }
       await wait(180)
       if(disposed) return
       for(const pos of wave.hits) cells[pos].classList.remove('mb-burst')
-      draw(wave.next)
+      draw(wave.next,wave.powers)
       let duration=0
       wave.origin.forEach((src,dst)=>{
         if(src===dst) return
@@ -1411,6 +1474,9 @@ dialog[open]{animation:popin .24s ease}
     function shuffle(){
       if(busy||disposed||pointer) return
       clearHint();select(-1)
+      if(!api.left())return api.out()
+      if(api.left()===1)return api.note('最后一步，留给消除吧')
+      challenge.used++;api.head()
       state.board=rearrange(state.board,api.targets())
       draw(state.board)
       mix()
@@ -1425,17 +1491,19 @@ dialog[open]{animation:popin .24s ease}
       const result=pending
       pending=null
       state.board=result.board
+      challenge.used++;challenge.powers=result.powers
       api.collect(result.counts,result.waves.length)
       api.save()
     }
     async function attempt(i,j){
       if(busy||disposed||!near(i,j)) return
       clearHint();select(-1)
+      if(!api.left())return api.out()
       busy=true
       api.lesson?.clear()
       grid.setAttribute('aria-busy','true')
       const board=state.board
-      pending=turn(board,i,j,api.targets())
+      pending=turn(board,i,j,api.targets(),challenge.powers)
       try{
         if(!pending) api.sfx('fail')
         await exchange(i,j,!!pending)
@@ -1444,13 +1512,13 @@ dialog[open]{animation:popin .24s ease}
           api.note('横竖连起三个相同食材')
           return
         }
-        draw(swap(board,i,j))
+        draw(swap(board,i,j),swap(challenge.powers,i,j))
         for(const [index,wave] of pending.waves.entries()){
           await burst(wave,index+1)
           if(disposed) return
         }
         if(pending.reset){
-          draw(pending.board)
+          draw(pending.board,pending.powers)
           mix()
           api.note('这一盘走完啦，自动换盘')
         }
@@ -1460,7 +1528,8 @@ dialog[open]{animation:popin .24s ease}
           settle()
           busy=false
           grid.removeAttribute('aria-busy')
-          schedule()
+          if(!api.left())api.out()
+          else schedule()
         }
       }
     }
@@ -1541,7 +1610,11 @@ dialog[open]{animation:popin .24s ease}
     draw(state.board)
     schedule()
     return {
-      hint:()=>hint(false),
+      retry(){
+        state.board=rearrange(state.board,api.targets())
+        clearHint();select(-1);draw(state.board);api.save();schedule()
+      },
+      hint:()=>api.left()?hint(false):api.out(),
       refreshLesson(){clearHint();select(-1);schedule()},
       shuffle,
       destroy(){
@@ -2141,7 +2214,7 @@ const silkPool=(()=>{
  const tierNames=['R','SR','SSR','HR','隐藏']
  const rates=[60,27,10,2.5,.5],refund=[1,2,5,12,30],need=[3,6,12,24,60]
  const price={1:20,10:180}
- const gift=200
+ const gift=20,marks={1:2,10:16}
  const sets=ROLE.outfits.slice(5,21)
  const groups=[[5,6,7,8],[9,10,11,12],[13,14,15,16],[17,18,19],[20]]
  function tier(id){return groups.findIndex(ids=>ids.includes(id))}
@@ -2157,7 +2230,7 @@ const silkPool=(()=>{
  }
  function claim(s){
   if(s.silk.gift)return false
-  s.silk.gift=true;s.coins+=gift
+  s.silk.gift=true;s.challenge.stamps+=2;s.coins+=gift
   return true
  }
  function redeem(s,id){
@@ -2167,9 +2240,9 @@ const silkPool=(()=>{
  }
  // 先独立抽档位和衣装，保底仅在自然结果不足时补到下限。十连和单抽逐签共用两个计数器。
  function draw(s,count,random=Math.random){
-  if(![1,10].includes(count)||s.coins<price[count])return null
+  if(![1,10].includes(count)||s.challenge.stamps<marks[count]||s.coins<price[count])return null
   const h=s.silk,records=[]
-  s.coins-=price[count]
+  s.challenge.stamps-=marks[count];s.coins-=price[count]
   for(let i=0;i<count;i++){
    let roll=random()*100,base=0
    while(base<rates.length-1&&roll>=rates[base]){roll-=rates[base];base++}
@@ -2186,7 +2259,7 @@ const silkPool=(()=>{
   h.history=[...records].reverse().concat(h.history).slice(0,50)
   return records
  }
- return {tierNames,tier,groups,rates,refund,need,price,gift,sets,init,draw,claim,redeem}
+ return {tierNames,tier,groups,rates,refund,need,price,marks,gift,sets,init,draw,claim,redeem}
 })()
 
 
@@ -2230,13 +2303,14 @@ function pavilion(api){
   reveal(pack)
  }
  function open(justClaimed=false){
-  const bonus=h.gift?'<div class="pooltag">'+(justClaimed?'已收到开阁礼 · 200 文':s.coins<20?'还差 '+(20-s.coins)+' 文可单抽':s.coins<180?'再攒 '+(180-s.coins)+' 文就能十连抽':'十连省 20 文 · 新衣自动入柜')+(s.coins<180?'<button id="earnFair">游园赚铜钱 ›</button>':'')+'</div>':
-   '<button id="welcome">'+shot('box')+'<b>开阁礼</b><span>领 '+silkPool.gift+' 文铜钱</span></button>'
+  const stamps=s.challenge.stamps
+  const bonus=h.gift?'<div class="pooltag">花印 × '+stamps+' · '+(stamps<2?'单抽还差 '+(2-stamps)+' 印':stamps<16?'十连差 '+(16-stamps)+' 印':'十连省 4 印')+'<button id="earnFair">交单集印 ›</button></div>':
+   '<button id="welcome">'+shot('box')+'<b>开阁礼</b><span>领 20 文和 2 花印</span></button>'
   display('pool',heading(ROLE.name+'的锦衣阁')+wallet()+feature()+bonus+chances()+progress()+
-   '<div class="draw-buttons">'+[1,10].map(n=>'<button class="primary draw" data-n="'+n+'" '+(s.coins<price[n]?'disabled':'')+'><b>'+(n===1?'单抽':'十连抽')+'</b><span>'+coin+price[n]+' 文</span></button>').join('')+'</div>'+
+   '<div class="draw-buttons">'+[1,10].map(n=>'<button class="primary draw" data-n="'+n+'" '+(s.coins<price[n]||stamps<silkPool.marks[n]?'disabled':'')+'><b>'+(n===1?'单抽':'十连抽')+'</b><span>'+coin+price[n]+' 文 + '+silkPool.marks[n]+' 印</span></button>').join('')+'</div>'+
    '<div class="footlinks"><button id="rules">抽卡规则</button><button id="history">记录 · '+h.total+'</button><button id="toWardrobe">衣橱 '+sum()+'/16</button></div>')
   api.lesson.draw()
-  if($('#earnFair'))$('#earnFair').onclick=api.visitFair
+  if($('#earnFair'))$('#earnFair').onclick=api.visitOrders
   if($('#welcome'))$('#welcome').onclick=()=>{
     if(!silkPool.claim(s))return
     commit();sfx('win');open(true)
@@ -2248,7 +2322,7 @@ function pavilion(api){
  }
  function rules(){
   display('instructions',heading('花签规则')+
-   '<div class="textblock"><h3>一签一套，抽后入柜</h3>单抽 20 文，十连抽 180 文。另有 5 套常服，初装免费，其余可直接购买。另有 3 款游园限定，可通过集章获得。花签池有 16 套新衣，同档每件机会相同。<h3>基础概率</h3>'+chances()+
+   '<div class="textblock"><h3>一签一套，抽后入柜</h3>单抽 20 文和 2 花印，十连抽 180 文和 16 花印。消消乐每交一单得 1 印，剩余至少三分之一步数时再得 1 印。另有 5 套常服，初装免费，其余可直接购买。另有 3 款游园限定，可通过集章获得。花签池有 16 套新衣，同档每件机会相同。<h3>基础概率</h3>'+chances()+
    '<h3>单抽、十连共享保底</h3>连续 9 抽没有 SR 或更高品级，第 10 抽若为 R 则升至 SR。连续 29 抽没有 SSR 或更高品级，第 30 抽低于 SSR 就升至 SSR。若同时触发，按高档计算。抽到对应品级或更高时，相关计数归零。<h3>重复的衣裳换成锦缎</h3>可在衣橱里选中未获得的款式，用锦缎直接兑换。兑换不影响保底。'+
    '<div class="silktable"><span>品级</span><span>款数</span><span>重复获得</span><span>指定兑换</span>'+tierNames.map((_,i)=>silktag(i)+'<b>'+silkPool.groups[i].length+'</b><b>'+refund[i]+'</b><b>'+need[i]+'</b>').join('')+'</div>铜钱、锦缎只在游戏里使用。每份存档可领一次开阁礼。</div>'+back())
  }
@@ -4499,11 +4573,13 @@ window.alley=(()=>{
       if(progress.draw)return
       const {gift,price}=silkPool
       if(!s.silk.gift){
-        drawGuide('① 点「开阁礼」领 '+gift+' 文','每份存档可领一次，领完再选怎么抽',$('#welcome'))
+        drawGuide('① 点「开阁礼」领 '+gift+' 文和 2 印','每份存档可领一次，领完再选怎么抽',$('#welcome'))
+      }else if(s.challenge.stamps<2){
+        drawGuide('再得 '+(2-s.challenge.stamps)+' 枚花印就够单抽','消消乐交单得 1 印，剩三分之一步数多得 1 印',$('#earnFair'))
       }else if(s.coins<price[1]){
         drawGuide('还差 '+(price[1]-s.coins)+' 文就能单抽','交单、钓鱼或游园赚铜钱，再回来抽',$('#earnFair'))
       }else{
-        drawGuide('② 试试单抽，每次 '+price[1]+' 文','十连抽 '+price[10]+' 文，点抽卡才扣铜钱',$('.draw[data-n="1"]'))
+        drawGuide('② 试试单抽，每次 20 文和 2 印','十连要 180 文和 16 印，保底进度共享',$('.draw[data-n="1"]'))
       }
     }
     function revealed(ten,fresh){
@@ -4573,6 +4649,26 @@ silkPool.init(s)
 festival.init(s)
 alley.init(s)
 farmstead.init(s)
+const nat=v=>Number.isSafeInteger(v)&&v>=0?v:0
+const prior=s.challenge||{}
+const challenge=s.challenge={used:nat(prior.used),stamps:nat(prior.stamps),
+ powers:Array.from({length:25},(_,i)=>['row','col','cross'].includes(prior.powers?.[i])?prior.powers[i]:'')}
+function limit(){
+ const need=Object.values(current().goal).reduce((a,b)=>a+b,0)
+ return s.orders===0?10:Math.max(6,Math.ceil(need*.29)+Math.max(0,3-Math.floor(s.orders/4)))
+}
+const left=()=>Math.max(0,limit()-challenge.used)
+const par=()=>Math.ceil(limit()/3)
+function out(){
+ if(mode!==0||left())return
+ lesson.clear()
+ popup(heading('这单用完步数啦')+'<p>免费重试会清空本单食材和花炮，已用的收成不返还。也可以先去菜园补齐缺口。</p><div class="buttons">'+tool('rescue','看订单')+main('retryOrder','重新挑战')+'</div>')
+ $('#rescue').onclick=readOrder
+ $('#retryOrder').onclick=()=>{
+  hide();challenge.used=0;challenge.powers.fill('');s.progress={}
+  head();engine.retry()
+ }
+}
 s.foundFish=()=>fishes.filter(k=>s.found[k]).length
 function save(){try{localStorage.setItem(STORE,JSON.stringify(s));storage=true}catch{storage=false}}
 let ac
@@ -4642,7 +4738,7 @@ function head(){
   html=alley.badge(alley.order(s.orders),'第 '+(s.orders+1)+' 单')+'<h2>'+name+'</h2><div class="needs">'+Object.entries(goal).map(([k,n])=>{
    const have=s.progress[k]||0
    return '<div class="need">'+shot(k,names[k])+'<b class="'+(have>=n?'done':'')+'">'+(have>=n?icon('tick'):'')+have+'/'+n+'</b></div>'
-  }).join('')+'</div>'+prize('交单奖励 '+icon('coin')+' '+fee)
+  }).join('')+'</div>'+prize('<button id="moveMeter" class="'+(left()<=3?'lastMoves':'')+'"><i style="width:'+left()/limit()*100+'%"></i><b>剩 '+left()+'/'+limit()+' 步 ›</b></button>'+icon('coin')+fee)
  }else if(mode===1){
   html=alley.badge(alley.cake(s.cakes),'预订')+'<h2>桃花糕笼</h2><p>相同食材两两合成<br>稻穗每束 1 文</p>'+feature(shot('cake')+'每笼卖 '+icon('coin')+' 20')
  }else if(mode===2){
@@ -4654,6 +4750,13 @@ function head(){
   html=ribbon('掌柜手账')+'<h2>'+tales[chapter][0]+'</h2><p>交单 '+s.orders+' 份　出笼 '+s.cakes+' 次</p>'+feature('图鉴 '+keys.filter(k=>s.found[k]).length+'/13 · 衣装 '+s.owned.length+'/'+looks.length)
  }
  row('#order',html);showMoney()
+ if(mode===0&&$('#learn'))$('#learn').textContent='剩 '+left()+' 步 · 花炮 ›'
+ if(mode===0)$('#moveMeter').onclick=()=>{
+  if($('.mb-grid[aria-busy=true]'))return
+  if(!left())return out()
+  popup(heading('步数与花炮')+'<p>成功交换或手动重排消耗 1 步。无效交换和连消不扣额外步数。</p><p class="quote">横四连 ↔ 清一行　竖四连 ↕ 清一列<br>五连、L 形或 T 形 ✚ 清十字</p><p>把带箭头的食材和邻格交换，或消掉它，就能引爆。扫到别的花炮会接着炸。</p><p class="muted">交单得 1 花印，剩至少 '+par()+' 步再得 1 枚。现有 '+challenge.stamps+' 枚。</p>'+main('resumeMoves','继续挑战'))
+  $('#resumeMoves').onclick=hide
+ }
  if(mode===0||mode===1)$('#whoOrdered').onclick=readOrder
  if(mode===0&&Object.keys(farmstead.portion(s,current().goal)).length)$('#whoOrdered').classList.add('has-produce')
 }
@@ -4716,17 +4819,19 @@ function collectOrder(counts,combo){
   else note('消掉订单里的食材就能交单啦')
   return
  }
+ const stamps=left()>=par()?2:1
+ challenge.stamps+=stamps;challenge.used=0
  s.orders++;s.progress={};s.bonus+=2
  const extra=Math.min(combo-1,5)*2
  const tip=lesson.orderTip(!leaving&&s.orders!==12)
  pay(fee+extra);head()
  if(leaving){return}
  sfx('win')
- if(s.orders===12){ending(fee+extra,guest);return}
+ if(s.orders===12){ending(fee+extra,guest,stamps);return}
  const title=s.orders%4===0&&s.orders<=12?tales[s.orders/4][0]:'第 '+s.orders+' 单完成'
  const story=s.orders%4===0&&s.orders<=12?'<p>'+tales[s.orders/4][1]+'</p>':''
  const lead=(!s.home.level&&s.orders===1)?'<div class="houseLead">'+alley.houseIcon+' 攒够 20 文啦，点左上「小家」能盖房。</div>':''
- popup(alley.face(guest)+heading(title)+'<b>'+name+'送到了'+guest.name+'手上</b><p class="quote">「'+guest.reply+'」</p><div class="g-line">好感 +1　'+farmstead.friendship(s,guest.id)+'</div><div class="reward">'+icon('coin')+' +'+(fee+extra)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+lead+main('more','继续消消乐'))
+ popup(alley.face(guest)+heading(title)+'<b>'+name+'送到了'+guest.name+'手上</b><p class="quote">「'+guest.reply+'」</p><div class="g-line">花印 +'+stamps+' · 好感 +1　'+farmstead.friendship(s,guest.id)+'</div><div class="reward">'+icon('coin')+' +'+(fee+extra)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+lead+main('more','继续消消乐'))
  $('#more').onclick=hide
 }
 function pouch(key,chosen){
@@ -4809,9 +4914,9 @@ function go(index){
  if(mode===3){category='全';selected=s.suit}
  head()
  if(mode===0){
-  tools.innerHTML=tip('点选或滑动相邻两格')+'<button class="tip" id="learn">开店教学 · 跟着做 ›</button>'+tool('hint','提示','bulb')+tool('swap','重排','shuffle')
-  $('#learn').onclick=guide
-  engine=window.mountMatch(tray,{...base,collect:collectOrder})
+  tools.innerHTML=tip('点选或滑动相邻两格')+'<button class="tip" id="learn">剩 '+left()+' 步 · 花炮 ›</button>'+tool('hint','提示','bulb')+tool('swap','重排 −1','shuffle')
+  $('#learn').onclick=()=>$('#moveMeter').click()
+  engine=window.mountMatch(tray,{...base,head,left,out,collect:collectOrder})
   $('#hint').onclick=()=>engine.hint();$('#swap').onclick=()=>engine.shuffle()
  }else if(mode===1){
   mergeTools()
@@ -4839,6 +4944,7 @@ ham.onclick=()=>{
 let category='全'
 const tierFor=i=>silkPool.tier(i)
 const shop=pavilion({s,art,shot,icon,looks,lesson,heading,dialog,popup,hide,save,sfx,
+ visitOrders(){hide();go(0)},
  visitFair(){hide();if(mode===6)engine.map();else go(6)},
  refresh(){
   if(mode===3)closet()
@@ -4960,8 +5066,8 @@ function ledger(){
  tools.insertAdjacentHTML('beforeend',tool('diary','故事'));$('#diary').onclick=()=>story()
  $$('[data-book]').forEach((b,i)=>b.onclick=()=>{book=i;sfx('tap');ledger()})
 }
-function ending(fee,guest){
- popup(heading('月下灯会')+'<div class="last">'+shot('ending','小掌柜把留给你的半块桃糕递到窗前')+'</div><p>'+tales[3][1]+'</p><p class="yours">「'+ROLE.promise+'」</p>'+(fee?'<div class="reward">第 12 单 '+icon('coin')+' +'+fee+'　米袋补给 × 2</div>':'')+'<div class="buttons"><a class="soft" id="memory" download="半两米铺·留给你的半块.webp">收下画片</a>'+main('more','继续开店')+'</div>')
+function ending(fee,guest,stamps){
+ popup(heading('月下灯会')+'<div class="last">'+shot('ending','小掌柜把留给你的半块桃糕递到窗前')+'</div><p>'+tales[3][1]+'</p><p class="yours">「'+ROLE.promise+'」</p>'+(fee?'<div class="reward">第 12 单 '+icon('coin')+' +'+fee+'　米袋补给 × 2 · 花印 +'+stamps+'</div>':'')+'<div class="buttons"><a class="soft" id="memory" download="半两米铺·留给你的半块.webp">收下画片</a>'+main('more','继续开店')+'</div>')
  $('#memory').href=art.ending;$('#more').onclick=hide
  if(guest)$('#page .last').insertAdjacentHTML('afterend','<p class="quote">'+guest.name+'收到了桥头小宴。<br>「'+guest.reply+'」</p>')
 }
@@ -4976,7 +5082,7 @@ function guide(){
   ['Fair','lantern','游园'],['Draw','box','抽卡'],['Dress','dress','换装']
  ].map(([id,pic,label])=>tool('learn'+id,shot(pic)+'学'+label)).join('')+tool('learnHome',alley.houseIcon+'学建房与布置')+'</div></section>'
  popup(heading('米铺小记')+school+'<div class="options">'+tool('audio',s.sound?'音效 · 开':'音效 · 关')+tool('log','开店故事')+'</div><button class="pace" id="pace" aria-pressed="'+s.slow+'"><b>慢速模式</b><small>接桃子、提竿、翻牌更从容</small><i>'+(s.slow?'开':'关')+'</i></button><div class="help">'+[
-  ['basket','消消乐','点街坊头像看订单留言。交换相邻食材，横竖连成三个就能收下。凑齐自动交单。没有步数限制，提示和重排都免费。'],
+  ['basket','消消乐','点街坊头像看订单留言。交换相邻食材，横竖连成三个就能收下。凑齐自动交单。点剩余步数看花炮规则。提示免费，重排扣一步。'],
   ['suit0','小家','点左上角小屋，花 20 文盖房，另加 88 文扩建。试摆免费，确认购买才会扣钱。打开街坊簿，可邀请收到过点心的客人。'],
   ['rice','菜园','点「小家」里的菜园，收菜后点空地播种，点幼苗浇水。点消消乐的街坊头像，确认用收成补单。'],
   ['yam','宠物','选橘饼或芝麻作伴。用收成喂它，菜会长得更快。喂到 3 心，作伴时每块地多收一份。'],
@@ -4984,7 +5090,7 @@ function guide(){
   ['steam','合米糕','交一单可免费取两次米袋，用完后稻穗每束 1 文。点两份相同食材合成，出笼自动卖 20 文。选中一格再点小掌柜，可以寄存在袖袋里。'],
   ['pole','钓鱼','点水面抛竿，咬钩后再点提竿。命中金色区奖 12 文，首次钓到每种鱼获另奖 4 文。'],
   ['lantern','游园','翻花牌、接桃子、引水开花各通关一次就能凑成一套章。集齐 1、3、6 套章解锁限定新衣。'],
-  ['box','抽卡','领一次 200 文开阁礼。单抽 20 文、十连 180 文，重复衣裳会变成锦缎。'],
+  ['box','抽卡','开阁礼送 20 文和 2 花印。单抽 20 文加 2 印、十连 180 文加 16 印，重复衣裳会变成锦缎。'],
   ['dress','衣橱','点造型试穿。用铜钱购入常服，或用锦缎兑换花签服装。试衣镜能保存已拥有的立绘。'],
   ['book','手账','收集食材与鱼获，完成成就后到「手账」领取铜钱。']
  ].map(v=>'<section>'+shot(v[0])+'<p><b>'+v[1]+'</b>　'+v[2]+'</p></section>').join('')+'</div><p class="muted">'+(storage?'进度自动保存在当前浏览器。换设备或清除浏览数据会失去此处存档。':'当前浏览器限制本地存储，关闭页面后进度可能丢失。')+'</p>'+main('ok','继续开店'))

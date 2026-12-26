@@ -43,6 +43,26 @@ silkPool.init(s)
 festival.init(s)
 alley.init(s)
 farmstead.init(s)
+const nat=v=>Number.isSafeInteger(v)&&v>=0?v:0
+const prior=s.challenge||{}
+const challenge=s.challenge={used:nat(prior.used),stamps:nat(prior.stamps),
+ powers:Array.from({length:25},(_,i)=>['row','col','cross'].includes(prior.powers?.[i])?prior.powers[i]:'')}
+function limit(){
+ const need=Object.values(current().goal).reduce((a,b)=>a+b,0)
+ return s.orders===0?10:Math.max(6,Math.ceil(need*.29)+Math.max(0,3-Math.floor(s.orders/4)))
+}
+const left=()=>Math.max(0,limit()-challenge.used)
+const par=()=>Math.ceil(limit()/3)
+function out(){
+ if(mode!==0||left())return
+ lesson.clear()
+ popup(heading('这单用完步数啦')+'<p>免费重试会清空本单食材和花炮，已用的收成不返还。也可以先去菜园补齐缺口。</p><div class="buttons">'+tool('rescue','看订单')+main('retryOrder','重新挑战')+'</div>')
+ $('#rescue').onclick=readOrder
+ $('#retryOrder').onclick=()=>{
+  hide();challenge.used=0;challenge.powers.fill('');s.progress={}
+  head();engine.retry()
+ }
+}
 s.foundFish=()=>fishes.filter(k=>s.found[k]).length
 function save(){try{localStorage.setItem(STORE,JSON.stringify(s));storage=true}catch{storage=false}}
 let ac
@@ -112,7 +132,7 @@ function head(){
   html=alley.badge(alley.order(s.orders),'第 '+(s.orders+1)+' 单')+'<h2>'+name+'</h2><div class="needs">'+Object.entries(goal).map(([k,n])=>{
    const have=s.progress[k]||0
    return '<div class="need">'+shot(k,names[k])+'<b class="'+(have>=n?'done':'')+'">'+(have>=n?icon('tick'):'')+have+'/'+n+'</b></div>'
-  }).join('')+'</div>'+prize('交单奖励 '+icon('coin')+' '+fee)
+  }).join('')+'</div>'+prize('<button id="moveMeter" class="'+(left()<=3?'lastMoves':'')+'"><i style="width:'+left()/limit()*100+'%"></i><b>剩 '+left()+'/'+limit()+' 步 ›</b></button>'+icon('coin')+fee)
  }else if(mode===1){
   html=alley.badge(alley.cake(s.cakes),'预订')+'<h2>桃花糕笼</h2><p>相同食材两两合成<br>稻穗每束 1 文</p>'+feature(shot('cake')+'每笼卖 '+icon('coin')+' 20')
  }else if(mode===2){
@@ -124,6 +144,13 @@ function head(){
   html=ribbon('掌柜手账')+'<h2>'+tales[chapter][0]+'</h2><p>交单 '+s.orders+' 份　出笼 '+s.cakes+' 次</p>'+feature('图鉴 '+keys.filter(k=>s.found[k]).length+'/13 · 衣装 '+s.owned.length+'/'+looks.length)
  }
  row('#order',html);showMoney()
+ if(mode===0&&$('#learn'))$('#learn').textContent='剩 '+left()+' 步 · 花炮 ›'
+ if(mode===0)$('#moveMeter').onclick=()=>{
+  if($('.mb-grid[aria-busy=true]'))return
+  if(!left())return out()
+  popup(heading('步数与花炮')+'<p>成功交换或手动重排消耗 1 步。无效交换和连消不扣额外步数。</p><p class="quote">横四连 ↔ 清一行　竖四连 ↕ 清一列<br>五连、L 形或 T 形 ✚ 清十字</p><p>把带箭头的食材和邻格交换，或消掉它，就能引爆。扫到别的花炮会接着炸。</p><p class="muted">交单得 1 花印，剩至少 '+par()+' 步再得 1 枚。现有 '+challenge.stamps+' 枚。</p>'+main('resumeMoves','继续挑战'))
+  $('#resumeMoves').onclick=hide
+ }
  if(mode===0||mode===1)$('#whoOrdered').onclick=readOrder
  if(mode===0&&Object.keys(farmstead.portion(s,current().goal)).length)$('#whoOrdered').classList.add('has-produce')
 }
@@ -186,17 +213,19 @@ function collectOrder(counts,combo){
   else note('消掉订单里的食材就能交单啦')
   return
  }
+ const stamps=left()>=par()?2:1
+ challenge.stamps+=stamps;challenge.used=0
  s.orders++;s.progress={};s.bonus+=2
  const extra=Math.min(combo-1,5)*2
  const tip=lesson.orderTip(!leaving&&s.orders!==12)
  pay(fee+extra);head()
  if(leaving){return}
  sfx('win')
- if(s.orders===12){ending(fee+extra,guest);return}
+ if(s.orders===12){ending(fee+extra,guest,stamps);return}
  const title=s.orders%4===0&&s.orders<=12?tales[s.orders/4][0]:'第 '+s.orders+' 单完成'
  const story=s.orders%4===0&&s.orders<=12?'<p>'+tales[s.orders/4][1]+'</p>':''
  const lead=(!s.home.level&&s.orders===1)?'<div class="houseLead">'+alley.houseIcon+' 攒够 20 文啦，点左上「小家」能盖房。</div>':''
- popup(alley.face(guest)+heading(title)+'<b>'+name+'送到了'+guest.name+'手上</b><p class="quote">「'+guest.reply+'」</p><div class="g-line">好感 +1　'+farmstead.friendship(s,guest.id)+'</div><div class="reward">'+icon('coin')+' +'+(fee+extra)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+lead+main('more','继续消消乐'))
+ popup(alley.face(guest)+heading(title)+'<b>'+name+'送到了'+guest.name+'手上</b><p class="quote">「'+guest.reply+'」</p><div class="g-line">花印 +'+stamps+' · 好感 +1　'+farmstead.friendship(s,guest.id)+'</div><div class="reward">'+icon('coin')+' +'+(fee+extra)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+lead+main('more','继续消消乐'))
  $('#more').onclick=hide
 }
 function pouch(key,chosen){
@@ -279,9 +308,9 @@ function go(index){
  if(mode===3){category='全';selected=s.suit}
  head()
  if(mode===0){
-  tools.innerHTML=tip('点选或滑动相邻两格')+'<button class="tip" id="learn">开店教学 · 跟着做 ›</button>'+tool('hint','提示','bulb')+tool('swap','重排','shuffle')
-  $('#learn').onclick=guide
-  engine=window.mountMatch(tray,{...base,collect:collectOrder})
+  tools.innerHTML=tip('点选或滑动相邻两格')+'<button class="tip" id="learn">剩 '+left()+' 步 · 花炮 ›</button>'+tool('hint','提示','bulb')+tool('swap','重排 −1','shuffle')
+  $('#learn').onclick=()=>$('#moveMeter').click()
+  engine=window.mountMatch(tray,{...base,head,left,out,collect:collectOrder})
   $('#hint').onclick=()=>engine.hint();$('#swap').onclick=()=>engine.shuffle()
  }else if(mode===1){
   mergeTools()
@@ -309,6 +338,7 @@ ham.onclick=()=>{
 let category='全'
 const tierFor=i=>silkPool.tier(i)
 const shop=pavilion({s,art,shot,icon,looks,lesson,heading,dialog,popup,hide,save,sfx,
+ visitOrders(){hide();go(0)},
  visitFair(){hide();if(mode===6)engine.map();else go(6)},
  refresh(){
   if(mode===3)closet()
@@ -430,8 +460,8 @@ function ledger(){
  tools.insertAdjacentHTML('beforeend',tool('diary','故事'));$('#diary').onclick=()=>story()
  $$('[data-book]').forEach((b,i)=>b.onclick=()=>{book=i;sfx('tap');ledger()})
 }
-function ending(fee,guest){
- popup(heading('月下灯会')+'<div class="last">'+shot('ending','小掌柜把留给你的半块桃糕递到窗前')+'</div><p>'+tales[3][1]+'</p><p class="yours">「'+ROLE.promise+'」</p>'+(fee?'<div class="reward">第 12 单 '+icon('coin')+' +'+fee+'　米袋补给 × 2</div>':'')+'<div class="buttons"><a class="soft" id="memory" download="半两米铺·留给你的半块.webp">收下画片</a>'+main('more','继续开店')+'</div>')
+function ending(fee,guest,stamps){
+ popup(heading('月下灯会')+'<div class="last">'+shot('ending','小掌柜把留给你的半块桃糕递到窗前')+'</div><p>'+tales[3][1]+'</p><p class="yours">「'+ROLE.promise+'」</p>'+(fee?'<div class="reward">第 12 单 '+icon('coin')+' +'+fee+'　米袋补给 × 2 · 花印 +'+stamps+'</div>':'')+'<div class="buttons"><a class="soft" id="memory" download="半两米铺·留给你的半块.webp">收下画片</a>'+main('more','继续开店')+'</div>')
  $('#memory').href=art.ending;$('#more').onclick=hide
  if(guest)$('#page .last').insertAdjacentHTML('afterend','<p class="quote">'+guest.name+'收到了桥头小宴。<br>「'+guest.reply+'」</p>')
 }
@@ -446,7 +476,7 @@ function guide(){
   ['Fair','lantern','游园'],['Draw','box','抽卡'],['Dress','dress','换装']
  ].map(([id,pic,label])=>tool('learn'+id,shot(pic)+'学'+label)).join('')+tool('learnHome',alley.houseIcon+'学建房与布置')+'</div></section>'
  popup(heading('米铺小记')+school+'<div class="options">'+tool('audio',s.sound?'音效 · 开':'音效 · 关')+tool('log','开店故事')+'</div><button class="pace" id="pace" aria-pressed="'+s.slow+'"><b>慢速模式</b><small>接桃子、提竿、翻牌更从容</small><i>'+(s.slow?'开':'关')+'</i></button><div class="help">'+[
-  ['basket','消消乐','点街坊头像看订单留言。交换相邻食材，横竖连成三个就能收下。凑齐自动交单。没有步数限制，提示和重排都免费。'],
+  ['basket','消消乐','点街坊头像看订单留言。交换相邻食材，横竖连成三个就能收下。凑齐自动交单。点剩余步数看花炮规则。提示免费，重排扣一步。'],
   ['suit0','小家','点左上角小屋，花 20 文盖房，另加 88 文扩建。试摆免费，确认购买才会扣钱。打开街坊簿，可邀请收到过点心的客人。'],
   ['rice','菜园','点「小家」里的菜园，收菜后点空地播种，点幼苗浇水。点消消乐的街坊头像，确认用收成补单。'],
   ['yam','宠物','选橘饼或芝麻作伴。用收成喂它，菜会长得更快。喂到 3 心，作伴时每块地多收一份。'],
@@ -454,7 +484,7 @@ function guide(){
   ['steam','合米糕','交一单可免费取两次米袋，用完后稻穗每束 1 文。点两份相同食材合成，出笼自动卖 20 文。选中一格再点小掌柜，可以寄存在袖袋里。'],
   ['pole','钓鱼','点水面抛竿，咬钩后再点提竿。命中金色区奖 12 文，首次钓到每种鱼获另奖 4 文。'],
   ['lantern','游园','翻花牌、接桃子、引水开花各通关一次就能凑成一套章。集齐 1、3、6 套章解锁限定新衣。'],
-  ['box','抽卡','领一次 200 文开阁礼。单抽 20 文、十连 180 文，重复衣裳会变成锦缎。'],
+  ['box','抽卡','开阁礼送 20 文和 2 花印。单抽 20 文加 2 印、十连 180 文加 16 印，重复衣裳会变成锦缎。'],
   ['dress','衣橱','点造型试穿。用铜钱购入常服，或用锦缎兑换花签服装。试衣镜能保存已拥有的立绘。'],
   ['book','手账','收集食材与鱼获，完成成就后到「手账」领取铜钱。']
  ].map(v=>'<section>'+shot(v[0])+'<p><b>'+v[1]+'</b>　'+v[2]+'</p></section>').join('')+'</div><p class="muted">'+(storage?'进度自动保存在当前浏览器。换设备或清除浏览数据会失去此处存档。':'当前浏览器限制本地存储，关闭页面后进度可能丢失。')+'</p>'+main('ok','继续开店'))

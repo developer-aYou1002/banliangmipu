@@ -78,22 +78,62 @@
     return {next,origin}
   }
 
-  function turn(board,i,j,wanted){
-    let grid=swap(board,i,j),hits=runs(grid)
-    if(!hits.length) return null
-    const counts={},waves=[],bag=keys.concat(wanted.filter(k=>keys.includes(k)))
-    // 罕见超长连锁在最后一轮补盘，防止异常随机序列把棋盘锁死。
-    while(hits.length && waves.length<12){
-      for(const pos of hits) counts[grid[pos]]=(counts[grid[pos]]||0)+1
-      const fall=collapse(grid,hits,bag)
-      waves.push({hits,...fall})
-      grid=fall.next
-      hits=runs(grid)
+  // 同一条长线只留一个道具，优先留在交换落点。已有道具被波及会继续引爆。
+  function resolve(grid,hits,powers,preferred){
+    const lines=[],born={},marked=new Set(hits)
+    for(const pos of hits)for(const d of [1,5]){
+      const edge=d===1?pos%5:Math.floor(pos/5)
+      if(edge&&grid[pos-d]===grid[pos])continue
+      const line=[]
+      for(let k=0;k<5-edge&&grid[pos+k*d]===grid[pos];k++)line.push(pos+k*d)
+      if(line.length>=3)lines.push({line,d})
     }
-    const reset=hits.length>0 || !bestMove(grid,wanted)
-    return {counts,waves,reset,board:reset ? rearrange(grid,wanted) : grid}
+    const linked=new Set()
+    for(const a of lines)for(const b of lines){
+      if(a.d!==1||b.d!==5)continue
+      const x=a.line.find(i=>b.line.includes(i))
+      if(x!==undefined){born[x]='cross';linked.add(a);linked.add(b)}
+    }
+    for(const l of lines){
+      const {line,d}=l
+      if(linked.has(l)||line.length<4)continue
+      const x=preferred.find(i=>line.includes(i))??line[2]
+      born[x]=line.length===5?'cross':d===1?'row':'col'
+    }
+    for(const pos of marked){
+      const type=powers[pos]
+      if(!type)continue
+      for(let k=0;k<5;k++){
+        if(type!=='col')marked.add(pos-pos%5+k)
+        if(type!=='row')marked.add(pos%5+5*k)
+      }
+    }
+    return {born,blast:[...marked]}
   }
-
+  function turn(board,i,j,wanted,old){
+    let grid=swap(board,i,j),hits=runs(grid),powers=swap(old,i,j)
+    for(const x of [i,j])if(powers[x]&&!hits.includes(x))hits.push(x)
+    if(!hits.length)return null
+    const counts={},waves=[],bag=keys.concat(wanted)
+    while(hits.length&&waves.length<12){
+      const {born,blast}=resolve(grid,hits,powers,waves.length?[]:[j,i])
+      const fired=blast.some(pos=>powers[pos])
+      for(const pos of blast)counts[grid[pos]]=(counts[grid[pos]]||0)+1
+      const fall=collapse(grid,blast,bag)
+      powers=fall.origin.map(src=>src<0?'':powers[src])
+      // 在消除中心的补位食材上附加花炮，原食材仍然计入订单。
+      for(const x in born){
+        const dst=powers[x]?fall.origin.findIndex((src,k)=>src<0&&!powers[k]):Number(x)
+        if(dst>=0)powers[dst]=born[x]
+      }
+      waves.push({hits:blast,...fall,powers,fired,created:Object.values(born)[0]})
+      grid=fall.next;hits=runs(grid)
+    }
+    const reset=hits.length>0||!bestMove(grid,wanted)
+    return {counts,waves,powers,reset,board:reset?rearrange(grid,wanted):grid}
+  }
+  const powerNames={row:'横排花炮',col:'竖列花炮',cross:'十字花炮'}
+  const glyph={row:'↔',col:'↕',cross:'✚'}
   window.mountMatch=(root,api)=>{
     const grid=document.createElement('div')
     grid.className='mb-grid'
@@ -120,12 +160,20 @@
     const reduce=()=>!grid.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let busy=false,disposed=false,selected=-1,pointer=null,idle=0,pending=null
 
-    function draw(board){
+    const challenge=api.state.challenge
+    function draw(board,powers=challenge.powers){
       cells.forEach((el,i)=>{
-        if(el.dataset.key===board[i]) return
+        const type=powers[i]
+        if(el.dataset.key===board[i]&&el.dataset.power===type)return
+        el.dataset.power=type
+        el.querySelector('.firework')?.remove()
+        if(type){
+          const badge=document.createElement('b')
+          badge.className='firework';badge.textContent=glyph[type];el.append(badge)
+        }
         el.dataset.key=board[i]
         el.firstChild.src=api.art[board[i]]
-        el.setAttribute('aria-label','第'+(1+Math.floor(i/5))+'行第'+(1+i%5)+'列，'+labels[board[i]])
+        el.setAttribute('aria-label','第'+(1+Math.floor(i/5))+'行第'+(1+i%5)+'列，'+labels[board[i]]+(type?'，'+powerNames[type]+'，交换引爆':''))
       })
     }
     function clearHint(){
@@ -157,7 +205,7 @@
     function schedule(){
       clearTimeout(idle)
       if(busy || disposed || pointer || teach()) return
-      if(selected<0) idle=setTimeout(()=>hint(true),5400)
+      if(selected<0&&!api.state.orders) idle=setTimeout(()=>hint(true),5400)
     }
 
     const timers=new Set()
@@ -185,16 +233,16 @@
     async function burst(wave,n){
       api.sfx(n>1?'merge':'pop')
       for(const pos of wave.hits) cells[pos].classList.add('mb-burst')
-      if(n>1){
+      if(n>1||wave.created||wave.fired){
         const token=document.createElement('span')
         token.className='mb-chain'
-        token.textContent=n+' 连消'
+        token.textContent=wave.created?powerNames[wave.created]+' · 交换引爆':wave.fired?'花炮齐鸣':n+' 连消'
         grid.appendChild(token)
       }
       await wait(180)
       if(disposed) return
       for(const pos of wave.hits) cells[pos].classList.remove('mb-burst')
-      draw(wave.next)
+      draw(wave.next,wave.powers)
       let duration=0
       wave.origin.forEach((src,dst)=>{
         if(src===dst) return
@@ -221,6 +269,9 @@
     function shuffle(){
       if(busy||disposed||pointer) return
       clearHint();select(-1)
+      if(!api.left())return api.out()
+      if(api.left()===1)return api.note('最后一步，留给消除吧')
+      challenge.used++;api.head()
       state.board=rearrange(state.board,api.targets())
       draw(state.board)
       mix()
@@ -235,17 +286,19 @@
       const result=pending
       pending=null
       state.board=result.board
+      challenge.used++;challenge.powers=result.powers
       api.collect(result.counts,result.waves.length)
       api.save()
     }
     async function attempt(i,j){
       if(busy||disposed||!near(i,j)) return
       clearHint();select(-1)
+      if(!api.left())return api.out()
       busy=true
       api.lesson?.clear()
       grid.setAttribute('aria-busy','true')
       const board=state.board
-      pending=turn(board,i,j,api.targets())
+      pending=turn(board,i,j,api.targets(),challenge.powers)
       try{
         if(!pending) api.sfx('fail')
         await exchange(i,j,!!pending)
@@ -254,13 +307,13 @@
           api.note('横竖连起三个相同食材')
           return
         }
-        draw(swap(board,i,j))
+        draw(swap(board,i,j),swap(challenge.powers,i,j))
         for(const [index,wave] of pending.waves.entries()){
           await burst(wave,index+1)
           if(disposed) return
         }
         if(pending.reset){
-          draw(pending.board)
+          draw(pending.board,pending.powers)
           mix()
           api.note('这一盘走完啦，自动换盘')
         }
@@ -270,7 +323,8 @@
           settle()
           busy=false
           grid.removeAttribute('aria-busy')
-          schedule()
+          if(!api.left())api.out()
+          else schedule()
         }
       }
     }
@@ -351,7 +405,11 @@
     draw(state.board)
     schedule()
     return {
-      hint:()=>hint(false),
+      retry(){
+        state.board=rearrange(state.board,api.targets())
+        clearHint();select(-1);draw(state.board);api.save();schedule()
+      },
+      hint:()=>api.left()?hint(false):api.out(),
       refreshLesson(){clearHint();select(-1);schedule()},
       shuffle,
       destroy(){

@@ -14,6 +14,16 @@
 
 用手机扫码或打开上方链接。公开试玩页无需账号，进度保存在当前浏览器。
 
+## 限步挑战与花印
+
+首单 10 步，第二单 7 步，后面按食材量与进度调整。成功交换和主动重排各花 1 步，无效交换、自动换盘和连消不额外扣步。点剩余步数查看规则。用完可先拿菜园收成补单，也可免费重试。重试清空本单进度和花炮，已用的收成不退。
+
+横四连生成横排花炮，竖四连生成竖列花炮。五连或拐角、十字相连会生成十字花炮。与相邻食材交换即可引爆，也能靠消除和其他花炮连锁引爆。
+
+交单得 1 花印，剩余至少三分之一步数时再得 1 枚。单抽 20 文加 2 印，十连 180 文加 16 印。开阁礼每份存档限领 20 文和 2 印。旧存档保留余额、衣装、已领状态和保底，当前订单从满步开始，不补发历史花印。
+
+[看限步订单](桃夭/公开试玩/步数挑战/限步.png) · [三种花炮](桃夭/公开试玩/步数挑战/花炮.png) · [抽卡消耗](桃夭/公开试玩/步数挑战/花印.png)
+
 **1.6.0 小菜园和街坊茶会**　进「小家」就能收第一畦稻穗。种水稻、青菜和紫薯，在[订单](桃夭/公开试玩/菜园和街坊/补订单.png)里按缺口取用。收成还能做宠物点心，或送给街坊。盖了房，认识两位朋友，就能请他们一起喝茶。六对街坊有各自的[故事](桃夭/公开试玩/菜园和街坊/故事回看.png)。
 
 <p>
@@ -44,9 +54,9 @@
 
 | 版本 | 文件 | 使用方法 |
 | --- | --- | --- |
-| Android 1.6.0 | [下载 APK](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-1.6.0.apk) | 安卓 10 及以上，使用新版系统 WebView。安装后可离线游玩。 |
-| iPhone 1.6.0 | [下载 Xcode 工程](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-iPhone%E5%B7%A5%E7%A8%8B-1.6.0.zip) | iOS 16.4 及以上。解压后在 Mac 上用 Xcode 选择自己的团队和设备运行。[签名步骤](桃夭/App/iOS/README.md) |
-| 网页 1.6.0 | [下载离线单文件](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA.html) | 下载后用浏览器打开。原版文档和二维码中的私人试玩页需要访问权限。 |
+| Android 1.7.0 | [下载 APK](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-1.7.0.apk) | 安卓 10 及以上，使用新版系统 WebView。安装后可离线游玩。 |
+| iPhone 1.7.0 | [下载 Xcode 工程](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-iPhone%E5%B7%A5%E7%A8%8B-1.7.0.zip) | iOS 16.4 及以上。解压后在 Mac 上用 Xcode 选择自己的团队和设备运行。[签名步骤](桃夭/App/iOS/README.md) |
+| 网页 1.7.0 | [下载离线单文件](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA.html) | 下载后用浏览器打开。原版文档和二维码中的私人试玩页需要访问权限。 |
 | 仓鼠原版 1.0 | [米半两](米半两/游戏/说明.md) | 保留初版角色、玩法、源码和美术。 |
 
 安卓包已在断网的 Android 16 模拟器上从 1.4.1 覆盖升级，盘面和铜钱均保留。iPhone 工程尚待签名与真机验证，仓库不提供签名 IPA。可用 [SHA-256 校验清单](桃夭/App/SHA256.txt) 核对四个 App 交付文件。

@@ -38,13 +38,14 @@ function pavilion(api){
   reveal(pack)
  }
  function open(justClaimed=false){
-  const bonus=h.gift?'<div class="pooltag">'+(justClaimed?'已收到开阁礼 · 200 文':s.coins<20?'还差 '+(20-s.coins)+' 文可单抽':s.coins<180?'再攒 '+(180-s.coins)+' 文就能十连抽':'十连省 20 文 · 新衣自动入柜')+(s.coins<180?'<button id="earnFair">游园赚铜钱 ›</button>':'')+'</div>':
-   '<button id="welcome">'+shot('box')+'<b>开阁礼</b><span>领 '+silkPool.gift+' 文铜钱</span></button>'
+  const stamps=s.challenge.stamps
+  const bonus=h.gift?'<div class="pooltag">花印 × '+stamps+' · '+(stamps<2?'单抽还差 '+(2-stamps)+' 印':stamps<16?'十连差 '+(16-stamps)+' 印':'十连省 4 印')+'<button id="earnFair">交单集印 ›</button></div>':
+   '<button id="welcome">'+shot('box')+'<b>开阁礼</b><span>领 20 文和 2 花印</span></button>'
   display('pool',heading(ROLE.name+'的锦衣阁')+wallet()+feature()+bonus+chances()+progress()+
-   '<div class="draw-buttons">'+[1,10].map(n=>'<button class="primary draw" data-n="'+n+'" '+(s.coins<price[n]?'disabled':'')+'><b>'+(n===1?'单抽':'十连抽')+'</b><span>'+coin+price[n]+' 文</span></button>').join('')+'</div>'+
+   '<div class="draw-buttons">'+[1,10].map(n=>'<button class="primary draw" data-n="'+n+'" '+(s.coins<price[n]||stamps<silkPool.marks[n]?'disabled':'')+'><b>'+(n===1?'单抽':'十连抽')+'</b><span>'+coin+price[n]+' 文 + '+silkPool.marks[n]+' 印</span></button>').join('')+'</div>'+
    '<div class="footlinks"><button id="rules">抽卡规则</button><button id="history">记录 · '+h.total+'</button><button id="toWardrobe">衣橱 '+sum()+'/16</button></div>')
   api.lesson.draw()
-  if($('#earnFair'))$('#earnFair').onclick=api.visitFair
+  if($('#earnFair'))$('#earnFair').onclick=api.visitOrders
   if($('#welcome'))$('#welcome').onclick=()=>{
     if(!silkPool.claim(s))return
     commit();sfx('win');open(true)
@@ -56,7 +57,7 @@ function pavilion(api){
  }
  function rules(){
   display('instructions',heading('花签规则')+
-   '<div class="textblock"><h3>一签一套，抽后入柜</h3>单抽 20 文，十连抽 180 文。另有 5 套常服，初装免费，其余可直接购买。另有 3 款游园限定，可通过集章获得。花签池有 16 套新衣，同档每件机会相同。<h3>基础概率</h3>'+chances()+
+   '<div class="textblock"><h3>一签一套，抽后入柜</h3>单抽 20 文和 2 花印，十连抽 180 文和 16 花印。消消乐每交一单得 1 印，剩余至少三分之一步数时再得 1 印。另有 5 套常服，初装免费，其余可直接购买。另有 3 款游园限定，可通过集章获得。花签池有 16 套新衣，同档每件机会相同。<h3>基础概率</h3>'+chances()+
    '<h3>单抽、十连共享保底</h3>连续 9 抽没有 SR 或更高品级，第 10 抽若为 R 则升至 SR。连续 29 抽没有 SSR 或更高品级，第 30 抽低于 SSR 就升至 SSR。若同时触发，按高档计算。抽到对应品级或更高时，相关计数归零。<h3>重复的衣裳换成锦缎</h3>可在衣橱里选中未获得的款式，用锦缎直接兑换。兑换不影响保底。'+
    '<div class="silktable"><span>品级</span><span>款数</span><span>重复获得</span><span>指定兑换</span>'+tierNames.map((_,i)=>silktag(i)+'<b>'+silkPool.groups[i].length+'</b><b>'+refund[i]+'</b><b>'+need[i]+'</b>').join('')+'</div>铜钱、锦缎只在游戏里使用。每份存档可领一次开阁礼。</div>'+back())
  }

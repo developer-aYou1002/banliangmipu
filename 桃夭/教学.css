@@ -87,3 +87,8 @@
 @media(prefers-reduced-motion:reduce){
  #counter .lesson-target,.silkpanel .lesson-target{animation:none!important}
 }
+
+@media(min-aspect-ratio:1/2){
+ #counter[data-mode="0"].learning #tools div.tip{display:none}
+ #counter[data-mode="0"].learning #learn{display:flex}
+}

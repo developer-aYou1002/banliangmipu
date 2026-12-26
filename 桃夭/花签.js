@@ -4,7 +4,7 @@ const silkPool=(()=>{
  const tierNames=['R','SR','SSR','HR','隐藏']
  const rates=[60,27,10,2.5,.5],refund=[1,2,5,12,30],need=[3,6,12,24,60]
  const price={1:20,10:180}
- const gift=200
+ const gift=20,marks={1:2,10:16}
  const sets=ROLE.outfits.slice(5,21)
  const groups=[[5,6,7,8],[9,10,11,12],[13,14,15,16],[17,18,19],[20]]
  function tier(id){return groups.findIndex(ids=>ids.includes(id))}
@@ -20,7 +20,7 @@ const silkPool=(()=>{
  }
  function claim(s){
   if(s.silk.gift)return false
-  s.silk.gift=true;s.coins+=gift
+  s.silk.gift=true;s.challenge.stamps+=2;s.coins+=gift
   return true
  }
  function redeem(s,id){
@@ -30,9 +30,9 @@ const silkPool=(()=>{
  }
  // 先独立抽档位和衣装，保底仅在自然结果不足时补到下限。十连和单抽逐签共用两个计数器。
  function draw(s,count,random=Math.random){
-  if(![1,10].includes(count)||s.coins<price[count])return null
+  if(![1,10].includes(count)||s.challenge.stamps<marks[count]||s.coins<price[count])return null
   const h=s.silk,records=[]
-  s.coins-=price[count]
+  s.challenge.stamps-=marks[count];s.coins-=price[count]
   for(let i=0;i<count;i++){
    let roll=random()*100,base=0
    while(base<rates.length-1&&roll>=rates[base]){roll-=rates[base];base++}
@@ -49,6 +49,6 @@ const silkPool=(()=>{
   h.history=[...records].reverse().concat(h.history).slice(0,50)
   return records
  }
- return {tierNames,tier,groups,rates,refund,need,price,gift,sets,init,draw,claim,redeem}
+ return {tierNames,tier,groups,rates,refund,need,price,marks,gift,sets,init,draw,claim,redeem}
 })()
 
