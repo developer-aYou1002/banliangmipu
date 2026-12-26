@@ -1,4 +1,4 @@
-// 仅随离线 App 加载。导出的包有独立格式版本，也能读取 1.1、1.2 的原始本地存档。
+// 仅随离线 App 加载。兼容早期的本地存档和不含小家进度的旧版备份。
 ;(() => {
   'use strict'
   const store = 'miban-shop.v1', game = 'miban-shop', version = 1
@@ -47,6 +47,24 @@
     return value.slice()
   }
   const empty = v => Object.keys(record(v)).length === 0
+
+  function homeData(value) {
+    if (value === undefined) {
+      return {level:0, owned:[], placed:[-1,-1,-1,-1], visited:false, invites:0}
+    }
+    const h = record(value)
+    const level = integer(h.level,2)
+    const owned = ids(h.owned,12)
+    const invites = h.invites === undefined ? 0 : integer(h.invites,Number.MAX_SAFE_INTEGER)
+    check(level > 0 || (!owned.length && invites === 0))
+    // 每个位置对应同类的三件家具。-1 表示这个位置留空。
+    const placed = list(h.placed,4).map((id,i) => {
+      integer(id,11,-1)
+      check(id === -1 || (owned.includes(id) && Math.floor(id/3) === i))
+      return id
+    })
+    return {level, owned, placed, visited:flag(h.visited), invites}
+  }
 
   function silkData(value) {
     const h = record(value)
@@ -115,7 +133,7 @@
       progress:counts(v.progress,ingredients,21), match, merge, fish,
       cakes:integer(v.cakes), bonus:integer(v.bonus), found:counts(v.found,collection),
       owned, suit:v.suit, claimed:ids(v.claimed,legacy ? 9 : 12),
-      sound:flag(v.sound), silk:silkData(v.silk)}
+      sound:flag(v.sound), silk:silkData(v.silk), home:homeData(v.home)}
     if (!legacy) {
       result.slow = flag(v.slow)
       result.fair = fairData(v.fair)
@@ -134,9 +152,11 @@
   const byId = id => document.getElementById(id)
   function summary(label, data) {
     const rows = [['铜钱',data.coins+' 文'], ['已交单',data.orders+' 份'], ['衣装',data.owned.length+' 套']]
+    const h = data.home
+    const home = h?.level ? '小家 '+Number(h.level)+' 级 · 家具 '+h.owned.length+' 件 · 邀客 '+Number(h.invites||0)+' 次' : '尚未建造小家'
     return '<section class="bk-stats"><h3>'+label+'</h3><div>'+
       rows.map(([name,number]) => '<span>'+name+'<b>'+number+'</b></span>').join('')+
-      '</div></section>'
+      '</div><small>'+home+'</small></section>'
   }
   const status = '<p id="bkMessage" role="status" aria-live="polite"></p>'
   function message(text, error = false) {
@@ -202,8 +222,11 @@
     }
 
     function confirmRestore(incoming) {
+      const warning = s.home?.level && !incoming.home.level
+        ? '这份备份里没有小家。恢复会清空房屋和家具，覆盖其他进度，无法撤销。'
+        : '恢复后会覆盖本机全部进度，并重新打开米铺。此操作无法撤销。'
       popup(heading('确认恢复存档')+summary('本机进度',s)+summary('备份中的进度',incoming)+
-        '<p class="bk-warning">恢复后会覆盖本机全部进度，并重新打开米铺。此操作无法撤销。</p>'+
+        '<p class="bk-warning">'+warning+'</p>'+
         '<div class="buttons bk-buttons">'+tool('bkCancel','取消')+main('bkConfirm','覆盖并恢复')+'</div>'+status)
       byId('bkCancel').onclick = manager
       const apply = byId('bkConfirm')

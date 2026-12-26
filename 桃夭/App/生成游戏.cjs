@@ -5,8 +5,8 @@ const path = require('node:path')
 const read = p => fs.readFileSync(path.resolve(__dirname,p),'utf8')
 let html = read('../半两米铺.html')
 // 教学会调用各玩法的组件。核对打包后的页面和本地模块，避免只更新了提示文字。
-const modules = ['教学','米铺','match','merge','fish','garden','pairs','catch','bamboo','锦衣阁']
-  .flatMap(name=>[name+'.js',name+'.css']).concat('花签.js')
+const modules = ['教学','米铺','match','merge','fish','garden','pairs','catch','bamboo','锦衣阁','街坊','小家']
+  .flatMap(name=>[name+'.js',name+'.css']).concat('花签.js','家具.js')
 for (const name of modules) {
   const source = read('../'+name).trim()
   if (!source || !html.includes(source)) throw Error('缺少最新的 '+name+'，请先在游戏目录运行 node 打包.cjs')

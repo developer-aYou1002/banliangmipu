@@ -4,6 +4,8 @@ const $=s=>document.querySelector(s), row=(id,html)=>$(id).innerHTML=html
 const tray=$('#square'),pet=$('#pet'),ham=$('#ham'),tools=$('#tools'),dialog=$('#dialog')
 const art=ART
 document.documentElement.style.setProperty('--shop','url("'+art.shop+'")')
+document.documentElement.style.setProperty('--yard','url("'+art.orchard+'")')
+const alley=window.alley
 const icon=k=>'<svg aria-hidden="true"><use href="#'+k+'"/></svg>'
 const shot=(k,alt='')=>'<img draggable="false" alt="'+alt+'" src="'+art[k]+'">'
 const names={rice:'稻穗',peach:'桃子',leaf:'翠叶',yam:'紫薯',berry:'樱桃',bag:'米袋',flour:'米粉',mochi:'桂花糕',cake:'桃花糕笼',carp:'金锦鲤',blue:'青鱼',shrimp:'大虾',pink:'粉兰寿'}
@@ -39,6 +41,7 @@ try{
 s.slow=s.slow===true
 silkPool.init(s)
 festival.init(s)
+alley.init(s)
 s.foundFish=()=>fishes.filter(k=>s.found[k]).length
 function save(){try{localStorage.setItem(STORE,JSON.stringify(s));storage=true}catch{storage=false}}
 let ac
@@ -80,6 +83,7 @@ function showMoney(){
  const list=$$('#tabs button')
  list.find(b=>b.dataset.game==='4')?.classList.toggle('badge',tasks.some(isReady))
  $('#fairTab')?.classList.toggle('new',!s.fair.seen)
+ $('#homeTab')?.classList.toggle('new',!s.home.visited&&s.coins>=20)
  $('#openDraw')?.classList.toggle('badge',!s.silk.gift)
 }
 const $$=selector=>Array.from(document.querySelectorAll(selector))
@@ -96,6 +100,7 @@ function current(){
 }
 const targets=()=>Object.entries(current().goal).filter(([k,n])=>(s.progress[k]||0)<n).map(([k])=>k)
 function head(){
+ if(mode===7){engine?.redraw();showMoney();return}
  pet.src=art['suit'+(mode===3?selected:s.suit)]
  pet.alt=ROLE.name+' · '+looks[mode===3?selected:s.suit]
  ham.setAttribute('aria-label',mode===1?'小掌柜袖袋，点击存取食材':'和'+ROLE.name+'说话')
@@ -103,12 +108,12 @@ function head(){
  if(mode===6){engine?.redraw?.();showMoney();return}
  if(mode===0){
   const {name,goal,fee}=current()
-  html=ribbon('第 '+(s.orders+1)+' 单')+'<h2>'+name+'</h2><div class="needs">'+Object.entries(goal).map(([k,n])=>{
+  html=alley.badge(alley.order(s.orders),'第 '+(s.orders+1)+' 单')+'<h2>'+name+'</h2><div class="needs">'+Object.entries(goal).map(([k,n])=>{
    const have=s.progress[k]||0
    return '<div class="need">'+shot(k,names[k])+'<b class="'+(have>=n?'done':'')+'">'+(have>=n?icon('tick'):'')+have+'/'+n+'</b></div>'
   }).join('')+'</div>'+prize('交单奖励 '+icon('coin')+' '+fee)
  }else if(mode===1){
-  html=ribbon('后厨')+'<h2>桃花糕笼</h2><p>相同食材两两合成<br>稻穗每束 1 文</p>'+feature(shot('cake')+'每笼卖 '+icon('coin')+' 20')
+  html=alley.badge(alley.cake(s.cakes),'预订')+'<h2>桃花糕笼</h2><p>相同食材两两合成<br>稻穗每束 1 文</p>'+feature(shot('cake')+'每笼卖 '+icon('coin')+' 20')
  }else if(mode===2){
   html=ribbon('石桥垂钓')+'<h2>春溪鱼篓</h2><p>鱼咬钩时点提竿<br>金色区里有加赏</p>'+feature('已钓 '+(s.fish.total||0)+' 尾 · '+s.foundFish()+'/4 种')
  }else if(mode===3){
@@ -118,6 +123,15 @@ function head(){
   html=ribbon('掌柜手账')+'<h2>'+tales[chapter][0]+'</h2><p>交单 '+s.orders+' 份　出笼 '+s.cakes+' 次</p>'+feature('图鉴 '+keys.filter(k=>s.found[k]).length+'/13 · 衣装 '+s.owned.length+'/'+looks.length)
  }
  row('#order',html);showMoney()
+ if(mode===0||mode===1)$('#whoOrdered').onclick=readOrder
+}
+function readOrder(){
+ if($('.mb-grid[aria-busy="true"]'))return note('等这一手消完再看留言吧')
+ const kitchen=mode===1,guest=kitchen?alley.cake(s.cakes):alley.order(s.orders)
+ const {name,goal,fee}=current()
+ const needs=kitchen?shot('cake')+' 出笼自动送达':Object.entries(goal).map(([k,n])=>'<span>'+shot(k,names[k])+(s.progress[k]||0)+'/'+n+'</span>').join('')
+ popup(alley.face(guest)+heading(guest.name+'的订单')+'<p class="quote">「'+guest.wish+'」</p><b>'+(kitchen?'桃花糕笼':name)+'</b><div class="letter-items">'+needs+'</div><p class="muted">送达后收 '+(kitchen?'20 文':fee+' 文和两次米袋补给')+'</p>'+main('backOrder',kitchen?'继续合米糕':'继续消消乐'))
+ $('#backOrder').onclick=hide
 }
 function popup(html,cleanup=null){
  engine?.pause?.()
@@ -144,7 +158,7 @@ dialog.querySelector('form').onsubmit=e=>{e.preventDefault();hide()}
 dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))hide()})
 const heading=t=>'<h2 id="dtitle">'+t+'</h2>'
 function collectOrder(counts,combo){
- const {name,goal,fee}=current(),wants=targets()
+ const {name,goal,fee}=current(),wants=targets(),guest=alley.order(s.orders)
  let goods=[]
  for(const [k,n] of Object.entries(counts)){
   discover(k,n)
@@ -166,10 +180,11 @@ function collectOrder(counts,combo){
  pay(fee+extra);head()
  if(leaving){return}
  sfx('win')
- if(s.orders===12){ending(fee+extra);return}
+ if(s.orders===12){ending(fee+extra,guest);return}
  const title=s.orders%4===0&&s.orders<=12?tales[s.orders/4][0]:'第 '+s.orders+' 单完成'
  const story=s.orders%4===0&&s.orders<=12?'<p>'+tales[s.orders/4][1]+'</p>':''
- popup('<div class="gift">'+shot('cake')+'</div>'+heading(title)+'<p>'+name+'已送达</p><div class="reward">'+icon('coin')+' +'+(fee+extra)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+main('more','继续消消乐'))
+ const lead=(!s.home.level&&s.orders===1)?'<div class="houseLead">'+alley.houseIcon+' 攒够 20 文啦，点左上「小家」能盖房。</div>':''
+ popup(alley.face(guest)+heading(title)+'<b>'+name+'送到了'+guest.name+'手上</b><p class="quote">「'+guest.reply+'」</p><div class="reward">'+icon('coin')+' +'+(fee+extra)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+lead+main('more','继续消消乐'))
  $('#more').onclick=hide
 }
 function pouch(key,chosen){
@@ -202,10 +217,11 @@ function restockHelp(){
  $('#stayKitchen').onclick=hide
 }
 function sell(){
- s.cakes++;pay(20);spark();sfx('win')
+ const buyer=alley.cake(s.cakes).name
+ s.cakes++;pay(20);head();spark();sfx('win')
  engine.refreshSupply()
- if(lesson.sold())$('#toast').classList.remove('show')
- else note('桃花糕出笼！铜钱 +20')
+ if(lesson.sold(buyer))$('#toast').classList.remove('show')
+ else note(buyer+'收到了桃花糕 · 铜钱 +20')
 }
 function caught(key,perfect){
  const fresh=!s.found[key],coin=(perfect?12:6)+(fresh?4:0)
@@ -219,7 +235,7 @@ const lesson=window.openSchool({s,names,current,targets,shot,go,hide,summon,
   if(mode===3){
    if(restart){category='全';selected=s.suit;closet(true)}
    else lesson.dress(selected,category)
-  }else engine?.refreshLesson?.()
+  }else engine?.refreshLesson?.(restart)
  }
 })
 const base={state:s,art,lesson,hamster:ham,note,save,sfx,discover,pouch,supply,restockHelp,targets,action}
@@ -243,6 +259,9 @@ function go(index){
  tray.replaceChildren();tools.replaceChildren()
  $('#cheek').hidden=true;$('#toast').classList.remove('show');$('#spark').innerHTML=''
  mode=index;$('#counter').dataset.mode=index
+ $('header h1 span').textContent=index===7?ROLE.name+'小家':'半两米铺'
+ $('#homeTab b').textContent=index===7?'回铺':'小家'
+ $('#homeTab').setAttribute('aria-label',index===7?'回到米铺':ROLE.name+'的小家')
  lesson.enter(index)
  $$('#tabs button').forEach((b,i)=>b.setAttribute('aria-current',String(index===Number(b.dataset.game))))
  if(mode===3){category='全';selected=s.suit}
@@ -265,6 +284,8 @@ function go(index){
    openCloset(id){hide();go(3);category='游园';selected=id;closet(true)}
   })
   showMoney()
+ }else if(mode===7){
+  engine=alley.mount({s,tray,tools,shot,icon,tool,main,heading,popup,hide,save,lesson,pay,sfx,note,go,spark})
  }else ledger()
 }
 ham.onclick=()=>{
@@ -397,9 +418,10 @@ function ledger(){
  tools.insertAdjacentHTML('beforeend',tool('diary','故事'));$('#diary').onclick=()=>story()
  $$('[data-book]').forEach((b,i)=>b.onclick=()=>{book=i;sfx('tap');ledger()})
 }
-function ending(fee){
+function ending(fee,guest){
  popup(heading('月下灯会')+'<div class="last">'+shot('ending','小掌柜把留给你的半块桃糕递到窗前')+'</div><p>'+tales[3][1]+'</p><p class="yours">「'+ROLE.promise+'」</p>'+(fee?'<div class="reward">第 12 单 '+icon('coin')+' +'+fee+'　米袋补给 × 2</div>':'')+'<div class="buttons"><a class="soft" id="memory" download="半两米铺·留给你的半块.webp">收下画片</a>'+main('more','继续开店')+'</div>')
  $('#memory').href=art.ending;$('#more').onclick=hide
+ if(guest)$('#page .last').insertAdjacentHTML('afterend','<p class="quote">'+guest.name+'收到了桥头小宴。<br>「'+guest.reply+'」</p>')
 }
 function story(back=false){
  popup(heading('开店故事')+'<div class="stories">'+tales.map(([name,text],i)=>'<section><h3>'+name+'</h3><p>'+(s.orders>=i*4?text:'完成 '+i*4+' 单后翻开')+'</p></section>').join('')+'</div>'+(s.orders>=12?main('viewEnding','回看灯会画片'):'')+main('ok',back?'回到小记':'合上手账'))
@@ -410,9 +432,10 @@ function guide(){
  const school='<section class="school"><b>开店教学</b><small>选一项跟着玩，保留当前进度</small><div class="options">'+[
   ['Match','basket','消消乐'],['Merge','steam','合米糕'],['Fish','pole','钓鱼'],
   ['Fair','lantern','游园'],['Draw','box','抽卡'],['Dress','dress','换装']
- ].map(([id,pic,label])=>tool('learn'+id,shot(pic)+'学'+label)).join('')+'</div></section>'
+ ].map(([id,pic,label])=>tool('learn'+id,shot(pic)+'学'+label)).join('')+tool('learnHome',alley.houseIcon+'学建房与布置')+'</div></section>'
  popup(heading('米铺小记')+school+'<div class="options">'+tool('audio',s.sound?'音效 · 开':'音效 · 关')+tool('log','开店故事')+'</div><button class="pace" id="pace" aria-pressed="'+s.slow+'"><b>慢速模式</b><small>接桃子、提竿、翻牌更从容</small><i>'+(s.slow?'开':'关')+'</i></button><div class="help">'+[
-  ['basket','消消乐','交换相邻食材，横竖连成三个就能收下。凑齐订单自动交单。没有步数限制，提示和重排都免费。'],
+  ['basket','消消乐','点街坊头像看订单留言。交换相邻食材，横竖连成三个就能收下。凑齐自动交单。没有步数限制，提示和重排都免费。'],
+  ['suit0','小家','点左上角小屋，花 20 文盖房，另加 88 文扩建。试摆免费，确认购买才会扣钱。打开街坊簿，可邀请收到过点心的客人。'],
   ['steam','合米糕','交一单可免费取两次米袋，用完后稻穗每束 1 文。点两份相同食材合成，出笼自动卖 20 文。选中一格再点小掌柜，可以寄存在袖袋里。'],
   ['pole','钓鱼','点水面抛竿，咬钩后再点提竿。命中金色区奖 12 文，首次钓到每种鱼获另奖 4 文。'],
   ['lantern','游园','翻花牌、接桃子、引水开花各通关一次就能凑成一套章。集齐 1、3、6 套章解锁限定新衣。'],
@@ -439,6 +462,8 @@ $$('#tabs button').forEach(b=>b.onclick=()=>{
  if(i===4)book=tasks.some(isReady)?2:0
  sfx('tap');go(i)
 })
+$('#settings').insertAdjacentHTML('afterend','<button id="homeTab" class="round">'+alley.houseIcon+'<b>小家</b></button>')
+$('#homeTab').onclick=()=>{sfx('tap');go(mode===7?0:7)}
 $('#settings').onclick=guide
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:0)

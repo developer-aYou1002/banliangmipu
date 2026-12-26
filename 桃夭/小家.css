@@ -1,0 +1,50 @@
+/* 场景、对话和家具柜分层，底栏与其他模式保持在同一位置。 */
+#counter[data-mode="7"] .scene,#counter[data-mode="7"] #porch:before{display:none}
+#counter[data-mode="7"] #porch{background:var(--yard) center/100% 100% no-repeat;box-shadow:0 .6cqw #74401b;margin-bottom:.65cqw;overflow:hidden}
+#yardScene{position:absolute;inset:var(--top) 0 0;overflow:hidden}
+.yard-art{position:absolute;inset:auto 0 0;height:min(100%,108cqw)}
+.yard-base,.yard-house{width:100%;height:100%;display:block;position:absolute;inset:0}
+.yard-house{filter:drop-shadow(.4cqw .6cqw .35cqw #63361535)}
+.yard-preview{position:absolute;right:3.3%;top:22%;background:#286a58ef;color:#fff3c6;padding:.6cqw 2.6cqw;font-size:3.55cqw;border-radius:1.2cqw;border:.36cqw solid #ffedab;box-shadow:0 .6cqw #6b361b88}
+#yardBunny,#yardGuest,[data-spot]{position:absolute;filter:drop-shadow(.2cqw .6cqw .3cqw #6028004a)}
+#yardBunny{left:35%;width:30%;height:33%;bottom:14.2%;transition:left .28s ease-in-out}
+#yardBunny.with-guest{left:24%}
+#yardBunny img{width:100%;height:100%;object-position:center bottom;animation:breathe 3.2s ease-in-out infinite}
+#yardBunny:after,#yardGuest:after{content:"";height:10%;width:72%;position:absolute;bottom:-1%;background:#683e2761;border-radius:60%;filter:blur(.7cqw);z-index:-1}
+#yardGuest{left:52%;width:22%;height:28%;bottom:14.4%}
+#yardGuest svg,[data-spot] svg{width:100%;height:100%;display:block}
+[data-spot="0"]{left:1.8%;bottom:14%;width:22%;height:26%}
+[data-spot="1"]{left:33%;bottom:0;width:34%;height:23%}
+[data-spot="2"]{right:1.8%;bottom:9.3%;width:24%;height:22%}
+[data-spot="3"]{right:20.1%;top:44.4%;width:12%;height:17%;transform-origin:top;animation:fgSway 5s ease-in-out infinite}
+#yardBunny:active,#yardGuest:active,[data-spot]:active{translate:0 .55cqw}
+#yardInfo{width:94cqw;height:14.6cqw;margin:1.2cqw 0 1.9cqw;flex:none;display:grid;place-content:center;gap:.45cqw;text-align:center;background:linear-gradient(#fffbe2,#ffecbe);border:.5cqw solid #994c24;border-radius:4cqw;box-shadow:inset 0 0 0 .45cqw #fffcef,0 .58cqw #85441c}
+#yardInfo b{font-size:4.18cqw;line-height:1.19;color:#236451}
+#yardInfo small{font-size:3.44cqw;line-height:1.24}
+#counter[data-mode="7"] #tray{aspect-ratio:auto;height:48.5cqw;border-radius:4.3cqw}
+#counter[data-mode="7"] #square{inset:2cqw;border-radius:2.6cqw;background:#fff0cb;display:flex;flex-direction:column}
+#yardTabs{display:flex;background:#f5c982;border-bottom:.44cqw solid #a86026;gap:.5cqw;padding:0 .3cqw}
+#yardTabs button{flex:1;height:10cqw;font-size:3.85cqw;border-radius:2.1cqw 2.1cqw 0 0}
+#yardTabs button[aria-pressed=true]{color:#fff9cf;background:linear-gradient(#448d76,#1e6558);box-shadow:inset 0 .5cqw #8ec69d}
+#yardCards{display:flex;flex:1;gap:1.5cqw;padding:1.4cqw 1.55cqw 1.55cqw}
+.yard-card{display:flex;flex:1;flex-direction:column;gap:.3cqw;position:relative;border:.42cqw solid #e1ad64;border-radius:2.8cqw;background:linear-gradient(#fffcf1,#ffefd4);box-shadow:0 .48cqw #d98b43}
+.yard-card span{width:76%;height:17.2cqw}
+.yard-card b{font-size:3.65cqw}
+.yard-card small{font-size:3.27cqw;color:#9b441f;display:flex;align-items:center;justify-content:center;gap:.6cqw;height:5.25cqw}
+.yard-card small svg{width:4.8cqw;height:4.8cqw}
+.yard-card span svg{width:100%;height:100%}
+[data-kind="1"] .yard-card span{width:58%}
+[data-kind="4"] .yard-card span{width:49%}
+.yard-card[aria-pressed=true]{border-color:#23755c;background:#ffdf8c;box-shadow:inset 0 0 0 .44cqw #32826b,0 .55cqw #216049}
+#counter[data-mode="7"] .yard-card.lesson-target,#counter[data-mode="7"] #yardTabs .lesson-target{outline-offset:-.8cqw}
+#counter[data-mode="7"] #yardTabs .lesson-target{outline-color:#fffeac}
+#counter[data-mode="7"] #tools .soft{min-width:19cqw}
+#counter[data-mode="7"] #build{font-size:3.95cqw;padding:0 .9cqw}
+#counter[data-mode="7"] #toast{bottom:calc(111cqw + var(--foot));font-size:3.52cqw}
+#addressBook{display:grid;gap:2.4cqw}
+#addressBook button{display:flex;text-align:left;padding:2cqw;border:.4cqw solid #db9d5d;background:linear-gradient(120deg,#fff9e6,#ffe7b0);border-radius:3cqw;gap:2.5cqw}
+.neighbor-face{width:14cqw;height:14cqw}
+#addressBook b,#addressBook small{display:block}
+#addressBook b{color:#256751;font-size:4.2cqw}
+#addressBook small{font-size:3.38cqw}
+#addressBook em{font-size:3.45cqw;margin-left:auto;font-style:normal;color:#a54221}

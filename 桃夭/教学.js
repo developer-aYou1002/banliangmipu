@@ -3,7 +3,7 @@
   'use strict'
   window.openSchool=({s,names,current,targets,shot,go,hide,refresh,summon})=>{
     const key='miban-school.v1', $=q=>document.querySelector(q)
-    const modes=['match','merge','fish','dress',null,'draw','fair']
+    const modes=['match','merge','fish','dress',null,'draw','fair','home']
     const stalls=['pairs','catch','bamboo']
     let progress={}
     try{progress=JSON.parse(localStorage.getItem(key))||{}}catch{}
@@ -11,7 +11,7 @@
     const save=()=>{try{localStorage.setItem(key,JSON.stringify(progress))}catch{}}
     // 升级时只推断一次。之后每个摊位单独记住是否完成或跳过。
     const defaults={
-      match:s.orders>0,merge:s.cakes>0,fish:s.fish.total>0,dress:s.suit!==0,
+      match:s.orders>0,merge:s.cakes>0,fish:s.fish.total>0,dress:s.suit!==0,home:s.home.owned.length>0,
       draw:s.silk.total>0,fair:s.fair.wins.some(Boolean),taken:false,explained:false,previewOnly:false
     }
     stalls.forEach((name,i)=>defaults[name]=s.fair.wins[i]>0)
@@ -144,9 +144,9 @@
       const title=selected>=0?'再点 ②，'+action[kind]:'点两份'+names[kind]+'，'+action[kind]
       say(result,title,result==='cake'?'出笼自动卖出，收入 20 文':'按 ① ② 点相同食材，不挨着也能合')
     }
-    function sold(){
+    function sold(buyer){
       if(mode!==1||progress.merge)return false
-      celebrate('merge','cake','桃花糕出笼，收到 20 文！','交单送米袋，直接买稻穗每束 1 文')
+      celebrate('merge','cake',buyer+'收到了桃花糕，+20 文','交单送米袋，直接买稻穗每束 1 文')
       return true
     }
     function orderTip(show){
@@ -301,12 +301,17 @@
         ten?'点小图选衣裳，再点「换上这套」':fresh?'点「换上这套」，也能留到以后穿':'去衣橱选未获得的花签衣裳兑换',
         ten?$('.ten-grid'):fresh?$('#wearDrawn'):$('.toLook'),true)
     }
+    function home(title,detail,target){
+      if(mode!==7||progress.home)return false
+      clear();say('suit'+s.suit,title,detail,target)
+      return true
+    }
     function bind(){
-      for(const [name,index] of Object.entries({Match:0,Merge:1,Fish:2,Dress:3,Draw:5,Fair:6})){
+      for(const [name,index] of Object.entries({Match:0,Merge:1,Fish:2,Dress:3,Draw:5,Fair:6,Home:7})){
         $('#learn'+name).onclick=()=>replay(index)
       }
     }
-    return {enter,clear,match,merge,sold,orderTip,fish,landed,dress,mirror,worn,
+    return {enter,clear,match,merge,sold,orderTip,fish,landed,dress,mirror,worn,home,finishHome:()=>finish('home'),
       fair,fairDone,fairActive,draw,revealed,chosen,bind}
   }
 })()
