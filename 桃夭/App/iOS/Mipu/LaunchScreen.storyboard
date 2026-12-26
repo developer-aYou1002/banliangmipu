@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="MiP-uO-pen">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="scN-zi-001">
+            <objects>
+                <viewController id="MiP-uO-pen" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="MiP-uV-iew">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="LaunchLogo" translatesAutoresizingMaskIntoConstraints="NO" id="MiP-uL-ogo">
+                                <rect key="frame" x="136.5" y="334" width="120" height="120"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="120" id="Ico-nW-120"/>
+                                    <constraint firstAttribute="height" constant="120" id="Ico-nH-120"/>
+                                </constraints>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="半两米铺" textAlignment="center" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MiP-uN-ame">
+                                <rect key="frame" x="138.5" y="470" width="116" height="35"/>
+                                <fontDescription key="fontDescription" type="system" weight="bold" pointSize="29"/>
+                                <color key="textColor" red="0.4" green="0.19" blue="0.1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="MiP-uS-afe"/>
+                        <color key="backgroundColor" red="1" green="0.927" blue="0.757" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="MiP-uL-ogo" firstAttribute="centerX" secondItem="MiP-uV-iew" secondAttribute="centerX" id="Ico-nC-enX"/>
+                            <constraint firstItem="MiP-uL-ogo" firstAttribute="centerY" secondItem="MiP-uV-iew" secondAttribute="centerY" constant="-32" id="Ico-nC-enY"/>
+                            <constraint firstItem="MiP-uN-ame" firstAttribute="centerX" secondItem="MiP-uV-iew" secondAttribute="centerX" id="Txt-nC-enX"/>
+                            <constraint firstItem="MiP-uN-ame" firstAttribute="top" secondItem="MiP-uL-ogo" secondAttribute="bottom" constant="16" id="Txt-nt-op1"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Fst-rs-pdr" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+    </scenes>
+    <resources><image name="LaunchLogo" width="120" height="120"/></resources>
+</document>

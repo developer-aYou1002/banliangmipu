@@ -1,0 +1,50 @@
+// node 打包.cjs 生成本地单文件和静态手机版。美术资源已内嵌，无需依赖包。
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
+const file=n=>path.join(__dirname,n)
+const dist='手机版/dist/'
+fs.mkdirSync(file(dist),{recursive:true})
+const get=n=>fs.readFileSync(file(n),'utf8'),put=(n,s)=>fs.writeFileSync(file(n),s)
+// 可选的角色包目录包含角色.json、suit0.png 至 suit23.png，允许另附 ending.png。
+// 提供角色包时在构建阶段整体替换。游戏只持有稳定的服装编号。
+const rolePath=process.argv[2]?path.resolve(process.argv[2]):null
+const role=JSON.parse(fs.readFileSync(rolePath?path.join(rolePath,'角色.json'):file('角色.json'),'utf8'))
+if(!role.name||!role.species||!role.sayings?.length||role.tales?.length!==4||role.outfits?.length!==24||!role.promise)throw Error('请检查角色配置和 24 套造型')
+const art=JSON.parse(get('美术/游戏图包.json'))
+if(rolePath)for(let i=0;i<=24;i++){
+ const key=i===24?'ending':'suit'+i
+ const fn=path.join(rolePath,key+'.png')
+ if(i===24&&!fs.existsSync(fn))continue
+ art[key]='data:image/png;base64,'+fs.readFileSync(fn).toString('base64')
+}
+for(let i=0;i<24;i++)if(!art['suit'+i])throw Error('缺少套装 '+i)
+const pack=JSON.stringify(art)
+const safeRole=JSON.stringify(role).replaceAll('<','\\u003c')
+
+const parts=['match','merge','fish','花签','锦衣阁','pairs','bamboo','catch','garden','米铺']
+const block=s=>(s==='js'?parts:['match','merge','fish','米铺','锦衣阁','pairs','bamboo','catch','garden']).map(n=>get(n+'.'+s)).join('\n')
+const js='const ROLE='+safeRole+';\n'+block('js')
+new Function(js)
+const html=get('米铺模板.html').replaceAll('{{name}}',()=>role.name).replaceAll('{{species}}',()=>role.species).replace('/*styles*/',()=>block('css')).replace('/*art*/{}',()=>pack).replace('/*logic*/',()=>js)
+const iconFile=n=>{
+ if(!rolePath)return file('美术/icon'+n+'.png')
+ const supplied=path.join(rolePath,'icon'+n+'.png')
+ return fs.existsSync(supplied)?supplied:path.join(rolePath,'suit0.png')
+}
+const icon=fs.readFileSync(iconFile(180)).toString('base64')
+put('半两米铺.html',html.replace('<!--install-->','<link rel="icon" href="data:image/png;base64,'+icon+'">').replace('<!--worker-->',''))
+for(const n of [180,192,512]) fs.copyFileSync(iconFile(n),file(dist+'icon'+n+'.png'))
+const manifest={name:'半两米铺',short_name:'半两米铺',description:'和'+role.name+'一起打理江南小铺',lang:'zh-CN',display:'standalone',orientation:'portrait',start_url:'./',scope:'./',theme_color:'#813919',background_color:'#f7c07a',icons:[192,512].map(n=>({src:'icon'+n+'.png',sizes:n+'x'+n,type:'image/png'}))}
+put(dist+'manifest.webmanifest',JSON.stringify(manifest,null,2))
+const web=html.replace('<!--install-->','<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon192.png"><link rel="apple-touch-icon" href="./icon180.png">').replace('<!--worker-->','<script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))</script>')
+put(dist+'index.html',web)
+const version=crypto.createHash('sha256').update(web).digest('hex').slice(0,12)
+put(dist+'sw.js',`const version='mipu-${version}'
+const files=['./','./index.html','./manifest.webmanifest','./icon180.png','./icon192.png','./icon512.png'].map(n=>new URL(n,self.registration.scope).href)
+self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files)).then(()=>self.skipWaiting())))
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mipu-')&&k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
+self.addEventListener('fetch',e=>{
+ if(e.request.method!=='GET'||!files.includes(e.request.url))return
+ e.respondWith(fetch(e.request).catch(()=>caches.open(version).then(c=>c.match(e.request))))
+})`)
+console.log('打包成功',version)
+

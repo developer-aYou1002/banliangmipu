@@ -1,0 +1,8 @@
+*.png binary
+*.apk binary
+*.zip binary
+*.sh text eol=lf
+**/game.html -diff -text
+**/半两米铺.html -diff -text
+**/游戏图包.json -diff -text
+**/手机版/dist/index.html -diff -text

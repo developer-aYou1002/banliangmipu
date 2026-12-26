@@ -1,0 +1,37 @@
+// From the archived standalone game, build two identical self-contained app resources.
+'use strict'
+const fs = require('node:fs')
+const path = require('node:path')
+const read = p => fs.readFileSync(path.resolve(__dirname,p),'utf8')
+let html = read('../半两米铺.html')
+function edit(needle,value) {
+  if (html.split(needle).length !== 2) throw Error('找不到唯一插入点 '+needle)
+  html = html.replace(needle, () => value)
+}
+const policy = "default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+edit('<meta charset="UTF-8">','<meta charset="UTF-8">\n<meta http-equiv="Content-Security-Policy" content="'+policy+'">')
+edit('</style>', '\n'+read('共享/backup.css')+'\n</style>')
+edit('<script>const ART=', '<script>\n'+read('共享/native.js')+'\n'+read('共享/backup.js')+'\n</script>\n<script>const ART=')
+edit("$('#log').onclick=()=>story(true)",`$('#log').onclick=()=>story(true)
+ window.mipuBackup({s,popup,heading,main,tool,hide,guide,save,note})`)
+edit("$('#settings').onclick=guide",`$('#settings').onclick=guide
+window.addEventListener('mipupause',()=>{
+ engine?.pause?.()
+ if(ac?.state==='running')ac.suspend().catch(()=>{})
+})
+window.addEventListener('mipusaveerror',()=>note('文件还没准备好，请稍后重试'))
+window.mipuBack=()=>{
+ if(dialog.open){hide();return true}
+ if(mode===6&&!$('.fg-map')){engine.map();return true}
+ if(mode>0){go(0);return true}
+ return false
+}`)
+edit('浏览器限制存档，本次可继续游玩','本机存档受限，请及时导出备份')
+edit('进度自动保存在当前浏览器。换设备或清除浏览数据会失去此处存档。','进度自动保存在本机。换机或卸载前，请先导出备份。')
+edit('当前浏览器限制本地存储，关闭页面后进度可能丢失。','当前设备限制本地存储，关闭游戏后进度可能丢失。')
+for(const target of ['Android/app/src/main/assets/game.html','iOS/Mipu/game.html']){
+ const file = path.join(__dirname,target)
+ fs.mkdirSync(path.dirname(file),{recursive:true})
+ fs.writeFileSync(file,html)
+ console.log(target,Buffer.byteLength(html))
+}

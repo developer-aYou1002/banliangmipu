@@ -1,0 +1,29 @@
+# Local OS and editor metadata
+.DS_Store
+._*
+.idea/
+*.xcuserstate
+xcuserdata/
+DerivedData/
+.gradle/
+local.properties
+node_modules/
+__pycache__/
+*.py[cod]
+
+# Local deployment, credentials and signing materials
+.openai/
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.pass
+*.mobileprovision
+*.provisionprofile
+*.cer
+*.idsig
+signing/

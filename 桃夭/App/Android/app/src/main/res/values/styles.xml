@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="MipuBase" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#63311e</item>
+        <item name="android:statusBarColor">#63311e</item>
+        <item name="android:navigationBarColor">#63311e</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:colorAccent">#b3482e</item>
+    </style>
+    <style name="Mipu" parent="MipuBase" />
+</resources>

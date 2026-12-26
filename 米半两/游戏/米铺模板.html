@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#813919">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="半两米铺">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="和仓鼠米半两一起，在水乡收稻穗、蒸米糕、钓鱼、缝新衣。">
+<title>半两米铺</title>
+<!--install-->
+<style>/*styles*/</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+<defs>
+ <radialGradient id="au" cx=".35" cy=".22" r=".8"><stop stop-color="#fffcae"/><stop offset=".46" stop-color="#ffd44b"/><stop offset="1" stop-color="#f49b16"/></radialGradient>
+ <symbol id="coin" viewBox="0 0 32 32"><circle cx="16" cy="17" r="14" fill="#ca690e" stroke="#8d420b" stroke-width="1.6"/><circle cx="16" cy="15.4" r="13.5" fill="url(#au)" stroke="#ae5d11" stroke-width="1.2"/><circle cx="16" cy="15.4" r="10.4" fill="none" stroke="#e08c16" stroke-width="1.5"/><path d="M12 11h8v8h-8z" fill="#af591b" stroke="#fef097" stroke-width="1.4"/><path d="M5 12Q7 6 13 4.6" fill="none" stroke="#fffccc" stroke-width="2.1" stroke-linecap="round"/></symbol>
+ <symbol id="gear" viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="M13 2h6l1 4 2 1 4-1 3 5-3 3v4l3 3-3 5-4-1-2 1-1 4h-6l-1-4-2-1-4 1-3-5 3-3v-4l-3-3 3-5 4 1 2-1zM16 10a6 6 0 1 0 0 12a6 6 0 1 0 0-12"/></symbol>
+ <symbol id="bulb" viewBox="0 0 32 32"><g stroke="#7f431a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 23c0-5-5-5-5-11a9 9 0 0 1 18 0c0 6-5 6-5 11Z" fill="#ffcb49"/><path d="M12 26h8m-6 3h4m-2-7v-7l-3-2m3 2 3-2" fill="none"/><path d="M11 11q1-4 4-4" stroke="#fffdea"/></g></symbol>
+ <symbol id="shuffle" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10a12 12 0 0 1 22 5M5 4v7h7m15 11A12 12 0 0 1 5 17m22 11v-7h-7"/></g></symbol>
+ <symbol id="tick" viewBox="0 0 32 32"><path d="m6 17 6 6L26 9" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+ <symbol id="flower" viewBox="-22 -22 44 44"><g fill="#ffaca7" stroke="#ad5542" stroke-width="1.3"><path id="petal" d="M0 2C-16-10-8-23 0-18C8-23 16-10 0 2Z"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/></g><circle r="6" fill="#ffdb70" stroke="#e77652"/><circle cx="-2" cy="-2" r="2" fill="#fff9cb"/></symbol>
+</defs></svg>
+<div id="app">
+ <main id="counter" aria-label="半两米铺">
+  <section id="porch">
+    <div class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <header>
+      <button id="settings" class="round" aria-label="游戏设置与玩法"><svg><use href="#gear"/></svg></button>
+      <h1><i></i><span>半两米铺</span><svg><use href="#flower"/></svg><svg><use href="#flower"/></svg></h1>
+      <div id="cash"><svg><use href="#coin"/></svg><b id="gold">0</b></div>
+    </header>
+    <div class="scene">
+      <button id="ham" aria-label="和米半两说话"><img id="pet" alt="小仓鼠米半两"><span id="cheek" hidden></span></button>
+      <section id="order" aria-live="polite"></section>
+    </div>
+  </section>
+  <section id="tray"><div id="square"></div></section>
+  <div id="tools"></div>
+  <nav id="tabs" aria-label="米铺活动"></nav>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="spark" aria-hidden="true"></div>
+ </main>
+ <dialog id="dialog" aria-labelledby="dtitle"><form method="dialog"><button aria-label="关闭" class="close">×</button></form><div id="page"></div></dialog>
+</div>
+<noscript>开张前，需要在浏览器中开启 JavaScript。</noscript>
+<script>const ART=/*art*/{};</script>
+<script>/*logic*/</script>
+<!--worker-->
+</body></html>

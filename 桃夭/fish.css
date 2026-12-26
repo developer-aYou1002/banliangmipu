@@ -1,0 +1,87 @@
+/* 半两米铺 · 湖心钓台 */
+.mb-lake {
+  width:100%; height:100%; position:relative; overflow:hidden; isolation:isolate;
+  border-radius:inherit; cursor:pointer; user-select:none; -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  background:linear-gradient(#ffefc2,#bfded4 31%,#76cac4 33%,#479f9e 80%,#34676c);
+  font:700 15px/1.28 "PingFang SC","Microsoft YaHei",sans-serif;
+  container-type:inline-size;
+}
+.mb-lake:focus-visible {outline:3px solid #fff0a8; outline-offset:-5px}
+.mb-lake[aria-disabled="true"] {cursor:default}
+.mb-lake :where(div,img,svg,path,span) {pointer-events:none}
+.mb-lake .ml-readout {position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.mb-lake .ml-bg,.mb-lake .ml-water {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.mb-lake .ml-bg[hidden] {display:none}
+.mb-lake .ml-water {display:block}
+.mb-lake .ml-swim {animation:mlSwim 8s ease-in-out infinite alternate}
+.mb-lake .ml-swim2 {animation-duration:5.8s;animation-delay:-1.8s}
+.mb-lake .ml-swim3 {animation-duration:12s;animation-delay:-6s}
+.mb-lake .ml-shine {animation:mlShine 3.5s ease-in-out infinite;fill:#fff7c7;stroke:#fff9d4;stroke-width:1}
+.mb-lake .ml-air {animation:mlBubble 3.7s ease-in-out infinite}
+.mb-lake .ml-ring {animation:mlRipple 2.4s ease-out infinite}
+.mb-lake .ml-d1 {animation-delay:-1.2s}
+.mb-lake .ml-d2 {animation-delay:-2.3s}
+.mb-lake .ml-d3 {animation-delay:-.7s}
+.mb-lake :is(.ml-bite,.ml-splash,.ml-waves,.ml-shadow) {display:none}
+.mb-lake[data-phase="wait"] .ml-waves {display:block;animation:mlAppear .2s .38s both}
+.mb-lake[data-phase="wait"] .ml-shadow {display:block;animation:mlApproach var(--approach) ease-in both}
+.mb-lake[data-phase="bite"] :is(.ml-waves,.ml-splash,.ml-shadow,.ml-bite),
+.mb-lake[data-phase="reel"] :is(.ml-splash,.ml-waves) {display:block}
+.mb-lake[data-phase="bite"] .ml-shadow {transform:translate(0,10px) rotate(-10deg)}
+.mb-lake[data-phase="bite"] .ml-bite {animation:mlTug .48s ease-in-out infinite alternate}
+.mb-lake[data-phase="bite"] .ml-ring {animation-duration:.85s;stroke-width:2.3}
+.mb-lake[data-phase="bite"] .ml-splash {animation:mlSplash .65s ease-out infinite}
+.mb-lake[data-phase="reel"] .ml-splash {animation:mlSplash .48s ease-out both}
+.mb-lake[data-phase="caught"] .ml-tackle {opacity:.3}
+.mb-lake .ml-message {
+  position:absolute; left:50%; bottom:7%; transform:translateX(-50%);
+  max-width:96%; padding:.46em 1.9em; white-space:nowrap; text-align:center; color:#fff6cf;
+  font-size:clamp(13px,4.4cqw,19px); font-weight:800; text-shadow:0 1px #185046;
+  background:linear-gradient(100deg,transparent 0,#145349da 17%,#145349de 82%,transparent);
+}
+.mb-lake[data-phase="bite"] .ml-message {bottom:15%; color:white}
+.mb-lake .ml-track {
+  position:absolute;left:14%;right:14%;height:5%;bottom:8%;display:none;box-sizing:border-box;
+  background:linear-gradient(#2d817c,#48ba9e); border-radius:999px;
+  border:2px solid #643e25;box-shadow:0 0 0 2px #ffda93,0 1px 0 4px #734424,0 5px 0 3px #6233184d,inset 0 3px 1px #17453950;
+}
+.mb-lake[data-phase="bite"] .ml-track {display:block}
+.mb-lake .ml-gold {
+  position:absolute;left:34%;width:32%;height:100%;top:0;
+  background:linear-gradient(#f8af3e,#ffe89f 70%); border-inline:2px solid #fff7cb;
+  box-shadow:inset 0 2px 0 #bc6d28;box-sizing:border-box;
+}
+.mb-lake .ml-pin {
+  position:absolute; left:0; top:50%; width:3.7%;min-width:7px;height:210%;min-height:19px;transform:translate(-50%,-50%);
+  border:2px solid #84311b; border-radius:99px;
+  background:linear-gradient(100deg,#ffb070,#ff4836 60%);box-shadow:0 0 0 1px #fffce2,0 2px 3px #6233184d;
+}
+.mb-lake .ml-prize {display:none;position:absolute;left:24%;top:19%;width:52%;aspect-ratio:1}
+.mb-lake[data-phase="caught"] .ml-prize {display:block;animation:mlLand .4s cubic-bezier(.2,.75,.36,1.4) both}
+.mb-lake .ml-prize span {
+  position:absolute;inset:-19%;border-radius:50%;
+  background:repeating-conic-gradient(#fffcdf84 0 8deg,transparent 10deg 20deg),radial-gradient(#fff0a8 24%,#fffdcb66 56%,transparent);
+  -webkit-mask-image:radial-gradient(#000 30%,#0000 71%); mask-image:radial-gradient(#000 30%,#0000 71%);
+  animation:mlRay 25s linear infinite;
+}
+.mb-lake .ml-prize img {position:relative;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 0 #78441a4d)}
+.mb-lake[data-phase="caught"] .ml-message {
+  bottom:15%;color:#713919;background:#fff0c6;border:2px solid #8a4a27;border-radius:1em;
+  box-shadow:inset 0 0 0 2px #fff8e2,0 3px #643e2599;text-shadow:none;
+  padding:.42em 1em;
+}
+.mb-lake[data-perfect="true"] .ml-message {color:#903719;background:linear-gradient(#fff6b4,#ffd15f);border-color:#964622}
+@keyframes mlSwim {0%{transform:translate(-16px,1px) rotate(1deg)}45%{transform:translate(9px,-4px) rotate(8deg)}100%{transform:translate(28px,0) rotate(-6deg)}}
+@keyframes mlShine {0%,80%,100%{opacity:0;transform:scale(.3)}35%{opacity:1;transform:scale(1)}}
+@keyframes mlBubble {0%,100%{opacity:0}35%{opacity:1}80%{opacity:0;transform:translate(5px,-16px)}}
+@keyframes mlRipple {0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:0;transform:scale(1.65)}}
+@keyframes mlTug {from{transform:translateY(4px)}to{transform:translateY(-4px)}}
+@keyframes mlApproach {0%{opacity:0;transform:translate(-140px,31px) rotate(-15deg)}40%{opacity:.45}100%{transform:translate(0,10px) rotate(-10deg)}}
+@keyframes mlAppear {0%{opacity:0}100%{opacity:1}}
+@keyframes mlSplash {0%{opacity:0;transform:scale(.35)}30%{opacity:1}100%{opacity:0;transform:scale(1.2) translate(0,-8px)}}
+@keyframes mlLand {from{opacity:0;transform:translateY(24%) scale(.65) rotate(-10deg)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes mlRay {to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce) {
+  .mb-lake * {animation:none!important;transition:none!important}
+}

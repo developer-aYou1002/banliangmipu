@@ -1,0 +1,304 @@
+// 米半两 · 玉瓷蒸点盘。棋盘加一个腮帮子储物位。落子时直接结算，动画不改变存档。
+;(() => {
+  'use strict'
+  const names={rice:'稻穗',bag:'米袋',flour:'米粉',mochi:'桂花糕',cake:'桃花糕笼'}
+  const next={rice:'bag',bag:'flour',flour:'mochi',mochi:'cake'}
+  const valid=k=>k===null || Object.prototype.hasOwnProperty.call(next,k)
+  const first=[
+    'rice',null,'bag',null,
+    null,'mochi','rice',null,
+    'bag',null,null,'flour',
+    null,'rice',null,'rice'
+  ]
+
+  window.mountMerge=(root,api)=>{
+    const state=api.state.merge
+    const hamster=api.hamster
+    const grid=document.createElement('div')
+    grid.className='mg-board'
+    grid.setAttribute('role','group')
+    grid.setAttribute('aria-label','蒸点盘。点选或拖动两份相同食材合成，拖到米半两处暂存')
+    const cells=first.map((_,i)=>{
+      const cell=document.createElement('button')
+      cell.type='button'
+      cell.className='mg-cell'
+      cell.dataset.i=i
+      cell.tabIndex=i===0?0:-1
+      const img=new Image()
+      img.alt='';img.draggable=false
+      cell.append(img)
+      grid.append(cell)
+      return cell
+    })
+    const live=document.createElement('span')
+    live.className='mg-live'
+    live.setAttribute('aria-live','polite')
+    grid.append(live)
+    root.replaceChildren(grid)
+    let selected=-1,pointer=null,disposed=false
+    const decorative=new Set()
+    const reduce=()=>!grid.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const note=msg=>{live.textContent=msg;api.note(msg)}
+
+    function paint(){
+      const same=state.board[selected]
+      cells.forEach((cell,i)=>{
+        const key=state.board[i]
+        if(cell.dataset.key!==(key||'')){
+          cell.dataset.key=key||''
+          const img=cell.firstElementChild
+          if(key) img.src=api.art[key]
+          else img.removeAttribute('src')
+          cell.setAttribute('aria-label','第'+(1+Math.floor(i/4))+'行第'+(1+i%4)+'列，'+(key?names[key]:'空格'))
+        }
+        cell.setAttribute('aria-pressed',String(i===selected))
+        cell.classList.toggle('mg-pair',!!same && same===key && i!==selected)
+      })
+      api.pouch(state.pocket,selected>=0)
+    }
+
+    function commit(){
+      selected=-1
+      paint()
+      api.save()
+    }
+
+    function bump(i,delay=0){
+      if(reduce() || disposed) return
+      const pic=cells[i].firstElementChild
+      pic.getAnimations().forEach(a=>a.cancel())
+      pic.animate([
+        {transform:'scale(.25) translateY(-22%)',opacity:0},
+        {transform:'scale(1.12) translateY(-6%)',opacity:1,offset:.53},
+        {transform:'scale(.96,1.04)',offset:.82},
+        {transform:'none'}
+      ],{duration:260,delay,fill:'backwards',easing:'ease-out'})
+    }
+
+    // 飞向另一格或腮帮子的食材只作视觉反馈，实际物品在本次动作内就已移交。
+    function floatImage(key,size){
+      const img=new Image()
+      img.alt=''
+      img.src=api.art[key]
+      img.className='mg-float'
+      img.style.width=size+'px';img.style.height=size+'px'
+      img.setAttribute('aria-hidden','true')
+      document.body.append(img)
+      decorative.add(img)
+      return img
+    }
+    function remove(img){decorative.delete(img);img.remove()}
+    function flight(key,from,to,sold=false){
+      if(reduce()||disposed) return
+      const a=from.getBoundingClientRect(), b=to.getBoundingClientRect()
+      const size=cells[0].offsetWidth*.85
+      const img=floatImage(key,size)
+      const pos=(r,scale,dy=0)=>'translate('+(r.x+(r.width-size)/2)+'px,'+(r.y+(r.height-size)/2+dy)+'px) scale('+scale+')'
+      const frames=sold?[
+        {transform:pos(a,.58),opacity:0},
+        {transform:pos(a,1.24,-10),opacity:1,offset:.24},
+        {transform:pos(a,1.15,-18),opacity:1,offset:.66},
+        {transform:pos(b,.55,-28),opacity:0}
+      ]:[
+        {transform:pos(a,1),opacity:1},
+        {transform:pos(b,.56),opacity:.8}
+      ]
+      const animation=img.animate(frames,{duration:sold?880:150,easing:'ease-in-out'})
+      animation.onfinish=animation.oncancel=()=>remove(img)
+    }
+
+    // src=-1 时从腮帮子取出，可以直接与选中格合成。
+    function merge(src,dst,dragged=false){
+      const incoming=state.board[dst],result=next[incoming]
+      if(!dragged) flight(incoming,src<0?hamster:cells[src],cells[dst])
+      if(src<0) state.pocket=null
+      else state.board[src]=null
+      state.board[dst]=result==='cake'?null:result
+      commit()
+      api.discover(result);api.save()
+      live.textContent='合成了'+names[result]
+      if(result==='cake'){
+        flight('cake',cells[dst],cells[dst],true)
+        api.sfx('pop')
+        api.collect()
+      }else{
+        bump(dst,dragged?0:95)
+        api.sfx('merge')
+      }
+    }
+
+    function choose(i){
+      selected=i
+      api.sfx('tap')
+      paint()
+    }
+    function place(src,dst,dragged=false){
+      const item=state.board[src],other=state.board[dst]
+      if(!other){
+        if(!dragged) flight(item,cells[src],cells[dst])
+        state.board[dst]=item
+        state.board[src]=null
+        commit()
+        bump(dst,dragged?0:85)
+        api.sfx('tap')
+      }else if(item===other) merge(src,dst,dragged)
+      else{
+        if(!dragged) choose(dst)
+        else{api.sfx('fail');bump(src)}
+        note('把两份相同的食材放一起')
+      }
+    }
+    function tap(i){
+      if(disposed||pointer) return
+      if(selected===i) return choose(-1)
+      if(selected>=0) return place(selected,i)
+      if(state.board[i]) return choose(i)
+      note(state.pocket?'点米半两取回食材':'选一份食材，再点空格移动')
+    }
+
+    function pocket(dragged=false){
+      if(disposed || pointer) return
+      const stored=state.pocket, i=selected<0?state.board.indexOf(null):selected
+      if(!stored && selected<0) return note('选一份食材，我帮你藏进腮帮子')
+      if(i<0) return note('选一格和我交换，或先合成腾空位')
+      const item=state.board[i]
+      if(item && item===stored) return merge(-1,i,dragged)
+      if(!dragged && item) flight(item,cells[i],hamster)
+      if(stored) flight(stored,hamster,cells[i])
+      state.pocket=item
+      state.board[i]=stored
+      commit()
+      if(stored) bump(i,85)
+      api.sfx('tap')
+      note(item?(stored?'换好啦，帮你保管'+names[item]:'藏好一份'+names[item]):'取回'+names[stored])
+    }
+
+    function add(){
+      if(disposed || pointer) return
+      const holes=[]
+      state.board.forEach((v,i)=>{if(!v) holes.push(i)})
+      if(!holes.length){
+        // 盘内最多四种食材。满盘一定有配对，标出能直接合成的最高级食材。
+        const pair=['mochi','flour','bag','rice'].find(k=>state.board.indexOf(k)!==state.board.lastIndexOf(k))
+        choose(state.board.indexOf(pair))
+        return note('盘子满啦，合起亮着的'+names[pair])
+      }
+      const kind=api.bonus()?'bag':'rice'
+      const picked=[]
+      while(picked.length<2 && holes.length){
+        const idx=holes.splice(Math.floor(Math.random()*holes.length),1)[0]
+        state.board[idx]=kind
+        picked.push(idx)
+      }
+      commit()
+      picked.forEach((i,n)=>bump(i,70*n))
+      api.sfx('pop')
+      if(kind==='bag') note('加赠米袋 × '+picked.length)
+      else live.textContent='取到稻穗 × '+picked.length
+    }
+
+    // 牌面负责捕获指针，用坐标命中外部米半两按钮；浮动图像不会拦截触摸。
+    function hit(e){
+      const x=e.clientX,y=e.clientY
+      const inside=(node,pad=0)=>{
+        const r=node.getBoundingClientRect()
+        return r.width>0&&x>=r.left-pad&&x<=r.right+pad&&y>=r.top-pad&&y<=r.bottom+pad
+      }
+      if(inside(hamster,4)) return -1
+      const box=grid.getBoundingClientRect()
+      if(x<box.left || x>=box.right || y<box.top || y>=box.bottom) return -2
+      return Math.floor((y-box.top)*4/box.height)*4+Math.floor((x-box.left)*4/box.width)
+    }
+    function clearDrop(){
+      hamster.classList.remove('mg-ready')
+      cells.forEach(cell=>cell.classList.remove('mg-drag','mg-drop','mg-wrong'))
+    }
+    function stop(){
+      if(pointer?.ghost) remove(pointer.ghost)
+      pointer=null
+      clearDrop()
+    }
+    function focusAt(i){
+      cells.forEach((el,n)=>{el.tabIndex=n===i?0:-1})
+    }
+    function moved(e){
+      return Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>=10
+    }
+    grid.addEventListener('pointerdown',e=>{
+      const el=e.target.closest('.mg-cell')
+      if(!el||disposed||pointer||e.button!==0||!e.isPrimary) return
+      const i=+el.dataset.i
+      pointer={id:e.pointerId,i,x:e.clientX,y:e.clientY}
+      el.setPointerCapture(e.pointerId)
+      focusAt(i)
+    })
+    grid.addEventListener('pointermove',e=>{
+      if(pointer?.id!==e.pointerId) return
+      const key=state.board[pointer.i]
+      if(!key || (!pointer.ghost&&!moved(e))) return
+      const size=cells[0].offsetWidth*.86
+      if(!pointer.ghost){
+        pointer.ghost=floatImage(key,size)
+        selected=pointer.i
+        paint()
+      }
+      pointer.ghost.style.transform='translate('+(e.clientX-size*.5)+'px,'+(e.clientY-size*.62)+'px) scale(1.12)'
+      const dst=hit(e)
+      if(pointer.hover===dst) return
+      pointer.hover=dst
+      clearDrop()
+      cells[pointer.i].classList.add('mg-drag')
+      if(dst===-1) hamster.classList.add('mg-ready')
+      if(dst>=0 && dst!==pointer.i){
+        const target=state.board[dst]
+        cells[dst].classList.add(!target||key===target?'mg-drop':'mg-wrong')
+      }
+    })
+    grid.addEventListener('pointerup',e=>{
+      if(pointer?.id!==e.pointerId) return
+      const src=pointer.i,dst=hit(e),drag=!!pointer.ghost||moved(e)
+      stop()
+      if(!drag) return tap(src)
+      if(!state.board[src]) return
+      if(dst===-1){selected=src;pocket(true)}
+      else if(dst>=0&&src!==dst) place(src,dst,true)
+    })
+    for(const event of ['pointercancel','lostpointercapture']) grid.addEventListener(event,e=>{
+      if(pointer?.id===e.pointerId) stop()
+    })
+    grid.addEventListener('click',e=>{
+      const el=e.target.closest('.mg-cell')
+      if(el&&e.detail===0) tap(+el.dataset.i)
+    })
+    grid.addEventListener('keydown',e=>{
+      const el=e.target.closest('.mg-cell')
+      if(!el||disposed) return
+      if(e.key==='Escape'){stop();choose(-1);return}
+      const delta={ArrowLeft:-1,ArrowRight:1,ArrowDown:4,ArrowUp:-4}[e.key]
+      if(!delta) return
+      e.preventDefault()
+      const i=+el.dataset.i,j=i+delta
+      if(j<0||j>=16||Math.abs(i%4-j%4)>1) return
+      focusAt(j)
+      cells[j].focus({preventScroll:true})
+    })
+
+    if(!Array.isArray(state.board)||state.board.length!==16||!Array.from(state.board).every(valid)) state.board=first.slice()
+    if(!valid(state.pocket)) state.pocket=null
+    commit()
+    return {
+      add,pocket:()=>pocket(false),
+      destroy(){
+        if(disposed) return
+        disposed=true
+        stop()
+        grid.getAnimations?.({subtree:true}).forEach(a=>a.cancel())
+        for(const img of decorative){
+          img.getAnimations?.().forEach(a=>a.cancel())
+          remove(img)
+        }
+        grid.remove()
+      }
+    }
+  }
+})()

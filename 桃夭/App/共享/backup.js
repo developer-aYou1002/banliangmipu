@@ -1,0 +1,226 @@
+// 仅随离线 App 加载。导出的包有独立格式版本，也能读取 1.1、1.2 的原始本地存档。
+;(() => {
+  'use strict'
+  const store = 'miban-shop.v1', game = 'miban-shop', version = 1
+  const maxBytes = 256 * 1024
+  const ingredients = ['rice','peach','leaf','yam','berry']
+  const stock = ['rice','bag','flour','mochi',null]
+  const collection = ingredients.concat('bag','flour','mochi','cake','carp','blue','shrimp','pink')
+  const pairSets = [
+    ['peach','berry','mochi','leaf','rice','yam','flour','cake'],
+    ['carp','blue','shrimp','pink','pole','basket','lantern','leaf'],
+    ['suit0','suit1','suit2','suit6','suit12','suit10','suit17','suit19']
+  ]
+  function check(condition) {
+    if (!condition) throw new Error('存档数据不完整或超出范围')
+  }
+  function record(value) {
+    check(value && Object.getPrototypeOf(value) === Object.prototype)
+    return value
+  }
+  function integer(value, max = 1e12, min = 0) {
+    check(Number.isSafeInteger(value) && value >= min && value <= max)
+    return value
+  }
+  function flag(value) {
+    check(typeof value === 'boolean')
+    return value
+  }
+  function list(value, size) {
+    check(Array.isArray(value) && value.length === size)
+    return value
+  }
+  function ids(value, count) {
+    check(Array.isArray(value) && value.length <= count && new Set(value).size === value.length)
+    return value.map(i => integer(i, count - 1))
+  }
+  function counts(value, allowed, max) {
+    const result = {}
+    for (const key of Object.keys(record(value))) {
+      check(allowed.includes(key))
+      result[key] = integer(value[key], max)
+    }
+    return result
+  }
+  function board(value, size, allowed) {
+    check(list(value, size).every(k => allowed.includes(k)))
+    return value.slice()
+  }
+  const empty = v => Object.keys(record(v)).length === 0
+
+  function silkData(value) {
+    const h = record(value)
+    const total = integer(h.total)
+    check(Array.isArray(h.history) && h.history.length <= Math.min(total, 50))
+    const history = h.history.map(v => {
+      record(v)
+      check([0,1,2,5,12,30].includes(v.silk))
+      return {id:integer(v.id,20,5), no:integer(v.no,total,1), fresh:flag(v.fresh),
+        silk:v.silk, guarantee:flag(v.guarantee)}
+    })
+    return {total, sr:integer(h.sr,9), ssr:integer(h.ssr,29),
+      thread:integer(h.thread), gift:flag(h.gift), history}
+  }
+
+  // 游园三种半局各有自己的可恢复字段，牌面只接受本局图集内的资源名。
+  function fairData(value) {
+    const f = record(value)
+    const wins = list(f.wins,3).map(n => integer(n))
+    const stars = list(f.stars,3).map(n => integer(n,3))
+    const [pair, fruit, pipe] = list(f.rounds,3)
+    const rounds = [{},{},{}]
+    if (!empty(pair)) {
+      const n = wins[0] < 2 ? 8 : wins[0] < 5 ? 12 : 16
+      const cards = board(pair.cards,n,pairSets[wins[0] % 3])
+      const hit = ids(pair.hit,n), first = integer(pair.first,n-1,-1)
+      check(!hit.includes(first) && hit.length < n &&
+        cards.every(k => cards.filter(c => c === k).length === 2) &&
+        hit.every(i => hit.filter(j => cards[i] === cards[j]).length === 2))
+      rounds[0] = {cards, hit, first, moves:integer(pair.moves), study:flag(pair.study)}
+    }
+    if (!empty(fruit)) {
+      const c = record(fruit.catch)
+      check(c.level === wins[1]+1 && Number.isFinite(c.t) && c.t >= 0 && c.t < 20000 &&
+        Number.isFinite(c.x) && c.x >= .13 && c.x <= .87)
+      rounds[1] = {catch:{level:c.level, seed:integer(c.seed,0xffffffff), t:c.t, x:c.x,
+        score:integer(c.score,29), fruit:integer(c.fruit,23)}}
+    }
+    if (!empty(pipe)) {
+      const garden = wins[2]+1, cells = garden < 3 ? 9 : garden < 7 ? 16 : 25
+      check(pipe.garden === garden && pipe.done === false)
+      rounds[2] = {garden, angles:list(pipe.angles,cells).map(n => integer(n,3)),
+        steps:integer(pipe.steps), done:false}
+    }
+    return {wins, stars, rounds, seen:flag(f.seen), resume:integer(f.resume,2,-1)}
+  }
+
+  // 不展开文件中的对象。仅新建游戏认识的字段，未识别的额外字段不会写入本机。
+  function clean(value) {
+    const v = record(value)
+    const legacy = v.fair === undefined
+    const owned = ids(v.owned, legacy ? 21 : 24)
+    check(owned.includes(0) && owned.includes(v.suit))
+    const match = {}, merge = {}, fish = {}
+    if (!empty(v.match)) match.board = board(v.match.board,25,ingredients)
+    if (!empty(v.merge)) {
+      merge.board = board(v.merge.board,16,stock)
+      check(stock.includes(v.merge.pocket))
+      merge.pocket = v.merge.pocket
+    }
+    if (!empty(v.fish)) {
+      fish.total = integer(v.fish.total)
+      fish.perfectCount = integer(v.fish.perfectCount,fish.total)
+    }
+    const result = {coins:integer(v.coins), orders:integer(v.orders),
+      progress:counts(v.progress,ingredients,21), match, merge, fish,
+      cakes:integer(v.cakes), bonus:integer(v.bonus), found:counts(v.found,collection),
+      owned, suit:v.suit, claimed:ids(v.claimed,legacy ? 9 : 12),
+      sound:flag(v.sound), silk:silkData(v.silk)}
+    if (!legacy) {
+      result.slow = flag(v.slow)
+      result.fair = fairData(v.fair)
+    } else check(v.slow === undefined)
+    return result
+  }
+  function decode(text) {
+    const raw = record(JSON.parse(text.replace(/^\uFEFF/, '')))
+    if ('game' in raw || 'version' in raw || 'data' in raw) {
+      check(raw.game === game && raw.version === version)
+      return clean(raw.data)
+    }
+    return clean(raw)
+  }
+
+  const byId = id => document.getElementById(id)
+  function summary(label, data) {
+    const rows = [['铜钱',data.coins+' 文'], ['已交单',data.orders+' 份'], ['衣装',data.owned.length+' 套']]
+    return '<section class="bk-stats"><h3>'+label+'</h3><div>'+
+      rows.map(([name,number]) => '<span>'+name+'<b>'+number+'</b></span>').join('')+
+      '</div></section>'
+  }
+  const status = '<p id="bkMessage" role="status" aria-live="polite"></p>'
+  function message(text, error = false) {
+    const el = byId('bkMessage')
+    el.textContent = text
+    el.classList.toggle('bk-error',error)
+  }
+  function filename() {
+    const d = new Date()
+    const two = n => String(n).padStart(2,'0')
+    return 'miban-'+d.getFullYear()+two(d.getMonth()+1)+two(d.getDate())+'-'+
+      two(d.getHours())+two(d.getMinutes())+two(d.getSeconds())+'.json'
+  }
+
+  window.mipuBackup = function({s,popup,heading,main,tool,guide}) {
+    const anchor = byId('pace') || document.querySelector('#page .options')
+    if (!anchor || byId('openBackup')) return
+    anchor.insertAdjacentHTML('afterend','<button id="openBackup" aria-haspopup="dialog">'+
+      '<b>存档管理</b><small>导出备份 · 换机恢复</small><i aria-hidden="true">›</i></button>')
+    const hints = document.querySelector('#page .muted')
+    const limited = hints?.textContent.includes('限制')
+    if (hints) hints.textContent = limited ? '本机存储受限，请及时导出备份。' : '进度自动保存在本机。换机或卸载前，请先导出备份。'
+    byId('openBackup').onclick = manager
+
+    function manager() {
+      let closed = false
+      popup(heading('存档管理')+summary('本机进度',s)+
+        '<div class="bk-info"><p>'+(limited ? '本机存储受限，请及时导出备份。' :
+          '进度自动保存在本机，不会同步到其他设备。卸载或清除数据前，请先导出。')+'</p>'+
+        '<p>换机时，把备份文件传到新手机，在这里点「导入存档」，选择原来的 JSON 文件。</p></div>'+
+        '<input id="bkFile" type="file" accept=".json,application/json" hidden>'+
+        '<div class="buttons bk-buttons">'+main('bkExport','导出备份')+tool('bkImport','导入存档')+'</div>'+
+        status+'<button class="bk-back" id="bkBack">返回设置</button>',()=>{closed=true})
+      const file = byId('bkFile'), send = byId('bkExport'), receive = byId('bkImport')
+      byId('bkBack').onclick = guide
+      function busy(on) { send.disabled = receive.disabled = on }
+      send.onclick = async () => {
+        busy(true)
+        try {
+          const data = clean(s)
+          const json = JSON.stringify({game, version, createdAt:new Date().toISOString(), data})
+          // 字段名、资源名和 ISO 时间均为 ASCII，原生分享层接收 JSON 的 Base64。
+          const ok = await window.mipuShare(filename(),'data:application/json;base64,'+btoa(json))
+          if (!closed) message(ok === false ? '未导出备份，本机进度未变。' : '请在系统菜单中保存或发送备份文件。')
+        } catch {
+          if (!closed) message('无法导出备份，请稍后再试。',true)
+        } finally { busy(false) }
+      }
+      receive.onclick = () => { file.value = ''; file.click() }
+      file.onchange = async () => {
+        const source = file.files[0]
+        if (!source || closed) return
+        if (source.size > maxBytes) return message('文件过大，请选择米铺导出的 JSON 备份。',true)
+        busy(true)
+        message('正在检查备份…')
+        try {
+          const incoming = decode(await source.text())
+          if (!closed) confirmRestore(incoming)
+        } catch {
+          if (!closed) message('无法读取，请检查文件是否完整且为支持的米铺存档。',true)
+        } finally { busy(false) }
+      }
+    }
+
+    function confirmRestore(incoming) {
+      popup(heading('确认恢复存档')+summary('本机进度',s)+summary('备份中的进度',incoming)+
+        '<p class="bk-warning">恢复后会覆盖本机全部进度，并重新打开米铺。此操作无法撤销。</p>'+
+        '<div class="buttons bk-buttons">'+tool('bkCancel','取消')+main('bkConfirm','覆盖并恢复')+'</div>'+status)
+      byId('bkCancel').onclick = manager
+      const apply = byId('bkConfirm')
+      apply.onclick = () => {
+        apply.disabled = true
+        try {
+          // 游戏内 save() 会吞掉存储异常，恢复须单独核验写入，再由游戏重启完成版本迁移。
+          const json = JSON.stringify(incoming)
+          localStorage.setItem(store,json)
+          check(localStorage.getItem(store) === json)
+        } catch {
+          apply.disabled = false
+          return message('未能保存。请检查本机可用空间和存储权限后重试。',true)
+        }
+        message('已恢复，正在重新打开米铺…')
+        location.reload()
+      }
+    }
+  }
+})()
