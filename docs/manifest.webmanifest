@@ -1,0 +1,24 @@
+{
+  "name": "半两米铺",
+  "short_name": "半两米铺",
+  "description": "和桃夭一起打理江南小铺",
+  "lang": "zh-CN",
+  "display": "standalone",
+  "orientation": "portrait",
+  "start_url": "./",
+  "scope": "./",
+  "theme_color": "#813919",
+  "background_color": "#f7c07a",
+  "icons": [
+    {
+      "src": "icon192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

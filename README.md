@@ -1,5 +1,7 @@
 # 半两米铺
 
+**[手机直接开玩](https://developer-ayou1002.github.io/banliangmipu/)** · [试玩邀请卡](https://developer-ayou1002.github.io/banliangmipu/invite.png) · [二维码](https://developer-ayou1002.github.io/banliangmipu/qr.png) · [分享与发布说明](桃夭/公开试玩/说明.md)
+
 跟着白兔桃夭在水乡开一家米铺。消除食材交订单，合成桃花糕，去河边钓鱼，或者在花朝游园会上集章换古装。
 
 <p>
@@ -9,6 +11,10 @@
 </p>
 
 ## 开始游玩
+
+用手机扫码或打开上方链接。公开试玩页无需账号，进度保存在当前浏览器。
+
+<img src="docs/qr.png" alt="扫码试玩半两米铺" width="196">
 
 | 版本 | 文件 | 使用方法 |
 | --- | --- | --- |
