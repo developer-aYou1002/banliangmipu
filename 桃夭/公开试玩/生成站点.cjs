@@ -6,7 +6,8 @@ const path = require('node:path')
 const crypto = require('node:crypto')
 const src = path.resolve(__dirname,'..','手机版','dist')
 const repo = path.resolve(__dirname,'..','..')
-const out = process.argv[2] ? path.resolve(process.argv[2]) : path.join(repo,'docs')
+const verifyLive = process.argv[2] === '--verify-live'
+const out = !verifyLive && process.argv[2] ? path.resolve(process.argv[2]) : path.join(repo,'docs')
 if (!process.argv[2] && !fs.existsSync(path.join(repo,'.git'))) throw Error('请在仓库工作副本中运行，或传入目标目录。')
 const origin = 'https://developer-ayou1002.github.io/banliangmipu/'
 const read = name => fs.readFileSync(path.join(src,name))
@@ -62,10 +63,33 @@ self.addEventListener('fetch', event => {
 `
 files.set('sw.js',Buffer.from(sw))
 files.set('.nojekyll',Buffer.from(''))
-for (const [asset,name] of [['试玩二维码.png','qr.png'],['试玩邀请卡.png','invite.png']]) {
-  const p=path.join(__dirname,asset)
-  if(fs.existsSync(p)) files.set(name,fs.readFileSync(p))
+// The published QR code was decoded and checked against this exact URL.
+// Pin both together so neither can drift on a routine release.
+const qr = fs.readFileSync(path.join(__dirname,'试玩二维码.png'))
+const entryId = crypto.createHash('sha256').update(origin).update(qr).digest('hex')
+if (entryId !== '5c4ec5e194061ce7741141a9532d4aaf926a08150ad06877193f4ae54e2e8f7a') {
+  throw Error('固定试玩网址或二维码已变化，请恢复已发布的原件。')
 }
-fs.mkdirSync(out,{recursive:true})
-for (const [name,buf] of files) fs.writeFileSync(path.join(out,name),buf)
-console.log('Pages',id,files.size,origin)
+files.set('qr.png',qr)
+files.set('invite.png',fs.readFileSync(path.join(__dirname,'试玩邀请卡.png')))
+
+async function checkPublished() {
+  const targets = [['',files.get('index.html')], ...files].filter(([name]) => name !== '.nojekyll')
+  await Promise.all(targets.map(async ([name,expected]) => {
+    const url = new URL(name,origin)
+    const response = await fetch(url,{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(30000)})
+    if (response.status !== 200) throw Error(url+' HTTP '+response.status)
+    if (!Buffer.from(await response.arrayBuffer()).equals(expected)) {
+      throw Error('在线文件与本次构建不一致，待发布完成后复查 '+url)
+    }
+  }))
+  console.log('线上试玩入口和资源已核对',id,origin)
+}
+
+if (verifyLive) {
+  checkPublished().catch(err => {console.error(err);process.exitCode=1})
+} else {
+  fs.mkdirSync(out,{recursive:true})
+  for (const [name,buf] of files) fs.writeFileSync(path.join(out,name),buf)
+  console.log('Pages',id,files.size,origin)
+}
