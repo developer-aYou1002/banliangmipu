@@ -888,6 +888,64 @@ dialog[open]{animation:popin .24s ease}
 .pace i{grid-area:1/2/3/3;font-style:normal;border-radius:10cqw;color:#fff8d4;line-height:1.2;padding:1.6cqw 4cqw;background:#9b5b35;box-shadow:inset 0 .5cqw .38cqw #4a221844}
 .pace[aria-pressed=true] i{background:#226c55}
 
+/* 口令条只向上借景，棋盘和底部导航保持原位。 */
+#lesson{
+ flex:none;position:relative;display:flex;align-items:center;gap:1.6cqw;
+ width:93.6cqw;height:14.6cqw;margin:1.2cqw 0 1.9cqw;padding:0 1.3cqw 0 1.8cqw;
+ color:#fffbea;background:linear-gradient(120deg,#287967,#185b4f);border:.55cqw solid #673e1b;
+ box-shadow:inset 0 0 0 .36cqw #ffe49a,0 .7cqw #823e1a,0 1cqw 1.2cqw #83350b54;
+ border-radius:4.2cqw
+}
+.lesson-pic{display:grid;place-items:center;flex:none;width:10.7cqw;height:10.7cqw;border-radius:50%;background:#fff1c9;border:.5cqw solid #ffc56c}
+.lesson-pic img{width:106%;height:106%;object-fit:contain}
+#lessonText{flex:1;display:grid;gap:.5cqw;line-height:1.24;letter-spacing:0;text-align:left}
+#lessonText b{font-size:3.97cqw;font-weight:800}
+#lessonText small{font-size:3.2cqw;color:#ffedbd;font-weight:600}
+#skipLesson{height:11cqw;min-width:13cqw;font-size:3.48cqw;color:#fff1cb;position:relative}
+#skipLesson:before{content:'';position:absolute;left:0;height:6.5cqw;border-left:1px solid #fff9da63}
+#skipLesson:active{color:white;background:#ffffff29;border-radius:10cqw}
+#counter.learning #toast{bottom:calc(150.7cqw + var(--foot))}
+#counter.learning #order{margin-top:2.8cqw}
+#counter.learning #pet{max-height:100%}
+#counter[data-mode="0"]:not(.learning) #tools div.tip,#counter.learning #learn{display:none}
+#counter.learning #tools .tip{font-size:3.55cqw}
+@media(min-aspect-ratio: 10/21){
+ #counter.learning #order{padding:2.35cqw 1cqw 1.15cqw}
+ #counter.learning .need img{width:8.5cqw;height:8.5cqw}
+ #counter.learning #order h2{font-size:4.4cqw}
+ #counter.learning #order p{font-size:3.45cqw;line-height:1.28}
+ #counter.learning #order .feature{margin:.45cqw 0 0;padding:.1cqw 2cqw}
+ #counter.learning #order .feature img{width:5cqw;height:5cqw}
+ #counter.learning #order .prize{display:none}
+}
+#square [data-step]{
+ background:linear-gradient(#fffef1,#fff0a3);
+ box-shadow:inset 0 0 0 .91cqw #14745b,inset 0 0 0 1.5cqw #faffd4,inset 0 -2cqw 3cqw #f6b43b
+}
+#square [data-step]:after{
+ content:attr(data-step);display:grid;place-items:center;position:absolute;inset:.45cqw auto auto .45cqw;
+ width:5.5cqw;height:5.5cqw;border-radius:50%;color:#fffbea;background:#156952;
+ font:900 3.85cqw/1 ui-rounded,sans-serif;box-shadow:0 0 0 .45cqw #fffcd1,0 .5cqw .7cqw #5d330f70;
+ pointer-events:none;z-index:2
+}
+#square [data-step][aria-pressed=true]:after{content:'✓';background:#b84920}
+#square [data-step][aria-pressed=true]{box-shadow:inset 0 0 0 .9cqw #e06721,inset 0 0 0 1.6cqw #fffae1}
+#square [data-step][aria-pressed=false] img{animation:showStep 1.55s ease-in-out infinite}
+#square [data-step="2"][aria-pressed=false] img{animation-delay:.38s}
+#tools #add[data-step]{outline:.84cqw solid #206f57;outline-offset:.25cqw;animation:showStep 1.55s ease-in-out infinite}
+@keyframes showStep{0%,58%,100%{transform:none}23%,35%{transform:translateY(-3%) scale(1.065)}}
+.lesson-reward,.school{background:#fff7dc;border:1px solid #e8b871;box-shadow:inset 0 .3cqw .7cqw #ad61171a;border-radius:3cqw;margin:3cqw auto;padding:2.3cqw 1cqw;line-height:1.55;font-size:3.7cqw}
+.lesson-reward b,.school b{display:block;color:#1d6753;font-size:4.2cqw}
+.lesson-reward div{display:flex;align-items:center;justify-content:center;gap:1cqw;color:#955126;font-size:4.5cqw;margin:1cqw 0}
+.lesson-reward img{width:10.5cqw;height:10.5cqw}
+.school small{font-size:3.4cqw}
+#page .school .options{margin:1.6cqw 0 1cqw;gap:2cqw}
+#page .school button{font-size:3.65cqw;padding:0 1cqw;min-height:11cqw}
+.school img{width:7.2cqw;height:7.2cqw}
+@media(prefers-reduced-motion:reduce){
+ #square [data-step] img,#tools #add[data-step]{animation:none!important}
+}
+
 #page #openBackup {
   display:flex; align-items:center; width:100%; gap:2.7cqw;
   margin-top:2cqw; padding:1.5cqw 4cqw; min-height:max(42px,11cqw);
@@ -946,6 +1004,11 @@ dialog[open]{animation:popin .24s ease}
       <section id="order" aria-live="polite"></section>
     </div>
   </section>
+  <aside id="lesson" aria-label="开店教学" hidden>
+    <div class="lesson-pic"></div>
+    <div id="lessonText" role="status" aria-atomic="true"><b></b><small></small></div>
+    <button id="skipLesson">跳过</button>
+  </aside>
   <section id="tray"><div id="square"></div></section>
   <div id="tools"></div>
   <nav id="tabs" aria-label="米铺活动"></nav>
@@ -967,27 +1030,15 @@ dialog[open]{animation:popin .24s ease}
     handler.postMessage({action:'share', name, data})
     return true
   }
-  // With reduced motion, a match may open its reward during pointerup.
-  // Consume only the synthetic follow-up click that lands on that new dialog.
-  let fromBoard = false
-  document.addEventListener('pointerdown', ev => {
-    fromBoard = !!ev.target.closest?.('.mb-grid')
-  },true)
-  document.addEventListener('pointercancel', () => { fromBoard = false },true)
+  // 网页统一处理棋盘触摸。原生层只接收下载链接。
   document.addEventListener('click', ev => {
-    const stray = fromBoard && ev.detail && ev.target.closest?.('dialog[open]')
-    fromBoard = false
-    if (stray) {
-      ev.preventDefault()
-      ev.stopImmediatePropagation()
-      return
-    }
+    if (ev.defaultPrevented) return
     const link = ev.target.closest?.('a[download]')
     if (!link) return
     ev.preventDefault()
     if (!window.mipuShare(link.download, link.href))
       window.dispatchEvent(new Event('mipusaveerror'))
-  },true)
+  })
 })()
 
 // 仅随离线 App 加载。导出的包有独立格式版本，也能读取 1.1、1.2 的原始本地存档。
@@ -1247,9 +1298,10 @@ dialog[open]{animation:popin .24s ease}
     return [...hits]
   }
 
-  function bestMove(board,wanted){
+  function bestMove(board,wanted,selected=-1){
     let best=null
     for(let i=0;i<25;i++) for(const j of [i+1,i+5]){
+      if(selected>=0 && selected!==i && selected!==j) continue
       if(!near(i,j) || board[i]===board[j]) continue
       const next=swap(board,i,j), hits=runs(next)
       if(!hits.length) continue
@@ -1364,6 +1416,7 @@ dialog[open]{animation:popin .24s ease}
       const best=bestMove(state.board,api.targets())
       if(!best) return shuffle()
       select(-1)
+      if(teach()) return
       const {i,j}=best,across=j===i+1
       cells[i].dataset.move=across?'right':'down'
       cells[j].dataset.move=across?'left':'up'
@@ -1371,9 +1424,13 @@ dialog[open]{animation:popin .24s ease}
       announce.textContent=msg+'，'+cells[i].getAttribute('aria-label')+'和'+cells[j].getAttribute('aria-label')
       if(!auto) api.note(msg)
     }
+    function teach(){
+      return api.lesson?.match(selected,()=>bestMove(state.board,api.targets(),selected))
+    }
     function schedule(){
       clearTimeout(idle)
-      if(!busy && !disposed && selected<0 && !pointer) idle=setTimeout(()=>hint(true),5400)
+      if(busy || disposed || pointer || teach()) return
+      if(selected<0) idle=setTimeout(()=>hint(true),5400)
     }
 
     const timers=new Set()
@@ -1458,6 +1515,7 @@ dialog[open]{animation:popin .24s ease}
       if(busy||disposed||!near(i,j)) return
       clearHint();select(-1)
       busy=true
+      api.lesson?.clear()
       grid.setAttribute('aria-busy','true')
       const board=state.board
       pending=turn(board,i,j,api.targets())
@@ -1567,6 +1625,7 @@ dialog[open]{animation:popin .24s ease}
     schedule()
     return {
       hint:()=>hint(false),
+      refreshLesson(){clearHint();select(-1);schedule()},
       shuffle,
       destroy(){
         if(disposed) return
@@ -1625,7 +1684,7 @@ dialog[open]{animation:popin .24s ease}
     const reduce=()=>!grid.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const note=msg=>{live.textContent=msg;api.note(msg)}
 
-    function paint(){
+    function paint(supplied){
       const same=state.board[selected]
       cells.forEach((cell,i)=>{
         const key=state.board[i]
@@ -1640,11 +1699,12 @@ dialog[open]{animation:popin .24s ease}
         cell.classList.toggle('mg-pair',!!same && same===key && i!==selected)
       })
       api.pouch(state.pocket,selected>=0)
+      api.lesson?.merge(selected,next,supplied)
     }
 
-    function commit(){
+    function commit(supplied){
       selected=-1
-      paint()
+      paint(supplied)
       api.save()
     }
 
@@ -1775,7 +1835,7 @@ dialog[open]{animation:popin .24s ease}
         state.board[idx]=kind
         picked.push(idx)
       }
-      commit()
+      commit(picked)
       picked.forEach((i,n)=>bump(i,70*n))
       api.sfx('pop')
       if(kind==='bag') note('加赠米袋 × '+picked.length)
@@ -1873,6 +1933,7 @@ dialog[open]{animation:popin .24s ease}
     commit()
     return {
       add,pocket:()=>pocket(false),
+      refreshLesson(){selected=-1;paint()},
       destroy(){
         if(disposed) return
         disposed=true
@@ -3082,6 +3143,152 @@ const festival=(()=>{
  return {mount,init,goals,sets,settle}
 })()
 
+// 只读取正在玩的棋盘。选择、结算和发奖都由原玩法处理。
+;(() => {
+  'use strict'
+  window.openSchool=({s,names,current,targets,shot,go,hide,refresh})=>{
+    const key='miban-school.v1', $=q=>document.querySelector(q)
+    let progress={}
+    try{progress=JSON.parse(localStorage.getItem(key))||{}}catch{}
+    if(typeof progress!=='object'||Array.isArray(progress)) progress={}
+    for(const flag of ['match','merge','taken','explained']){
+      if(typeof progress[flag]!=='boolean')delete progress[flag]
+    }
+    const save=()=>{try{localStorage.setItem(key,JSON.stringify(progress))}catch{}}
+    // 已交单或出过糕的老玩家，可以从小记主动重学。
+    const done=[progress.match??(s.orders>0),progress.merge??(s.cakes>0)]
+    const panel=$('#lesson'),skip=$('#skipLesson'),counter=$('#counter')
+    let mode=-1
+    function clear(){
+      for(const cell of document.querySelectorAll('#counter [data-step]')){
+        delete cell.dataset.step
+        cell.removeAttribute('aria-describedby')
+      }
+    }
+    function mark(el,step){
+      el.dataset.step=step
+      el.setAttribute('aria-describedby','lessonText')
+    }
+    function pair(a,b){
+      mark($('#square [data-i="'+a+'"]'),1)
+      mark($('#square [data-i="'+b+'"]'),2)
+    }
+    function say(pic,title,detail){
+      if(panel.dataset.pic!==pic){
+        $('.lesson-pic').innerHTML=shot(pic)
+        panel.dataset.pic=pic
+      }
+      $('#lessonText b').textContent=title
+      $('#lessonText small').textContent=detail
+    }
+    function display(on){
+      clear()
+      panel.hidden=!on
+      counter.classList.toggle('learning',on)
+      skip.textContent='跳过'
+      skip.setAttribute('aria-label','跳过本项教学')
+      $('#tabs [data-game="1"]').classList.toggle('badge',mode!==1&&s.bonus>0&&!done[1])
+    }
+    function enter(index){
+      mode=index
+      display(done[index]===false)
+    }
+    function finish(index){
+      done[index]=true
+      progress[index===0?'match':'merge']=true
+      save()
+      if(mode===index)display(false)
+    }
+    skip.onclick=()=>{
+      finish(mode)
+      refresh()
+    }
+    function replay(index){
+      hide()
+      if(index===1)progress.taken=false
+      done[index]=false
+      progress[index===0?'match':'merge']=false
+      save()
+      if(mode!==index)go(index)
+      else {enter(index);refresh()}
+    }
+    function match(selected,suggest){
+      if(mode!==0||done[0])return false
+      clear()
+      const best=suggest(),goal=current().goal,wants=targets()
+      const remaining=wants.map(k=>names[k]+' × '+(goal[k]-(s.progress[k]||0))).join('　')
+      if(!best){
+        mark($('.mb-tile[aria-pressed=true]'),1)
+        say(s.match.board[selected],'这格暂时连不成三个','再点一次取消，换一对试试')
+      }else{
+        const {i,j}=best,a=selected===j?j:i,b=a===i?j:i
+        pair(a,b)
+        if(selected>=0){
+          say(s.match.board[b],'再点 ② '+names[s.match.board[b]]+'，交换位置','横着或竖着连成三个相同的就能消除')
+        }else if(Object.keys(s.progress).length){
+          say(wants[0],'还差'+(wants.length===3?'三样食材':' '+remaining),'照着 ① ② 再消一组，凑齐就交单')
+        }else{
+          say('basket','先点 ①，再点 ② 交换位置','横竖连成三个，凑齐右上角的订单')
+        }
+      }
+      return true
+    }
+    function merge(selected,next,supplied){
+      if(mode!==1||done[1])return
+      clear()
+      const board=s.merge.board, hasRoom=board.includes(null)
+      if(supplied&&board[supplied[0]]==='bag'){
+        progress.taken=true
+        save()
+      }
+      // 优先做离出笼最近的一步。满盘至多四种食材，必有能合的一对。
+      const order=['mochi','flour','bag','rice']
+      const kind=selected>=0?board[selected]:order.find(k=>board.indexOf(k)!==board.lastIndexOf(k))
+      if(selected<0&&hasRoom&&(!kind||(!progress.taken&&s.bonus>0))){
+        mark($('#add'),1)
+        if(s.bonus>0)say('bag','点下方「取米袋」补货','消消乐每交一单，后厨就能取两次米袋')
+        else say('rice','点下方「取稻穗」免费补货','两份稻穗合成米袋，再磨成米粉')
+        return
+      }
+      const a=selected>=0?selected:board.indexOf(kind)
+      const b=board.findIndex((k,i)=>i!==a&&k===kind)
+      if(b<0){
+        mark($('.mg-cell[aria-pressed=true]'),1)
+        say(kind,'这份'+names[kind]+'还没凑成一对','再点一次取消，试试别的食材')
+        return
+      }
+      pair(a,b)
+      const result=next[kind], action={rice:'装成米袋',bag:'磨成米粉',flour:'做成桂花糕',mochi:'蒸一笼桃花糕'}
+      const title=selected>=0?'再点 ②，'+action[kind]:'点两份'+names[kind]+'，'+action[kind]
+      say(result,title,result==='cake'?'出笼自动卖出，能赚 20 文':'按 ① ② 点相同食材，不挨着也能合')
+    }
+    function sold(){
+      if(mode!==1||done[1])return false
+      finish(1)
+      display(true)
+      say('cake','桃花糕出笼，赚了 20 文！','可以继续合，也能点「消消乐」回去接单')
+      skip.textContent='完成'
+      skip.setAttribute('aria-label','完成合米糕教学')
+      return true
+    }
+    function orderTip(show){
+      const explain=!done[0]||(!done[1]&&!progress.explained)
+      finish(0)
+      if(!show||!explain)return ''
+      progress.explained=true
+      save()
+      return '<div class="lesson-reward"><b>米袋能做糕，每笼卖 20 文</b>'+
+        '<div aria-label="两个米袋能磨成一份米粉">'+shot('bag')+' ＋ '+shot('bag')+' → '+shot('flour')+'</div>'+
+        '想做米糕时，点底部「合米糕」，<br>再点「取米袋」。补给能攒着用。</div>'
+    }
+    function bind(){
+      $('#learnMatch').onclick=()=>replay(0)
+      $('#learnMerge').onclick=()=>replay(1)
+    }
+    return {enter,clear,match,merge,sold,orderTip,bind}
+  }
+})()
+
 ;(function(){
 'use strict'
 const $=s=>document.querySelector(s), row=(id,html)=>$(id).innerHTML=html
@@ -3192,7 +3399,7 @@ function head(){
    return '<div class="need">'+shot(k,names[k])+'<b class="'+(have>=n?'done':'')+'">'+(have>=n?icon('tick'):'')+have+'/'+n+'</b></div>'
   }).join('')+'</div>'+prize('交单奖励 '+icon('coin')+' '+fee)
  }else if(mode===1){
-  html=ribbon('后厨')+'<h2>桃花糕笼</h2><p>两个相同的合一合<br>选好食材戳我暂存</p>'+feature(shot('cake')+'每笼 '+icon('coin')+' 20')
+  html=ribbon('后厨')+'<h2>桃花糕笼</h2><p>相同食材两两合成<br>桃花糕出笼自动卖出</p>'+feature(shot('cake')+'每笼 '+icon('coin')+' 20')
  }else if(mode===2){
   html=ribbon('石桥垂钓')+'<h2>春溪鱼篓</h2><p>鱼咬钩时点提竿<br>金色区里有加赏</p>'+feature('已钓 '+(s.fish.total||0)+' 尾 · '+s.foundFish()+'/4 种')
  }else if(mode===3){
@@ -3214,6 +3421,15 @@ function hide(){
  if(dialog.open)dialog.close()
  const fn=dialogCleanup;dialogCleanup=null;fn?.()
 }
+// 消消乐在 pointerup 结算。减少动态效果时，紧接着的 click 可能落到新弹窗。
+let fromBoard=false
+document.addEventListener('pointerdown',e=>{fromBoard=!!e.target.closest?.('.mb-grid')},true)
+document.addEventListener('pointercancel',()=>{fromBoard=false},true)
+document.addEventListener('click',e=>{
+ const stray=fromBoard&&e.detail&&e.target.closest?.('dialog[open]')
+ fromBoard=false
+ if(stray){e.preventDefault();e.stopImmediatePropagation()}
+},true)
 dialog.addEventListener('cancel',e=>{e.preventDefault();hide()})
 dialog.querySelector('form').onsubmit=e=>{e.preventDefault();hide()}
 dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))hide()})
@@ -3237,14 +3453,15 @@ function collectOrder(counts,combo){
  }
  s.orders++;s.progress={};s.bonus+=2
  const extra=Math.min(combo-1,5)*2
+ const tip=lesson.orderTip(!leaving&&s.orders!==12)
  pay(fee+extra);head()
  if(leaving){return}
  sfx('win')
  if(s.orders===12){ending(fee+extra);return}
  const title=s.orders%4===0&&s.orders<=12?tales[s.orders/4][0]:'第 '+s.orders+' 单完成'
- const text=s.orders%4===0&&s.orders<=12?tales[s.orders/4][1]:['第一单送到啦，去衣橱试试'+looks[1]+'吧！','把新米送去后厨，能磨出更多米粉。','给你留了半块，还热乎呢。'][Math.min(2,s.orders-1)]
- popup('<div class="gift">'+shot('cake')+'</div>'+heading(title)+'<p>'+name+'已送达</p><div class="reward">'+icon('coin')+' +'+(fee+extra)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 × 2</div><p>'+text+'</p><div class="buttons"><button id="visit" class="soft">'+(s.orders===1?'试新衣':'去合成')+'</button><button id="more" class="primary">下一单</button></div>')
- $('#more').onclick=hide;$('#visit').onclick=()=>{hide();go(s.orders===1?3:1)}
+ const story=s.orders%4===0&&s.orders<=12?'<p>'+tales[s.orders/4][1]+'</p>':''
+ popup('<div class="gift">'+shot('cake')+'</div>'+heading(title)+'<p>'+name+'已送达</p><div class="reward">'+icon('coin')+' +'+(fee+extra)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+main('more','继续消消乐'))
+ $('#more').onclick=hide
 }
 function pouch(key,chosen){
  const a=$('#cheek');a.hidden=false
@@ -3258,7 +3475,8 @@ function bonus(){
 }
 function sell(){
  s.cakes++;pay(20);spark();sfx('win')
- note('桃花糕出笼！铜钱 +20')
+ if(lesson.sold())$('#toast').classList.remove('show')
+ else note('桃花糕出笼！铜钱 +20')
 }
 function caught(key,perfect){
  const fresh=!s.found[key],coin=(perfect?12:6)+(fresh?4:0)
@@ -3267,7 +3485,8 @@ function caught(key,perfect){
  note((fresh?'新图鉴 · ':'')+names[key]+'　铜钱 +'+coin)
 }
 function action(text,busy){const b=$('#cast');if(b){b.disabled=busy;b.textContent=text}}
-const base={state:s,art,hamster:ham,note,save,sfx,discover,pouch,bonus,targets,action}
+const lesson=window.openSchool({s,names,current,targets,shot,go,hide,refresh:()=>engine?.refreshLesson?.()})
+const base={state:s,art,lesson,hamster:ham,note,save,sfx,discover,pouch,bonus,targets,action}
 const tool=(id,label,pic='')=>'<button id="'+id+'" class="soft">'+(pic?icon(pic):'')+label+'</button>'
 const main=(id,label)=>'<button id="'+id+'" class="primary">'+label+'</button>'
 const tip=t=>'<div class="tip">'+t+'</div>'
@@ -3287,11 +3506,13 @@ function go(index){
  tray.replaceChildren();tools.replaceChildren()
  $('#cheek').hidden=true;$('#toast').classList.remove('show');$('#spark').innerHTML=''
  mode=index;$('#counter').dataset.mode=index
+ lesson.enter(index)
  $$('#tabs button').forEach((b,i)=>b.setAttribute('aria-current',String(index===Number(b.dataset.game))))
  if(mode===3){category='全';selected=s.suit}
  head()
  if(mode===0){
-  tools.innerHTML=tip('交换相邻食材，连成三个')+tool('hint','提示','bulb')+tool('swap','重排','shuffle')
+  tools.innerHTML=tip('点选或滑动相邻两格')+'<button class="tip" id="learn">开店教学 · 跟着做 ›</button>'+tool('hint','提示','bulb')+tool('swap','重排','shuffle')
+  $('#learn').onclick=guide
   engine=window.mountMatch(tray,{...base,collect:collectOrder})
   $('#hint').onclick=()=>engine.hint();$('#swap').onclick=()=>engine.shuffle()
  }else if(mode===1){
@@ -3445,15 +3666,17 @@ function story(back=false){
  $('#ok').onclick=back?guide:hide
 }
 function guide(){
- popup(heading('米铺小记')+'<div class="options">'+tool('audio',s.sound?'音效 · 开':'音效 · 关')+tool('log','开店故事')+'</div><button class="pace" id="pace" aria-pressed="'+s.slow+'"><b>慢速模式</b><small>接桃子、提竿、翻牌更从容</small><i>'+(s.slow?'开':'关')+'</i></button><div class="help">'+[
+ const school='<section class="school"><b>开店教学</b><small>在当前棋盘练习，进度会保留</small><div class="options">'+tool('learnMatch',shot('basket')+'学消消乐')+tool('learnMerge',shot('steam')+'学合米糕')+'</div></section>'
+ popup(heading('米铺小记')+school+'<div class="options">'+tool('audio',s.sound?'音效 · 开':'音效 · 关')+tool('log','开店故事')+'</div><button class="pace" id="pace" aria-pressed="'+s.slow+'"><b>慢速模式</b><small>接桃子、提竿、翻牌更从容</small><i>'+(s.slow?'开':'关')+'</i></button><div class="help">'+[
   ['basket','消消乐','交换相邻食材，横竖连成三个就能收下。凑齐订单自动交单。没有步数限制，提示和重排都免费。'],
-  ['steam','合米糕','点选两份相同食材合成。选中一格再点小掌柜，可以寄存在袖袋里。桃花糕笼出炉自动售卖。'],
+  ['steam','合米糕','消消乐每交一单，可在这里取两次米袋。点选两份相同食材合成。选中一格再点小掌柜，可以寄存在袖袋里。桃花糕笼出炉自动售卖。'],
   ['pole','钓鱼','点水面抛竿，咬钩后再点提竿。命中金色区奖 12 文，首次钓到每种鱼获另奖 4 文。'],
   ['lantern','游园','翻花牌、接桃子、引水开花各通关一次就能凑成一套章。集齐 1、3、6 套章解锁限定新衣。'],
   ['box','抽卡','领一次 200 文开阁礼。单抽 20 文、十连 180 文，重复衣裳会变成锦缎。'],
   ['dress','衣橱','点造型试穿。用铜钱购入常服，或用锦缎兑换花签服装。试衣镜能保存已拥有的立绘。'],
   ['book','手账','收集食材与鱼获，完成成就后到「手账」领取铜钱。']
  ].map(v=>'<section>'+shot(v[0])+'<p><b>'+v[1]+'</b>　'+v[2]+'</p></section>').join('')+'</div><p class="muted">'+(storage?'进度自动保存在本机。换机或卸载前，请先导出备份。':'当前设备限制本地存储，关闭游戏后进度可能丢失。')+'</p>'+main('ok','继续开店'))
+ lesson.bind()
  $('#audio').onclick=()=>{s.sound=!s.sound;save();$('#audio').textContent='音效 · '+(s.sound?'开':'关');if(s.sound){unlock();sfx('tap')}}
  $('#ok').onclick=hide
  $('#pace').onclick=()=>{

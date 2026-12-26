@@ -40,7 +40,7 @@
     const reduce=()=>!grid.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const note=msg=>{live.textContent=msg;api.note(msg)}
 
-    function paint(){
+    function paint(supplied){
       const same=state.board[selected]
       cells.forEach((cell,i)=>{
         const key=state.board[i]
@@ -55,11 +55,12 @@
         cell.classList.toggle('mg-pair',!!same && same===key && i!==selected)
       })
       api.pouch(state.pocket,selected>=0)
+      api.lesson?.merge(selected,next,supplied)
     }
 
-    function commit(){
+    function commit(supplied){
       selected=-1
-      paint()
+      paint(supplied)
       api.save()
     }
 
@@ -190,7 +191,7 @@
         state.board[idx]=kind
         picked.push(idx)
       }
-      commit()
+      commit(picked)
       picked.forEach((i,n)=>bump(i,70*n))
       api.sfx('pop')
       if(kind==='bag') note('加赠米袋 × '+picked.length)
@@ -288,6 +289,7 @@
     commit()
     return {
       add,pocket:()=>pocket(false),
+      refreshLesson(){selected=-1;paint()},
       destroy(){
         if(disposed) return
         disposed=true

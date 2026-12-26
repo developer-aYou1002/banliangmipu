@@ -1,16 +1,33 @@
-"""Create the two mobile source archives from explicit, credential-free inputs."""
+"""Archive the versioned app bundles from the two matching offline projects."""
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 from hashlib import sha256
 import re
+import subprocess
+import sys
 
 base = Path(__file__).resolve().parent
 game = base.parent
 android = base / "Android"
 ios = base / "iOS"
-apk = base / "半两米铺-1.2.1.apk"
-source = base / "半两米铺-双端源码.zip"
-iphone = base / "半两米铺-iPhone工程.zip"
+device = base / "iOS自测版"
+
+def setting(pattern, text):
+    values = set(re.findall(pattern, text, flags=re.M))
+    if len(values) != 1:
+        raise ValueError("工程版本号缺失或不一致 " + pattern)
+    return values.pop()
+
+config = (ios / "Mipu.xcodeproj/project.pbxproj").read_text(encoding="utf-8")
+version = setting(r'MARKETING_VERSION = "([\d.]+)";', config)
+build = setting(r'CURRENT_PROJECT_VERSION = "(\d+)";', config)
+script = (android / "build.sh").read_text(encoding="utf-8")
+assert setting(r"^version=([\d.]+)$", script) == version
+assert setting(r"^buildCode=(\d+)$", script) == build
+apk = base / f"半两米铺-{version}.apk"
+source = base / f"半两米铺-双端源码-{version}.zip"
+iphone = base / f"半两米铺-iPhone工程-{version}.zip"
+test = device / f"半两米铺-iPhone自测-{version}.zip"
 
 def select(root, suffix):
     return [p for p in sorted(root.rglob("*")) if p.suffix in suffix and p.is_file()
@@ -29,13 +46,20 @@ def pack(path, root, folder, files):
 
 with ZipFile(apk) as z:
     assert z.testzip() is None
-    assert z.read("assets/game.html") == (ios/"Mipu/game.html").read_bytes() == (android/"app/src/main/assets/game.html").read_bytes()
+    assert z.read("assets/game.html") == (ios/"Mipu/game.html").read_bytes() == (android/"app/src/main/assets/game.html").read_bytes(), "请先重新生成双端游戏资源并构建 APK"
+bundled = (ios / "Mipu/game.html").read_bytes()
+for filename in ("教学.js", "教学.css"):
+    module = (game / filename).read_bytes().strip()
+    assert module and module in bundled, f"{filename} 尚未更新，请重新生成应用资源"
 iosfiles = select(ios, {'.md','.sh','.swift','.html','.png','.json','.storyboard','.xcprivacy','.plist','.pbxproj','.xcscheme'})
-pack(iphone, ios, "半两米铺-iPhone", iosfiles)
+pack(iphone, ios, f"半两米铺-iPhone-{version}", iosfiles)
+subprocess.run([sys.executable, str(device / "打包自测工程.py")], check=True)
 files = iosfiles + select(android, {'.md','.sh','.java','.xml','.html','.png'})
 files += select(base/"共享", {'.js','.css'}) + [base/"生成游戏.cjs",base/"归档.py"]
+files += select(device, {'.md','.command','.py','.sh'})
 files += [game/s for s in ("米铺模板.html","半两米铺.html","角色.json","打包.cjs","美术/游戏图包.json","美术/icon180.png","美术/icon192.png","美术/icon512.png")]
+# 与网页构建的平级模块对应，包含新手教学的脚本与样式，不递归打入历史版本。
 files += sorted(game.glob('*.js')) + sorted(game.glob('*.css'))
 files += [base/'源码说明.md']
-pack(source, game, "半两米铺-1.2.1", files)
-(base/"SHA256.txt").write_text(''.join(sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in (apk,iphone,source)),encoding="utf-8")
+pack(source, game, f"半两米铺-{version}", files)
+(base/"SHA256.txt").write_text(''.join(sha256(p.read_bytes()).hexdigest()+'  '+p.relative_to(base).as_posix()+'\n' for p in (apk,iphone,test,source)),encoding='utf-8')

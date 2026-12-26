@@ -5,7 +5,7 @@
 跟着白兔桃夭在水乡开一家米铺。消除食材交订单，合成桃花糕，去河边钓鱼，或者在花朝游园会上集章换古装。
 
 <p>
-  <img src="桃夭/App/预览/米铺.png" alt="米铺里接到第一单春日桃糕" width="30%">
+  <img src="桃夭/公开试玩/开店教学/消消乐.png" alt="跟着亮起的两格交换食材，完成第一单" width="30%">
   <img src="桃夭/App/预览/游园.png" alt="游园地图上的三个摊位" width="30%">
   <img src="桃夭/App/预览/试衣镜.png" alt="桃夭穿上丹霞游侠套装" width="30%">
 </p>
@@ -14,22 +14,26 @@
 
 用手机扫码或打开上方链接。公开试玩页无需账号，进度保存在当前浏览器。
 
+**开店教学**　跟着棋盘上的 ① ② 交第一单。每单能在后厨取两次米袋，可以攒着。点「继续消消乐」接下一单，想蒸糕时再点底部「合米糕」，按提示把米袋磨成米粉，蒸出桃花糕卖 20 文。点左上角齿轮，再选「学消消乐」或「学合米糕」就能重学。
+
+[看交单奖励](桃夭/公开试玩/开店教学/交单.png) · [取米袋](桃夭/公开试玩/开店教学/取米袋.png) · [合米糕](桃夭/公开试玩/开店教学/合米糕.png) · [桃花糕出笼](桃夭/公开试玩/开店教学/出笼.png)
+
 <img src="docs/qr.png" alt="扫码试玩半两米铺" width="196">
 
 | 版本 | 文件 | 使用方法 |
 | --- | --- | --- |
-| Android 1.2.1 | [下载 APK](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-1.2.1.apk) | 安卓 10 及以上，使用新版系统 WebView。安装后可离线游玩。 |
-| iPhone 1.2.1 | [下载 Xcode 工程](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-iPhone%E5%B7%A5%E7%A8%8B.zip) | iOS 16.4 及以上。解压后在 Mac 上用 Xcode 选择自己的团队和设备运行。[签名步骤](桃夭/App/iOS/README.md) |
-| 网页 1.2 | [下载离线单文件](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA.html) | 下载后用浏览器打开。原版文档和二维码中的私人试玩页需要访问权限。 |
+| Android 1.3.0 | [下载 APK](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-1.3.0.apk) | 安卓 10 及以上，使用新版系统 WebView。安装后可离线游玩。 |
+| iPhone 1.3.0 | [下载 Xcode 工程](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-iPhone%E5%B7%A5%E7%A8%8B-1.3.0.zip) | iOS 16.4 及以上。解压后在 Mac 上用 Xcode 选择自己的团队和设备运行。[签名步骤](桃夭/App/iOS/README.md) |
+| 网页 1.3 | [下载离线单文件](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA.html) | 下载后用浏览器打开。原版文档和二维码中的私人试玩页需要访问权限。 |
 | 仓鼠原版 1.0 | [米半两](米半两/游戏/说明.md) | 保留初版角色、玩法、源码和美术。 |
 
-安卓包已在 Android 16 模拟器断网安装验证。iPhone 工程尚待签名与真机验证，仓库不提供签名 IPA。可用 [SHA-256 校验清单](桃夭/App/SHA256.txt) 核对三个 App 交付文件。
+安卓包沿用 1.2.1 的应用标识和签名。iPhone 工程尚待签名与真机验证，仓库不提供签名 IPA。可用 [SHA-256 校验清单](桃夭/App/SHA256.txt) 核对四个 App 交付文件。
 
 ## 存档与换装
 
-点左上角齿轮进入「存档管理」，导出 JSON 并传到另一台手机，导入时先核对两份进度。网页和 App 各自保存进度。卸载、清除数据或更换应用签名前请先备份。
+在 App 里点左上角齿轮进入「存档管理」，导出 JSON 并传到另一台手机，导入时先核对两份进度。网页和 App 各自保存进度。卸载、清除数据或更换应用签名前请先备份。
 
-[游戏玩法和 24 套衣装](桃夭/说明.md) · [App 操作与验收](桃夭/App/说明.md) · [桃夭 1.1 归档](桃夭/历史版本/1.1) · [米半两 1.0 归档](米半两/游戏/历史版本/1.0)
+[游戏玩法和 24 套衣装](桃夭/说明.md) · [App 操作与验收](桃夭/App/说明.md) · [桃夭 1.2 归档](桃夭/历史版本/1.2) · [桃夭 1.1 归档](桃夭/历史版本/1.1) · [米半两 1.0 归档](米半两/游戏/历史版本/1.0)
 
 ## 构建
 

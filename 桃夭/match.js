@@ -25,9 +25,10 @@
     return [...hits]
   }
 
-  function bestMove(board,wanted){
+  function bestMove(board,wanted,selected=-1){
     let best=null
     for(let i=0;i<25;i++) for(const j of [i+1,i+5]){
+      if(selected>=0 && selected!==i && selected!==j) continue
       if(!near(i,j) || board[i]===board[j]) continue
       const next=swap(board,i,j), hits=runs(next)
       if(!hits.length) continue
@@ -142,6 +143,7 @@
       const best=bestMove(state.board,api.targets())
       if(!best) return shuffle()
       select(-1)
+      if(teach()) return
       const {i,j}=best,across=j===i+1
       cells[i].dataset.move=across?'right':'down'
       cells[j].dataset.move=across?'left':'up'
@@ -149,9 +151,13 @@
       announce.textContent=msg+'，'+cells[i].getAttribute('aria-label')+'和'+cells[j].getAttribute('aria-label')
       if(!auto) api.note(msg)
     }
+    function teach(){
+      return api.lesson?.match(selected,()=>bestMove(state.board,api.targets(),selected))
+    }
     function schedule(){
       clearTimeout(idle)
-      if(!busy && !disposed && selected<0 && !pointer) idle=setTimeout(()=>hint(true),5400)
+      if(busy || disposed || pointer || teach()) return
+      if(selected<0) idle=setTimeout(()=>hint(true),5400)
     }
 
     const timers=new Set()
@@ -236,6 +242,7 @@
       if(busy||disposed||!near(i,j)) return
       clearHint();select(-1)
       busy=true
+      api.lesson?.clear()
       grid.setAttribute('aria-busy','true')
       const board=state.board
       pending=turn(board,i,j,api.targets())
@@ -345,6 +352,7 @@
     schedule()
     return {
       hint:()=>hint(false),
+      refreshLesson(){clearHint();select(-1);schedule()},
       shuffle,
       destroy(){
         if(disposed) return

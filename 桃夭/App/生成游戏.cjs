@@ -4,6 +4,11 @@ const fs = require('node:fs')
 const path = require('node:path')
 const read = p => fs.readFileSync(path.resolve(__dirname,p),'utf8')
 let html = read('../半两米铺.html')
+// 杜绝把旧的单文件页面带进本版应用。教学、样式均由网页打包器内嵌。
+for (const name of ['教学.js', '教学.css']) {
+  const source = read('../'+name).trim()
+  if (!source || !html.includes(source)) throw Error('缺少最新的 '+name+'，请先在游戏目录运行 node 打包.cjs')
+}
 function edit(needle,value) {
   if (html.split(needle).length !== 2) throw Error('找不到唯一插入点 '+needle)
   html = html.replace(needle, () => value)

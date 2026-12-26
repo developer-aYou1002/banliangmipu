@@ -108,7 +108,7 @@ function head(){
    return '<div class="need">'+shot(k,names[k])+'<b class="'+(have>=n?'done':'')+'">'+(have>=n?icon('tick'):'')+have+'/'+n+'</b></div>'
   }).join('')+'</div>'+prize('交单奖励 '+icon('coin')+' '+fee)
  }else if(mode===1){
-  html=ribbon('后厨')+'<h2>桃花糕笼</h2><p>两个相同的合一合<br>选好食材戳我暂存</p>'+feature(shot('cake')+'每笼 '+icon('coin')+' 20')
+  html=ribbon('后厨')+'<h2>桃花糕笼</h2><p>相同食材两两合成<br>桃花糕出笼自动卖出</p>'+feature(shot('cake')+'每笼 '+icon('coin')+' 20')
  }else if(mode===2){
   html=ribbon('石桥垂钓')+'<h2>春溪鱼篓</h2><p>鱼咬钩时点提竿<br>金色区里有加赏</p>'+feature('已钓 '+(s.fish.total||0)+' 尾 · '+s.foundFish()+'/4 种')
  }else if(mode===3){
@@ -130,6 +130,15 @@ function hide(){
  if(dialog.open)dialog.close()
  const fn=dialogCleanup;dialogCleanup=null;fn?.()
 }
+// 消消乐在 pointerup 结算。减少动态效果时，紧接着的 click 可能落到新弹窗。
+let fromBoard=false
+document.addEventListener('pointerdown',e=>{fromBoard=!!e.target.closest?.('.mb-grid')},true)
+document.addEventListener('pointercancel',()=>{fromBoard=false},true)
+document.addEventListener('click',e=>{
+ const stray=fromBoard&&e.detail&&e.target.closest?.('dialog[open]')
+ fromBoard=false
+ if(stray){e.preventDefault();e.stopImmediatePropagation()}
+},true)
 dialog.addEventListener('cancel',e=>{e.preventDefault();hide()})
 dialog.querySelector('form').onsubmit=e=>{e.preventDefault();hide()}
 dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))hide()})
@@ -153,14 +162,15 @@ function collectOrder(counts,combo){
  }
  s.orders++;s.progress={};s.bonus+=2
  const extra=Math.min(combo-1,5)*2
+ const tip=lesson.orderTip(!leaving&&s.orders!==12)
  pay(fee+extra);head()
  if(leaving){return}
  sfx('win')
  if(s.orders===12){ending(fee+extra);return}
  const title=s.orders%4===0&&s.orders<=12?tales[s.orders/4][0]:'第 '+s.orders+' 单完成'
- const text=s.orders%4===0&&s.orders<=12?tales[s.orders/4][1]:['第一单送到啦，去衣橱试试'+looks[1]+'吧！','把新米送去后厨，能磨出更多米粉。','给你留了半块，还热乎呢。'][Math.min(2,s.orders-1)]
- popup('<div class="gift">'+shot('cake')+'</div>'+heading(title)+'<p>'+name+'已送达</p><div class="reward">'+icon('coin')+' +'+(fee+extra)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 × 2</div><p>'+text+'</p><div class="buttons"><button id="visit" class="soft">'+(s.orders===1?'试新衣':'去合成')+'</button><button id="more" class="primary">下一单</button></div>')
- $('#more').onclick=hide;$('#visit').onclick=()=>{hide();go(s.orders===1?3:1)}
+ const story=s.orders%4===0&&s.orders<=12?'<p>'+tales[s.orders/4][1]+'</p>':''
+ popup('<div class="gift">'+shot('cake')+'</div>'+heading(title)+'<p>'+name+'已送达</p><div class="reward">'+icon('coin')+' +'+(fee+extra)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+main('more','继续消消乐'))
+ $('#more').onclick=hide
 }
 function pouch(key,chosen){
  const a=$('#cheek');a.hidden=false
@@ -174,7 +184,8 @@ function bonus(){
 }
 function sell(){
  s.cakes++;pay(20);spark();sfx('win')
- note('桃花糕出笼！铜钱 +20')
+ if(lesson.sold())$('#toast').classList.remove('show')
+ else note('桃花糕出笼！铜钱 +20')
 }
 function caught(key,perfect){
  const fresh=!s.found[key],coin=(perfect?12:6)+(fresh?4:0)
@@ -183,7 +194,8 @@ function caught(key,perfect){
  note((fresh?'新图鉴 · ':'')+names[key]+'　铜钱 +'+coin)
 }
 function action(text,busy){const b=$('#cast');if(b){b.disabled=busy;b.textContent=text}}
-const base={state:s,art,hamster:ham,note,save,sfx,discover,pouch,bonus,targets,action}
+const lesson=window.openSchool({s,names,current,targets,shot,go,hide,refresh:()=>engine?.refreshLesson?.()})
+const base={state:s,art,lesson,hamster:ham,note,save,sfx,discover,pouch,bonus,targets,action}
 const tool=(id,label,pic='')=>'<button id="'+id+'" class="soft">'+(pic?icon(pic):'')+label+'</button>'
 const main=(id,label)=>'<button id="'+id+'" class="primary">'+label+'</button>'
 const tip=t=>'<div class="tip">'+t+'</div>'
@@ -203,11 +215,13 @@ function go(index){
  tray.replaceChildren();tools.replaceChildren()
  $('#cheek').hidden=true;$('#toast').classList.remove('show');$('#spark').innerHTML=''
  mode=index;$('#counter').dataset.mode=index
+ lesson.enter(index)
  $$('#tabs button').forEach((b,i)=>b.setAttribute('aria-current',String(index===Number(b.dataset.game))))
  if(mode===3){category='全';selected=s.suit}
  head()
  if(mode===0){
-  tools.innerHTML=tip('交换相邻食材，连成三个')+tool('hint','提示','bulb')+tool('swap','重排','shuffle')
+  tools.innerHTML=tip('点选或滑动相邻两格')+'<button class="tip" id="learn">开店教学 · 跟着做 ›</button>'+tool('hint','提示','bulb')+tool('swap','重排','shuffle')
+  $('#learn').onclick=guide
   engine=window.mountMatch(tray,{...base,collect:collectOrder})
   $('#hint').onclick=()=>engine.hint();$('#swap').onclick=()=>engine.shuffle()
  }else if(mode===1){
@@ -361,15 +375,17 @@ function story(back=false){
  $('#ok').onclick=back?guide:hide
 }
 function guide(){
- popup(heading('米铺小记')+'<div class="options">'+tool('audio',s.sound?'音效 · 开':'音效 · 关')+tool('log','开店故事')+'</div><button class="pace" id="pace" aria-pressed="'+s.slow+'"><b>慢速模式</b><small>接桃子、提竿、翻牌更从容</small><i>'+(s.slow?'开':'关')+'</i></button><div class="help">'+[
+ const school='<section class="school"><b>开店教学</b><small>在当前棋盘练习，进度会保留</small><div class="options">'+tool('learnMatch',shot('basket')+'学消消乐')+tool('learnMerge',shot('steam')+'学合米糕')+'</div></section>'
+ popup(heading('米铺小记')+school+'<div class="options">'+tool('audio',s.sound?'音效 · 开':'音效 · 关')+tool('log','开店故事')+'</div><button class="pace" id="pace" aria-pressed="'+s.slow+'"><b>慢速模式</b><small>接桃子、提竿、翻牌更从容</small><i>'+(s.slow?'开':'关')+'</i></button><div class="help">'+[
   ['basket','消消乐','交换相邻食材，横竖连成三个就能收下。凑齐订单自动交单。没有步数限制，提示和重排都免费。'],
-  ['steam','合米糕','点选两份相同食材合成。选中一格再点小掌柜，可以寄存在袖袋里。桃花糕笼出炉自动售卖。'],
+  ['steam','合米糕','消消乐每交一单，可在这里取两次米袋。点选两份相同食材合成。选中一格再点小掌柜，可以寄存在袖袋里。桃花糕笼出炉自动售卖。'],
   ['pole','钓鱼','点水面抛竿，咬钩后再点提竿。命中金色区奖 12 文，首次钓到每种鱼获另奖 4 文。'],
   ['lantern','游园','翻花牌、接桃子、引水开花各通关一次就能凑成一套章。集齐 1、3、6 套章解锁限定新衣。'],
   ['box','抽卡','领一次 200 文开阁礼。单抽 20 文、十连 180 文，重复衣裳会变成锦缎。'],
   ['dress','衣橱','点造型试穿。用铜钱购入常服，或用锦缎兑换花签服装。试衣镜能保存已拥有的立绘。'],
   ['book','手账','收集食材与鱼获，完成成就后到「手账」领取铜钱。']
  ].map(v=>'<section>'+shot(v[0])+'<p><b>'+v[1]+'</b>　'+v[2]+'</p></section>').join('')+'</div><p class="muted">'+(storage?'进度自动保存在当前浏览器。换设备或清除浏览数据会失去此处存档。':'当前浏览器限制本地存储，关闭页面后进度可能丢失。')+'</p>'+main('ok','继续开店'))
+ lesson.bind()
  $('#audio').onclick=()=>{s.sound=!s.sound;save();$('#audio').textContent='音效 · '+(s.sound?'开':'关');if(s.sound){unlock();sfx('tap')}}
  $('#ok').onclick=hide
  $('#pace').onclick=()=>{

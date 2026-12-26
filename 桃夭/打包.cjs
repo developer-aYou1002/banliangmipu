@@ -20,8 +20,8 @@ for(let i=0;i<24;i++)if(!art['suit'+i])throw Error('缺少套装 '+i)
 const pack=JSON.stringify(art)
 const safeRole=JSON.stringify(role).replaceAll('<','\\u003c')
 
-const parts=['match','merge','fish','花签','锦衣阁','pairs','bamboo','catch','garden','米铺']
-const block=s=>(s==='js'?parts:['match','merge','fish','米铺','锦衣阁','pairs','bamboo','catch','garden']).map(n=>get(n+'.'+s)).join('\n')
+const parts=['match','merge','fish','花签','锦衣阁','pairs','bamboo','catch','garden','教学','米铺']
+const block=s=>(s==='js'?parts:['match','merge','fish','米铺','锦衣阁','pairs','bamboo','catch','garden','教学']).map(n=>get(n+'.'+s)).join('\n')
 const js='const ROLE='+safeRole+';\n'+block('js')
 new Function(js)
 const html=get('米铺模板.html').replaceAll('{{name}}',()=>role.name).replaceAll('{{species}}',()=>role.species).replace('/*styles*/',()=>block('css')).replace('/*art*/{}',()=>pack).replace('/*logic*/',()=>js)

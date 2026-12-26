@@ -7,16 +7,18 @@ sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Library/Android/sdk}}"
 bt="${BUILD_TOOLS:-$sdk/build-tools/36.0.0}"
 platform="${ANDROID_JAR:-$sdk/platforms/android-36/android.jar}"
 if [[ -n "${JAVA_HOME:-}" ]]; then export PATH="$JAVA_HOME/bin:$PATH"; fi
-for tool in javac jar keytool openssl zip; do command -v "$tool" >/dev/null || { echo "Missing: $tool"; exit 1; }; done
-[[ -s "$platform" && -x "$bt/aapt2" && -x "$bt/d8" ]] || { echo 'Set ANDROID_SDK_ROOT or BUILD_TOOLS + ANDROID_JAR'; exit 1; }
+for tool in java javac jar keytool openssl zip; do command -v "$tool" >/dev/null || { echo "Missing: $tool"; exit 1; }; done
+[[ -s "$platform" && -x "$bt/aapt2" && -x "$bt/d8" && -x "$bt/apksigner" && -x "$bt/zipalign" ]] || { echo 'Set ANDROID_SDK_ROOT or BUILD_TOOLS + ANDROID_JAR'; exit 1; }
 [[ -s "$src/assets/game.html" ]] || { echo 'Run node 生成游戏.cjs first'; exit 1; }
-output="${MIPU_APK:-$PWD/../半两米铺-1.2.1.apk}"
+version=1.3.0
+buildCode=130
+output="${MIPU_APK:-$PWD/../半两米铺-$version.apk}"
 build="$(mktemp -d "${TMPDIR:-/tmp}/mipu-XXXXXXXX")"
 trap 'rm -rf "$build"' EXIT
 mkdir -p "$build"/{gen,classes,dex}
 "$bt/aapt2" compile --dir "$src/res" -o "$build/res.zip"
 "$bt/aapt2" link -o "$build/base.apk" -I "$platform" --manifest "$src/AndroidManifest.xml" \
-  --java "$build/gen" -A "$src/assets" --version-code 121 --version-name 1.2.1 "$build/res.zip"
+  --java "$build/gen" -A "$src/assets" --version-code "$buildCode" --version-name "$version" "$build/res.zip"
 javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$platform" -classpath "$bt/core-lambda-stubs.jar" \
   -d "$build/classes" "$src/java/cn/halfrice/mipu/MainActivity.java" "$build/gen/cn/halfrice/mipu/R.java"
 jar cf "$build/classes.jar" -C "$build/classes" .
@@ -43,5 +45,7 @@ fi
   --out "$build/signed.apk" "$build/aligned.apk"
 "$bt/apksigner" verify --verbose "$build/signed.apk"
 "$bt/zipalign" -c -p 4 "$build/signed.apk"
+"$bt/aapt2" dump badging "$build/signed.apk" > "$build/manifest.txt"
+grep -F "package: name='cn.halfrice.mipu' versionCode='$buildCode' versionName='$version'" "$build/manifest.txt" >/dev/null
 cp "$build/signed.apk" "$output"
 echo "APK  $output"
