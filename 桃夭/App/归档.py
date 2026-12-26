@@ -47,7 +47,7 @@ def pack(path, root, folder, files):
 with ZipFile(apk) as z:
     assert z.testzip() is None
     assert z.read("assets/game.html") == (ios/"Mipu/game.html").read_bytes() == (android/"app/src/main/assets/game.html").read_bytes(), "请先重新生成双端游戏资源并构建 APK"
-# 在内存中重新生成页面，核对七项教学、分享和备份入口，旧资源无法混入本次归档。
+# 在内存中重新生成页面，核对游戏、分享和备份入口，旧资源无法混入本次归档。
 subprocess.run(["node", str(base/"生成游戏.cjs"), "--check"], check=True)
 iosfiles = select(ios, {'.md','.sh','.swift','.html','.png','.json','.storyboard','.xcprivacy','.plist','.pbxproj','.xcscheme'})
 pack(iphone, ios, f"半两米铺-iPhone-{version}", iosfiles)
@@ -56,8 +56,11 @@ files = iosfiles + select(android, {'.md','.sh','.java','.xml','.html','.png'})
 files += select(base/"共享", {'.js','.css'}) + [base/"生成游戏.cjs",base/"归档.py"]
 files += select(device, {'.md','.command','.py','.sh'})
 files += [game/s for s in ("米铺模板.html","半两米铺.html","角色.json","打包.cjs","美术/游戏图包.json","美术/icon180.png","美术/icon192.png","美术/icon512.png")]
-# 与网页构建的平级模块对应，包含新手教学的脚本与样式，不递归打入历史版本。
+# 与网页构建的平级模块对应，不递归打入历史版本。
 files += sorted(game.glob('*.js')) + sorted(game.glob('*.css'))
+for filename in ('农趣图.js','田园.js','田园.css'):
+    if game/filename not in files:
+        raise FileNotFoundError(filename)
 files += [base/'源码说明.md']
 pack(source, game, f"半两米铺-{version}", files)
 (base/"SHA256.txt").write_text(''.join(sha256(p.read_bytes()).hexdigest()+'  '+p.relative_to(base).as_posix()+'\n' for p in (apk,iphone,test,source)),encoding='utf-8')

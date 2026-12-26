@@ -42,6 +42,7 @@ s.slow=s.slow===true
 silkPool.init(s)
 festival.init(s)
 alley.init(s)
+farmstead.init(s)
 s.foundFish=()=>fishes.filter(k=>s.found[k]).length
 function save(){try{localStorage.setItem(STORE,JSON.stringify(s));storage=true}catch{storage=false}}
 let ac
@@ -124,14 +125,25 @@ function head(){
  }
  row('#order',html);showMoney()
  if(mode===0||mode===1)$('#whoOrdered').onclick=readOrder
+ if(mode===0&&Object.keys(farmstead.portion(s,current().goal)).length)$('#whoOrdered').classList.add('has-produce')
 }
 function readOrder(){
  if($('.mb-grid[aria-busy="true"]'))return note('等这一手消完再看留言吧')
  const kitchen=mode===1,guest=kitchen?alley.cake(s.cakes):alley.order(s.orders)
  const {name,goal,fee}=current()
  const needs=kitchen?shot('cake')+' 出笼自动送达':Object.entries(goal).map(([k,n])=>'<span>'+shot(k,names[k])+(s.progress[k]||0)+'/'+n+'</span>').join('')
- popup(alley.face(guest)+heading(guest.name+'的订单')+'<p class="quote">「'+guest.wish+'」</p><b>'+(kitchen?'桃花糕笼':name)+'</b><div class="letter-items">'+needs+'</div><p class="muted">送达后收 '+(kitchen?'20 文':fee+' 文和两次米袋补给')+'</p>'+main('backOrder',kitchen?'继续合米糕':'继续消消乐'))
+ const take=Object.entries(farmstead.portion(s,goal)),orderNo=s.orders
+ const text=take.map(([k,n])=>names[k]+' × '+n).join('、')
+ const offer=kitchen?'':take.length?'<p class="g-offer">从菜篮取出 '+text+'</p>'+main('fillOrder','用收成补单'):'<button id="orderGarden" class="g-link">'+ruralArt('garden')+' 去小家种菜补订单 ›</button>'
+ popup(alley.face(guest)+heading(guest.name+'的订单')+'<p class="quote">「'+guest.wish+'」</p><b>'+(kitchen?'桃花糕笼':name)+'</b><div class="letter-items">'+needs+'</div><p class="muted">送达后收 '+(kitchen?'20 文':fee+' 文和两次米袋补给')+' · 好感 +1</p>'+offer+(take.length&&!kitchen?tool:main)('backOrder',kitchen?'继续合米糕':'继续消消乐'))
  $('#backOrder').onclick=hide
+ if($('#orderGarden'))$('#orderGarden').onclick=()=>{hide();go(7);engine.garden()}
+ if($('#fillOrder'))$('#fillOrder').onclick=e=>{
+  if(!e.currentTarget.isConnected||mode!==0||s.orders!==orderNo||$('.mb-grid[aria-busy="true"]'))return
+  for(const [k,n] of take)if(s.farm.produce[k]<n)return
+  for(const [k,n] of take)s.farm.produce[k]-=n
+  hide();collectOrder(Object.fromEntries(take),1);engine.refreshLesson()
+ }
 }
 function popup(html,cleanup=null){
  engine?.pause?.()
@@ -184,7 +196,7 @@ function collectOrder(counts,combo){
  const title=s.orders%4===0&&s.orders<=12?tales[s.orders/4][0]:'第 '+s.orders+' 单完成'
  const story=s.orders%4===0&&s.orders<=12?'<p>'+tales[s.orders/4][1]+'</p>':''
  const lead=(!s.home.level&&s.orders===1)?'<div class="houseLead">'+alley.houseIcon+' 攒够 20 文啦，点左上「小家」能盖房。</div>':''
- popup(alley.face(guest)+heading(title)+'<b>'+name+'送到了'+guest.name+'手上</b><p class="quote">「'+guest.reply+'」</p><div class="reward">'+icon('coin')+' +'+(fee+extra)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+lead+main('more','继续消消乐'))
+ popup(alley.face(guest)+heading(title)+'<b>'+name+'送到了'+guest.name+'手上</b><p class="quote">「'+guest.reply+'」</p><div class="g-line">好感 +1　'+farmstead.friendship(s,guest.id)+'</div><div class="reward">'+icon('coin')+' +'+(fee+extra)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+lead+main('more','继续消消乐'))
  $('#more').onclick=hide
 }
 function pouch(key,chosen){
@@ -221,7 +233,7 @@ function sell(){
  s.cakes++;pay(20);head();spark();sfx('win')
  engine.refreshSupply()
  if(lesson.sold(buyer))$('#toast').classList.remove('show')
- else note(buyer+'收到了桃花糕 · 铜钱 +20')
+ else note(buyer+'收到了桃花糕 · 铜钱 +20 · 好感 +1')
 }
 function caught(key,perfect){
  const fresh=!s.found[key],coin=(perfect?12:6)+(fresh?4:0)
@@ -285,7 +297,7 @@ function go(index){
   })
   showMoney()
  }else if(mode===7){
-  engine=alley.mount({s,tray,tools,shot,icon,tool,main,heading,popup,hide,save,lesson,pay,sfx,note,go,spark})
+  engine=alley.mount({s,names,current,readOrder,tray,tools,shot,icon,tool,main,heading,popup,hide,save,lesson,pay,sfx,note,go,spark})
  }else ledger()
 }
 ham.onclick=()=>{
@@ -436,6 +448,9 @@ function guide(){
  popup(heading('米铺小记')+school+'<div class="options">'+tool('audio',s.sound?'音效 · 开':'音效 · 关')+tool('log','开店故事')+'</div><button class="pace" id="pace" aria-pressed="'+s.slow+'"><b>慢速模式</b><small>接桃子、提竿、翻牌更从容</small><i>'+(s.slow?'开':'关')+'</i></button><div class="help">'+[
   ['basket','消消乐','点街坊头像看订单留言。交换相邻食材，横竖连成三个就能收下。凑齐自动交单。没有步数限制，提示和重排都免费。'],
   ['suit0','小家','点左上角小屋，花 20 文盖房，另加 88 文扩建。试摆免费，确认购买才会扣钱。打开街坊簿，可邀请收到过点心的客人。'],
+  ['rice','菜园','点「小家」里的菜园，收菜后点空地播种，点幼苗浇水。点消消乐的街坊头像，确认用收成补单。'],
+  ['yam','宠物','选橘饼或芝麻作伴。用收成喂它，菜会长得更快。喂到 3 心，作伴时每块地多收一份。'],
+  ['leaf','街坊簿','交单或送糕加 1 点好感，送喜欢的菜加 2 点。好感到 5 和 10 时，街坊有新话想对你说。盖屋认识两位街坊后，备茶点请他们一起喝茶，交情到 3 和 6 时有新故事。'],
   ['steam','合米糕','交一单可免费取两次米袋，用完后稻穗每束 1 文。点两份相同食材合成，出笼自动卖 20 文。选中一格再点小掌柜，可以寄存在袖袋里。'],
   ['pole','钓鱼','点水面抛竿，咬钩后再点提竿。命中金色区奖 12 文，首次钓到每种鱼获另奖 4 文。'],
   ['lantern','游园','翻花牌、接桃子、引水开花各通关一次就能凑成一套章。集齐 1、3、6 套章解锁限定新衣。'],

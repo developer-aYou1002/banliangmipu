@@ -1,0 +1,62 @@
+/* 院门两侧挂木牌，手指能直接点到宠物和客人。 */
+.g-doors{position:absolute;inset:19.8cqw 3.4cqw auto;display:flex;justify-content:space-between;pointer-events:none}
+.g-doors button{width:14.4cqw;flex-direction:column;gap:0;pointer-events:auto;position:relative;filter:drop-shadow(0 .7cqw .25cqw #72351254)}
+.g-doors b{color:#733412;font-size:3.45cqw;border:.5cqw solid #85411b;padding:.25cqw 2.1cqw;background:linear-gradient(#fffdec,#ffd478);box-shadow:inset 0 .5cqw #fff9d2;border-radius:1.6cqw;margin-top:-1.2cqw;z-index:1}
+.g-doors svg{width:13.8cqw;height:13.8cqw;filter:drop-shadow(0 -.35cqw #fff7cd)}
+#myGarden.has-crop:after,#whoOrdered.has-produce:before{content:"";position:absolute;right:-.5cqw;top:.6cqw;width:2.8cqw;height:2.8cqw;background:#f44f25;border:.45cqw solid #fff2a8;border-radius:50%}
+#whoOrdered.has-produce:before{top:-1cqw}
+.yard-preview{top:42%;right:2.6%}
+#yardPet,[data-visitor]{position:absolute;bottom:2%;left:14.7%;width:16%;height:18%;filter:drop-shadow(.3cqw .65cqw .32cqw #692f1450)}
+#yardPet svg,[data-visitor] svg{display:block;width:100%;height:100%;transform-origin:50% 94%;animation:breathe 2.9s ease-in-out infinite}
+#yardPet:active,.g-doors button:active,[data-visitor]:active,.g-tile:active{translate:0 .65cqw}
+.g-party #yardBunny{width:24%;height:30%;left:38%;bottom:18%}
+[data-visitor]{left:21%;width:19%;height:23%;bottom:15%}
+[data-visitor]:last-child{left:60%}
+.g-pane .g-row,.g-feed,.g-basket{display:flex;align-items:stretch;gap:1.7cqw;margin:3cqw 0}
+.g-tile,.g-feed button,.g-paper,.g-list button{background:linear-gradient(#fffdf3,#fff0c9);border:.45cqw solid #d99a52;border-radius:3cqw;box-shadow:inset 0 .45cqw #fffdf1,0 .6cqw #bc783b}
+.g-tile{position:relative;flex-direction:column;flex:1;min-width:0;gap:.8cqw;overflow:hidden;background:linear-gradient(#d6eee3,#fffbce 42%,#bbda82 42%,#eafaaf 57%,#fff6d9 58%);padding:.7cqw .3cqw 1.2cqw}
+.g-tile>span{display:block;height:22cqw;width:100%}
+.g-tile>span svg{width:100%;height:100%}
+.g-tile b{font-size:3.7cqw}
+.g-tile small{border-radius:3cqw;padding:.9cqw 0;width:96%;font-size:3.15cqw;font-weight:800;white-space:nowrap;color:#fff5d7;background:#31715b}
+.g-tile.ripe{border-color:#bc581b;background:linear-gradient(#ffebb0,#fff7d2 42%,#edc15e 42%,#ffde83 57%,#fff0b3 58%);box-shadow:inset 0 0 0 .5cqw #ffce56,0 .6cqw #a65327}
+.g-tile.ripe small,.pick-me small{background:#be4c1a}
+.g-tile.waiting small,.g-tile.locked small{color:#73522e;background:#f4dfae}
+.g-tile.locked{filter:grayscale(.44);opacity:.82}
+.g-pane .pets{justify-content:center;gap:3cqw}
+.pets .g-tile{flex:0 1 33cqw;padding:1.5cqw 1.6cqw}
+.pets .g-tile span{height:28cqw}
+.g-tile.pick-me{border-color:#23775b;box-shadow:0 .6cqw #285740,inset 0 0 0 .55cqw #fffbda}
+.g-basket{padding:1.5cqw 0;justify-content:center;background:#ffdf9a99;border-radius:3cqw}
+.g-basket span{display:flex;align-items:center;gap:.45cqw;font-size:3.42cqw;white-space:nowrap}
+.g-basket img,.g-feed img{width:7.4cqw;height:7.4cqw}
+#page .g-pane .g-sub{font-size:3.55cqw;color:#8c4223;line-height:1.55}
+#page .g-result,.g-offer,.g-line{background:#e5efc7;color:#205e49;border-radius:2.7cqw;font-size:3.68cqw;padding:1.6cqw 1cqw;line-height:1.48}
+.g-line{padding:.8cqw}
+.g-feed button{font-size:3.4cqw;flex:1;line-height:1.3;padding:1.7cqw 0}
+.g-feed small,.g-paper small,.g-list small{display:block;font-size:3.25cqw}
+.g-feed button:disabled{opacity:.62}
+#page .g-paper,.g-list button{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:2cqw;padding:2cqw;line-height:1.55;margin:2.5cqw 0}
+.g-paper b,.g-list b{font-size:3.88cqw;color:var(--tea)}
+.g-paper .neighbor-face{height:12cqw;width:12cqw}
+.g-paper>img{height:10cqw;width:10cqw}
+.g-paper button,.g-list em{margin-left:auto;flex-shrink:0;font-size:3.4cqw;font-style:normal}
+.g-paper .soft{min-height:9cqw}
+.g-offer+#fillOrder{margin-top:2cqw}
+.g-link{gap:.8cqw;color:var(--tea);font-size:3.86cqw;margin:2cqw auto}
+.g-link svg,#teaParty svg{height:8cqw;width:8cqw}
+.friend-heart{font-size:3.42cqw;color:#ac3c2d;white-space:nowrap}
+.g-pair{display:flex;align-items:center;justify-content:center;gap:1.5cqw;margin:0 auto 2.7cqw}
+.g-pair .neighbor-face{height:19cqw;width:19cqw}
+.g-list .g-pair{margin:0;gap:0}
+.g-list .neighbor-face{height:10.8cqw;width:10.8cqw}
+.g-list .neighbor-face+.neighbor-face{margin-left:-1.8cqw}
+.g-list button{width:100%;min-height:15cqw}
+.g-list button:disabled{opacity:.74}
+.g-list em{font-size:3.1cqw;color:#98441c}
+#teaParty{padding:0 1.6cqw;white-space:nowrap}
+#page .g-pane>.soft{margin:1.2cqw auto .8cqw;font-size:3.8cqw;min-width:32cqw}
+.g-chapters{display:flex;justify-content:center;gap:1.6cqw;margin:2.5cqw auto}
+.g-chapters button{min-height:9cqw;min-width:19cqw;color:#7e3b1c;background:#f7d69a;border-radius:3cqw;font-size:3.5cqw}
+.g-chapters button[aria-pressed=true]{background:#28705c;color:#fff7c8}
+@media (max-height:720px){#page .g-list button{margin:1.45cqw 0;padding-block:1.45cqw}}

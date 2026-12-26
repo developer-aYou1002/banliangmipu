@@ -1082,6 +1082,69 @@ dialog[open]{animation:popin .24s ease}
 #addressBook b{color:#256751;font-size:4.2cqw}
 #addressBook small{font-size:3.38cqw}
 #addressBook em{font-size:3.45cqw;margin-left:auto;font-style:normal;color:#a54221}
+
+/* 院门两侧挂木牌，手指能直接点到宠物和客人。 */
+.g-doors{position:absolute;inset:19.8cqw 3.4cqw auto;display:flex;justify-content:space-between;pointer-events:none}
+.g-doors button{width:14.4cqw;flex-direction:column;gap:0;pointer-events:auto;position:relative;filter:drop-shadow(0 .7cqw .25cqw #72351254)}
+.g-doors b{color:#733412;font-size:3.45cqw;border:.5cqw solid #85411b;padding:.25cqw 2.1cqw;background:linear-gradient(#fffdec,#ffd478);box-shadow:inset 0 .5cqw #fff9d2;border-radius:1.6cqw;margin-top:-1.2cqw;z-index:1}
+.g-doors svg{width:13.8cqw;height:13.8cqw;filter:drop-shadow(0 -.35cqw #fff7cd)}
+#myGarden.has-crop:after,#whoOrdered.has-produce:before{content:"";position:absolute;right:-.5cqw;top:.6cqw;width:2.8cqw;height:2.8cqw;background:#f44f25;border:.45cqw solid #fff2a8;border-radius:50%}
+#whoOrdered.has-produce:before{top:-1cqw}
+.yard-preview{top:42%;right:2.6%}
+#yardPet,[data-visitor]{position:absolute;bottom:2%;left:14.7%;width:16%;height:18%;filter:drop-shadow(.3cqw .65cqw .32cqw #692f1450)}
+#yardPet svg,[data-visitor] svg{display:block;width:100%;height:100%;transform-origin:50% 94%;animation:breathe 2.9s ease-in-out infinite}
+#yardPet:active,.g-doors button:active,[data-visitor]:active,.g-tile:active{translate:0 .65cqw}
+.g-party #yardBunny{width:24%;height:30%;left:38%;bottom:18%}
+[data-visitor]{left:21%;width:19%;height:23%;bottom:15%}
+[data-visitor]:last-child{left:60%}
+.g-pane .g-row,.g-feed,.g-basket{display:flex;align-items:stretch;gap:1.7cqw;margin:3cqw 0}
+.g-tile,.g-feed button,.g-paper,.g-list button{background:linear-gradient(#fffdf3,#fff0c9);border:.45cqw solid #d99a52;border-radius:3cqw;box-shadow:inset 0 .45cqw #fffdf1,0 .6cqw #bc783b}
+.g-tile{position:relative;flex-direction:column;flex:1;min-width:0;gap:.8cqw;overflow:hidden;background:linear-gradient(#d6eee3,#fffbce 42%,#bbda82 42%,#eafaaf 57%,#fff6d9 58%);padding:.7cqw .3cqw 1.2cqw}
+.g-tile>span{display:block;height:22cqw;width:100%}
+.g-tile>span svg{width:100%;height:100%}
+.g-tile b{font-size:3.7cqw}
+.g-tile small{border-radius:3cqw;padding:.9cqw 0;width:96%;font-size:3.15cqw;font-weight:800;white-space:nowrap;color:#fff5d7;background:#31715b}
+.g-tile.ripe{border-color:#bc581b;background:linear-gradient(#ffebb0,#fff7d2 42%,#edc15e 42%,#ffde83 57%,#fff0b3 58%);box-shadow:inset 0 0 0 .5cqw #ffce56,0 .6cqw #a65327}
+.g-tile.ripe small,.pick-me small{background:#be4c1a}
+.g-tile.waiting small,.g-tile.locked small{color:#73522e;background:#f4dfae}
+.g-tile.locked{filter:grayscale(.44);opacity:.82}
+.g-pane .pets{justify-content:center;gap:3cqw}
+.pets .g-tile{flex:0 1 33cqw;padding:1.5cqw 1.6cqw}
+.pets .g-tile span{height:28cqw}
+.g-tile.pick-me{border-color:#23775b;box-shadow:0 .6cqw #285740,inset 0 0 0 .55cqw #fffbda}
+.g-basket{padding:1.5cqw 0;justify-content:center;background:#ffdf9a99;border-radius:3cqw}
+.g-basket span{display:flex;align-items:center;gap:.45cqw;font-size:3.42cqw;white-space:nowrap}
+.g-basket img,.g-feed img{width:7.4cqw;height:7.4cqw}
+#page .g-pane .g-sub{font-size:3.55cqw;color:#8c4223;line-height:1.55}
+#page .g-result,.g-offer,.g-line{background:#e5efc7;color:#205e49;border-radius:2.7cqw;font-size:3.68cqw;padding:1.6cqw 1cqw;line-height:1.48}
+.g-line{padding:.8cqw}
+.g-feed button{font-size:3.4cqw;flex:1;line-height:1.3;padding:1.7cqw 0}
+.g-feed small,.g-paper small,.g-list small{display:block;font-size:3.25cqw}
+.g-feed button:disabled{opacity:.62}
+#page .g-paper,.g-list button{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:2cqw;padding:2cqw;line-height:1.55;margin:2.5cqw 0}
+.g-paper b,.g-list b{font-size:3.88cqw;color:var(--tea)}
+.g-paper .neighbor-face{height:12cqw;width:12cqw}
+.g-paper>img{height:10cqw;width:10cqw}
+.g-paper button,.g-list em{margin-left:auto;flex-shrink:0;font-size:3.4cqw;font-style:normal}
+.g-paper .soft{min-height:9cqw}
+.g-offer+#fillOrder{margin-top:2cqw}
+.g-link{gap:.8cqw;color:var(--tea);font-size:3.86cqw;margin:2cqw auto}
+.g-link svg,#teaParty svg{height:8cqw;width:8cqw}
+.friend-heart{font-size:3.42cqw;color:#ac3c2d;white-space:nowrap}
+.g-pair{display:flex;align-items:center;justify-content:center;gap:1.5cqw;margin:0 auto 2.7cqw}
+.g-pair .neighbor-face{height:19cqw;width:19cqw}
+.g-list .g-pair{margin:0;gap:0}
+.g-list .neighbor-face{height:10.8cqw;width:10.8cqw}
+.g-list .neighbor-face+.neighbor-face{margin-left:-1.8cqw}
+.g-list button{width:100%;min-height:15cqw}
+.g-list button:disabled{opacity:.74}
+.g-list em{font-size:3.1cqw;color:#98441c}
+#teaParty{padding:0 1.6cqw;white-space:nowrap}
+#page .g-pane>.soft{margin:1.2cqw auto .8cqw;font-size:3.8cqw;min-width:32cqw}
+.g-chapters{display:flex;justify-content:center;gap:1.6cqw;margin:2.5cqw auto}
+.g-chapters button{min-height:9cqw;min-width:19cqw;color:#7e3b1c;background:#f7d69a;border-radius:3cqw;font-size:3.5cqw}
+.g-chapters button[aria-pressed=true]{background:#28705c;color:#fff7c8}
+@media (max-height:720px){#page .g-list button{margin:1.45cqw 0;padding-block:1.45cqw}}
 </style>
 </head>
 <body>
@@ -3435,6 +3498,178 @@ const festival=(()=>{
  })
 })()
 
+// 桃花巷 · 小菜园与小伙伴。土垄位置固定，长大时只换上方的植株。
+;(() => {
+ 'use strict'
+ const ink='#67331e', bark='#884119', green='#325c35', cream='#fff8d3', cocoa='#442219'
+ const palette={
+  wood:['#db9554','#ae623b','#90452c'],
+  earth:['#ffda86','#df9053','#af5f38'],
+  soil:['#9c5031','#b96335','#dc8041'],
+  leaf:['#e7fb78','#a2d443','#509836'],
+  jade:['#ade861','#59b862','#198364'],
+  stem:['#fff78b','#dcbb40','#a37623'],
+  gold:['#fff480','#ffbf38','#ee7e22'],
+  yam:['#ff97c1','#ce4e98','#812b79'],
+  plum:['#ff9bd4','#b75eb2','#742c7d'],
+  red:['#ffbd88','#ff7162','#cb3841'],
+  fur:['#fff2a9','#ffba65','#e78036'],
+  snow:['#fffff8','#fff7e8','#ebcfb8'],
+  dark:['#69677a','#49485b','#302938'],
+  ear:['#f48678','#ffb29b','#ffdbb9'],
+  celery:['#ceef82','#edffbf','#fff9df'],
+  china:['#edfffb','#afe9d6','#63b7a6'],
+  honey:['#ffeb96','#ffbc5d','#c46b29']
+ }
+ const paint=f=>Object.prototype.hasOwnProperty.call(palette,f)?'url(#@'+f+')':f
+ const shape=(tag,attr,f,w,c)=>'<'+tag+' '+attr+' fill="'+paint(f)+'" stroke="'+(w?c:'none')+'" stroke-width="'+w+'"/>'
+ const p=(d,f,w=2.55,c=ink)=>shape('path','d="'+d+'"',f,w,c)
+ const e=(x,y,rx,ry,f,w=0,c=ink)=>shape('ellipse','cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'"',f,w,c)
+ const l=(d,c=cream,w=2)=>p(d,'none',w,c)
+ const at=(x,y,body,s=1,a=0)=>'<g transform="translate('+x+' '+y+') rotate('+a+') scale('+s+')">'+body+'</g>'
+ const gloss=(x,y,r=3,a=-25)=>at(x,y,e(0,0,r,r*.49,'#fffce3'),1,a)
+ const shadow=(rx=45,y=92)=>e(50,y,rx,7,'url(#@shadow)')
+ const bloom=(x,y,r,f='snow')=>at(x,y,
+  p('M-5-5C-5-14 5-14 5-5C14-9 17 2 8 3C14 12 2 16 0 8C-3 16-14 10-8 3C-18 2-14-9-5-5Z',f,1.7,bark)+
+  e(0,0,4,4,'gold',1.35,bark)+gloss(-1,-1,1.7),r)
+ const twig=(x,y,a=0,s=1,f='leaf')=>at(x,y,
+  p('M0 0Q-11-18 24-26C22-7 19 3 0 0Z',f,2.25,green)+
+  l('M0 0Q6-11 17-19M8-9L16-10M8-9L7-15','#4d852f',1.45)+gloss(5,-13,3.8,-52),s,a)
+ const blade=(d)=>p(d,'leaf',2.3,green)
+ const mound=shadow(48,91)+
+  p('M4 79Q4 69 20 66Q31 58 57 61Q71 60 83 68Q97 70 96 82Q94 95 50 96Q8 96 4 79Z','soil')+
+  p('M4 78Q7 67 21 66Q28 57 44 60Q55 54 71 63Q86 62 90 72Q100 79 91 84Q82 92 53 90Q11 92 4 78Z','earth',2.35)+
+  p('M20 75Q27 67 42 70Q47 65 61 70Q78 68 82 76Q77 84 50 83Q23 84 20 75Z','soil',1.5,bark)+
+  l('M13 74L18 71M72 86L80 84M31 85L37 86','#ffe298',2.5)+
+  e(15,81,2,1.5,bark)+e(85,77,2.6,2,bark)+e(46,86,1.5,1,bark)
+ const crumbs=p('M29 81Q31 75 38 77Q43 70 53 77Q65 74 70 82','earth',1.75,bark)+gloss(41,78,2)+e(54,80,2,1.5,bark)
+ const soil=mound+l('M34 77Q46 72 66 76','#773a22',3)+l('M36 80Q50 77 63 79','#ec9a4d',2)
+ const sprout=mound+l('M49 77Q55 56 47 47',green,7)+l('M49 77Q55 56 47 47','#badb50',2.9)+
+  at(49,52,twig(0,0,0,1.19),' -1 1')+twig(51,56,-8,1.23)+crumbs
+
+ // 稻穗的谷粒从穗顶向两侧低垂，穗芒与叶片共用同一根主茎。
+ const grain=(x,y,a,s=1)=>at(x,y,
+  p('M0-10C-10-4-7 7 0 11C8 6 8-5 0-10Z','gold',2,bark)+gloss(-2,-3,3.3,-66),s,a)
+ const rice=mound+
+  blade('M42 74Q18 63 13 36Q31 37 42 74Z')+
+  blade('M42 76Q29 44 13 18Q42 28 42 76Z')+
+  blade('M45 75Q52 45 76 41Q63 62 45 75Z')+
+  l('M44 77Q27 6 63 18Q77 22 85 46',ink,6)+l('M44 77Q27 6 63 18Q77 22 85 46','#f6b341',2.7)+
+  l('M21 46L32 60M52 66L65 51','#fffaac',2)+
+  grain(46,17,-37,.94)+grain(58,14,-54,.98)+grain(73,17,-63,.95)+grain(84,28,-45,.92)+
+  grain(48,29,15)+grain(60,27,-2)+grain(72,32,-14)+grain(83,41,-27)+grain(88,54,-17,.88)+
+  blade('M44 76Q49 62 73 60Q64 74 44 76Z')+crumbs
+ const heartLeaf=(x,y,s,a,f)=>at(x,y,
+  p('M0-3Q-10 0-16-13C-22-27-5-36 0-24C5-36 22-27 16-13Q13-5 0-3Z',f,2.3,green)+
+  l('M0-25V-3M0-11L9-17M0-11L-9-17','#417b37',1.5)+gloss(-10,-23,4.3),s,a)
+ const tuber=(x,y,s,a,f)=>at(x,y,
+  p('M-17 13C-23 5-19-10-7-15Q9-23 19-24C16-17 27-11 23-1C19 11 8 15-5 16Q-18 17-22 19Z',f,2.65,'#683052')+
+  l('M-2-12L0-9M13-6L16-3M-1 5L3 9M-12 9L-10 11','#932c65',2.2)+gloss(-10,-6,5.9,-45)+gloss(-15,1,2),s,a)
+ const yam=mound+l('M32 57Q40 44 29 31M51 47L47 23M51 42L69 31',green,4)+
+  heartLeaf(32,43,.9,-42,'jade')+heartLeaf(49,38,1.07,-8,'leaf')+heartLeaf(62,46,.92,46,'jade')+
+  tuber(62,58,1.09,4,'plum')+tuber(37,57,1.18,-13,'yam')+crumbs
+ // 青梗小白菜。叶柄从根部向外展，前后两层叶片抱住中心的嫩芽。
+ const largeLeaf=(d,f)=>p(d,f,2.4,green)
+ const side=
+  largeLeaf('M47 72Q32 73 19 55Q8 48 12 39C5 26 18 18 26 23Q37 16 43 27Q55 34 47 72Z','jade')+
+  p('M48 76L20 32L37 50L46 53L52 76','celery',0)+l('M31 48L19 44M32 48L32 36','#b5ec76',2)+
+  largeLeaf('M46 79Q30 77 17 67Q5 63 9 53C5 42 17 36 24 42Q37 38 41 53L47 70Z','leaf')+
+  p('M46 80C31 76 24 56 15 50Q32 61 40 63L46 53L54 72Z','celery',1.4,'#629444')+
+  l('M22 57L16 59M28 60L27 53','#efffb7',1.9)+gloss(14,48,3,-52)
+ const leaf=mound+largeLeaf('M50 69C31 53 21 20 35 17Q38 2 50 5Q62 2 65 17C80 22 70 53 50 69Z','leaf')+
+  l('M50 41V14M50 32L38 20M50 32L62 20','#e0fb8e',2.8)+gloss(42,13,3.9,-39)+
+  side+at(100,0,side,'-1 1')+
+  largeLeaf('M39 61Q22 41 34 35Q34 25 43 26Q52 18 60 27Q70 29 68 37Q77 46 59 63Z','leaf')+
+  p('M33 68Q46 71 50 31Q54 71 67 68Q65 85 49 83Q35 83 33 68Z','celery',1.7,'#659744')+
+  l('M50 48L39 39M50 48L61 39M49 55L39 49M51 55L61 49','#faffbf',2.4)+
+  l('M49 57Q47 66 45 72','#fffff5',3)+gloss(40,32,3.5,-31)+crumbs
+
+ const handle=p('M13 62C5-1 88-11 86 60L78 61C80 5 21 13 21 62Z','honey',3)
+ const garden=shadow()+handle+
+  at(30,54,p('M-9 15Q-15 8-12-2Q-20-23-4-24Q12-25 11-7Q11 5-9 15Z','snow')+
+   twig(-5,-19,-60,.74)+twig(-4,-19,-6,.81,'jade'),1,-10)+
+  at(55,53,p('M0 20Q-30-21-5-24Q21-25 13 2L4 19Z','red')+
+   l('M-9-12L-3-11M6-3H12','#ad4823',2.2)+twig(0,-23,-63,.73)+twig(1,-23,3,.81,'jade'),1,22)+
+  twig(65,65,16,1.08)+
+  p('M9 54L16 82Q49 99 84 82L91 54Z','honey',3)+
+  l('M24 59L28 84M40 59L42 88M60 59L58 88M77 59L73 84M13 69Q50 82 87 69','#b36d27',2.1)+
+  p('M9 48Q50 57 91 48Q99 53 92 59Q50 70 8 59Q1 54 9 48Z','gold',2.8)+
+  l('M11 52L31 55M71 54L88 52')+bloom(50,72,1.32,'red')
+
+ // 橘猫与奶狗用不同朝向、前后脚和尾巴保持四足轮廓。
+ const eye=(x,y)=>e(x,y,4.25,5.7,cocoa)+e(x-1.1,y-2,1.55,1.65,'#fff')+e(x+1.2,y+2.8,1,.75,'#eaa759')
+ const cheek=(x,y)=>e(x,y,6.3,3.5,'#ff9787')
+ const kitty=
+  p('M8 29Q6 5 13 3Q18 2 30 14Q39 12 47 14Q61 0 66 5Q71 11 68 32C85 68 38 75 14 63Q-5 55 8 29Z','fur',3.5)+
+  p('M13 24Q12 15 14 10L23 19ZM55 19Q61 12 64 11L64 25Z','ear',1.5,'#b66045')+
+  p('M7 48Q19 53 29 42Q35 35 39 42Q55 57 69 48Q67 65 39 66Q10 66 7 48Z','snow',0)+
+  p('M26 18Q29 32 33 20M36 16Q39 37 43 16M46 18Q48 32 53 18M7 38L16 40L6 43M69 38L60 40L70 43','#c86b34',0)+
+  gloss(19,29,4.4)+eye(22,42)+eye(50,42)+cheek(14,51)+cheek(58,51)+
+  p('M32 46Q36 43 40 46L36 50Z','#ca5a54',1.55)+
+  l('M36 50Q32 56 29 51M36 50Q40 56 44 51',cocoa,2.25)+
+  l('M12 49L-1 47M12 53L0 56M61 49L74 47M61 53L73 56',ink,1.9)
+ const paw=(x,y,s=1)=>at(x,y,p('M-6-13Q-8-8-8 0C-8 8 9 8 8 0Q8-8 6-13','snow',2.8)+l('M-2 1L-2 4','#c78a69',1.5),s)
+ const cat=shadow(43,92)+
+  p('M74 57C98 50 70 29 84 24C97 19 104 60 81 74Z','fur',3.3)+
+  l('M85 37L94 34M86 48L95 46','#d16a2f',4)+
+  p('M80 30Q83 19 91 29Q91 34 82 34Z','snow',0)+
+  paw(45,84,.76)+paw(81,82,.79)+
+  p('M26 73Q30 46 63 48Q95 49 87 76Q82 86 62 83Q31 83 26 73Z','fur',3.15)+
+  p('M69 50L70 62L76 53L81 56L77 67L86 62Q81 53 69 50Z','#c86b34',0)+
+  p('M30 73Q45 85 67 76L64 83L31 81Z','snow',0)+
+  paw(32,88)+paw(68,87,.99)+
+  at(5,9,kitty,.96,-3)
+ const pup=
+  p('M7 36C5 17 19 5 40 5C64 5 74 21 72 40Q78 63 43 66Q7 68 6 47Z','snow',3.6)+
+  p('M51 8Q70 14 70 38C70 54 47 50 46 35Q44 14 51 8Z','dark',0)+
+  p('M55 10C63-8 85 22 78 40Q76 46 70 44Q72 26 55 10Z','dark',3.3)+
+  p('M27 10C8-2-4 24 1 41C5 56 17 49 19 38Q19 22 27 10Z','dark',3.3)+
+  l('M6 29Q7 19 14 14M69 15L73 22','#9293a3',2.9)+
+  p('M39 50C37 67 53 67 51 50Z','ear',2.3)+
+  e(45,46,11,7,'#fffcea')+eye(30,37)+eye(58,37)+
+  l('M53 27Q57 24 60 26','#ffe4af',3.4)+l('M27 27Q30 25 33 26','#c99d72',3.1)+
+  cheek(24,46)+cheek(65,46)+e(45,44,5.8,3.9,cocoa)+gloss(44,43,1.9)+
+  l('M45 46V50M37 50Q39 55 45 50Q51 55 54 50',cocoa,2.4)+l('M45 54V57','#d35c62',1.4)
+ const dog=shadow(42,92)+
+  p('M20 66C4 63-2 47 7 39Q14 33 17 45Q17 52 28 52Z','dark',3.1)+
+  p('M6 48Q8 36 14 43L16 50Q10 47 6 48Z','snow',0)+
+  paw(24,84,.8)+paw(58,84,.84)+
+  p('M14 70Q11 48 33 45Q72 41 82 73Q76 86 29 82Q18 82 14 70Z','snow',3.35)+
+  p('M16 69Q14 48 37 46Q48 47 44 57Q43 65 34 63Q24 62 22 72Z','dark',0)+
+  p('M15 63Q16 47 33 46Q27 50 24 59Z','#727280',0)+
+  paw(34,88,.96)+paw(72,88)+at(27,7,pup,.885,6)
+ const pets=shadow(41,87)+at(3,21,kitty,.71,-9)+at(43,38,pup,.68,6)+
+  at(66,15,p('M0-4C-10-16-22-1 0 12C22-1 10-16 0-4Z','red',2.6)+gloss(-5,-4),.92,11)
+
+ // 茶会邀请。青瓷盖碗与一碟刚出笼的桃花糕。
+ const tea=shadow()+
+  l('M37 27Q45 22 39 16Q35 12 40 6M51 23Q58 18 53 14','#bf8855',3.5)+
+  l('M36 26Q44 22 38 16Q34 12 39 6M50 22Q57 18 52 14','#fffbee',2.2)+
+  p('M5 65Q44 48 94 63L92 82Q54 100 10 84Z','honey',3)+
+  e(50,68,45,14,'wood',2.4)+
+  p('M48 46Q79 27 87 20Q96 42 65 56Z','china',2.6)+
+  l('M58 44L81 29',cream,3)+e(64,29,6,5,'gold',2)+
+  e(38,67,29,8,'china',2)+
+  p('M10 40Q13 67 34 69Q59 71 63 40Z','china',3)+e(36.5,40,26.5,9.7,'snow',3)+
+  e(36.5,40,21,5.7,'leaf',1.6,green)+gloss(26,40,4)+twig(34,41,20,.32,'jade')+
+  bloom(36,57,.88,'snow')+l('M18 50L22 56',cream,3)+
+  e(70,73,23,9,'snow',2.6)+twig(63,70,8,1,'jade')+
+  p('M52 68Q53 53 69 53Q88 53 88 69Q84 78 69 77Q54 77 52 68Z','ear',2.5)+
+  bloom(69,61,.96,'red')+gloss(59,63)+l('M12 79L24 83M75 84L85 81',cream,2.2)
+
+ const catalog={soil,sprout,rice,yam,leaf,garden,cat,dog,pets,tea}
+ const shadowDef='<radialGradient id="@shadow"><stop stop-color="#743a1c" stop-opacity=".43"/><stop offset="1" stop-color="#98491f" stop-opacity="0"/></radialGradient>'
+ const defs=Object.entries(palette).map(([key,colors])=>[key,'<linearGradient id="@'+key+'" x1="0%" y1="0%" x2="20%" y2="100%">'+colors.map((c,i)=>'<stop offset="'+(i*50)+'%" stop-color="'+c+'"/>').join('')+'</linearGradient>'])
+ // 本页可以同时出现庭院宠物、商店缩略图、茶会邀请等多个副本。
+ let serial=0
+ const icons=new Map()
+ for(const [name,body] of Object.entries(catalog)){
+  const gradients=defs.filter(([k])=>body.includes('url(#@'+k+')')).map(([,d])=>d).join('')
+  icons.set(name,'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><defs>'+shadowDef+gradients+'</defs>'+body+'</svg>')
+ }
+ window.ruralArt=key=>(icons.get(key)||'').replaceAll('@','mipuRural'+(++serial)+'-')
+})()
+
 // 桃花巷。用原有累计交单数和出笼数还原每位街坊的光顾次数，旧档不必重新认识大家。
 window.alley=(()=>{
  'use strict'
@@ -3576,6 +3811,7 @@ window.alley=(()=>{
   h.visited=true;save()
   $('#homeTab').classList.remove('new')
   let tab=h.level&&!h.owned.length?1:0,pick=-1,guest=-1
+  const farm=window.farmstead.mount(api,{draw,meet,invitePair(title,detail){guest=-1;pick=-1;draw(title,detail)}})
   const guests=()=>neighbors.reduce((n,_,i)=>n+Number(visits(s,i)>0),0)
   function changeTab(index){
    tab=index
@@ -3584,27 +3820,30 @@ window.alley=(()=>{
   }
   function meet(){
    popup(heading('桃花巷街坊簿')+'<p class="muted">'+
-    (!h.level?'盖好小屋，就能请吃过点心的街坊来坐坐。':'相识 '+guests()+' / 4 · 已招待 '+h.invites+' 次，邀客免费')+
+    (!h.level?'交单结识街坊，盖好小屋就能请客。':'相识 '+guests()+' / 4 · 已招待 '+h.invites+' 人次')+
     '</p><section id="addressBook">'+neighbors.map(([name,role],i)=>{
      const count=visits(s,i)
-     return '<button data-friend="'+i+'"><span class="neighbor-face">'+window.portraits[i]+'</span><span><b>'+name+'</b><small>'+role+'</small><small>'+(count?'已送达 '+count+' 份':'还没尝过你的点心')+'</small></span><em>'+(!h.level||!count?'看看':guest===i?'做客中':'邀请')+' ›</em></button>'
-    }).join('')+'</section>'+main('backHome','回小家'))
+     return '<button data-friend="'+i+'"><span class="neighbor-face">'+window.portraits[i]+'</span><span><b>'+name+'　'+farmstead.friendship(s,i)+'</b><small>'+(count?'已送达 '+count+' 份':'还没尝过你的点心')+'</small></span><em>'+(!h.level||!count?'看看':(guest===i||s.farm.guests.includes(i))?'做客中':'邀请')+' ›</em></button>'
+    }).join('')+'</section><div class="buttons">'+tool('backHome','回小家')+main('teaParty',ruralArt('tea')+'街坊茶会')+'</div>')
+   $('#teaParty').onclick=farm.teaList
    $('#backHome').onclick=hide
    for(const b of document.querySelectorAll('[data-friend]'))b.onclick=()=>introduce(+b.dataset.friend)
   }
   function introduce(id){
    const [name,role,bio]=neighbors[id],known=visits(s,id)>0
-   const can=known&&h.level&&id!==guest
-   popup(face({face:window.portraits[id]})+heading(name)+'<p>'+role+'</p><p class="quote">'+bio+'</p>'+
-    '<p>'+(can?'来院子里坐一会儿，离开小家时道别。':!known?'消消乐交单或合米糕出笼，给这位街坊送一次点心就能认识啦。':!h.level?'先盖好小屋，再请街坊过来。':'正在你家做客呢。')+'</p>'+
+   const can=known&&h.level&&id!==guest&&!s.farm.guests.includes(id)
+   const gift=known&&farm.gift(id,meet)
+   popup(face({face:window.portraits[id]})+heading(name)+'<p>'+role+'　'+farmstead.friendship(s,id)+'</p><p class="quote">'+(farmstead.closeWords(s,id)||bio)+'</p>'+(known?gift.html:'')+
+    '<p>'+(can?(s.farm.guests.length?'邀请单独做客会先结束本次茶会。':'来院子里坐一会儿，离开小家时道别。'):!known?'消消乐交单或合米糕出笼，给这位街坊送一次点心就能认识啦。':!h.level?'先盖好小屋，再请街坊过来。':'正在你家做客呢。')+'</p>'+
     '<div class="buttons">'+tool('friendsAgain','街坊簿')+main('invite',can?'请来做客':!known?'去接单':!h.level?'看屋舍':'一起坐坐')+'</div>')
+   if(known)gift.bind()
    $('#friendsAgain').onclick=meet
    $('#invite').onclick=()=>{
     hide()
     if(!known){go(0);return}
     if(!h.level){changeTab(0);return}
     if(can){
-     guest=id;pick=-1;h.invites=Math.min(Number.MAX_SAFE_INTEGER,h.invites+1);save();sfx('win')
+     s.farm.guests=[];guest=id;pick=-1;h.invites=Math.min(Number.MAX_SAFE_INTEGER,h.invites+1);save();sfx('win')
      lesson.finishHome()
      draw(name+'来做客啦',neighbors[id][3])
     }
@@ -3663,9 +3902,10 @@ window.alley=(()=>{
      '<button id="yardBunny" class="'+(hasFriend?'with-guest':'')+'" aria-label="和'+ROLE.name+'说话">'+shot('suit'+s.suit)+'</button>'+
      (hasFriend?'<button id="yardGuest" aria-label="和'+neighbors[guest][0]+'说话">'+window.visitorSprites[guest]+'</button>':'')+
      place.map((id,i)=>id<0?'':'<button data-spot="'+i+'" aria-label="'+items[id].name+'">'+items[id].art+'</button>').join('')+'</div>'
+   farm.stage(stage)
    const showLine=(name,words)=>{if($('#lesson').hidden){info.innerHTML='<b>'+name+'</b><small>'+words+'</small>'}else note(words)}
    $('#yardBunny').onclick=()=>{sfx('tap');showLine(ROLE.name,!h.level?'想在桥边盖一间能闻到花香的小屋。':hasFriend?'茶还热着，今天晚一点关铺吧。':'在自己的小院里，穿哪件衣裳都自在。')}
-   if(hasFriend)$('#yardGuest').onclick=()=>{sfx('tap');showLine(neighbors[guest][0],h.placed[1]>=0?'这桌点心真香！下次换我带点心来。':neighbors[guest][3])}
+   if(hasFriend)$('#yardGuest').onclick=()=>{sfx('tap');showLine(neighbors[guest][0],farmstead.closeWords(s,guest)||(h.placed[1]>=0?'这桌点心真香！下次换我带点心来。':neighbors[guest][3]))}
    stage.querySelectorAll('[data-spot]').forEach(b=>b.onclick=()=>{
     const i=+b.dataset.spot,id=place[i]
     sfx('tap');tab=i+1;pick=id;draw(items[id].name,items[id].line)
@@ -3709,9 +3949,265 @@ window.alley=(()=>{
    if(!learning)showLine(title,detail)
   }
   draw()
-  return {redraw:()=>draw(),refreshLesson(restart){if(restart){tab=h.level?1:0;pick=-1}draw()},destroy(){stage.remove();info.remove()}}
+  return {garden:farm.garden,redraw:()=>draw(),refreshLesson(restart){if(restart){tab=h.level?1:0;pick=-1}draw()},destroy(){farm.dispose();stage.remove();info.remove()}}
  }
  return {init,order,cake,visits,badge,face,houseIcon,mount,neighbors}
+})()
+
+// 桃花巷的菜园、猫狗和茶会。时间只决定成熟与否，收菜和花用都要掌柜亲自点。
+;window.farmstead=(()=>{
+ 'use strict'
+ const $=q=>document.querySelector(q)
+ const crops=['rice','leaf','yam'],seconds={rice:40,leaf:50,yam:60},plants={rice:'水稻',leaf:'青菜',yam:'紫薯'}
+ const companions={cat:['橘饼','蹭蹭你的手，把小爪子搭了上来。','在田边扑了一圈蝴蝶。'],dog:['芝麻','叼着小木枝，尾巴摇成了花。','把小水壶叼到菜地里啦。']}
+ const keepsakes=[
+  '这条绣帕上的小屋就是你家。哪天想家了，把它摊开看看。',
+  '我把铺子里第一束花压成了书签。你翻到哪儿，花就开在哪儿。',
+  '船头的小铃铛送你。哪天想过河，摇两下，我就来。',
+  '给你的信，今天不用拆。我想当面说，谢谢你总给我留盏灯。'
+ ]
+ const gifts=[
+  ['yam','烤熟了分你一半。小心烫手！','这双小布鞋，绣的是你家院子里的花。'],
+  ['leaf','叶子绿得发亮，我给它配一朵黄花。','花铺门前那把小椅子，专门给你留的。'],
+  ['rice','明早捏两个饭团，带上船吃。','船头挂了只兔子灯。看见灯亮，就来坐船吧。'],
+  ['yam','赶路时藏一块在怀里，暖乎乎的。','别人都等着收信，只有你会等我歇一歇。']
+ ]
+ // 六对街坊有各自的茶点和小故事。数组位置即存档中的约定位置。
+ const pairs=[
+  [0,1,'leaf','小满带来一枝桃花，阿婆说想把它绣进手帕。','花开又谢，阿婆的绣花帕却一直开在小满的围裙上。','绣坊和花铺合开了个小摊，买一枝花，送一枚绣花扣。'],
+  [0,2,'rice','阿笼不敢说袖口漏风，阿婆已经拿出了针线。','船篷下多了个软垫。阿笼说，阿婆坐这儿看得最远。','从此每逢赶集，第一班船总在绣坊窗下轻轻摇两下铃。'],
+  [0,3,'yam','阿翎把信念给阿婆听，紫薯烤得滋滋响。','阿婆缝了只小信袋，雨天再也淋不湿信了。','阿翎拆开一封写给自己的信。阿婆画了两只歇在一起的燕子。'],
+  [1,2,'leaf','阿笼想买一束不怕水的花。小满递给他一朵睡莲。','小满搭船去看睡莲，一不留神，捞回一船月光。','河上有了会走的花铺。小满包花，阿笼慢慢摇船。'],
+  [1,3,'yam','小满捡到一片蓝羽毛。阿翎认领时红了脸。','阿翎把沿路的花籽藏进信封，送给了小满。','花铺开出一片蓝色小花。小满给它取名叫「燕子来信」。'],
+  [2,3,'rice','阿翎翅膀沾了雨，阿笼说能捎她一程。','阿翎从天上认出一条近路，带阿笼穿过了芦苇荡。','桥头有了水上信箱。阿笼管河这边，阿翎管山那边。']
+ ]
+ const natural=n=>Number.isSafeInteger(n)&&n>0?n:0
+ const add=(v,n)=>Math.min(Number.MAX_SAFE_INTEGER,v+n)
+ const validPet=k=>k==='cat'||k==='dog'
+ function init(s){
+  const f=s.farm||{},list=(k,n)=>Array.from({length:n},(_,i)=>natural(f[k]?.[i]))
+  const plots=[0,1,2].map(i=>{
+   if(!s.farm&&!i)return {crop:'rice',ready:1,watered:true}
+   const p=f.plots?.[i]
+   if(!crops.includes(p?.crop)||!natural(p.ready)||(i===2&&!s.home.level))return null
+   return {crop:p.crop,ready:Math.min(p.ready,Date.now()+seconds[p.crop]*1000),watered:p.watered===true}
+  })
+  const guests=pairs.find(([a,b])=>s.home.level&&a===f.guests?.[0]&&b===f.guests?.[1]&&alley.visits(s,a)&&alley.visits(s,b))
+  const produce=Object.fromEntries(crops.map(k=>[k,natural(f.produce?.[k])]))
+  s.farm={plots,produce,pet:validPet(f.pet)?f.pet:'',feeds:natural(f.feeds),catFeeds:natural(f.catFeeds),
+   favor:list('favor',4),bonds:list('bonds',6),guests:guests?guests.slice(0,2):[]}
+ }
+ const points=(s,i)=>add(alley.visits(s,i),s.farm.favor[i])
+ const relation=n=>n>=10?'知己':n>=5?'好友':n?'相识':'初见'
+ const closeWords=(s,i)=>points(s,i)>=10?keepsakes[i]:points(s,i)>=5?gifts[i][2]:''
+ const bond=n=>n>=6?'知己':n>=3?'好友':n?'相识':'初见'
+ const heart=(n,label)=>'<span class="friend-heart">♥ '+n+' · '+label+'</span>'
+ const friendship=(s,i)=>heart(points(s,i),relation(points(s,i)))
+ const ripe=p=>p&&p.ready<=Date.now()
+ function portion(s,goal){
+  const items={}
+  for(const k of crops){
+   const take=Math.min(s.farm.produce[k],(goal[k]||0)-(s.progress[k]||0))
+   if(take>0)items[k]=take
+  }
+  return items
+ }
+ function mount(api,{draw,meet,invitePair}){
+  const {s,names,current,readOrder,shot,tool,main,heading,popup,hide,save,sfx,go,lesson}=api
+  const f=s.farm,bag=f.produce,art=window.ruralArt
+  const name=i=>alley.neighbors[i][0],face=i=>'<span class="neighbor-face">'+window.portraits[i]+'</span>'
+  const field=k=>k==='cat'?'catFeeds':'feeds'
+  const yieldSize=()=>3+Number(!!f.pet&&f[field(f.pet)]>=3)+Number(s.home.level===2)
+  const basket=()=>'<div class="g-basket">'+crops.map(k=>'<span>'+shot(k)+names[k]+' × '+bag[k]+'</span>').join('')+'</div>'
+  const caption=t=>'<p class="g-result" role="status">'+t+'</p>'
+  const tile=(attr,pic,title,sub,style='')=>'<button '+attr+' class="g-tile '+style+'"><span>'+art(pic)+'</span><b>'+title+'</b><small>'+sub+'</small></button>'
+  const bind=(selector,fn)=>document.querySelectorAll('#page ['+selector+']').forEach(b=>b.onclick=()=>{if(b.isConnected)fn(b.getAttribute(selector))})
+  // 局部刷新保留焦点与滚动位置，并让计时器跟随弹窗的关闭回收。
+  let timer
+  function pane(id,html){
+   clearInterval(timer)
+   if($('#'+id)&&$('#dialog').open)$('#'+id).innerHTML=html
+   else popup('<section id="'+id+'" class="g-pane">'+html+'</section>',()=>clearInterval(timer))
+  }
+  function plant(i){
+   if(f.plots[i]||(i===2&&!s.home.level))return
+   const {goal}=current()
+   pane('seedShop',heading('种点什么？')+'<p>种子免费，浇一次水能早熟 20 秒。</p><div class="g-row">'+crops.map(k=>{
+    const need=Math.max(0,(goal[k]||0)-(s.progress[k]||0)-bag[k])
+    return tile('data-seed="'+k+'"',k,plants[k]+' · '+seconds[k]+'秒',need?'还缺 '+need+' '+names[k]:'收获'+names[k],need?'pick-me':'')
+   }).join('')+'</div>'+basket()+tool('leaveSeeds','回菜园'))
+   $('#leaveSeeds').onclick=()=>garden()
+   bind('data-seed',k=>{
+    if(f.plots[i]||!crops.includes(k))return
+    f.plots[i]={crop:k,ready:Date.now()+seconds[k]*1000,watered:false}
+    save();sfx('tap');garden('种下了'+plants[k]+'，现在可以浇水啦。')
+   })
+  }
+  function plot(i){
+   if(i===2&&!s.home.level)return tile('disabled','soil','再添一畦','盖屋后解锁','locked')
+   const p=f.plots[i],attr='data-plot="'+i+'"'
+   if(!p)return tile(attr,'soil','空地','＋ 播种')
+   const ready=ripe(p),left=Math.ceil((p.ready-Date.now())/1000)
+   return tile(attr,ready?p.crop:'sprout',plants[p.crop],ready?'收获 × '+yieldSize():!p.watered?'浇水 ‧ '+left+'秒':left+'秒后成熟',ready?'ripe':p.watered?'waiting':'')
+  }
+  function tend(i){
+   const p=f.plots[i]
+   if(!p)return plant(i)
+   if(ripe(p)){
+    const k=p.crop,n=yieldSize()
+    if(bag[k]>Number.MAX_SAFE_INTEGER-n)return garden('菜篮装满啦，先去做份订单吧。')
+    bag[k]+=n;f.plots[i]=null;save();sfx('win');draw()
+    return garden(names[k]+' +'+n+'，收进菜篮啦！')
+   }
+   if(!p.watered){
+    p.watered=true;p.ready-=20000;save();sfx('tap')
+    return garden(ripe(p)?'长好啦，点一下收菜吧。':'浇好水啦！提早 20 秒成熟。')
+   }
+   garden('已经浇过水啦，离开菜园也会长大。')
+  }
+  function garden(msg){
+   const {name:dish,goal}=current(),customer=alley.order(s.orders)
+   const missing=Object.entries(goal).filter(([k,n])=>n>(s.progress[k]||0)).map(([k,n])=>names[k]+' × '+(n-(s.progress[k]||0)))
+   const useful=Object.keys(portion(s,goal)).length
+   const hint=crops.some(k=>goal[k]>(s.progress[k]||0))?'在订单里确认用菜':'水果要在消消乐里收集'
+   const tip=f.plots.some(ripe)?'点金色田地收菜，空地可以免费播种。':f.plots.some(p=>p&&!p.watered)?'点幼苗浇水，能早熟 20 秒。':'点空地播种，离开游戏也会生长。'
+   pane('gardenBook',heading('屋前小菜园')+caption(msg||tip)+
+    '<div class="g-row">'+[0,1,2].map(plot).join('')+'</div>'+basket()+
+    '<div class="g-paper">'+face(customer.id)+'<span><b>'+customer.name+' · '+dish+'</b><small>还差 '+missing.join('、')+'</small></span></div>'+
+    '<p class="g-sub">每块地收 '+yieldSize()+' 份 · '+hint+'</p>'+
+    '<div class="buttons">'+tool('toPets','看宠物')+main('toOrder',useful?'去补订单':'查看订单')+'</div>')
+   bind('data-plot',i=>tend(+i))
+   $('#toOrder').onclick=()=>{hide();go(0);readOrder()}
+   $('#toPets').onclick=()=>pets()
+   timer=setInterval(()=>{
+    for(const b of document.querySelectorAll('#gardenBook [data-plot]')){
+     const i=+b.dataset.plot,p=f.plots[i]
+     if(!p||b.classList.contains('ripe'))continue
+     if(ripe(p)){garden(plants[p.crop]+'长好啦，点一下收菜吧！');return}
+     b.querySelector('small').textContent=!p.watered?'浇水 ‧ '+Math.ceil((p.ready-Date.now())/1000)+'秒':Math.ceil((p.ready-Date.now())/1000)+'秒后成熟'
+    }
+   },500)
+  }
+  function pets(msg){
+   const pet=f.pet,level=f[field(pet)],title=pet?companions[pet][0]:''
+   pane('petBook',heading('院里的小伙伴')+
+    '<div class="g-row pets">'+['cat','dog'].map(k=>tile('data-pet="'+k+'" aria-pressed="'+(k===pet)+'"',k,companions[k][0]+' · ♥ '+f[field(k)],k===pet?'摸摸它':pet?'换它作伴':'带回家',k===pet?'pick-me':'')).join('')+'</div>'+
+    caption(msg||(pet?title+'在院子里等你，点头像摸摸它。':'选一只带回家，随时能换，亲密度各自保留。'))+
+    (pet?'<p class="g-sub">选一份收成做点心，亲密 +1，早熟 8 秒<br>'+(level>=3?'一起看园中，每块地多收 1 份！':'再喂 '+(3-level)+' 次，作伴时每块地多收 1 份')+'</p>'+
+     '<div class="g-feed">'+crops.map(k=>'<button data-feed="'+k+'" '+(bag[k]?'':'disabled')+'>'+shot(k)+'<span>'+({rice:'米饼',leaf:'菜团',yam:'薯泥'})[k]+'<small>'+names[k]+' '+bag[k]+'</small></span></button>').join('')+'</div>':'')+
+    '<div class="buttons">'+tool('petYard','回小家')+main('petGarden','去菜园')+'</div>')
+   $('#petYard').onclick=hide
+   $('#petGarden').onclick=()=>garden()
+   bind('data-pet',k=>{
+    if(!validPet(k))return
+    sfx('tap')
+    if(k===pet)return pets(title+companions[k][1])
+    f.pet=k;save();draw();pets(companions[k][0]+'跑进院子啦！')
+   })
+   bind('data-feed',k=>{
+    if(!pet||!crops.includes(k)||!bag[k])return
+    bag[k]--;f[field(pet)]=add(level,1)
+    for(const p of f.plots)if(p&&!ripe(p))p.ready=Math.max(1,p.ready-8000)
+    save();sfx('win');draw();pets(title+companions[pet][2]+' ♥ +1')
+   })
+  }
+  function gift(id,back){
+   const [k,reply]=gifts[id],n=points(s,id)
+   return {
+    html:'<div class="g-paper gift-box">'+shot(k)+'<span><b>喜欢'+names[k]+' · 有 '+bag[k]+' 份</b><small>送一份，好感 +2</small></span>'+
+     '<button class="soft" id="sendGift">'+(bag[k]?'送一份':'去种菜')+'</button></div>',
+    bind(){
+     $('#sendGift').onclick=()=>{
+      if(!bag[k])return garden('种'+plants[k]+'能收获'+names[k]+'，'+name(id)+'很喜欢。')
+      if(!alley.visits(s,id)||n!==points(s,id))return
+      bag[k]--;f.favor[id]=add(f.favor[id],2);save();sfx('win')
+      popup(alley.face({face:window.portraits[id]})+heading(name(id))+
+       caption('收下了'+names[k]+'，好感 +2　'+friendship(s,id))+
+       '<p class="quote">「'+(closeWords(s,id)||reply)+'」</p>'+main('afterGift','回街坊簿'))
+      $('#afterGift').onclick=back
+     }
+    }
+   }
+  }
+  const pairFaces=(a,b)=>'<span class="g-pair">'+face(a)+face(b)+'</span>'
+  const together=()=>pairs.findIndex(([a,b])=>a===f.guests[0]&&b===f.guests[1])
+  const storyIndex=i=>f.bonds[i]>=6?2:f.bonds[i]>=3?1:0
+  const story=i=>pairs[i][storyIndex(i)+3]
+  const chapters=i=>storyIndex(i)?'<div class="g-chapters">'+['初遇','好友','知己'].slice(0,storyIndex(i)+1).map((label,j)=>
+    '<button data-chapter="'+j+'" aria-pressed="'+(j===storyIndex(i))+'">'+label+'</button>').join('')+'</div>':''
+  function readStories(i){
+   bind('data-chapter',ch=>{
+    $('#page .quote').textContent=pairs[i][3+Number(ch)]
+    for(const b of document.querySelectorAll('[data-chapter]'))b.setAttribute('aria-pressed',String(b.dataset.chapter===ch))
+   })
+  }
+  function teaList(){
+   const available=s.home.level&&alley.neighbors.filter((_,i)=>alley.visits(s,i)).length>=2
+   pane('teaBook',heading('巷口茶会')+caption(!s.home.level?'先盖好小屋，就能摆茶席啦。':!available?'交单或送糕，认识两位街坊再来吧。':'选两位街坊，用两份收成备一桌茶点。')+
+    '<div class="g-list">'+pairs.map(([a,b,k],i)=>{
+     const met=alley.visits(s,a)&&alley.visits(s,b),v=f.bonds[i]
+     return '<button data-pair="'+i+'" '+(!met||!s.home.level?'disabled':'')+'>'+pairFaces(a,b)+'<span><b>'+name(a)+'和'+name(b)+'</b><small>'+(met?heart(v,bond(v)):'等两人都来过米铺')+'</small></span>'+
+      '<em>'+(i===together()?'做客中':names[k]+' × 2')+'</em></button>'
+    }).join('')+'</div>'+tool('teaBack','回街坊簿'))
+   $('#teaBack').onclick=meet
+   bind('data-pair',i=>tea(+i))
+  }
+  function tea(i){
+   const [a,b,k]=pairs[i],n=f.bonds[i],can=bag[k]>=2
+   pane('teaTable',pairFaces(a,b)+heading(name(a)+'和'+name(b))+
+    caption('两人交情　'+heart(n,bond(n)))+chapters(i)+
+    '<p class="quote">'+(n?story(i):'两人还没一起喝过茶。想听听他们会聊什么吗？')+'</p>'+
+    '<p class="g-sub">'+(n<6?'交情到 '+(n<3?3:6)+'，能听下一段故事':'三个故事都听完啦')+'</p>'+
+    '<div class="g-paper">'+shot(k)+'<span><b>备茶点用'+names[k]+' × 2 · 有 '+bag[k]+' 份</b><small>两人交情 +1，各自对你好感 +1</small></span></div>'+
+    '<div class="buttons">'+tool('teaAgain','换一桌')+main('startTea',can?'开席 · 用 2 份':'去种'+plants[k])+'</div>')
+   readStories(i)
+   $('#teaAgain').onclick=teaList
+   $('#startTea').onclick=()=>{
+    if(!can)return garden('茶点还缺'+names[k]+'，种点'+plants[k]+'吧。')
+    if(!s.home.level||!alley.visits(s,a)||!alley.visits(s,b)||bag[k]<2||f.bonds[i]!==n)return
+    bag[k]-=2;f.bonds[i]=add(n,1);f.guests=[a,b]
+    for(const id of f.guests)f.favor[id]=add(f.favor[id],1)
+    s.home.invites=add(s.home.invites,2);save();sfx('win');lesson.finishHome()
+    invitePair(name(a)+'和'+name(b)+'来做客啦','交情 +1 · 点两位客人，听听他们的故事')
+    chat(i,true)
+   }
+  }
+  function chat(i,justMet){
+   const [a,b]=pairs[i],n=f.bonds[i]
+   pane('teaStory',pairFaces(a,b)+heading(name(a)+'和'+name(b))+
+    caption((justMet?'两人交情 +1　':'两人交情　')+heart(n,bond(n)))+chapters(i)+
+    '<p class="quote">'+story(i)+'</p><p class="g-sub">'+(justMet?'两位街坊对你的好感各 +1':n>=6?'他们已经是知己啦':'再喝 '+((n>=3?6:3)-n)+' 次茶，听下一段故事')+'</p>'+
+    '<div class="buttons">'+tool('teaDone','送客')+main('teaStay','一起坐坐')+'</div>')
+   readStories(i)
+   $('#teaStay').onclick=hide
+   $('#teaDone').onclick=()=>{f.guests=[];save();hide();draw('茶会散啦','下回再请他们来讲故事吧')}
+  }
+  function stage(el){
+   const pair=together()
+   el.insertAdjacentHTML('beforeend','<div class="g-doors"><button id="myGarden">'+art('garden')+'<b>菜园</b></button>'+
+    '<button id="myPets">'+art('pets')+'<b>宠物</b></button></div>')
+   const scene=el.querySelector('.yard-art')
+   if(f.pet){
+    scene.insertAdjacentHTML('beforeend','<button id="yardPet" aria-label="照顾'+companions[f.pet][0]+'">'+art(f.pet)+'</button>')
+    $('#yardPet').onclick=()=>pets()
+   }
+   if(pair>=0){
+    scene.classList.add('g-party')
+    scene.insertAdjacentHTML('beforeend',f.guests.map(i=>'<button data-visitor="'+i+'" aria-label="听'+name(i)+'的故事">'+window.visitorSprites[i]+'</button>').join(''))
+    scene.querySelectorAll('[data-visitor]').forEach(b=>b.onclick=()=>chat(pair,false))
+   }
+   $('#myGarden').onclick=()=>garden()
+   $('#myPets').onclick=()=>pets()
+   update()
+  }
+  function update(){
+   const btn=$('#myGarden')
+   if(btn)btn.classList.toggle('has-crop',f.plots.some(ripe))
+  }
+  const clock=setInterval(update,1000)
+  return {stage,garden,teaList,gift,dispose(){clearInterval(clock);clearInterval(timer)}}
+ }
+ return {init,mount,portion,friendship,closeWords}
 })()
 
 // 教学只读取真实游戏状态，所有操作与结算仍由各玩法负责。
@@ -4076,6 +4572,7 @@ s.slow=s.slow===true
 silkPool.init(s)
 festival.init(s)
 alley.init(s)
+farmstead.init(s)
 s.foundFish=()=>fishes.filter(k=>s.found[k]).length
 function save(){try{localStorage.setItem(STORE,JSON.stringify(s));storage=true}catch{storage=false}}
 let ac
@@ -4158,14 +4655,25 @@ function head(){
  }
  row('#order',html);showMoney()
  if(mode===0||mode===1)$('#whoOrdered').onclick=readOrder
+ if(mode===0&&Object.keys(farmstead.portion(s,current().goal)).length)$('#whoOrdered').classList.add('has-produce')
 }
 function readOrder(){
  if($('.mb-grid[aria-busy="true"]'))return note('等这一手消完再看留言吧')
  const kitchen=mode===1,guest=kitchen?alley.cake(s.cakes):alley.order(s.orders)
  const {name,goal,fee}=current()
  const needs=kitchen?shot('cake')+' 出笼自动送达':Object.entries(goal).map(([k,n])=>'<span>'+shot(k,names[k])+(s.progress[k]||0)+'/'+n+'</span>').join('')
- popup(alley.face(guest)+heading(guest.name+'的订单')+'<p class="quote">「'+guest.wish+'」</p><b>'+(kitchen?'桃花糕笼':name)+'</b><div class="letter-items">'+needs+'</div><p class="muted">送达后收 '+(kitchen?'20 文':fee+' 文和两次米袋补给')+'</p>'+main('backOrder',kitchen?'继续合米糕':'继续消消乐'))
+ const take=Object.entries(farmstead.portion(s,goal)),orderNo=s.orders
+ const text=take.map(([k,n])=>names[k]+' × '+n).join('、')
+ const offer=kitchen?'':take.length?'<p class="g-offer">从菜篮取出 '+text+'</p>'+main('fillOrder','用收成补单'):'<button id="orderGarden" class="g-link">'+ruralArt('garden')+' 去小家种菜补订单 ›</button>'
+ popup(alley.face(guest)+heading(guest.name+'的订单')+'<p class="quote">「'+guest.wish+'」</p><b>'+(kitchen?'桃花糕笼':name)+'</b><div class="letter-items">'+needs+'</div><p class="muted">送达后收 '+(kitchen?'20 文':fee+' 文和两次米袋补给')+' · 好感 +1</p>'+offer+(take.length&&!kitchen?tool:main)('backOrder',kitchen?'继续合米糕':'继续消消乐'))
  $('#backOrder').onclick=hide
+ if($('#orderGarden'))$('#orderGarden').onclick=()=>{hide();go(7);engine.garden()}
+ if($('#fillOrder'))$('#fillOrder').onclick=e=>{
+  if(!e.currentTarget.isConnected||mode!==0||s.orders!==orderNo||$('.mb-grid[aria-busy="true"]'))return
+  for(const [k,n] of take)if(s.farm.produce[k]<n)return
+  for(const [k,n] of take)s.farm.produce[k]-=n
+  hide();collectOrder(Object.fromEntries(take),1);engine.refreshLesson()
+ }
 }
 function popup(html,cleanup=null){
  engine?.pause?.()
@@ -4218,7 +4726,7 @@ function collectOrder(counts,combo){
  const title=s.orders%4===0&&s.orders<=12?tales[s.orders/4][0]:'第 '+s.orders+' 单完成'
  const story=s.orders%4===0&&s.orders<=12?'<p>'+tales[s.orders/4][1]+'</p>':''
  const lead=(!s.home.level&&s.orders===1)?'<div class="houseLead">'+alley.houseIcon+' 攒够 20 文啦，点左上「小家」能盖房。</div>':''
- popup(alley.face(guest)+heading(title)+'<b>'+name+'送到了'+guest.name+'手上</b><p class="quote">「'+guest.reply+'」</p><div class="reward">'+icon('coin')+' +'+(fee+extra)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+lead+main('more','继续消消乐'))
+ popup(alley.face(guest)+heading(title)+'<b>'+name+'送到了'+guest.name+'手上</b><p class="quote">「'+guest.reply+'」</p><div class="g-line">好感 +1　'+farmstead.friendship(s,guest.id)+'</div><div class="reward">'+icon('coin')+' +'+(fee+extra)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+lead+main('more','继续消消乐'))
  $('#more').onclick=hide
 }
 function pouch(key,chosen){
@@ -4255,7 +4763,7 @@ function sell(){
  s.cakes++;pay(20);head();spark();sfx('win')
  engine.refreshSupply()
  if(lesson.sold(buyer))$('#toast').classList.remove('show')
- else note(buyer+'收到了桃花糕 · 铜钱 +20')
+ else note(buyer+'收到了桃花糕 · 铜钱 +20 · 好感 +1')
 }
 function caught(key,perfect){
  const fresh=!s.found[key],coin=(perfect?12:6)+(fresh?4:0)
@@ -4319,7 +4827,7 @@ function go(index){
   })
   showMoney()
  }else if(mode===7){
-  engine=alley.mount({s,tray,tools,shot,icon,tool,main,heading,popup,hide,save,lesson,pay,sfx,note,go,spark})
+  engine=alley.mount({s,names,current,readOrder,tray,tools,shot,icon,tool,main,heading,popup,hide,save,lesson,pay,sfx,note,go,spark})
  }else ledger()
 }
 ham.onclick=()=>{
@@ -4470,6 +4978,9 @@ function guide(){
  popup(heading('米铺小记')+school+'<div class="options">'+tool('audio',s.sound?'音效 · 开':'音效 · 关')+tool('log','开店故事')+'</div><button class="pace" id="pace" aria-pressed="'+s.slow+'"><b>慢速模式</b><small>接桃子、提竿、翻牌更从容</small><i>'+(s.slow?'开':'关')+'</i></button><div class="help">'+[
   ['basket','消消乐','点街坊头像看订单留言。交换相邻食材，横竖连成三个就能收下。凑齐自动交单。没有步数限制，提示和重排都免费。'],
   ['suit0','小家','点左上角小屋，花 20 文盖房，另加 88 文扩建。试摆免费，确认购买才会扣钱。打开街坊簿，可邀请收到过点心的客人。'],
+  ['rice','菜园','点「小家」里的菜园，收菜后点空地播种，点幼苗浇水。点消消乐的街坊头像，确认用收成补单。'],
+  ['yam','宠物','选橘饼或芝麻作伴。用收成喂它，菜会长得更快。喂到 3 心，作伴时每块地多收一份。'],
+  ['leaf','街坊簿','交单或送糕加 1 点好感，送喜欢的菜加 2 点。好感到 5 和 10 时，街坊有新话想对你说。盖屋认识两位街坊后，备茶点请他们一起喝茶，交情到 3 和 6 时有新故事。'],
   ['steam','合米糕','交一单可免费取两次米袋，用完后稻穗每束 1 文。点两份相同食材合成，出笼自动卖 20 文。选中一格再点小掌柜，可以寄存在袖袋里。'],
   ['pole','钓鱼','点水面抛竿，咬钩后再点提竿。命中金色区奖 12 文，首次钓到每种鱼获另奖 4 文。'],
   ['lantern','游园','翻花牌、接桃子、引水开花各通关一次就能凑成一套章。集齐 1、3、6 套章解锁限定新衣。'],

@@ -1,4 +1,4 @@
-// 仅随离线 App 加载。兼容早期的本地存档和不含小家进度的旧版备份。
+// 仅随离线 App 加载。兼容早期的本地存档和不含小家或菜园进度的旧版备份。
 ;(() => {
   'use strict'
   const store = 'miban-shop.v1', game = 'miban-shop', version = 1
@@ -64,6 +64,30 @@
       return id
     })
     return {level, owned, placed, visited:flag(h.visited), invites}
+  }
+
+  function farmData(value) {
+    // 旧版第一次开垦时有一块成熟的稻田。已收完的三块空地照原样保留。
+    if (value === undefined) {
+      return {plots:[{crop:'rice',ready:1,watered:true},null,null],
+        produce:{rice:0,yam:0,leaf:0}, pet:'', feeds:0, catFeeds:0,
+        favor:[0,0,0,0], bonds:[0,0,0,0,0,0], guests:[]}
+    }
+    const f = record(value)
+    const amount = v => integer(v,Number.MAX_SAFE_INTEGER)
+    const plots = list(f.plots,3).map(p => {
+      if (p === null) return null
+      record(p)
+      check(['rice','yam','leaf'].includes(p.crop))
+      return {crop:p.crop, ready:integer(p.ready,Number.MAX_SAFE_INTEGER,1), watered:flag(p.watered)}
+    })
+    const stock = record(f.produce)
+    const produce = {rice:amount(stock.rice), yam:amount(stock.yam), leaf:amount(stock.leaf)}
+    check(['','cat','dog'].includes(f.pet))
+    const guests = ids(f.guests,4).sort((a,b) => a-b)
+    check(guests.length === 0 || guests.length === 2)
+    return {plots, produce, pet:f.pet, feeds:amount(f.feeds), catFeeds:amount(f.catFeeds),
+      favor:list(f.favor,4).map(amount), bonds:list(f.bonds,6).map(amount), guests}
   }
 
   function silkData(value) {
@@ -133,7 +157,8 @@
       progress:counts(v.progress,ingredients,21), match, merge, fish,
       cakes:integer(v.cakes), bonus:integer(v.bonus), found:counts(v.found,collection),
       owned, suit:v.suit, claimed:ids(v.claimed,legacy ? 9 : 12),
-      sound:flag(v.sound), silk:silkData(v.silk), home:homeData(v.home)}
+      sound:flag(v.sound), silk:silkData(v.silk), home:homeData(v.home), farm:farmData(v.farm)}
+    if (!result.home.level) check(!result.farm.plots[2] && !result.farm.guests.length)
     if (!legacy) {
       result.slow = flag(v.slow)
       result.fair = fairData(v.fair)
@@ -154,9 +179,12 @@
     const rows = [['铜钱',data.coins+' 文'], ['已交单',data.orders+' 份'], ['衣装',data.owned.length+' 套']]
     const h = data.home
     const home = h?.level ? '小家 '+Number(h.level)+' 级 · 家具 '+h.owned.length+' 件 · 邀客 '+Number(h.invites||0)+' 次' : '尚未建造小家'
+    const f = data.farm || farmData()
+    const pet = f.pet==='cat' ? '小猫' : f.pet==='dog' ? '小狗' : '未选伙伴'
+    const farm = '已种 '+f.plots.filter(Boolean).length+' 块地 · '+pet
     return '<section class="bk-stats"><h3>'+label+'</h3><div>'+
       rows.map(([name,number]) => '<span>'+name+'<b>'+number+'</b></span>').join('')+
-      '</div><small>'+home+'</small></section>'
+      '</div><small>'+home+'<br>'+farm+'</small></section>'
   }
   const status = '<p id="bkMessage" role="status" aria-live="polite"></p>'
   function message(text, error = false) {
