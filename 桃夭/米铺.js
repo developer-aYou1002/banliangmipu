@@ -191,10 +191,17 @@ function caught(key,perfect){
  const fresh=!s.found[key],coin=(perfect?12:6)+(fresh?4:0)
  discover(key);pay(coin);head()
  if(fresh||perfect)spark()
- note((fresh?'新图鉴 · ':'')+names[key]+'　铜钱 +'+coin)
+ if(!lesson.landed(key,coin,perfect))note((fresh?'新图鉴 · ':'')+names[key]+'　铜钱 +'+coin)
 }
 function action(text,busy){const b=$('#cast');if(b){b.disabled=busy;b.textContent=text}}
-const lesson=window.openSchool({s,names,current,targets,shot,go,hide,refresh:()=>engine?.refreshLesson?.()})
+const lesson=window.openSchool({s,names,current,targets,shot,go,hide,summon,
+ refresh(restart=false){
+  if(mode===3){
+   if(restart){category='全';selected=s.suit;closet(true)}
+   else lesson.dress(selected,category)
+  }else engine?.refreshLesson?.()
+ }
+})
 const base={state:s,art,lesson,hamster:ham,note,save,sfx,discover,pouch,bonus,targets,action}
 const tool=(id,label,pic='')=>'<button id="'+id+'" class="soft">'+(pic?icon(pic):'')+label+'</button>'
 const main=(id,label)=>'<button id="'+id+'" class="primary">'+label+'</button>'
@@ -247,7 +254,7 @@ ham.onclick=()=>{
 
 let category='全'
 const tierFor=i=>silkPool.tier(i)
-const shop=pavilion({s,art,shot,icon,looks,heading,dialog,popup,hide,save,sfx,
+const shop=pavilion({s,art,shot,icon,looks,lesson,heading,dialog,popup,hide,save,sfx,
  visitFair(){hide();if(mode===6)engine.map();else go(6)},
  refresh(){
   if(mode===3)closet()
@@ -319,16 +326,20 @@ function closet(focus=false){
    }
    spark()
   }
-  s.suit=selected;save();sfx('win');closet();note('换好啦！'+looks[selected])
+  s.suit=selected;save();sfx('win');closet()
+  if(!lesson.worn(selected))note('换好啦！'+looks[selected])
  }
  $('.mirror').onclick=()=>{
-  popup(heading(looks[selected])+(prizeLook?fairTag:r<0?'':silktag(r))+'<div class="large">'+shot('suit'+selected)+'</div><p>'+about[selected]+'</p>'+(own?'<a id="saveLook" class="primary" download="'+ROLE.name+'·'+looks[selected]+'.png">保存透明立绘</a>':main('ok','继续试穿')))
+  popup(heading(looks[selected])+(prizeLook?fairTag:r<0?'':silktag(r))+'<div class="large">'+shot('suit'+selected)+'</div><p>'+about[selected]+'</p>'+(own?'<a id="saveLook" class="primary" download="'+ROLE.name+'·'+looks[selected]+'.png">保存透明立绘</a>':main('ok','继续试穿')),()=>{
+   if(mode===3&&!own){lesson.mirror();lesson.dress(selected,category)}
+  })
   if(own){
    const c=document.createElement('canvas');c.width=c.height=640
    const link=$('#saveLook'),pic=new Image();pic.onload=()=>{c.getContext('2d').drawImage(pic,0,0);link.href=c.toDataURL()}
    pic.src=art['suit'+selected]
   }else $('#ok').onclick=hide
  }
+ lesson.dress(selected,category)
 }
 function inspect(k){
  let msg={rice:'点选或滑动相邻两格，连起三束稻穗。',bag:'在后厨合起两束稻穗。',flour:'在后厨把两袋米磨成一碗米粉。',mochi:'两份米粉合到一起，撒上桂花。',cake:'两个桂花糕就能蒸出一笼，卖 20 文。'}[k]
@@ -375,7 +386,10 @@ function story(back=false){
  $('#ok').onclick=back?guide:hide
 }
 function guide(){
- const school='<section class="school"><b>开店教学</b><small>在当前棋盘练习，进度会保留</small><div class="options">'+tool('learnMatch',shot('basket')+'学消消乐')+tool('learnMerge',shot('steam')+'学合米糕')+'</div></section>'
+ const school='<section class="school"><b>开店教学</b><small>选一项跟着玩，保留当前进度</small><div class="options">'+[
+  ['Match','basket','消消乐'],['Merge','steam','合米糕'],['Fish','pole','钓鱼'],
+  ['Fair','lantern','游园'],['Draw','box','抽卡'],['Dress','dress','换装']
+ ].map(([id,pic,label])=>tool('learn'+id,shot(pic)+'学'+label)).join('')+'</div></section>'
  popup(heading('米铺小记')+school+'<div class="options">'+tool('audio',s.sound?'音效 · 开':'音效 · 关')+tool('log','开店故事')+'</div><button class="pace" id="pace" aria-pressed="'+s.slow+'"><b>慢速模式</b><small>接桃子、提竿、翻牌更从容</small><i>'+(s.slow?'开':'关')+'</i></button><div class="help">'+[
   ['basket','消消乐','交换相邻食材，横竖连成三个就能收下。凑齐订单自动交单。没有步数限制，提示和重排都免费。'],
   ['steam','合米糕','消消乐每交一单，可在这里取两次米袋。点选两份相同食材合成。选中一格再点小掌柜，可以寄存在袖袋里。桃花糕笼出炉自动售卖。'],

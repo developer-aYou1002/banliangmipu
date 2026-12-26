@@ -34,6 +34,21 @@ window.mountPairs=function(root,api){
  tools.insertAdjacentHTML('beforeend',tool('pfPeek','看一眼')+'<span class="pf-limit">三星 ≤ '+three+' 步</span>')
  const peek=tools.querySelector('#pfPeek')
  let dead=false,miss=-1,peeking=false,hideTimer=0
+ function refreshLesson(){
+  if(dead||r.hit.length===n)return
+  const guide=api.lesson?.fair
+  if(!guide)return
+  if(peeking)return guide(0,'mochi','记住相同图案的位置','看一眼算一步，牌盖好再继续')
+  if(miss>=0)return guide(0,'mochi','这两张不一样','记下位置，等牌盖好再试')
+  if(r.first>=0){
+   const mate=r.cards.findIndex((key,i)=>i!==r.first&&key===r.cards[r.first])
+   return guide(0,r.cards[r.first],'再点亮起的另一张牌','两张图案相同就能配成一对',buttons[mate])
+  }
+  const first=buttons.findIndex((_,i)=>!r.hit.includes(i))
+  if(r.study)return guide(0,r.cards[first],'记好位置，点亮起的牌','找出两张一样的图案，配成一对',buttons[first])
+  const left=pairs-r.hit.length/2
+  guide(0,'mochi',left===1?'最后一对，点亮起的牌':'点亮起的牌，继续配对','还差 '+left+' 对就能盖章，忘了可看一眼',buttons[first])
+ }
  function draw(){
   const count=r.hit.length/2
   status(r.study?'记住位置':peeking?'再看一眼':r.first>=0?'找找另一张':'花牌成双','已配 '+count+' / '+pairs+' 对','已用 '+r.moves+' 步')
@@ -50,6 +65,7 @@ window.mountPairs=function(root,api){
    const key=r.cards[i],label=names[key]||ROLE.outfits[Number(key.slice(4))]?.[0]
    b.setAttribute('aria-label','第'+(i+1)+'张'+(visible?' '+label:' 花牌')+(hit?' 已配对':''))
   })
+  refreshLesson()
  }
  function cover(){clearTimeout(hideTimer);if(miss>=0){r.first=-1;miss=-1}}
  function choose(i){
@@ -85,5 +101,5 @@ window.mountPairs=function(root,api){
  }
  buttons.forEach((b,i)=>b.onclick=()=>choose(i))
  draw();save()
- return {destroy(){dead=true;clearTimeout(hideTimer);if(miss>=0){r.first=-1;save()}}}
+ return {refreshLesson,destroy(){dead=true;clearTimeout(hideTimer);if(miss>=0){r.first=-1;save()}}}
 }

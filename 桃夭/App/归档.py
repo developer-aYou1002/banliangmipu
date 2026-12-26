@@ -47,10 +47,8 @@ def pack(path, root, folder, files):
 with ZipFile(apk) as z:
     assert z.testzip() is None
     assert z.read("assets/game.html") == (ios/"Mipu/game.html").read_bytes() == (android/"app/src/main/assets/game.html").read_bytes(), "请先重新生成双端游戏资源并构建 APK"
-bundled = (ios / "Mipu/game.html").read_bytes()
-for filename in ("教学.js", "教学.css"):
-    module = (game / filename).read_bytes().strip()
-    assert module and module in bundled, f"{filename} 尚未更新，请重新生成应用资源"
+# 在内存中重新生成页面，核对六项教学、分享和备份入口，旧资源无法混入本次归档。
+subprocess.run(["node", str(base/"生成游戏.cjs"), "--check"], check=True)
 iosfiles = select(ios, {'.md','.sh','.swift','.html','.png','.json','.storyboard','.xcprivacy','.plist','.pbxproj','.xcscheme'})
 pack(iphone, ios, f"半两米铺-iPhone-{version}", iosfiles)
 subprocess.run([sys.executable, str(device / "打包自测工程.py")], check=True)

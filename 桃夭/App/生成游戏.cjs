@@ -4,8 +4,10 @@ const fs = require('node:fs')
 const path = require('node:path')
 const read = p => fs.readFileSync(path.resolve(__dirname,p),'utf8')
 let html = read('../半两米铺.html')
-// 杜绝把旧的单文件页面带进本版应用。教学、样式均由网页打包器内嵌。
-for (const name of ['教学.js', '教学.css']) {
+// 教学会调用各玩法的组件。核对打包后的页面和本地模块，避免只更新了提示文字。
+const modules = ['教学','米铺','match','merge','fish','garden','pairs','catch','bamboo','锦衣阁']
+  .flatMap(name=>[name+'.js',name+'.css']).concat('花签.js')
+for (const name of modules) {
   const source = read('../'+name).trim()
   if (!source || !html.includes(source)) throw Error('缺少最新的 '+name+'，请先在游戏目录运行 node 打包.cjs')
 }
@@ -36,7 +38,11 @@ edit('进度自动保存在当前浏览器。换设备或清除浏览数据会�
 edit('当前浏览器限制本地存储，关闭页面后进度可能丢失。','当前设备限制本地存储，关闭游戏后进度可能丢失。')
 for(const target of ['Android/app/src/main/assets/game.html','iOS/Mipu/game.html']){
  const file = path.join(__dirname,target)
- fs.mkdirSync(path.dirname(file),{recursive:true})
- fs.writeFileSync(file,html)
- console.log(target,Buffer.byteLength(html))
+ if(process.argv.includes('--check')){
+  if(read(target)!==html) throw Error('请先更新应用资源 '+target)
+ }else{
+  fs.mkdirSync(path.dirname(file),{recursive:true})
+  fs.writeFileSync(file,html)
+  console.log(target,Buffer.byteLength(html))
+ }
 }

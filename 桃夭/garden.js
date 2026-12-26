@@ -29,7 +29,7 @@ const festival=(()=>{
   return {gold,stars,pair,outfit:newly>=0?21+newly:-1}
  }
  function mount(root,api){
-  const {state:s,shot,icon,tools,tool,main,popup,heading,hide,save,sfx,refresh,spark,note,openCloset,looks}=api
+  const {state:s,lesson,shot,icon,tools,tool,main,popup,heading,hide,save,sfx,refresh,spark,note,openCloset,looks}=api
   const f=s.fair,$=sel=>document.querySelector(sel)
   let child=null,disposed=false,epoch=0,level=0,current=-1,report=null
   f.seen=true
@@ -48,6 +48,24 @@ const festival=(()=>{
    root.replaceChildren();tools.replaceChildren()
    $('#toast').classList.remove('show')
   }
+  function refreshLesson(){
+   if(disposed)return
+   if(current>=0){child?.refreshLesson?.();return}
+   // 优先续上没打完的摊位，其次推荐未学过的项目。不改变玩家选中的玩法。
+   const fresh=games.findIndex((_,i)=>lesson?.fairActive?.(i))
+   const pending=f.rounds.findIndex(r=>Object.keys(r).length>0)
+   const i=pending>=0?pending:fresh>=0?fresh:f.wins.indexOf(sets(f))
+   const target=root.querySelector('[data-fair="'+i+'"] .fg-sign')
+   const active=lesson?.fair?.(-1,games[i].icon,pending>=0?'接着玩「'+games[i].name+'」':'点「'+games[i].name+'」试试','每摊盖一枚章，集齐三种得新衣',target)
+   root.querySelectorAll('[data-fair] small').forEach((el,j)=>{
+    el.textContent=Object.keys(f.rounds[j]).length?'继续上局':f.wins[j]?'已盖 '+f.wins[j]+' 章':
+     !active&&fresh===j&&f.wins.some(Boolean)?'下一站':'去挑战'
+   })
+  }
+  function choose(i){
+   if(lesson?.fairActive?.(-1))lesson.fairDone(-1)
+   play(i)
+  }
   function map(){
    if(disposed)return
    reset();current=-1;f.resume=-1;save()
@@ -56,13 +74,14 @@ const festival=(()=>{
    root.innerHTML='<section class="fg-map" aria-label="选择游园摊位">'+shot('fair')+
     games.map((g,i)=>{
      const pending=Object.keys(f.rounds[i]).length>0
-     return '<button data-fair="'+i+'" aria-label="'+g.name+(pending?' 继续':'')+'"><span class="fg-sign">'+g.name+'<span aria-hidden="true">›</span></span><small>'+ (pending?'继续上局':f.wins[i]?'已盖 '+f.wins[i]+' 章':'去挑战')+'</small></button>'
+     return '<button data-fair="'+i+'" aria-label="'+g.name+(pending?' 继续':'')+'"><span class="fg-sign">'+g.name+'<span aria-hidden="true">›</span></span><small></small></button>'
     }).join('')+'</section>'
-   root.querySelectorAll('[data-fair]').forEach(b=>b.onclick=()=>{sfx('tap');play(Number(b.dataset.fair))})
+   root.querySelectorAll('[data-fair]').forEach(b=>b.onclick=()=>{sfx('tap');choose(Number(b.dataset.fair))})
    tools.innerHTML=tool('fairRules','玩法')+'<button id="fairPass" class="primary">'+shot('lantern')+'游园集章册</button>'+tool('fairDress','新衣')
    $('#fairPass').onclick=album
    $('#fairRules').onclick=rules
    $('#fairDress').onclick=()=>openCloset(21+Math.min(2,goals.filter(n=>n<=sets(f)).length))
+   refreshLesson()
   }
   function rules(){
    popup(heading('游园小笺')+'<div class="help fg-rules">'+[
@@ -81,7 +100,7 @@ const festival=(()=>{
     '<p>点新衣试穿 · 收集的章不消耗</p>'+
     '<div class="fg-scores">'+games.map((g,i)=>'<button data-play="'+i+'"><b>'+g.name+'</b>'+starsHTML(f.stars[i])+'<small>去玩 ›</small></button>').join('')+'</div></div>')
    $('#page').querySelectorAll('[data-pass]').forEach(b=>b.onclick=()=>openCloset(Number(b.dataset.pass)))
-   $('#page').querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{hide();play(Number(b.dataset.play))})
+   $('#page').querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{hide();choose(Number(b.dataset.play))})
   }
   function play(i){
    if(disposed)return
@@ -95,14 +114,16 @@ const festival=(()=>{
     if(disposed||epoch!==id)return
     ++epoch
     const earned=settle(s,i,result)
+    const guided=lesson?.fairActive?.(i)
+    if(guided&&earned.stars)lesson.fairDone(i)
     if(!earned.stars)report=['再试一次','接桃子得 '+result.score+' 分','6 分就能集章']
     save()
     refresh()
     // 先入账再显示结算。关闭弹窗、刷新、连点都不能重复领奖。
-    showResult(i,result,earned)
+    showResult(i,result,earned,guided)
    }})
   }
-  function showResult(i,result,{stars,gold,pair,outfit}){
+  function showResult(i,result,{stars,gold,pair,outfit},guided){
    if(stars){sfx('win');spark()}else sfx('tap')
    const unlocked=outfit>=0
    const needed=sets(f)+1
@@ -111,7 +132,8 @@ const festival=(()=>{
    const summary=result.summary+(i===1?' · '+result.score+' 分':'')
    const desc=stars?'<div class="reward">'+icon('coin')+' +'+gold+' 文　'+shot(games[i].icon)+games[i].tag+'章 +1'+(pair?'　'+spool+' +1':'')+'</div>':'<p>接够 6 分就能盖章，再试一次吧。</p>'
    const extra=unlocked?'<div class="fg-gift">'+shot('suit'+outfit)+'<b>'+looks[outfit]+'</b><span>已集齐 '+sets(f)+' 套章</span></div>':stampRow(needed)
-   popup(heading(message)+'<section class="fg-end">'+starsHTML(stars)+'<p>'+summary+'</p>'+desc+extra+
+   const tip=guided&&stars?'<p class="fg-tip">'+(pair?'三种章凑成一套，锦缎已到账':'再去「'+games[next].name+'」盖一枚不同的章')+'</p>':''
+   popup(heading(message)+'<section class="fg-end">'+starsHTML(stars)+'<p>'+summary+'</p>'+desc+extra+tip+
     '<div class="buttons">'+tool('fgReplay','再来一局')+main('fgNext',unlocked?'换上新衣':'去'+games[next].name)+'</div><button id="fgMap">返回游园</button></section>',()=>{if(!disposed)map()})
    $('#fgReplay').onclick=()=>{hide();play(i)}
    $('#fgNext').onclick=()=>{
@@ -122,7 +144,7 @@ const festival=(()=>{
   }
   if(f.resume>=0)play(f.resume)
   else map()
-  return {redraw,map,pace(){child?.pace?.()},pause(){child?.pause?.()},destroy(){disposed=true;reset();f.resume=-1;save()}}
+  return {redraw,map,refreshLesson,pace(){child?.pace?.()},pause(){child?.pause?.()},destroy(){disposed=true;reset();f.resume=-1;save()}}
  }
  return {mount,init,goals,sets,settle}
 })()

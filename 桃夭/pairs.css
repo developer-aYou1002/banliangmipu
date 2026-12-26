@@ -11,6 +11,15 @@
 .pf-limit{font-size:3.64cqw;color:#642e16;font-weight:800}
 #tools #pfPeek{min-width:31cqw}
 .pf-tile{perspective:100cqw;position:relative;min-height:0}
+#counter .pf-grid .pf-tile.lesson-target{
+ border-radius:2.45cqw;outline-offset:-.52cqw;z-index:1
+}
+.pf-tile.lesson-target:after{
+ content:"";position:absolute;inset:.1cqw;border-radius:2.45cqw;pointer-events:none;
+ border:1.05cqw solid #16845f;box-shadow:0 0 0 .45cqw #fff4ac,inset 0 0 0 .48cqw #fff7b2
+}
+.pf-tile.lesson-target:focus-visible:after{border-color:#743893}
+.pf-tile.lesson-target .pf-front{background:#fff5a8}
 .pf-flip,.pf-back,.pf-front{border-radius:2.45cqw;position:absolute;inset:0}
 .pf-flip{transform-style:preserve-3d;transition:transform .29s cubic-bezier(.25,.8,.4,1)}
 .pf-tile.open .pf-flip{transform:rotateY(180deg)}

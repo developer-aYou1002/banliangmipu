@@ -107,6 +107,18 @@
     const mql=window.matchMedia('(prefers-reduced-motion: reduce)')
     let phase='idle',elapsed=0,wait=0,frame=0,last=0,fish='',destroyed=false,perfect=false
 
+    // 同一帧内用相同的分界判断出金色提示和实际奖励。
+    const zone=()=>elapsed<GOLD_START*CATCH_TIME?'early':elapsed>GOLD_END*CATCH_TIME?'late':'gold'
+    let lastZone=''
+    function refreshLesson(){
+      lastZone=zone()
+      const learning=api.lesson.fish(phase,lastZone)
+      if(phase==='bite'){
+        msg.textContent=!learning?'快提竿！金色区有加成':
+          lastZone==='early'?'看红色游标，等它滑进金色区':lastZone==='gold'?'好时机，提竿！':'趁鱼儿没跑，快提竿！'
+      }
+      return learning
+    }
     function render(next, label, copy, busy=false) {
       phase=lake.dataset.phase=next
       lake.dataset.perfect=String(next==='caught'&&perfect)
@@ -114,6 +126,7 @@
       lake.setAttribute('aria-disabled',String(busy))
       msg.textContent=readout.textContent=copy
       api.action(label,busy)
+      return refreshLesson()
     }
 
     function rig(x,y,tilt,dy) {
@@ -131,8 +144,7 @@
       if(api.art[fish]) $('.ml-prize img').src=api.art[fish]
       perfect=false
       lake.style.setProperty('--approach',wait+'ms')
-      render('wait','等鱼来','嘘，鱼漂动了再提竿',true)
-      api.note('等它咬钩再提竿。')
+      if(!render('wait','等鱼来','嘘，鱼漂动了再提竿',true))api.note('等它咬钩再提竿。')
       api.sfx('cast')
       if(mql.matches) rig(161,215,0,0)
       last=performance.now()
@@ -143,13 +155,12 @@
       elapsed=0
       pin.style.left='0%'
       rig(161,220,15,2)
-      render('bite','提竿','快提竿！金色区有加成')
-      api.note('上钩啦，快提竿！')
+      if(!render('bite','提竿','快提竿！金色区有加成'))api.note('上钩啦，快提竿！')
       api.sfx('pop')
     }
 
     function catchFish() {
-      perfect=elapsed>=GOLD_START*CATCH_TIME && elapsed<=GOLD_END*CATCH_TIME
+      perfect=zone()==='gold'
       stats.total++
       if(perfect) stats.perfectCount++
       elapsed=0
@@ -176,12 +187,12 @@
       } else if(phase==='bite') {
         const p=Math.min(1,elapsed/CATCH_TIME)
         pin.style.left=(p*100)+'%'
+        if(zone()!==lastZone)refreshLesson()
         if(!mql.matches) rig(161,218+3*Math.sin(elapsed/72),12*Math.cos(elapsed/84),2*Math.sin(elapsed/72))
         if(p>=1) {
           rig(190,195,0,0)
-          render('miss','再一竿','鱼儿溜走了，再试试吧')
+          if(!render('miss','再一竿','鱼儿溜走了，再试试吧'))api.note('没关系，再来一竿！')
           api.sfx('fail')
-          api.note('没关系，再来一竿！')
           return
         }
       } else if(phase==='reel') {
@@ -230,6 +241,6 @@
     document.addEventListener('visibilitychange',visibility)
     rig(190,195,0,0)
     render('idle','抛竿','轻点湖面抛竿')
-    return {cast,destroy}
+    return {cast,destroy,refreshLesson}
   }
 })()

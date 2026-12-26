@@ -43,6 +43,7 @@ function pavilion(api){
   display('pool',heading(ROLE.name+'的锦衣阁')+wallet()+feature()+bonus+chances()+progress()+
    '<div class="draw-buttons">'+[1,10].map(n=>'<button class="primary draw" data-n="'+n+'" '+(s.coins<price[n]?'disabled':'')+'><b>'+(n===1?'单抽':'十连抽')+'</b><span>'+coin+price[n]+' 文</span></button>').join('')+'</div>'+
    '<div class="footlinks"><button id="rules">抽卡规则</button><button id="history">记录 · '+h.total+'</button><button id="toWardrobe">衣橱 '+sum()+'/16</button></div>')
+  api.lesson.draw()
   if($('#earnFair'))$('#earnFair').onclick=api.visitFair
   if($('#welcome'))$('#welcome').onclick=()=>{
     if(!silkPool.claim(s))return
@@ -89,11 +90,13 @@ function pavilion(api){
    b.textContent=s.suit===id?'穿戴中':'换上这套';b.disabled=s.suit===id
   }
   select(active)
-  cells.forEach((b,i)=>b.onclick=()=>{select(i);sfx('tap')})
+  api.lesson.revealed(ten,fresh)
+  cells.forEach((b,i)=>b.onclick=()=>{select(i);api.lesson.chosen(cards[i]);sfx('tap')})
   $('#wearDrawn').onclick=()=>{
    const id=cards[active].id
    if(ticket!==seq||!s.owned.includes(id))return
    api.equip(id);select(active)
+   api.lesson.chosen(cards[active],true)
   }
   $('.toLook').onclick=()=>visit(cards[active].id)
   sfx('win')

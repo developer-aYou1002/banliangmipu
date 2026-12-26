@@ -1,5 +1,5 @@
 /* 口令条只向上借景，棋盘和底部导航保持原位。 */
-#lesson{
+#lesson,#drawLesson{
  flex:none;position:relative;display:flex;align-items:center;gap:1.6cqw;
  width:93.6cqw;height:14.6cqw;margin:1.2cqw 0 1.9cqw;padding:0 1.3cqw 0 1.8cqw;
  color:#fffbea;background:linear-gradient(120deg,#287967,#185b4f);border:.55cqw solid #673e1b;
@@ -8,12 +8,12 @@
 }
 .lesson-pic{display:grid;place-items:center;flex:none;width:10.7cqw;height:10.7cqw;border-radius:50%;background:#fff1c9;border:.5cqw solid #ffc56c}
 .lesson-pic img{width:106%;height:106%;object-fit:contain}
-#lessonText{flex:1;display:grid;gap:.5cqw;line-height:1.24;letter-spacing:0;text-align:left}
-#lessonText b{font-size:3.97cqw;font-weight:800}
-#lessonText small{font-size:3.2cqw;color:#ffedbd;font-weight:600}
-#skipLesson{height:11cqw;min-width:13cqw;font-size:3.48cqw;color:#fff1cb;position:relative}
-#skipLesson:before{content:'';position:absolute;left:0;height:6.5cqw;border-left:1px solid #fff9da63}
-#skipLesson:active{color:white;background:#ffffff29;border-radius:10cqw}
+#lessonText,#drawText{flex:1;display:grid;gap:.5cqw;line-height:1.24;letter-spacing:0;text-align:left}
+#lessonText b,#drawText b{font-size:3.97cqw;font-weight:800}
+#lessonText small,#drawText small{font-size:3.2cqw;color:#ffedbd;font-weight:600}
+#skipLesson,#skipDrawLesson{height:11cqw;min-width:13cqw;font-size:3.48cqw;color:#fff1cb;position:relative}
+#skipLesson:before,#skipDrawLesson:before{content:'';position:absolute;left:0;height:6.5cqw;border-left:1px solid #fff9da63}
+#skipLesson:active,#skipDrawLesson:active{color:white;background:#ffffff29;border-radius:10cqw}
 #counter.learning #toast{bottom:calc(150.7cqw + var(--foot))}
 #counter.learning #order{margin-top:2.8cqw}
 #counter.learning #pet{max-height:100%}
@@ -49,9 +49,41 @@
 .lesson-reward div{display:flex;align-items:center;justify-content:center;gap:1cqw;color:#955126;font-size:4.5cqw;margin:1cqw 0}
 .lesson-reward img{width:10.5cqw;height:10.5cqw}
 .school small{font-size:3.4cqw}
-#page .school .options{margin:1.6cqw 0 1cqw;gap:2cqw}
+#page .school .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:1.6cqw 2cqw 1cqw;gap:2.2cqw 2cqw}
 #page .school button{font-size:3.65cqw;padding:0 1cqw;min-height:11cqw}
 .school img{width:7.2cqw;height:7.2cqw}
 @media(prefers-reduced-motion:reduce){
  #square [data-step] img,#tools #add[data-step]{animation:none!important}
+}
+
+/* 共享同一色系的边线，实际点按仍交给高亮的原控件。 */
+#counter .lesson-target,.silkpanel .lesson-target{
+ outline:.72cqw solid #19735b;outline-offset:.38cqw;
+ animation:lessonHalo 1.65s ease-in-out infinite
+}
+#counter .lesson-target:focus-visible,.silkpanel .lesson-target:focus-visible{outline-color:#743893}
+#counter .rack .look.lesson-target{outline-offset:-.55cqw;background:linear-gradient(#fffde4,#ffdf93)}
+#counter .rack .look.lesson-target:before{
+ content:'试穿';position:absolute;top:.55cqw;right:.55cqw;z-index:1;
+ color:#fff7d5;background:#19654f;font-size:2.8cqw;border-radius:2cqw;padding:.35cqw 1cqw
+}
+#counter .fg-sign.lesson-target{outline-offset:.1cqw}
+#counter .rack .pick-tier .lesson-target{outline-offset:0}
+@keyframes lessonHalo{0%,100%{filter:none}50%{filter:drop-shadow(0 0 .85cqw #ffea77) brightness(1.07)}}
+#counter[data-mode="2"].learning .ml-gold{box-shadow:0 0 3cqw #ffec70,inset 0 2px 0 #bc6d28}
+#counter[data-mode="3"].learning #order p{display:none}
+#counter[data-mode="3"].learning .cloth-count{padding:.7cqw 0 .4cqw}
+#drawLesson{width:100%;height:14.3cqw;margin:2cqw auto 2.8cqw;text-align:left}
+#drawLesson .lesson-pic{height:9.5cqw;width:9.5cqw}
+#drawText b{font-size:3.78cqw}
+#drawText small{font-size:3.08cqw}
+#skipDrawLesson{min-width:11.2cqw}
+.silkpanel:has(#drawLesson) #welcome{margin-top:.5cqw}
+.silkpanel:has(#drawLesson) .promise{margin-bottom:1.1cqw}
+.silkpanel:has(#drawLesson) .playhouse{height:45cqw}
+.silkpanel:has(#drawLesson) .stagefig .hero20{height:39cqw}
+.silkpanel:has(#drawLesson) .stagefig button{height:32cqw}
+.multi:has(#drawLesson) .showcase{height:36cqw}
+@media(prefers-reduced-motion:reduce){
+ #counter .lesson-target,.silkpanel .lesson-target{animation:none!important}
 }

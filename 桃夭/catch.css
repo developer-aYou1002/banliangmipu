@@ -3,6 +3,18 @@
 .ct-grove:not([data-state=playing]){cursor:pointer}
 .ct-grove:focus-visible{outline:.7cqw solid #318b73}
 .ct-grove *{pointer-events:none}
+.ct-grove .ct-aim{
+  pointer-events:auto;position:absolute;top:83%;transform:translate(-50%,-50%);
+  min-width:15cqw;height:11cqw;border-radius:9cqw;background:#fff7c9;
+  border:.57cqw solid #216553;color:#174f40;box-shadow:0 .75cqw #724019;
+  font-size:3.5cqw;font-weight:800;
+}
+.ct-aim:before{
+  content:"";position:absolute;bottom:calc(100% + 2cqw);height:10cqw;
+  border-left:1.14cqw dotted #256d59;filter:drop-shadow(0 0 .38cqw #fff6bd);pointer-events:none
+}
+.ct-grove[data-state=aiming] .ct-time{background:#216957;border-color:#184537;color:white;box-shadow:0 .6cqw #184537}
+.ct-grove[data-state=aiming] .ct-wind i{animation-play-state:paused}
 .ct-scenery,.ct-fall,.ct-fx,.ct-light,.ct-wind{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ct-light{background:linear-gradient(#54281525,#fffce603 16%,#fffce62f 62%,#ffe79911 77%,#60884328),radial-gradient(ellipse at 50% 49%,#fffcde35,transparent 74%);box-shadow:inset 0 0 3cqw #9e542e40}
 .ct-hud{position:absolute;top:2.8%;left:3%;right:3%;display:flex;align-items:center;justify-content:space-between;z-index:2;font-weight:900;font-size:3.45cqw;line-height:1.1}

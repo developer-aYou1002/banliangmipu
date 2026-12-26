@@ -61,6 +61,12 @@
   animation:bmHighlight .9s ease-in-out infinite alternate;
 }
 .bm-grid .bm-cell.bm-hint:before{background:#ffe7a4}
+#counter .bm-grid .bm-cell.lesson-target{border-radius:14%;outline-offset:-1.06cqw;z-index:1}
+.bm-grid .bm-cell.lesson-target:before{background:#ffea93}
+.bm-grid .bm-cell.lesson-target:after{
+  border:1cqw solid #177759;box-shadow:inset 0 0 0 .44cqw #fffbd2;animation:none
+}
+.bm-grid .bm-cell.lesson-target:focus-visible:after{border-color:#743893}
 .bm-grid .bm-cell:active:before{background:#ffd588}
 .bm-grid .bm-cell:disabled {filter:none;opacity:1}
 .bm-grid .bm-cell svg {position:absolute;inset:0}

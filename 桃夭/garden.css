@@ -56,6 +56,7 @@
 .fg-gift b{font:900 5.8cqw/1.1 var(--kai);color:#a33913}
 .fg-end #fgMap{margin:2cqw auto 0;padding:2cqw;font-size:3.74cqw;text-decoration:underline;text-underline-offset:.8cqw}
 .fg-end .buttons button{font-size:4.04cqw}
+#page .fg-end .fg-tip{font-size:3.62cqw;color:#1d6854}
 #page .fg-rules p{font-size:3.69cqw}
 
 #collectAll{width:100%;min-height:10cqw;margin:1.15cqw 0;font-size:4cqw;color:#8e381d}

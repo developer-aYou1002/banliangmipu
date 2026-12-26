@@ -74,6 +74,7 @@
       <div class="ct-pan" aria-hidden="true">
         <div class="ct-basket">${handle}${item('peach')}${item('peach')}${item('peach')}${wicker}</div>
       </div>
+      <button type="button" class="ct-aim" hidden aria-label="把篮子移到水果落点">点这里</button>
       <div class="ct-intro">
         <div class="ct-label"></div>
         <div class="ct-values"><span>${item('peach')}+1</span><span>${item('berry')}+3</span><span>${stone}−2</span></div>
@@ -87,7 +88,7 @@
     tools.insertAdjacentHTML('beforeend',tool('ct-play','开始接桃')+tool('ct-info','玩法'))
     const play=tools.querySelector('#ct-play'), info=tools.querySelector('#ct-info')
     play.classList.replace('soft','primary')
-    const pan=$('.ct-pan'), basket=$('.ct-basket'), fog=$('.ct-intro'), field=$('.ct-fall')
+    const pan=$('.ct-pan'), basket=$('.ct-basket'), fog=$('.ct-intro'), field=$('.ct-fall'), spot=$('.ct-aim')
     const jewels=Array.from(board.querySelectorAll('.ct-meter span'))
     const base=round.catch
     const resume=base && base.level===level && Number.isInteger(base.seed) && Number.isFinite(base.t) && base.t>=0 && base.t<duration &&
@@ -101,16 +102,55 @@
     let mode=resume?'paused':'ready', help=false, disposed=false
     let next=drops.findIndex(d=>d.land>state.t)
     if(next===-1) next=drops.length
+    let practiced=false
+
+    function teach() {
+      const guide=api.lesson?.fair
+      if(!guide||disposed||mode==='settled')return
+      if(help)return guide(1,'peach','接水果，躲石头','计时已停，点「收起」回到果园',info)
+      if(mode==='ready')return guide(1,'peach','准备好就点「开始接桃」','左右滑动或点落点，得 6 分盖章',play)
+      if(mode==='paused')return guide(1,'peach','已暂停，点「继续接桃」','桃子加 1 分，樱桃加 3 分',play)
+      if(mode==='aiming')return guide(1,drops[next].kind,'点亮圈，把篮子移过去','计时已停，移到果子下方再继续',spot)
+      if(state.score>=6)return guide(1,'berry','守住 6 分就能盖章','接樱桃加 3 分，碰石头扣 2 分')
+      if(!state.fruit)return guide(1,'peach','看好果子落在哪里','点果子下方或左右滑动篮子')
+      guide(1,'berry','再拿 '+(6-state.score)+' 分就能盖章','接樱桃加 3 分，碰石头扣 2 分')
+    }
+    function refreshLesson(){
+      practiced=false
+      if(mode==='aiming'&&!api.lesson.fairActive(1))return continueAim()
+      teach()
+    }
+    // 仅在真实果子需要横移时示范一次。不推进倒计时或预先加分。
+    function stopForAim(){
+      const d=drops[next]
+      if(practiced||!d||d.kind==='rock'||next===0||d.land-state.t>540||d.land-state.t<270||
+        Math.abs(state.x-d.x)<=.157||!api.lesson?.fairActive?.(1))return false
+      spot.style.left=d.x*100+'%'
+      $('.ct-fx').replaceChildren()
+      gainUntil=0
+      frame=0
+      held=0
+      phase('aiming')
+      api.save()
+      return true
+    }
+    function continueAim(){
+      practiced=true
+      phase('playing')
+      last=performance.now()
+      frame=requestAnimationFrame(tick)
+    }
 
     function phase(value) {
       mode=value
       board.dataset.state=mode
-      const running=mode==='playing', ready=mode==='ready', end=mode==='settled'
+      const running=mode==='playing', ready=mode==='ready', aiming=mode==='aiming', end=mode==='settled'
       play.textContent=running?'暂停':end?'已收篮':ready?'开始接桃':'继续接桃'
       info.textContent=help?'收起':'玩法'
       info.setAttribute('aria-expanded',String(help))
       info.disabled=play.disabled=end
-      fog.hidden=running||end
+      fog.hidden=running||aiming||end
+      spot.hidden=!aiming
       fog.classList.toggle('ct-rules',help)
       $('.ct-label').textContent=help?'接桃小窍门':ready?'左右滑动，接住桃子':'歇一会儿'
       $('.ct-sub').textContent=help?'轻点收起':'轻点继续接桃'
@@ -130,8 +170,9 @@
       const ready=mode==='ready'
       Array.from(basket.querySelectorAll('img')).forEach((img,i)=>img.hidden=!ready&&state.fruit<[1,5,10][i])
       const goal=goals[stars(pts)]
-      api.status(ready?'桃园丰收':mode==='paused'?'小憩片刻':mode==='settled'?'收篮啦':'鲜果入篮',
+      api.status(ready?'桃园丰收':mode==='aiming'?'试着移篮':mode==='paused'?'小憩片刻':mode==='settled'?'收篮啦':'鲜果入篮',
         ready?'桃子和樱桃都接':'已接 '+state.fruit+' 颗', ready?'小心石头呀':goal?'再拿 '+(goal-pts)+' 分得星':'已经满星啦')
+      teach()
     }
     function fall(now) {
       for(let i=next;i<drops.length;i++) {
@@ -156,6 +197,11 @@
     function move(x) {
       target=clamp(x)
       held=0
+      if(mode==='aiming'){
+        state.x=target
+        pan.style.left=target*100+'%'
+        if(Math.abs(target-drops[next].x)<=.157)continueAim()
+      }
     }
     function flash(d) {
       const delta=kinds[d.kind], miss=delta<0
@@ -208,6 +254,7 @@
       }
       fall(state.t)
       update()
+      if(stopForAim())return
       if(state.t>=duration) {
         phase('settled')
         delete round.catch
@@ -217,7 +264,7 @@
       frame=requestAnimationFrame(tick)
     }
     function pause() {
-      if(mode!=='playing'||disposed)return
+      if((mode!=='playing'&&mode!=='aiming')||disposed)return
       cancelAnimationFrame(frame)
       frame=0
       held=0
@@ -230,6 +277,7 @@
     function toggle() {
       if(disposed || document.hidden || mode==='settled' || document.querySelector('dialog[open]'))return
       if(mode==='playing')return pause()
+      if(mode==='aiming')return continueAim()
       help=false
       round.catch=state
       phase('playing')
@@ -245,16 +293,16 @@
       api.sfx('tap')
     }
     function pointerMove(e) {
-      if(mode!=='playing'||e.pointerId!==pointer)return
+      if((mode!=='playing'&&mode!=='aiming')||e.pointerId!==pointer)return
       const box=board.getBoundingClientRect()
       move((e.clientX-box.left)/box.width)
     }
     function pointerStart(e) {
       if(e.button!==0||!e.isPrimary||mode==='settled'||disposed||pointer!==null)return
       if(help)return rules()
-      const active=mode==='playing'
+      const active=mode==='playing'||mode==='aiming'
       if(!active)toggle()
-      if(mode!=='playing')return
+      if(mode!=='playing'&&mode!=='aiming')return
       pointer=e.pointerId
       board.setPointerCapture(e.pointerId)
       if(active)pointerMove(e)
@@ -264,6 +312,10 @@
       if(disposed||mode==='settled'||document.hidden||document.querySelector('dialog[open]')||e.altKey||e.metaKey||e.ctrlKey)return
       if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return
       if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        if(mode==='aiming'){
+          e.preventDefault()
+          return move(state.x+(e.key==='ArrowLeft'?-.184:.184))
+        }
         if(mode!=='playing')return
         e.preventDefault()
         if(!e.repeat) {
@@ -298,6 +350,7 @@
     for(const event of ['pointerup','pointercancel','lostpointercapture'])board.addEventListener(event,release)
     play.onclick=toggle
     info.onclick=rules
+    spot.onclick=()=>{if(mode==='aiming')move(drops[next].x)}
     document.addEventListener('visibilitychange',visibility)
     window.addEventListener('pagehide',pause)
     window.addEventListener('blur',pause)
@@ -305,6 +358,6 @@
     window.addEventListener('keyup',keyUp)
     phase(mode)
     fall(state.t)
-    return {destroy,pause,pace:()=>update(true)}
+    return {destroy,pause,refreshLesson,pace:()=>update(true)}
   }
 })()

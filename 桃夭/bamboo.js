@@ -179,12 +179,24 @@
     const suggest=tools.querySelector('#bambooHint'),redo=tools.querySelector('#bambooRedo')
     suggest.classList.remove('soft');suggest.classList.add('primary')
     const stars=()=>round.steps<=par?3:round.steps<=2*par?2:1
+    const nextTurn=()=>path.find(i=>grid[i].target!==round.angles[i])??-1
+    function refreshLesson(){
+      if(destroyed)return
+      const guide=api.lesson?.fair
+      if(!guide)return
+      const i=nextTurn()
+      if(completed||i<0)return guide(2,'leaf','清泉到啦，桃花开了','连通水路就能盖一枚青竹章')
+      const {bend,target}=grid[i],count=rot(target-round.angles[i],bend)
+      const ends=sides.filter((_,d)=>pipe(bend,target)&(1<<d)).join('和')
+      guide(2,'leaf','点亮起的竹管 '+count+' 次',round.steps===0?'顺时针转，把左边的水引到花苞':'让管口朝'+ends+'，接通水路',cells[i])
+    }
     function complete(){
       completed=true
       board.classList.add('bm-done')
       suggest.disabled=redo.disabled=true
       buttons.forEach(b=>{b.disabled=true})
       api.status('桃花开啦','清泉到啦','旋转 '+round.steps+' 次')
+      refreshLesson()
       if(round.done)return
       api.sfx('merge')
       timer=setTimeout(()=>{
@@ -213,6 +225,7 @@
       if(win){complete();return}
       if(hint>=0)api.status('转动亮格','顺时针再转 '+rot(grid[hint].target-round.angles[hint],grid[hint].bend)+' 次','让清泉流过去')
       else api.status('竹涧春水','点竹管顺时针转','把水引到花苞')
+      refreshLesson()
     }
     function turn(i){
       if(destroyed||completed)return
@@ -225,7 +238,7 @@
     }
     function showHint(){
       if(destroyed||completed)return
-      hint=path.find(i=>grid[i].target!==round.angles[i])??-1
+      hint=nextTurn()
       paint();api.sfx('pop')
       if(hint>=0)cells[hint].focus({preventScroll:true})
     }
@@ -258,7 +271,7 @@
     suggest.addEventListener('click',showHint);redo.addEventListener('click',replay)
     paint()
     if(!valid)api.save()
-    return {destroy(){
+    return {refreshLesson,destroy(){
       destroyed=true
       clearTimeout(timer)
       board.removeEventListener('click',select);board.removeEventListener('keydown',arrow)
