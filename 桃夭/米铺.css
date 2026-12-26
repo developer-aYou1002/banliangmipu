@@ -95,6 +95,10 @@ h1 svg+svg{width:5cqw;height:5cqw;left:1.6cqw;bottom:-3.3cqw;transform:rotate(8d
 
 #counter[data-mode="1"] #square{background:#77ab8d}
 #counter[data-mode="1"] #tools .soft{min-width:21cqw}
+#tools #add{padding:0 1cqw;font-size:4cqw;letter-spacing:0}
+#add .rice-price{display:inline-flex;align-items:center;gap:.7cqw;color:#783518;background:#fff0c2;border-radius:8cqw;padding:.4cqw 2cqw .4cqw .5cqw;font-size:3.65cqw;text-shadow:none;box-shadow:inset 0 .36cqw #b94a22}
+#add .rice-price svg{width:5.5cqw;height:5.5cqw}
+#page #stayKitchen{display:flex;margin:3.5cqw auto 0}
 #counter[data-mode="2"] #tools .primary{max-width:37cqw}
 #counter[data-mode="3"] #tools .tip{flex:0 0 37cqw}
 #counter[data-mode="4"] #tools>button{flex:1;min-width:0}

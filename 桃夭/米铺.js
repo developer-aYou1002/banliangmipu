@@ -108,7 +108,7 @@ function head(){
    return '<div class="need">'+shot(k,names[k])+'<b class="'+(have>=n?'done':'')+'">'+(have>=n?icon('tick'):'')+have+'/'+n+'</b></div>'
   }).join('')+'</div>'+prize('交单奖励 '+icon('coin')+' '+fee)
  }else if(mode===1){
-  html=ribbon('后厨')+'<h2>桃花糕笼</h2><p>相同食材两两合成<br>桃花糕出笼自动卖出</p>'+feature(shot('cake')+'每笼 '+icon('coin')+' 20')
+  html=ribbon('后厨')+'<h2>桃花糕笼</h2><p>相同食材两两合成<br>稻穗每束 1 文</p>'+feature(shot('cake')+'每笼卖 '+icon('coin')+' 20')
  }else if(mode===2){
   html=ribbon('石桥垂钓')+'<h2>春溪鱼篓</h2><p>鱼咬钩时点提竿<br>金色区里有加赏</p>'+feature('已钓 '+(s.fish.total||0)+' 尾 · '+s.foundFish()+'/4 种')
  }else if(mode===3){
@@ -178,12 +178,32 @@ function pouch(key,chosen){
  a.classList.toggle('ready',chosen)
  ham.setAttribute('aria-label',key?'点我取回'+names[key]:'点我暂存选中的食材')
 }
-function bonus(){
- if(!s.bonus)return false
- s.bonus--;mergeTools();return true
+function supply({full,kind,count,cost}){
+ const button=$('#add')
+ const label=full?'盘满了 · 找一对':kind==='bag'?'免费取米袋 · '+s.bonus+' 次':
+  !count?'缺铜钱 · 怎么补货？':'取稻穗 '+count+' 束，花费 '+cost+' 文'
+ if(button.getAttribute('aria-label')!==label){
+  button.setAttribute('aria-label',label)
+  if(cost)button.innerHTML='取稻穗 ×'+count+'<span class="rice-price">'+icon('coin')+cost+' 文</span>'
+  else button.textContent=label
+ }
+ if($('#gold').textContent!==String(s.coins)){
+  showMoney()
+  animate($('#cash'),'paid')
+ }
+}
+function restockHelp(){
+ popup('<div class="gift">'+shot('bag')+'</div>'+heading('铜钱用完啦')+
+  '<p>稻穗每束 1 文。去消消乐交一单，除了铜钱，还能免费取两次米袋。</p>'+
+  '<p>也可以钓鱼赚铜钱。盘里的食材和袖袋都会留着。</p>'+
+  '<div class="buttons">'+tool('earnFish','去钓鱼')+main('earnOrder','去消消乐')+'</div>'+tool('stayKitchen','留在后厨'))
+ $('#earnFish').onclick=()=>{hide();go(2)}
+ $('#earnOrder').onclick=()=>{hide();go(0)}
+ $('#stayKitchen').onclick=hide
 }
 function sell(){
  s.cakes++;pay(20);spark();sfx('win')
+ engine.refreshSupply()
  if(lesson.sold())$('#toast').classList.remove('show')
  else note('桃花糕出笼！铜钱 +20')
 }
@@ -202,18 +222,19 @@ const lesson=window.openSchool({s,names,current,targets,shot,go,hide,summon,
   }else engine?.refreshLesson?.()
  }
 })
-const base={state:s,art,lesson,hamster:ham,note,save,sfx,discover,pouch,bonus,targets,action}
+const base={state:s,art,lesson,hamster:ham,note,save,sfx,discover,pouch,supply,restockHelp,targets,action}
 const tool=(id,label,pic='')=>'<button id="'+id+'" class="soft">'+(pic?icon(pic):'')+label+'</button>'
 const main=(id,label)=>'<button id="'+id+'" class="primary">'+label+'</button>'
 const tip=t=>'<div class="tip">'+t+'</div>'
 function mergeTools(){
- tools.innerHTML=tool('recipe','食谱')+main('add',s.bonus?'取米袋 · 余 '+s.bonus+"次":'取稻穗')+tool('stash',s.merge.pocket?'取回':'暂存')
+ tools.innerHTML=tool('recipe','食谱')+main('add','')+tool('stash',s.merge.pocket?'取回':'暂存')
  $('#recipe').onclick=recipe
  $('#add').onclick=()=>engine.add()
+ $('#add').onkeydown=e=>{if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault()}
  $('#stash').onclick=()=>engine.pocket()
 }
 function recipe(){
- popup(heading('一笼桃花糕')+'<div class="chain">'+['rice','bag','flour','mochi','cake'].map((k,i)=>'<span>'+shot(k)+['稻穗','米袋','米粉','桂花糕','桃花糕'][i]+'</span>').join('')+'</div><p>把两份相同的食材合成下一种。拖到一起，或依次点选两格都可以。最后一笼会自动卖出，赚 20 枚铜钱。</p><p>点「取稻穗」免费补货。每交一份消除订单，接下来两次补货改送更好的米袋。</p><p>选一格，再点小掌柜存进袖袋。再点一下就能取回。袖袋和所选格里各有食材时可以互换，相同就能合成。</p>'+main('ok','知道啦'))
+ popup(heading('一笼桃花糕')+'<div class="chain">'+['rice','bag','flour','mochi','cake'].map((k,i)=>'<span>'+shot(k)+['稻穗','米袋','米粉','桂花糕','桃花糕'][i]+'</span>').join('')+'</div><p>拖到一起，或依次点两份相同的食材。桃花糕出笼就会自动卖出。</p><p class="muted">稻穗每束 1 文，一次最多取 2 束。<br>从头做一笼用 16 束，卖 20 文，净赚 4 文。</p><p>消消乐每交一单，就能免费取两次米袋。优先用米袋，能省下买稻穗的钱。</p><p>选一格，再点小掌柜存进袖袋。再点一下就能取回。袖袋和所选格里各有食材时可以互换，相同就能合成。</p>'+main('ok','知道啦'))
  $('#ok').onclick=hide
 }
 function go(index){
@@ -258,7 +279,7 @@ const shop=pavilion({s,art,shot,icon,looks,lesson,heading,dialog,popup,hide,save
  visitFair(){hide();if(mode===6)engine.map();else go(6)},
  refresh(){
   if(mode===3)closet()
-  else {head();if(mode===4)ledger()}
+  else {head();if(mode===4)ledger();if(mode===1)engine.refreshSupply()}
   animate($('#cash'),'paid')
  },
  visit(id){
@@ -392,7 +413,7 @@ function guide(){
  ].map(([id,pic,label])=>tool('learn'+id,shot(pic)+'学'+label)).join('')+'</div></section>'
  popup(heading('米铺小记')+school+'<div class="options">'+tool('audio',s.sound?'音效 · 开':'音效 · 关')+tool('log','开店故事')+'</div><button class="pace" id="pace" aria-pressed="'+s.slow+'"><b>慢速模式</b><small>接桃子、提竿、翻牌更从容</small><i>'+(s.slow?'开':'关')+'</i></button><div class="help">'+[
   ['basket','消消乐','交换相邻食材，横竖连成三个就能收下。凑齐订单自动交单。没有步数限制，提示和重排都免费。'],
-  ['steam','合米糕','消消乐每交一单，可在这里取两次米袋。点选两份相同食材合成。选中一格再点小掌柜，可以寄存在袖袋里。桃花糕笼出炉自动售卖。'],
+  ['steam','合米糕','交一单可免费取两次米袋，用完后稻穗每束 1 文。点两份相同食材合成，出笼自动卖 20 文。选中一格再点小掌柜，可以寄存在袖袋里。'],
   ['pole','钓鱼','点水面抛竿，咬钩后再点提竿。命中金色区奖 12 文，首次钓到每种鱼获另奖 4 文。'],
   ['lantern','游园','翻花牌、接桃子、引水开花各通关一次就能凑成一套章。集齐 1、3、6 套章解锁限定新衣。'],
   ['box','抽卡','领一次 200 文开阁礼。单抽 20 文、十连 180 文，重复衣裳会变成锦缎。'],

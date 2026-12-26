@@ -40,6 +40,19 @@
     const reduce=()=>!grid.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const note=msg=>{live.textContent=msg;api.note(msg)}
 
+    // 标价和成交共用同一份规则。先用交单赠送的次数，散买按实际落盘的束数计价。
+    function offer(){
+      const space=Math.min(2,state.board.filter(k=>!k).length)
+      const free=api.state.bonus>0
+      const count=free?space:Math.min(space,api.state.coins)
+      return {full:!space,kind:free?'bag':'rice',count,cost:free?0:count}
+    }
+    function refreshSupply(supplied){
+      const stock=offer()
+      api.supply(stock)
+      api.lesson?.merge(selected,next,supplied,stock)
+    }
+
     function paint(supplied){
       const same=state.board[selected]
       cells.forEach((cell,i)=>{
@@ -55,7 +68,7 @@
         cell.classList.toggle('mg-pair',!!same && same===key && i!==selected)
       })
       api.pouch(state.pocket,selected>=0)
-      api.lesson?.merge(selected,next,supplied)
+      refreshSupply(supplied)
     }
 
     function commit(supplied){
@@ -174,28 +187,37 @@
       note(item?(stored?'换好啦，帮你保管'+names[item]:'藏好一份'+names[item]):'取回'+names[stored])
     }
 
+    let paidAfter=0
     function add(){
       if(disposed || pointer) return
-      const holes=[]
-      state.board.forEach((v,i)=>{if(!v) holes.push(i)})
-      if(!holes.length){
+      const {full,kind,count,cost}=offer()
+      if(full){
         // 盘内最多四种食材。满盘一定有配对，标出能直接合成的最高级食材。
         const pair=['mochi','flour','bag','rice'].find(k=>state.board.indexOf(k)!==state.board.lastIndexOf(k))
         choose(state.board.indexOf(pair))
         return note('盘子满啦，合起亮着的'+names[pair])
       }
-      const kind=api.bonus()?'bag':'rice'
+      if(!count)return api.restockHelp()
+      // 连点最后一次免费米袋时，给玩家留出看到新标价的时间。
+      if(cost&&performance.now()<paidAfter)return
+      const holes=[]
+      state.board.forEach((v,i)=>{if(!v) holes.push(i)})
       const picked=[]
-      while(picked.length<2 && holes.length){
+      while(picked.length<count){
         const idx=holes.splice(Math.floor(Math.random()*holes.length),1)[0]
         state.board[idx]=kind
         picked.push(idx)
       }
+      if(kind==='bag'){
+        api.state.bonus--
+        if(!api.state.bonus)paidAfter=performance.now()+550
+      }else api.state.coins-=cost
+      // 落盘与扣款一次存档，满盘或余额不足均不会走到这里。
       commit(picked)
       picked.forEach((i,n)=>bump(i,70*n))
       api.sfx('pop')
-      if(kind==='bag') note('加赠米袋 × '+picked.length)
-      else live.textContent='取到稻穗 × '+picked.length
+      if(kind==='bag') note('米袋 × '+count+' · 免费'+(api.state.bonus?'':'，下次取稻穗要花铜钱'))
+      else note('稻穗 × '+count+'　−'+cost+' 文 · 余 '+api.state.coins+' 文')
     }
 
     // 牌面负责捕获指针，用坐标命中外部小掌柜按钮；浮动图像不会拦截触摸。
@@ -288,7 +310,7 @@
     if(!valid(state.pocket)) state.pocket=null
     commit()
     return {
-      add,pocket:()=>pocket(false),
+      add,pocket:()=>pocket(false),refreshSupply,
       refreshLesson(){selected=-1;paint()},
       destroy(){
         if(disposed) return

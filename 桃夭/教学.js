@@ -110,10 +110,10 @@
       }
       return true
     }
-    function merge(selected,next,supplied){
+    function merge(selected,next,supplied,stock){
       if(mode!==1||progress.merge)return
       clear()
-      const board=s.merge.board, hasRoom=board.includes(null)
+      const board=s.merge.board
       if(supplied&&board[supplied[0]]==='bag'){
         progress.taken=true
         save()
@@ -121,10 +121,15 @@
       // 优先做离出笼最近的一步。满盘至多四种食材，必有能合的一对。
       const order=['mochi','flour','bag','rice']
       const kind=selected>=0?board[selected]:order.find(k=>board.indexOf(k)!==board.lastIndexOf(k))
-      if(selected<0&&hasRoom&&(!kind||(!progress.taken&&s.bonus>0))){
+      if(selected<0&&!stock.full&&(!kind||(!progress.taken&&s.bonus>0))){
+        if(!kind&&s.merge.pocket){
+          say(s.merge.pocket,'点「取回」拿出袖袋里的食材','先用手头的食材，再决定要不要补货',$('#stash'))
+          return
+        }
         mark($('#add'),1)
-        if(s.bonus>0)say('bag','点下方「取米袋」补货','消消乐每交一单，后厨就能取两次米袋')
-        else say('rice','点下方「取稻穗」免费补货','两份稻穗合成米袋，再磨成米粉')
+        if(s.bonus>0)say('bag','点下方「免费取米袋」','消消乐每交一单，后厨就能取两次米袋')
+        else if(!stock.count)say('bag','铜钱用完了，点下方看补货办法','交单可领米袋，钓鱼也能赚铜钱')
+        else say('rice','花 '+stock.cost+' 文取 '+stock.count+' 束稻穗','两束合成米袋，也能去消消乐交单领米袋')
         return
       }
       const a=selected>=0?selected:board.indexOf(kind)
@@ -137,11 +142,11 @@
       pair(a,b)
       const result=next[kind], action={rice:'装成米袋',bag:'磨成米粉',flour:'做成桂花糕',mochi:'蒸一笼桃花糕'}
       const title=selected>=0?'再点 ②，'+action[kind]:'点两份'+names[kind]+'，'+action[kind]
-      say(result,title,result==='cake'?'出笼自动卖出，能赚 20 文':'按 ① ② 点相同食材，不挨着也能合')
+      say(result,title,result==='cake'?'出笼自动卖出，收入 20 文':'按 ① ② 点相同食材，不挨着也能合')
     }
     function sold(){
       if(mode!==1||progress.merge)return false
-      celebrate('merge','cake','桃花糕出笼，赚了 20 文！','可以继续合，也能点「消消乐」回去接单')
+      celebrate('merge','cake','桃花糕出笼，收到 20 文！','交单送米袋，直接买稻穗每束 1 文')
       return true
     }
     function orderTip(show){
@@ -152,7 +157,7 @@
       save()
       return '<div class="lesson-reward"><b>米袋能做糕，每笼卖 20 文</b>'+
         '<div aria-label="两个米袋能磨成一份米粉">'+shot('bag')+' ＋ '+shot('bag')+' → '+shot('flour')+'</div>'+
-        '想做米糕时，点底部「合米糕」，<br>再点「取米袋」。补给能攒着用。</div>'
+        '想做米糕时，点底部「合米糕」，<br>再点「免费取米袋」。补给能攒着用。</div>'
     }
     function fish(phase,zone){
       if(mode!==2)return false
