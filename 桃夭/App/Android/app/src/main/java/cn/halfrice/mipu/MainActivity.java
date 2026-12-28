@@ -143,6 +143,57 @@ public final class MainActivity extends Activity {
     }
 
     private final class ExportBridge {
+        @JavascriptInterface public boolean picture(String name,String data,boolean send) {
+            if (name==null || !name.matches("半两米铺-[一-鿿]{1,24}[.]png") ||
+                data==null || data.length()>11200000 || !data.startsWith("data:image/png;base64,")) return false;
+            runOnUiThread(()->{
+                if (isDestroyed() || isFinishing() || !GAME.equals(web.getUrl())) return;
+                new Thread(()->{
+                    try {
+                        byte[] bytes=Base64.decode(data.substring(data.indexOf(',')+1),Base64.DEFAULT);
+                        if (bytes.length>8388608) throw new IOException();
+                        android.graphics.BitmapFactory.Options info=new android.graphics.BitmapFactory.Options();
+                        info.inJustDecodeBounds=true;
+                        android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.length,info);
+                        if (!"image/png".equals(info.outMimeType) || info.outWidth<=0 || info.outHeight<=0 ||
+                            info.outWidth>2048 || info.outHeight>2048) throw new IOException();
+                        if (send) {
+                            Uri uri=PictureProvider.stage(MainActivity.this,bytes);
+                            Intent intent=new Intent(Intent.ACTION_SEND).setType("image/png")
+                                .putExtra(Intent.EXTRA_STREAM,uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                            intent.setClipData(android.content.ClipData.newRawUri(name,uri));
+                            runOnUiThread(()->{
+                                try { startActivity(Intent.createChooser(intent,"分享合照")); }
+                                catch(RuntimeException e){toast("无法打开分享面板，请先保存照片");}
+                            });
+                        } else {
+                            android.content.ContentValues values=new android.content.ContentValues();
+                            values.put("_display_name",name);
+                            values.put("mime_type","image/png");
+                            values.put("relative_path","Pictures/半两米铺");
+                            values.put("is_pending",1);
+                            android.content.ContentResolver resolver=getContentResolver();
+                            Uri dest=resolver.insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI,values);
+                            if(dest==null)throw new IOException();
+                            try {
+                                try(OutputStream out=resolver.openOutputStream(dest)){
+                                    if(out==null)throw new IOException();
+                                    out.write(bytes);
+                                }
+                                values.clear();values.put("is_pending",0);
+                                if(resolver.update(dest,values,null,null)!=1)throw new IOException();
+                            } catch(IOException | RuntimeException ex) {
+                                resolver.delete(dest,null,null);throw ex;
+                            }
+                            runOnUiThread(()->toast("已保存到相册 · 半两米铺"));
+                        }
+                    } catch(IOException | RuntimeException ex) {
+                        runOnUiThread(()->toast("图片导出失败，请检查存储空间"));
+                    }
+                },"mipu-picture").start();
+            });
+            return true;
+        }
         @JavascriptInterface public boolean share(String name, String data) {
             if (name==null || name.length()>96 || data==null || data.length()>11200000) return false;
             String mime, ext;

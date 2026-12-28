@@ -19,3 +19,11 @@
       window.dispatchEvent(new Event('mipusaveerror'))
   })
 })()
+
+window.mipuPicture=(name,data,share)=>{
+ if(window.MipuNative?.picture)return window.MipuNative.picture(name,data,share)
+ const native=window.webkit?.messageHandlers?.mipu
+ if(!native)return false
+ native.postMessage({action:share?'share':'savePicture',name,data})
+ return true
+}

@@ -179,6 +179,20 @@
         result.mido.frames[key]=id
       }
     }
+    if(v.mido?.walls!==undefined){
+      const walls=record(v.mido.walls)
+      result.mido.walls={}
+      for(const key of ['shop','home']){
+        const seen=new Set()
+        result.mido.walls[key]=list(walls[key],6).map(item=>{
+          if(item===null)return null
+          const id=integer(record(item).id,4)
+          check(result.mido.memories.includes(id)&&!seen.has(id))
+          seen.add(id)
+          return {id,style:integer(item.style,3)}
+        })
+      }
+    }
     if(v.challenge!==undefined){
       const c=record(v.challenge)
       const powers=list(c.powers,25).map(k=>{check(['','row','col','cross'].includes(k));return k})

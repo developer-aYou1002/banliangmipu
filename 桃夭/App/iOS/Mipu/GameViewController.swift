@@ -161,6 +161,11 @@ final class GameViewController: UIViewController, WKNavigationDelegate {
                     warn("本机备份写入失败，请在设置里的存档管理中导出一份备份。")
                 }
             }
+        case "savePicture":
+            guard active, presentedViewController == nil, let name = body["name"] as? String,
+                  name.hasSuffix(".png"), let file = try? ShareFile(name: name, uri: data),
+                  let image = UIImage(data: file.bytes) else { warn("图片无法保存，请重试。"); return }
+            UIImageWriteToSavedPhotosAlbum(image, self, #selector(pictureSaved(_:didFinishSavingWithError:contextInfo:)), nil)
         case "share":
             guard active, presentedViewController == nil, let name = body["name"] as? String else { return }
             do {
@@ -169,6 +174,10 @@ final class GameViewController: UIViewController, WKNavigationDelegate {
             } catch { warn("文件格式、大小或存储空间不符合要求，未能导出。") }
         default: break
         }
+    }
+
+    @objc private func pictureSaved(_ image: UIImage, didFinishSavingWithError error: Error?, contextInfo: UnsafeMutableRawPointer?) {
+        warn(error == nil ? "合照已保存到相册。" : "保存失败，请检查照片添加权限或使用分享菜单。")
     }
 
     private func share(_ file: ShareFile) throws {

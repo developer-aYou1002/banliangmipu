@@ -146,21 +146,12 @@ window.midoShop=api=>{
   if(!s.owned.includes(30))s.owned.push(30)
   if(!m.owned.includes(5))m.owned.push(5)
  }
- m.frames={}
- for(const slot of ['shop','home']){
-  const id=old.frames?.[slot]
-  if(remembered(id))m.frames[slot]=id
- }
  if(!complete()){
   s.owned=s.owned.filter(i=>i!==30)
   if(s.suit===30)s.suit=0
  }else{
   award()
   if(old.wear===5)m.wear=5
- }
- function frame(slot){
-  const i=m.frames[slot]
-  return remembered(i)?'<button class="wallPic" data-wall="'+slot+'" aria-label="查看合照 · '+duets[i][1]+'">'+shot('photo'+i)+'</button>':''
  }
  function prize(){
   return complete()?'<button class="starPrize" id="starPrize">'+shot('suit30')+'<span>星河拾光 · 隐藏双人装<small>'+(starsOn()?'已穿戴 · 查看动作':'已获得 · 试穿两件')+' ›</small></span>'+shot('starMouse')+'</button>':
@@ -180,31 +171,6 @@ window.midoShop=api=>{
    shop('两件星衣已穿好，去和米兜连星河吧！')
   })
  }
- function photos(i,wall=false){
-  if(!remembered(i))return
-  const slots=[['shop','米铺'],['home','小家']]
-  panel(heading('奇遇留影')+'<div class="print">'+shot('photo'+i,duets[i][1])+'<b>'+duets[i][1]+'</b></div>'+
-   '<div class="negatives">'+duets.map(([,title],n)=>remembered(n)?
-    '<button data-print="'+n+'" aria-label="'+title+'" aria-pressed="'+(i===n)+'">'+shot('photo'+n)+'</button>':'<span>未收录</span>').join('')+'</div>'+
-   '<div class="hang">'+slots.map(([slot,name])=>{
-    const old=m.frames[slot]
-    return '<button data-hang="'+slot+'" aria-pressed="'+(old===i)+'">'+(old===i?'从'+name+'取下':remembered(old)?'替换'+name+'合照':'挂在'+name)+'<small>'+(remembered(old)?duets[old][1]:'空相框')+'</small></button>'
-   }).join('')+'</div>'+prize()+buttons(tool('toAlbum','回奇遇册')+main('picDone',wall?'完成':'回铺务')))
-  for(const b of document.querySelectorAll('[data-print]'))b.onclick=()=>photos(Number(b.dataset.print),wall)
-  for(const b of document.querySelectorAll('[data-hang]'))b.onclick=()=>{
-   const key=b.dataset.hang
-   if(m.frames[key]===i)delete m.frames[key]
-   else {m.frames[key]=i;if(key==='shop')m.photo=false}
-   save();head();sfx('tap');photos(i,wall)
-  }
-  bind('starPrize',treasure);bind('toAlbum',album)
-  bind('picDone',()=>wall?hide():shop())
- }
- document.addEventListener('click',e=>{
-  const button=e.target.closest?.('[data-wall]')
-  if(button&&button.isConnected)photos(m.frames[button.dataset.wall],true)
- })
- window.mipuFrame=frame
  const pair=()=>wearing(m.wear)
  const albumButton=()=>'<button class="albumLink" id="mdAlbum">双人奇遇　'+m.memories.length+'/5'+(duets.some((_,i)=>fits(i)&&!remembered(i))?' · 可搭配':'')+' ›</button>'
  function remember(){
@@ -244,7 +210,7 @@ window.midoShop=api=>{
     '<span class="pairArt">'+shot('suit'+look)+mouse(i)+'</span><span><b>'+title+'</b><small>'+
     '<em class="'+(rabbit?'':'lack')+'">'+ROLE.outfits[look][0]+'</em> × <em class="'+(mouseOwn?'':'lack')+'">'+name+'</em></small><small>'+missing+'</small></span><strong>'+act+'</strong></button>'
   }).join('')
-  panel(heading('双人奇遇')+'<small>已收录 '+m.memories.length+' / 5　·　穿齐一次，随时回看</small>'+prize()+(m.memories.length?'<button class="photoEntry" id="viewPhoto">查看合照 · 挂在米铺或小家 ›</button>':'')+'<div class="pairShelf">'+cards+'</div>'+
+  panel(heading('双人奇遇')+'<small>已收录 '+m.memories.length+' / 5　·　穿齐一次，随时回看</small>'+prize()+(m.memories.length?'<button class="photoEntry" id="viewPhoto">查看合照 · 布置照片墙 ›</button>':'')+'<div class="pairShelf">'+cards+'</div>'+
    '<small>红字是缺少的衣装。穿着成对衣装当班，闲下来时就可能遇见。</small>'+buttons(main('mdHome','回铺务')))
   bind('viewPhoto',()=>photos(m.memories[m.memories.length-1]));bind('starPrize',treasure)
   for(const b of document.querySelectorAll('[data-duo]'))b.onclick=()=>{
@@ -322,13 +288,13 @@ window.midoShop=api=>{
   backdrop.hidden=![0,1,3,4].includes(api.mode())
   buddy.dataset.duty=m.job
 
-  $(".scene").classList.toggle("withPic",api.mode()===0&&remembered(m.frames.shop))
+  $(".scene").classList.toggle("withPic",api.mode()===0&&count('shop')>0)
   const oldFrame=$('.scene .wallPic')
-  if(api.mode()!==0||oldFrame?.dataset.pic!==String(m.frames.shop)){
+  if(api.mode()!==0||oldFrame?.dataset.pic!==JSON.stringify(m.walls.shop)){
    oldFrame?.remove()
-   if(api.mode()===0&&remembered(m.frames.shop)){
+   if(api.mode()===0&&count('shop')>0){
     $('.scene').insertAdjacentHTML('beforeend',frame('shop'))
-    $('.scene .wallPic').dataset.pic=m.frames.shop
+    $('.scene .wallPic').dataset.pic=JSON.stringify(m.walls.shop)
    }
   }
   button.hidden=api.mode()!==0&&!(api.mode()===3&&m.joined)
@@ -351,6 +317,7 @@ window.midoShop=api=>{
  }
  function bind(id,fn){const el=$('#'+id);if(el)el.onclick=()=>{if(el.isConnected)fn()}}
  const buttons=html=>'<div class="buttons">'+html+'</div>'
+ const {photos,frame,count}=window.photoStudio({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool,main,prize,treasure,album,shop,head,save,hide,sfx})
  const effects=()=>['✦','✿','❧','🏮','★','✧'][m.wear]
  const duo=()=>'<div class="mdDuo">'+shot('suit0','桃夭')+mouse(1)+'<b>桃花与桂香</b></div>'
  function meet(){
@@ -393,7 +360,7 @@ window.midoShop=api=>{
   const cost=[90,200][m.level],need=[5,15][m.level]
   panel(heading(['街边小摊','半两米铺','桃花食坊'][m.level])+
    '<small>掌柜 · 桃夭　｜　账上 '+s.coins+' 文</small>'+
-   shopView()+(m.joined?'<div class="duoLinks"><button id="mdMoments">和米兜玩一会儿 ›</button>'+albumButton()+'</div>':'')+'<button id="mdOrders"><span>'+current().guest.name+' · '+current().name+'</span><b>'+(locked()||!s.orders?'本单详情':'自选订单')+' ›</b></button>'+
+   shopView()+(m.memories.length?'<button class="toWall" data-open-wall="shop">布置米铺照片墙 · 已挂 '+count('shop')+' 张 ›</button>':'')+(m.joined?'<div class="duoLinks"><button id="mdMoments">和米兜玩一会儿 ›</button>'+albumButton()+'</div>':'')+'<button id="mdOrders"><span>'+current().guest.name+' · '+current().name+'</span><b>'+(locked()||!s.orders?'本单详情':'自选订单')+' ›</b></button>'+
    (msg?'<p class="quote">'+msg+'</p>':'')+
    (m.photo?'<button id="mdFrame" aria-label="取下合照">'+duo()+'</button>':'')+
    (m.joined?'<div class="mdStaff">'+mouse(m.wear)+'<div><b>米兜 · '+jobNames[m.job]+'　♥ '+m.bond+'</b><br>'+suits[m.wear][1]+' · '+m.owned.length+'/'+(complete()?6:5)+' 套<br>'+tool('mdCloset','伙计衣橱 ›')+'</div></div>'+
@@ -443,7 +410,7 @@ window.midoShop=api=>{
    if(fresh)playMemory(i,true)
    else closet()
   })
-  bind('mdPhoto',()=>{delete m.frames.shop;m.photo=true;m.wear=1;commit();shop('「掌柜的，拍照的时候可以吃糕吗？」')})
+  bind('mdPhoto',()=>{m.photo=true;m.wear=1;commit();shop('「掌柜的，拍照的时候可以吃糕吗？」')})
  }
  function assist(){
   if(busy())return

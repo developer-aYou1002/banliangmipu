@@ -12,6 +12,7 @@
         android:usesCleartextTraffic="false"
         android:hardwareAccelerated="true"
         android:supportsRtl="true">
+        <provider android:name=".PictureProvider" android:authorities="cn.halfrice.mipu.pictures" android:exported="false" android:grantUriPermissions="true" />
         <activity android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTop"

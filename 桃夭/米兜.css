@@ -245,3 +245,39 @@ h1[data-rank="2"]{background:linear-gradient(#c85c52,#791931)}
 .scene.withPic #mdBuddy{left:0}
 .hang button{display:block}
 .hang button small{display:block}
+
+/* 照片墙和场景缩略图共用六格坐标 */
+.wood0{--rim:#8d4829;--mat:#ffd58a}
+.wood1{--rim:#24716e;--mat:#bcf4da}
+.wood2{--rim:#ae4356;--mat:#ffd0ca}
+.wood3{--rim:#323963;--mat:#ffd068}
+.mount{display:block;background:var(--mat);border:.84cqw solid var(--rim);padding:.7cqw;border-radius:1cqw;box-shadow:0 .65cqw .3cqw #62220c55;pointer-events:none}
+.mount img{width:100%;display:block;aspect-ratio:20/11}
+button.wallPic,.wallBoard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,1fr)}
+button.wallPic{gap:.28cqw;background:#ebc98a}
+.wallPic .mount{border-width:.28cqw;padding:.12cqw;border-radius:.25cqw;box-shadow:none}
+.wallBoard{margin:2cqw auto;gap:2cqw;padding:3cqw 2cqw;background:repeating-linear-gradient(#f8d496 0,#efc485 10cqw,#edbd7b 10.3cqw);border:1cqw solid #a66636;border-radius:3cqw;box-shadow:inset 0 0 0 .5cqw #ffefc2}
+.wallBoard.home{background:repeating-linear-gradient(#e3f3d8 0,#b1dabc 10cqw,#abcfad 10.3cqw);border-color:#548472}
+.wallBoard button{display:block;width:100%;aspect-ratio:1.52;position:relative;touch-action:none;border-radius:1cqw;font-size:5.5cqw;color:#784d2e98}
+.wallBoard button>span:not(.mount){display:grid;place-items:center;border:.45cqw dashed #94623366;height:100%;border-radius:1.5cqw}
+.wallBoard button[aria-pressed=true]{outline:.65cqw solid #fff8d0;outline-offset:.4cqw;background:none}
+.wallBoard button[aria-pressed=true]:after{content:'✓';position:absolute;right:-1cqw;top:-1.3cqw;background:#15745b;color:white;border-radius:50%;font:700 3cqw/5cqw sans-serif;width:5cqw}
+.wallBoard .moving{z-index:5}
+.wallBoard .moving .mount{filter:drop-shadow(0 1.5cqw 1cqw #38160588)}
+.mdShop .wallHint{font-size:3.05cqw}
+.moulding,.picOps,.picked{display:flex;gap:1.3cqw;align-items:center;margin:2cqw auto}
+.picked{justify-content:space-between;font-size:3.9cqw}
+.picked button{font-size:3.25cqw;background:#ffdba0;border-radius:5cqw;padding:1.3cqw 3cqw}
+.moulding button,.picOps button{flex:1;min-height:9cqw;border-radius:2cqw;font-weight:bold;font-size:3.6cqw}
+.mdShop .moulding button{color:var(--rim);background:var(--mat);border:.7cqw solid var(--rim)}
+.mdShop .moulding button[aria-pressed=true]{background:var(--rim);color:white}
+.moulding button[aria-pressed=true]:before{content:'✓'}
+.picOps button{background:#226555;color:#fff6da;box-shadow:0 .65cqw #194836}
+.picOps button+button{background:#ad4232;box-shadow:0 .65cqw #712a1e}
+#picStatus:empty{display:none}
+#picStatus{font-size:3cqw}
+.yard-art .blankWall{display:block;background:#ffeabc;font:bold 3.3cqw/2.1 var(--kai);color:#7a3b1b}
+.toWall{font-weight:bold;font-size:3.5cqw;min-height:8.6cqw;border:.4cqw solid #ce8e48;background:#ffe1a4;width:100%;border-radius:3cqw}
+#picStatus img{width:100%;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default;pointer-events:auto}
+.mdShop .moulding button.wood2:not([aria-pressed=true]):before{content:'✿'}
+.mdShop .moulding button.wood3:not([aria-pressed=true]):before{content:'✦'}

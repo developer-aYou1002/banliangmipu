@@ -1450,6 +1450,42 @@ h1[data-rank="2"]{background:linear-gradient(#c85c52,#791931)}
 .hang button{display:block}
 .hang button small{display:block}
 
+/* 照片墙和场景缩略图共用六格坐标 */
+.wood0{--rim:#8d4829;--mat:#ffd58a}
+.wood1{--rim:#24716e;--mat:#bcf4da}
+.wood2{--rim:#ae4356;--mat:#ffd0ca}
+.wood3{--rim:#323963;--mat:#ffd068}
+.mount{display:block;background:var(--mat);border:.84cqw solid var(--rim);padding:.7cqw;border-radius:1cqw;box-shadow:0 .65cqw .3cqw #62220c55;pointer-events:none}
+.mount img{width:100%;display:block;aspect-ratio:20/11}
+button.wallPic,.wallBoard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,1fr)}
+button.wallPic{gap:.28cqw;background:#ebc98a}
+.wallPic .mount{border-width:.28cqw;padding:.12cqw;border-radius:.25cqw;box-shadow:none}
+.wallBoard{margin:2cqw auto;gap:2cqw;padding:3cqw 2cqw;background:repeating-linear-gradient(#f8d496 0,#efc485 10cqw,#edbd7b 10.3cqw);border:1cqw solid #a66636;border-radius:3cqw;box-shadow:inset 0 0 0 .5cqw #ffefc2}
+.wallBoard.home{background:repeating-linear-gradient(#e3f3d8 0,#b1dabc 10cqw,#abcfad 10.3cqw);border-color:#548472}
+.wallBoard button{display:block;width:100%;aspect-ratio:1.52;position:relative;touch-action:none;border-radius:1cqw;font-size:5.5cqw;color:#784d2e98}
+.wallBoard button>span:not(.mount){display:grid;place-items:center;border:.45cqw dashed #94623366;height:100%;border-radius:1.5cqw}
+.wallBoard button[aria-pressed=true]{outline:.65cqw solid #fff8d0;outline-offset:.4cqw;background:none}
+.wallBoard button[aria-pressed=true]:after{content:'✓';position:absolute;right:-1cqw;top:-1.3cqw;background:#15745b;color:white;border-radius:50%;font:700 3cqw/5cqw sans-serif;width:5cqw}
+.wallBoard .moving{z-index:5}
+.wallBoard .moving .mount{filter:drop-shadow(0 1.5cqw 1cqw #38160588)}
+.mdShop .wallHint{font-size:3.05cqw}
+.moulding,.picOps,.picked{display:flex;gap:1.3cqw;align-items:center;margin:2cqw auto}
+.picked{justify-content:space-between;font-size:3.9cqw}
+.picked button{font-size:3.25cqw;background:#ffdba0;border-radius:5cqw;padding:1.3cqw 3cqw}
+.moulding button,.picOps button{flex:1;min-height:9cqw;border-radius:2cqw;font-weight:bold;font-size:3.6cqw}
+.mdShop .moulding button{color:var(--rim);background:var(--mat);border:.7cqw solid var(--rim)}
+.mdShop .moulding button[aria-pressed=true]{background:var(--rim);color:white}
+.moulding button[aria-pressed=true]:before{content:'✓'}
+.picOps button{background:#226555;color:#fff6da;box-shadow:0 .65cqw #194836}
+.picOps button+button{background:#ad4232;box-shadow:0 .65cqw #712a1e}
+#picStatus:empty{display:none}
+#picStatus{font-size:3cqw}
+.yard-art .blankWall{display:block;background:#ffeabc;font:bold 3.3cqw/2.1 var(--kai);color:#7a3b1b}
+.toWall{font-weight:bold;font-size:3.5cqw;min-height:8.6cqw;border:.4cqw solid #ce8e48;background:#ffe1a4;width:100%;border-radius:3cqw}
+#picStatus img{width:100%;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default;pointer-events:auto}
+.mdShop .moulding button.wood2:not([aria-pressed=true]):before{content:'✿'}
+.mdShop .moulding button.wood3:not([aria-pressed=true]):before{content:'✦'}
+
 #page #openBackup {
   display:flex; align-items:center; width:100%; gap:2.7cqw;
   margin-top:2cqw; padding:1.5cqw 4cqw; min-height:max(42px,11cqw);
@@ -1545,6 +1581,14 @@ h1[data-rank="2"]{background:linear-gradient(#c85c52,#791931)}
       window.dispatchEvent(new Event('mipusaveerror'))
   })
 })()
+
+window.mipuPicture=(name,data,share)=>{
+ if(window.MipuNative?.picture)return window.MipuNative.picture(name,data,share)
+ const native=window.webkit?.messageHandlers?.mipu
+ if(!native)return false
+ native.postMessage({action:share?'share':'savePicture',name,data})
+ return true
+}
 
 // 仅随离线 App 加载。兼容早期的本地存档和不含小家或菜园进度的旧版备份。
 ;(() => {
@@ -1725,6 +1769,20 @@ h1[data-rank="2"]{background:linear-gradient(#c85c52,#791931)}
         const id=integer(frames[key],4)
         check(result.mido.memories.includes(id))
         result.mido.frames[key]=id
+      }
+    }
+    if(v.mido?.walls!==undefined){
+      const walls=record(v.mido.walls)
+      result.mido.walls={}
+      for(const key of ['shop','home']){
+        const seen=new Set()
+        result.mido.walls[key]=list(walls[key],6).map(item=>{
+          if(item===null)return null
+          const id=integer(record(item).id,4)
+          check(result.mido.memories.includes(id)&&!seen.has(id))
+          seen.add(id)
+          return {id,style:integer(item.style,3)}
+        })
       }
     }
     if(v.challenge!==undefined){
@@ -2655,6 +2713,172 @@ function visit(room,suit,wear){
 }
 window.shopFriends={duets,paired,specials,play,stage,visit}
 })()
+
+// 存档只记录照片编号、格位与相框。两处场景共用原图，各自布置。
+window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool,main,prize,treasure,album,shop,head,save,hide,sfx})=>{
+ const places={shop:'米铺',home:'小家'}
+ const styles=[['榉木','#8d4829','#ffd58a'],['青瓷','#24716e','#bcf4da'],['桃花','#ae4356','#ffd0ca'],['星月','#323963','#ffd068']]
+ const walls=m.walls={}
+ for(const k of Object.keys(places)){
+  const prior=old.frames?.[k],items=old.walls?.[k]
+  const cells=walls[k]=Array(6).fill(null)
+  if(Array.isArray(items)){
+   items.slice(0,6).forEach((v,j)=>{
+    if(v&&remembered(v.id)&&!cells.some(x=>x?.id===v.id))
+     cells[j]={id:v.id,style:Number.isInteger(v.style)&&styles[v.style]?v.style:0}
+   })
+  }else if(remembered(prior))cells[1]={id:prior,style:0}
+ }
+ const count=k=>walls[k].filter(Boolean).length
+ const label=id=>duets[id][1]
+ const $=q=>document.querySelector(q)
+ const framed=v=>'<span class="mount wood'+v.style+'">'+shot('photo'+v.id,label(v.id))+'</span>'
+ function frame(k){
+  if(!count(k))return k==='home'&&m.memories.length?'<button class="wallPic blankWall" data-open-wall="home">＋ 照片墙</button>':''
+  return '<button class="wallPic" data-wall="'+k+'" aria-label="'+places[k]+'照片墙 · '+count(k)+' 张">'+walls[k].map(v=>v?framed(v):'<span></span>').join('')+'</button>'
+ }
+ function negatives(id){
+  return '<div class="negatives">'+duets.map(([,title],n)=>remembered(n)?
+   '<button data-print="'+n+'" aria-label="'+title+'" aria-pressed="'+(id===n)+'">'+shot('photo'+n)+'</button>':'<span>未收录</span>').join('')+'</div>'
+ }
+ const exports=what=>'<div class="picOps"><button id="savePic">保存'+what+'</button><button id="sendPic">分享'+what+'</button></div><small id="picStatus" role="status"></small>'
+ // 预先解码，分享按钮点击时同步生成文件，保留浏览器的用户手势。
+ const images=new Map()
+ function prepare(ids,render,name){
+  const root=$('#picStatus'),a=$('#savePic'),b=$('#sendPic')
+  a.disabled=b.disabled=true
+  Promise.all(ids.map(id=>{
+   if(!images.has(id)){const img=new Image();img.src=ART['photo'+id];images.set(id,img)}
+   return images.get(id).decode()
+  })).then(()=>{a.disabled=b.disabled=false}).catch(()=>root.textContent='图片加载失败，请重新打开。')
+  const send=async share=>{
+   try{
+    root.textContent=''
+    const png=render().toDataURL('image/png'),fileName='半两米铺-'+name+'.png'
+    if(window.mipuPicture){
+     if(!window.mipuPicture(fileName,png,share))root.textContent='导出失败，请重试。'
+     return
+    }
+    if(share){
+     const bytes=Uint8Array.from(atob(png.split(',')[1]),ch=>ch.charCodeAt(0))
+     const file=new File([bytes],fileName,{type:'image/png'})
+     if(navigator.share&&navigator.canShare?.({files:[file]})){
+      await navigator.share({title:name,files:[file]});return
+     }
+     root.textContent='请长按下方图片保存或分享，或用保存按钮下载。'
+     const preview=new Image();preview.alt=name;preview.src=png;root.append(preview)
+     return
+    }
+    const link=document.createElement('a')
+    link.href=png;link.download=fileName;document.body.append(link);link.click();link.remove()
+    root.textContent='请在下载中查看。若打开了图片，长按可保存。'
+   }catch(e){if(e.name!=='AbortError')root.textContent='操作未完成，请重试或先保存到手机。'}
+  }
+  a.onclick=()=>send(false);b.onclick=()=>send(true)
+ }
+ function canvas(w,h){
+  const c=document.createElement('canvas');c.width=w;c.height=h;return c.getContext('2d')
+ }
+ function print(k){
+  const c=canvas(1536,860)
+  const g=c.createLinearGradient(0,0,0,860)
+  g.addColorStop(0,k==='shop'?'#fff0cc':'#e4f5dc');g.addColorStop(1,k==='shop'?'#e9b675':'#90c9b8')
+  c.fillStyle=g;c.fillRect(0,0,1536,860)
+  c.textAlign='center';c.fillStyle='#673c27';c.font='bold 54px serif'
+  c.fillText('半两米铺  ·  '+places[k]+'留影',768,81)
+  walls[k].forEach((v,i)=>{
+   const x=42+i%3*490,y=130+Math.floor(i/3)*346
+   const rect=(a,b,w,h,ink)=>{c.fillStyle=ink;c.fillRect(x+a,y+b,w,h)}
+   if(!v){c.fillStyle='#ffffff80';c.font='64px serif';c.fillText('✿',x+236,y+156);return}
+   const [,edge,trim]=styles[v.style]
+   rect(0,9,472,310,'#68361c42');rect(0,0,472,310,edge);rect(8,8,456,294,trim);rect(13,13,446,284,'#fff6df')
+   c.drawImage(images.get(v.id),x+20,y+20,432,238)
+   c.fillStyle=edge;c.font='bold 26px serif';c.fillText(label(v.id),x+236,y+289)
+   c.font='23px serif'
+   for(const side of [70,402])c.fillText(['◆','❖','✿','✦'][v.style],x+side,y+289)
+  })
+  return c.canvas
+ }
+ function photos(id,wall=false){
+  if(!remembered(id))return
+  panel(heading('奇遇留影')+'<div class="print">'+shot('photo'+id,label(id))+'<b>'+label(id)+'</b></div>'+negatives(id)+exports('合照')+
+   '<div class="hang">'+Object.keys(places).map(k=>'<button data-hang="'+k+'">'+places[k]+'照片墙 ›<small>'+count(k)+' 张 · 去布置</small></button>').join('')+'</div>'+
+   prize()+buttons(tool('toAlbum','回奇遇册')+main('picDone',wall?'完成':'回铺务')))
+  prepare([id],()=>{const c=canvas(800,440);c.drawImage(images.get(id),0,0);return c.canvas},label(id))
+  for(const b of document.querySelectorAll('[data-print]'))b.onclick=()=>photos(+b.dataset.print,wall)
+  for(const b of document.querySelectorAll('[data-hang]'))b.onclick=()=>edit(b.dataset.hang,id,wall)
+  bind('starPrize',treasure);bind('toAlbum',album);bind('picDone',()=>wall?hide():shop())
+ }
+ function edit(k,id,wall=false,style,notice=''){
+  const cells=walls[k],from=cells.findIndex(v=>v?.id===id)
+  style=style??cells[from]?.style??0
+  const title=places[k]+'照片墙'
+  panel(heading(title)+'<div class="wallBoard '+k+'">'+cells.map((v,i)=>
+   '<button data-cell="'+i+'" aria-label="第'+(i+1)+'格 · '+(v?label(v.id):'空位')+'" aria-pressed="'+(from===i)+'">'+(v?framed(v):'<span>＋</span>')+'</button>').join('')+
+   '</div><small class="wallHint" role="status">'+(notice||(from<0?'点空位挂上，点已有照片替换':'拖动照片换位，或点下方选照再点位置'))+'</small>'+
+   negatives(id)+'<div class="picked"><b>'+label(id)+'</b><button id="unpin" '+(from<0?'disabled':'')+'>'+(from<0?'待挂上':'取下')+'</button></div>'+
+   '<div class="moulding">'+styles.map(([name],i)=>'<button class="wood'+i+'" data-style="'+i+'" aria-pressed="'+(style===i)+'">'+name+'</button>').join('')+'</div>'+
+   (count(k)?exports('整墙'):'')+buttons(tool('onePrint','看单张')+main('wallDone','完成')))
+  function update(next,msg){
+   save();head();sfx('tap');edit(k,next,wall,undefined,msg)
+  }
+  function place(to){
+   if(to===from)return
+   const target=cells[to]
+   if(from>=0)cells[from]=target
+   cells[to]={id,style}
+   update(id,target?(from<0?'已替换，原照仍在相册':'已交换位置'):'已挂好 · 自动保存')
+  }
+  for(const b of document.querySelectorAll('[data-print]'))b.onclick=()=>edit(k,+b.dataset.print,wall)
+  for(const b of document.querySelectorAll('[data-style]'))b.onclick=()=>{
+   style=+b.dataset.style
+   if(from<0)return edit(k,id,wall,style)
+   cells[from].style=style;update(id,'已换上'+styles[style][0]+'相框')
+  }
+  for(const b of document.querySelectorAll('[data-cell]')){
+   const n=+b.dataset.cell
+   b.onclick=()=>place(n)
+   if(!cells[n])continue
+   let start
+   b.onpointerdown=e=>{
+    if(!e.isPrimary)return
+    start={x:e.clientX,y:e.clientY};b.setPointerCapture(e.pointerId)
+   }
+   b.onpointermove=e=>{
+    if(!start||!e.isPrimary)return
+    const dx=e.clientX-start.x,dy=e.clientY-start.y
+    if(!start.drag&&Math.hypot(dx,dy)<7)return
+    start.drag=true;b.classList.add('moving')
+    b.firstElementChild.style.transform='translate('+dx+'px,'+dy+'px)'
+   }
+   b.onpointercancel=b.onlostpointercapture=()=>{start=null;b.classList.remove('moving');b.firstElementChild.style.transform=''}
+   b.onpointerup=e=>{
+    if(!start?.drag||!e.isPrimary)return
+    const to=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-cell]')
+    b.onpointercancel()
+    if(!to||to===b){edit(k,id,wall,style);return}
+    const j=+to.dataset.cell
+    ;[cells[j],cells[n]]=[cells[n],cells[j]]
+    update(cells[j].id,'已移动 · 自动保存')
+   }
+  }
+  bind('unpin',()=>{if(from>=0){cells[from]=null;update(id,'已取下，合照仍在相册')}})
+  bind('onePrint',()=>photos(id,wall))
+  bind('wallDone',()=>wall?hide():shop())
+  if(count(k))prepare(cells.filter(Boolean).map(v=>v.id),()=>print(k),title)
+ }
+ document.addEventListener('click',e=>{
+  const entry=e.target.closest?.('[data-open-wall]')
+  if(entry?.isConnected&&m.memories.length){
+   const k=entry.dataset.openWall
+   return edit(k,walls[k].find(Boolean)?.id??m.memories.at(-1),k==='home')
+  }
+  const b=e.target.closest?.('[data-wall]'),k=b?.dataset.wall
+  if(b?.isConnected&&walls[k]?.some(Boolean))edit(k,walls[k].find(Boolean).id,!b.closest('.shRoom'))
+ })
+ window.mipuFrame=frame
+ return {photos,frame,count}
+}
 
 // 小掌柜 · 五行五列的食材盘。每手先算出稳定局面，再按各轮的来源格播放掉落。
 ;(() => {
@@ -6217,21 +6441,12 @@ window.midoShop=api=>{
   if(!s.owned.includes(30))s.owned.push(30)
   if(!m.owned.includes(5))m.owned.push(5)
  }
- m.frames={}
- for(const slot of ['shop','home']){
-  const id=old.frames?.[slot]
-  if(remembered(id))m.frames[slot]=id
- }
  if(!complete()){
   s.owned=s.owned.filter(i=>i!==30)
   if(s.suit===30)s.suit=0
  }else{
   award()
   if(old.wear===5)m.wear=5
- }
- function frame(slot){
-  const i=m.frames[slot]
-  return remembered(i)?'<button class="wallPic" data-wall="'+slot+'" aria-label="查看合照 · '+duets[i][1]+'">'+shot('photo'+i)+'</button>':''
  }
  function prize(){
   return complete()?'<button class="starPrize" id="starPrize">'+shot('suit30')+'<span>星河拾光 · 隐藏双人装<small>'+(starsOn()?'已穿戴 · 查看动作':'已获得 · 试穿两件')+' ›</small></span>'+shot('starMouse')+'</button>':
@@ -6251,31 +6466,6 @@ window.midoShop=api=>{
    shop('两件星衣已穿好，去和米兜连星河吧！')
   })
  }
- function photos(i,wall=false){
-  if(!remembered(i))return
-  const slots=[['shop','米铺'],['home','小家']]
-  panel(heading('奇遇留影')+'<div class="print">'+shot('photo'+i,duets[i][1])+'<b>'+duets[i][1]+'</b></div>'+
-   '<div class="negatives">'+duets.map(([,title],n)=>remembered(n)?
-    '<button data-print="'+n+'" aria-label="'+title+'" aria-pressed="'+(i===n)+'">'+shot('photo'+n)+'</button>':'<span>未收录</span>').join('')+'</div>'+
-   '<div class="hang">'+slots.map(([slot,name])=>{
-    const old=m.frames[slot]
-    return '<button data-hang="'+slot+'" aria-pressed="'+(old===i)+'">'+(old===i?'从'+name+'取下':remembered(old)?'替换'+name+'合照':'挂在'+name)+'<small>'+(remembered(old)?duets[old][1]:'空相框')+'</small></button>'
-   }).join('')+'</div>'+prize()+buttons(tool('toAlbum','回奇遇册')+main('picDone',wall?'完成':'回铺务')))
-  for(const b of document.querySelectorAll('[data-print]'))b.onclick=()=>photos(Number(b.dataset.print),wall)
-  for(const b of document.querySelectorAll('[data-hang]'))b.onclick=()=>{
-   const key=b.dataset.hang
-   if(m.frames[key]===i)delete m.frames[key]
-   else {m.frames[key]=i;if(key==='shop')m.photo=false}
-   save();head();sfx('tap');photos(i,wall)
-  }
-  bind('starPrize',treasure);bind('toAlbum',album)
-  bind('picDone',()=>wall?hide():shop())
- }
- document.addEventListener('click',e=>{
-  const button=e.target.closest?.('[data-wall]')
-  if(button&&button.isConnected)photos(m.frames[button.dataset.wall],true)
- })
- window.mipuFrame=frame
  const pair=()=>wearing(m.wear)
  const albumButton=()=>'<button class="albumLink" id="mdAlbum">双人奇遇　'+m.memories.length+'/5'+(duets.some((_,i)=>fits(i)&&!remembered(i))?' · 可搭配':'')+' ›</button>'
  function remember(){
@@ -6315,7 +6505,7 @@ window.midoShop=api=>{
     '<span class="pairArt">'+shot('suit'+look)+mouse(i)+'</span><span><b>'+title+'</b><small>'+
     '<em class="'+(rabbit?'':'lack')+'">'+ROLE.outfits[look][0]+'</em> × <em class="'+(mouseOwn?'':'lack')+'">'+name+'</em></small><small>'+missing+'</small></span><strong>'+act+'</strong></button>'
   }).join('')
-  panel(heading('双人奇遇')+'<small>已收录 '+m.memories.length+' / 5　·　穿齐一次，随时回看</small>'+prize()+(m.memories.length?'<button class="photoEntry" id="viewPhoto">查看合照 · 挂在米铺或小家 ›</button>':'')+'<div class="pairShelf">'+cards+'</div>'+
+  panel(heading('双人奇遇')+'<small>已收录 '+m.memories.length+' / 5　·　穿齐一次，随时回看</small>'+prize()+(m.memories.length?'<button class="photoEntry" id="viewPhoto">查看合照 · 布置照片墙 ›</button>':'')+'<div class="pairShelf">'+cards+'</div>'+
    '<small>红字是缺少的衣装。穿着成对衣装当班，闲下来时就可能遇见。</small>'+buttons(main('mdHome','回铺务')))
   bind('viewPhoto',()=>photos(m.memories[m.memories.length-1]));bind('starPrize',treasure)
   for(const b of document.querySelectorAll('[data-duo]'))b.onclick=()=>{
@@ -6393,13 +6583,13 @@ window.midoShop=api=>{
   backdrop.hidden=![0,1,3,4].includes(api.mode())
   buddy.dataset.duty=m.job
 
-  $(".scene").classList.toggle("withPic",api.mode()===0&&remembered(m.frames.shop))
+  $(".scene").classList.toggle("withPic",api.mode()===0&&count('shop')>0)
   const oldFrame=$('.scene .wallPic')
-  if(api.mode()!==0||oldFrame?.dataset.pic!==String(m.frames.shop)){
+  if(api.mode()!==0||oldFrame?.dataset.pic!==JSON.stringify(m.walls.shop)){
    oldFrame?.remove()
-   if(api.mode()===0&&remembered(m.frames.shop)){
+   if(api.mode()===0&&count('shop')>0){
     $('.scene').insertAdjacentHTML('beforeend',frame('shop'))
-    $('.scene .wallPic').dataset.pic=m.frames.shop
+    $('.scene .wallPic').dataset.pic=JSON.stringify(m.walls.shop)
    }
   }
   button.hidden=api.mode()!==0&&!(api.mode()===3&&m.joined)
@@ -6422,6 +6612,7 @@ window.midoShop=api=>{
  }
  function bind(id,fn){const el=$('#'+id);if(el)el.onclick=()=>{if(el.isConnected)fn()}}
  const buttons=html=>'<div class="buttons">'+html+'</div>'
+ const {photos,frame,count}=window.photoStudio({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool,main,prize,treasure,album,shop,head,save,hide,sfx})
  const effects=()=>['✦','✿','❧','🏮','★','✧'][m.wear]
  const duo=()=>'<div class="mdDuo">'+shot('suit0','桃夭')+mouse(1)+'<b>桃花与桂香</b></div>'
  function meet(){
@@ -6464,7 +6655,7 @@ window.midoShop=api=>{
   const cost=[90,200][m.level],need=[5,15][m.level]
   panel(heading(['街边小摊','半两米铺','桃花食坊'][m.level])+
    '<small>掌柜 · 桃夭　｜　账上 '+s.coins+' 文</small>'+
-   shopView()+(m.joined?'<div class="duoLinks"><button id="mdMoments">和米兜玩一会儿 ›</button>'+albumButton()+'</div>':'')+'<button id="mdOrders"><span>'+current().guest.name+' · '+current().name+'</span><b>'+(locked()||!s.orders?'本单详情':'自选订单')+' ›</b></button>'+
+   shopView()+(m.memories.length?'<button class="toWall" data-open-wall="shop">布置米铺照片墙 · 已挂 '+count('shop')+' 张 ›</button>':'')+(m.joined?'<div class="duoLinks"><button id="mdMoments">和米兜玩一会儿 ›</button>'+albumButton()+'</div>':'')+'<button id="mdOrders"><span>'+current().guest.name+' · '+current().name+'</span><b>'+(locked()||!s.orders?'本单详情':'自选订单')+' ›</b></button>'+
    (msg?'<p class="quote">'+msg+'</p>':'')+
    (m.photo?'<button id="mdFrame" aria-label="取下合照">'+duo()+'</button>':'')+
    (m.joined?'<div class="mdStaff">'+mouse(m.wear)+'<div><b>米兜 · '+jobNames[m.job]+'　♥ '+m.bond+'</b><br>'+suits[m.wear][1]+' · '+m.owned.length+'/'+(complete()?6:5)+' 套<br>'+tool('mdCloset','伙计衣橱 ›')+'</div></div>'+
@@ -6514,7 +6705,7 @@ window.midoShop=api=>{
    if(fresh)playMemory(i,true)
    else closet()
   })
-  bind('mdPhoto',()=>{delete m.frames.shop;m.photo=true;m.wear=1;commit();shop('「掌柜的，拍照的时候可以吃糕吗？」')})
+  bind('mdPhoto',()=>{m.photo=true;m.wear=1;commit();shop('「掌柜的，拍照的时候可以吃糕吗？」')})
  }
  function assist(){
   if(busy())return
