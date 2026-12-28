@@ -164,7 +164,7 @@
   function clean(value) {
     const v = record(value)
     const legacy = v.fair === undefined
-    const owned = ids(v.owned, legacy ? 21 : 31)
+    const owned = ids(v.owned, legacy ? 21 : 32)
     check(owned.includes(0) && owned.includes(v.suit))
     const match = {}, merge = {}, fish = {}
     if (!empty(v.match)) match.board = board(v.match.board,25,ingredients)
@@ -219,6 +219,7 @@
     if(v.market!==undefined)result.market=nightMarket.read(v.market,result.mido?.level)
     if(window.tableLog)result.dinner=window.tableLog.read(v)
     if(window.cleanCook)result.cook=window.cleanCook(v.cook)
+    if(window.readSewing)result.sewing=window.readSewing(v)
     if(window.readLoft)result.loft=window.readLoft(v)
     if(window.readKiosk)result.kiosk=window.readKiosk(v.kiosk)
     if(window.readNeedle)Object.assign(result,window.readNeedle(v))

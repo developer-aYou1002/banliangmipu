@@ -29,7 +29,7 @@
   const subs=Array.isArray(d?.subs)?tasks.filter(i=>d.subs.includes(i)):[]
   const receipt=Math.min(max(d?.receipt),served)
   const party=d?.party&&typeof d.party==='object'?{...detail(d.party),
-    stage:max(d.party.stage,2),suit:max(d.party.suit,30),cloth:max(d.party.cloth,3),apron:max(d.party.apron,3),
+    stage:max(d.party.stage,2),suit:max(d.party.suit,31),cloth:max(d.party.cloth,3),apron:max(d.party.apron,3),
     gift:max(d.party.gift,3),to:max(d.party.to,3),frame:max(d.party.frame,3)}:null
   return {round:max(d?.round),step:step>1&&tasks.length<3?1:step>=5&&!party?4:step,tasks,subs,receipt,party,
    food:list(d?.food,3,8,[0,1,2]),seats:list(d?.seats,3,2,[0,1,2]),team:list(d?.team,2,3,[0,1]),

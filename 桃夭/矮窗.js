@@ -15,7 +15,7 @@
   ${sides(()=>'<ellipse cx="59" cy="161" rx="16" ry="9" fill="'+fill(kid?0:2)+'"/>')}
   <path d="M47 106Q80 94 113 107L127 153Q84 169 32 153Z" fill="${fill(kid?1:3)}"/>
   <path d="M48 111L81 134 109 110M45 150Q80 158 117 150" fill="none" stroke="#fff1b8" stroke-width="5"/>
-  ${kid?petal(79,134):'<path fill="#ad672e" d="M49 119h56v36H49z"/><path d="M59 122v25h28" stroke="#fdbf61" stroke-width="6"/>'}
+  ${kid?petal(79,134):'<path fill="#ad672e" d="M49 119h56v36H49z"/><path d="M59 122v25h28" fill="none" stroke="#fdbf61" stroke-width="6"/>'}
   <g class="kwNod">
   ${sides(i=>kid?`<g class="kwEar"><path d="M49 65Q8 -6 47 5Q68 14 66 61Z" fill="${fill(0)}"/><path d="M49 46Q29 7 47 15Q54 18 58 46" fill="#ffada0" stroke="none"/></g><circle cx="35" cy="51" r="19" fill="#ffe4be"/>`:`<circle cx="31" cy="53" r="17" fill="${fill(2)}"/><circle cx="31" cy="53" r="10" fill="#ed9676"/>`)}
   <path d="M15 82Q13 36 80 35Q143 33 145 82C166 129 17 140 13 96Q11 87 15 82" fill="${fill(kid?0:2)}"/>

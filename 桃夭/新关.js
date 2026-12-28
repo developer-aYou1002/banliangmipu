@@ -214,6 +214,33 @@
    ['窗上蓝花','03404',15,[7,-11,18],'row',canal(10,[3,23],[11,12,13,8,18,7,17,2,22]),[6,12,16],[9,19]],
    ['夹花信笺','50403',14,[6,-12,18],'cross',canal(22,[0,4],[17,12,7,2,1,3,11,13,6,8,5,9]),[7,11,12,13,17],[10,14]],
    ['燕归花开','05505',13,[-6,16,-18],'cross',canal(2,[21,23],[7,12,17,1,6,11,16,3,8,13,18]),[7,12,17],[10,14]])
+  const shuttle=(count,path)=>({loom:{count,path}})
+  const back=[0,1,2,3,4,3,2,1],turn=[0,1,2,3,4,9,8,7,6,5],reverse=[4,3,2,1,0,5,6,7,8,9]
+  add('第一匹布',
+   ['试梭米糕','34000',11,[16,18],null,shuttle(1,[3,2,1,0,1,2,3,4])],
+   ['软糯白绢','40300',11,[11,13,17],'row',shuttle(3,back)],
+   ['紫绒糖糕','30040',12,[7,11,18],null,shuttle(4,[4,3,2,1,0,1,2,3]),[6,8]],
+   ['布边樱饼','44003',13,[6,-12,18],'col',shuttle(5,back),[7,17],[11,13]])
+  add('梭子往返',
+   ['桃染点心','54000',12,[6,8,12],'col',shuttle(4,[1,2,3,2]),[16,18]],
+   ['粉霞果瓣','03005',13,[7,12,18],'row',shuttle(5,[7,8,9,8,7,6,5,6]),[],[11,13]],
+   ['青缎春团','40500',13,[6,-12,16],'col',shuttle(6,back),[7,11,13,17]],
+   ['门边新帘','00504',14,[6,-11,17],null,shuttle(7,[5,6,7,8,9,8,7,6]),[12,18],[8,16]])
+  add('转角花边',
+   ['梭儿拐弯','40400',12,[12,16,18],'row',shuttle(5,[3,4,9,8,7,6,5,0,1,2])],
+   ['圆角花布','00054',13,[7,-12,17],'col',shuttle(6,reverse),[],[6,8,16,18]],
+   ['翠纱桃花','04404',14,[6,-12,18],null,shuttle(7,turn),[7,11,13,17],[12]],
+   ['绣巾甜点','50304',14,[7,11,13,-17],'cross',shuttle(8,reverse),[6,8,16,18],[7,17]])
+  add('花梭过冰',
+   ['霜糖双卷','40005',13,[7,11,18],'row',shuttle(5,turn),[6,7,8,12,17]],
+   ['碎冰青团','05400',13,[6,-12,16],'col',shuttle(6,reverse),[7,8,11,13,16,17],[12]],
+   ['冰花软糕','30404',14,[8,11,-18],'cross',shuttle(7,turn),[1,3,6,8,16,18,21,23],[7,17]],
+   ['薄雪茶糕','40504',15,[-6,12,18],'col',shuttle(8,reverse),[5,7,9,11,13,15,17,19],[10,14]])
+  add('风吹短帘',
+   ['晴窗小糕','55000',13,[7,11,13],'row',shuttle(6,reverse),[6,8,16,18]],
+   ['竹帘点露','50404',14,[6,-12,18],'cross',shuttle(7,turn),[1,7,13,19],[5,11,17,23]],
+   ['桃夭春衫','05044',15,[7,-11,13,17],null,shuttle(8,reverse),[6,8,16,18],[2,10,14,22]],
+   ['燕尾金线','50405',14,[-6,8,16,-18],'col',shuttle(10,turn),[1,3,7,17,21,23],[6,8,16,18]])
   // 新章接在这里。
  }
  const task=i=>stages[i-100]
@@ -225,6 +252,8 @@
   const dry=beds.filter(b=>![...wet].some(i=>adjacent(i,b)))
   return {wet,dry}
  }
+ // 边框顺时针走动。0～4 为从上到下五行，5～9 为从左到右五列。
+ const crosses=(p,lane)=>lane<5?Math.floor(p/5)===lane:p%5===lane-5
  function restore(i,old){
   const def=task(i)
   if(!def)return null
@@ -244,6 +273,11 @@
   }
   if(def.sieves)result.faces=def.sieves.map((_,k)=>[0,1,2,3].includes(prior.faces?.[k])?prior.faces[k]:3)
   if(def.canal)result.dug=def.canal.tiles.filter(p=>Array.isArray(prior.dug)&&prior.dug.includes(p))
+  if(def.loom){
+   const {path,count}=def.loom
+   result.stop=Number.isInteger(prior.stop)&&prior.stop>=0&&prior.stop<path.length?prior.stop:0
+   result.woven=Number.isInteger(prior.woven)&&prior.woven>=0&&prior.woven<=count?prior.woven:0
+  }
   return result
  }
  function describe(i){
@@ -257,6 +291,7 @@
   if(t.bowls)rules.push('两碗趁热。在碗格消除，再用 3 步点亮另一碗。同一步点亮两碗也行，超时只需重新点亮。')
   if(t.sieves)rules.push('每只竹筛横竖各消一次，箭头只显示还差的方向。十字花炮的交点能翻两面。')
   if(t.canal)rules.push('消掉虚线框里的食材，接通蓝色水滴与花畦。只走上下左右，选一条路通水就行。')
+  if(t.loom)rules.push('在实线高亮行或列消除就能织布，每步最多一段。有效交换后布梭移向虚线，错过可等它回来。')
   return rules.join('')
  }
  const flips=m=>m.faces.reduce((n,x)=>n+(x&1)+(x>>1),0)
@@ -273,6 +308,7 @@
    const left=waterway(task(m.stage).canal,m.dug).dry.length
    if(left)todo.push('浇花'+left)
   }
+  if(m.woven<task(m.stage).loom?.count)todo.push('织布'+(task(m.stage).loom.count-m.woven))
   return todo.join(' · ')
  }
  // 一次消除与每一轮连消都各自推进。木箱被拆后，从这一轮起就可通过。
@@ -324,6 +360,15 @@
   }
   if(def.sieves)next.faces=def.sieves.map((p,k)=>m.faces[k]&~(axes[p]||0))
   if(def.canal)next.dug=def.canal.tiles.filter(p=>m.dug.includes(p)||hits.includes(p))
+  if(def.loom&&m.woven<def.loom.count){
+   const path=def.loom.path
+   // 连消途中只记录触碰，直到交换全部结束后才织一段、挪一格。
+   const touched=m.caught||hits.some(p=>crosses(p,path[m.stop]))
+   if(last){
+    next.woven=m.woven+Number(touched)
+    next.stop=(m.stop+1)%path.length
+   }else if(touched)Object.defineProperty(next,'caught',{value:true})
+  }
   return {ice,wood,mission:next}
  }
  function value(zone,hits,axes){
@@ -344,6 +389,7 @@
    const before=waterway(canal,m.dug),after=waterway(canal,n.dug)
    if(before.dry.length)score+=20*(n.dug.length-m.dug.length)+19*(after.wet.size-before.wet.size)+80*(before.dry.length-after.dry.length)
   }
+  if(m.woven<n.woven)score+=63
   return score
  }
  function paint(root,m,old){
@@ -382,6 +428,20 @@
     if(open)for(const q of [...wet,...beds]){
      if(!flowing||!adjacent(p,q))continue
      pin(p,'riverJoin j'+(q-p+5),'水流','')
+    }
+   }
+  }
+  if(def.loom&&m.woven<def.loom.count){
+   const path=def.loom.path
+   for(const ahead of [1,0]){
+    const lane=path[(m.stop+ahead)%path.length]
+    const horiz=lane<5
+    const title=(ahead?'下步织':'现在织')+'第 '+(lane%5+1)+(horiz?' 行':' 列')
+    for(let n=0;n<5;n++){
+     const p=horiz?lane*5+n:lane-5+n*5
+     const edge=(n===0?' start':n===4?' end':'')
+     pin(p,'riverWeave '+(horiz?'row':'col')+(ahead?' later':' now')+edge,title,'')
+     if(!ahead&&n===0)pin(p,'riverShuttle '+(horiz?'row':'col'),title,horiz?'➜':'↓')
     }
    }
   }
@@ -439,7 +499,7 @@
  // 练习只借用棋盘引擎，真实的订单、米兜蓄力、菜篮与花炮均不接入。
  function practice({idx,demo,onBack,popup,hide,sfx,route,entries,art,shot,save,budgets,barriers,petals,layers,boosts,decorateBoard}){
   const [dish,goal]=entries[idx]
-  const lesson=idx>=240?['引水过花畦','交换亮起的两格，凿开一条水道。','泉眼通到花畦啦！岔路任选，浇到花就好。']:idx>=220?['翻面竹筛','把十字花炮移到竹筛上，横竖各翻一面。','翻好两面啦！平常也可以分两次消。']:idx>=200?['两碗趁热','交换亮起的两格，一起点亮两只碗。','两碗都热啦！分开点亮时，第二碗要在三步内赶上。']:idx>=180?['渡口送香','交换亮起的两格，一次送米又添香。','两笼沾桂香，米袋也装船啦！']:idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
+  const lesson=idx>=260?['穿梭送布','交换亮起的两格，在实线带里织一段布。','织好啦！每次成功交换后，虚线变实线。']:idx>=240?['引水过花畦','交换亮起的两格，凿开一条水道。','泉眼通到花畦啦！岔路任选，浇到花就好。']:idx>=220?['翻面竹筛','把十字花炮移到竹筛上，横竖各翻一面。','翻好两面啦！平常也可以分两次消。']:idx>=200?['两碗趁热','交换亮起的两格，一起点亮两只碗。','两碗都热啦！分开点亮时，第二碗要在三步内赶上。']:idx>=180?['渡口送香','交换亮起的两格，一次送米又添香。','两笼沾桂香，米袋也装船啦！']:idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
   const $=id=>document.getElementById(id)
   const max=demo?6:budgets[idx]
   let game,run,zone,state,progress,finished,exited
@@ -526,6 +586,7 @@
    const blooms=waterway(canal,before.dug).dry.length-waterway(canal,next.dug).dry.length
    if(blooms)effects.push('花开啦 ×'+blooms)
   }
+  if(next.woven>before.woven)effects.push(next.woven===task(next.stage).loom.count?'织好整匹布啦':'织布 +1')
   return effects.join(' · ')
  }
  function request(i,alley,dish){
@@ -537,6 +598,8 @@
   if(i===239)return {...alley.order(2),wish:'两位船客，一人一袋，劳你用竹筛筛细些。',reply:'一袋桂花，一袋红果，闻味道就知道是哪份啦。'}
   if(i===240)return {...alley.order(1),wish:'挖条浅浅的水渠，花畦就不怕渴了。',reply:'第一朵蓝花，留给你的窗边。'}
   if(i===259)return {...alley.order(3),wish:'两畦花想喝水，走中间近，走两边好挖。',reply:'小满说，燕子来信开花时，风铃也响了。'}
+  if(i===260)return {...alley.order(0),wish:'绵绵借来一架织机，红梭子指着哪里，就往哪里送线。',reply:'这一截做滚边，刚好给你的小窗添些颜色。'}
+  if(i===279)return {...alley.order(0),wish:'月牙挑了燕尾帘，想请你帮忙赶最后一段。',reply:'她穿着我做的新鞋，从新帘子底下跑过去啦。'}
   if(i===199)return {...alley.order(3),wish:'这是最后一份请帖。掌柜，我帮你把灯点起来吧。',reply:'桃花糕留了一半，大的那块给你！长桌合影可以换上夜景啦。'}
   if(i===180)return {...alley.order(2),wish:'今晚一条船，正好把米袋和桂花糕一起送去长桌。',reply:'浮浮已经替你留好座位啦。'}
   if(i===160)return {...alley.order(0),wish:'你来给我送一份茶点，顺道学绣只小兔好不好？',reply:'耳朵歪一点儿，像你！铃枝说这下可以拆掉铃铛上的布了。'}

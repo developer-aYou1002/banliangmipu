@@ -688,7 +688,7 @@ function closet(focus=false){
  const filters=['全','已有','常服','游园',...silkPool.tierNames]
  const accepts=i=>category==='全'||(category==='已有'?s.owned.includes(i):category==='常服'?i<5:category==='游园'?i>=21&&i<24:silkPool.tierNames[tierFor(i)]===category)
  const previous=tray.querySelector('.cloth-list')?.scrollTop||0
- const shown=looks.map((name,i)=>i).filter(i=>accepts(i)&&(i!==30||s.owned.includes(i)))
+ const shown=looks.map((name,i)=>i).filter(i=>accepts(i)&&(i<30||s.owned.includes(i)))
  const own=s.owned.includes(selected),r=tierFor(selected),redeemable=r>=0&&!own
  const prizeLook=selected>=21&&selected<24,locked=prizeLook&&!own
  const target=festival.goals[selected-21]
@@ -697,7 +697,7 @@ function closet(focus=false){
  $('#order').insertAdjacentHTML('beforeend','<div class="cloth-count">'+(prizeLook?fairTag:r<0?'':silktag(r))+title+'</div>')
  tray.innerHTML='<div class="rack"><div class="pick-tier">'+filters.map(f=>'<button data-select="'+f+'" aria-pressed="'+(f===category)+'">'+(f==='全'?'全部':f)+'</button>').join('')+'</div><div class="cloth-list">'+shown.map(i=>{
   const have=s.owned.includes(i),lv=tierFor(i)
-  return '<button class="look silk'+lv+'" aria-pressed="'+(selected===i)+'" data-id="'+i+'">'+(i===30?'<span class="tier fg-grade">奇遇</span>':i>=21&&i<24?fairTag:lv<0?'':silktag(lv))+shot('suit'+i)+'<b>'+looks[i]+'</b><span class="'+(s.suit===i?'worn':'')+'">'+(have?(s.suit===i?'穿戴中':'已拥有'):i>=21&&i<24?'集 '+festival.goals[i-21]+' 套章':lv<0?icon('coin')+' '+price[i]:spool+' '+silkPool.need[lv]+' 兑换')+'</span></button>'
+  return '<button class="look silk'+lv+'" aria-pressed="'+(selected===i)+'" data-id="'+i+'">'+(i===31?'<span class="tier fg-grade">裁衣</span>':i===30?'<span class="tier fg-grade">奇遇</span>':i>=21&&i<24?fairTag:lv<0?'':silktag(lv))+shot('suit'+i)+'<b>'+looks[i]+'</b><span class="'+(s.suit===i?'worn':'')+'">'+(have?(s.suit===i?'穿戴中':'已拥有'):i>=21&&i<24?'集 '+festival.goals[i-21]+' 套章':lv<0?icon('coin')+' '+price[i]:spool+' '+silkPool.need[lv]+' 兑换')+'</span></button>'
  }).join('')+'</div></div>'
  const box=$('.cloth-list')
  box.scrollTop=previous
@@ -718,10 +718,12 @@ function closet(focus=false){
   if(cell.offsetTop<parent.scrollTop)parent.scrollTop=Math.max(0,cell.offsetTop-5)
  })
  tools.innerHTML='<button class="soft mirror">试衣镜</button>'+main('wear',own?(s.suit===selected?'穿戴中':'换上这套'):locked?'去游园集章':r<0?icon('coin')+' '+price[selected]+' 购入穿上':spool+' '+silkPool.need[r]+' 兑换穿上')+'<button id="drawHere" class="soft">'+shot('box')+'抽卡</button>'
+ tools.insertAdjacentHTML('beforeend','<button id="seLaunch">裁衣</button>')
+ $('#seLaunch').onclick=()=>window.sewing.open()
  $('#wear').disabled=selected===s.suit
  $('#drawHere').onclick=summon
  $('#wear').onclick=()=>{
-  if(selected===30&&!own)return
+  if(selected>=30&&!own)return
   if(locked){go(6);return}
   if(!own){
    if(r<0){
@@ -869,6 +871,7 @@ const windowApi={s,popup,hide,heading,save,sfx,shot,art,pay,head,go,note,mode:()
 window.kiosk=window.startKiosk(windowApi)
 window.cook=window.cookClub({...windowApi,lesson,refresh:()=>engine?.refreshLesson?.()})
 window.loft=window.loftHouse(windowApi)
+window.sewing=window.tailorShop({...windowApi,wardrobe(){category='全';selected=s.suit;closet(true)}})
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:8)
 window.addEventListener('hashchange',()=>{

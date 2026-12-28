@@ -55,7 +55,7 @@ subprocess.run([sys.executable, str(device / "打包自测工程.py")], check=Tr
 files = iosfiles + select(android, {'.md','.sh','.java','.xml','.html','.png'})
 files += select(base/"共享", {'.js','.css'}) + [base/"生成游戏.cjs",base/"归档.py"]
 files += select(device, {'.md','.command','.py','.sh'})
-files += [game/s for s in ("米铺模板.html","半两米铺.html","角色.json","打包.cjs","美术/游戏图包.json","美术/街坊合影.jpg","美术/河畔四邻.jpg","美术/icon180.png","美术/icon192.png","美术/icon512.png")]
+files += [game/s for s in ("春衫.cjs","米铺模板.html","半两米铺.html","角色.json","打包.cjs","美术/游戏图包.json","美术/街坊合影.jpg","美术/河畔四邻.jpg","美术/icon180.png","美术/icon192.png","美术/icon512.png")]
 # 与网页构建的平级模块对应，不递归打入历史版本。
 files += [game/'美术'/n for n in ('米兜原画.png','米兜四衣.png')]
 files += sorted((game/'美术'/'经营').glob('*.jpg'))

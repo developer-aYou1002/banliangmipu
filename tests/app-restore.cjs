@@ -59,11 +59,17 @@ async function run(){
  base.keepsakes[1]={...party,guests:[2,0]}
  base.mido.walls.shop[3]={id:6,style:3}
  base.stalls.plot=1;base.stalls.crop=2
+ Object.assign(base.kiosk,{picked:1,active:3,phase:1,count:4,measure:true,id:6})
+ Object.assign(base.cook,{stars:9,joined:true,on:true,tray:true,display:2})
+ Object.assign(base.loft,{opened:true,picked:3,stock:[1,0,1],invited:3})
+ base.owned.push(31);base.suit=31
+ Object.assign(base.sewing,{joined:true,dye:8,seen:7,suit:31,apron:base.thread.apron,sheep:true})
+ base.sewing.home.tint=3
  await android.load(Buffer.from(JSON.stringify({game:'miban-shop',version:1,data:base})))
  const one=await ios.load(await android.dump())
  const two=await android.load(await ios.dump())
  for(const obj of [one,two]){
-  for(const k of ['dining','market','creel','decor','regulars','letters','stalls','thread','keepsakes','ferry','dinner'])assert.deepEqual(obj[k],base[k])
+  for(const k of ['dining','market','creel','decor','regulars','letters','stalls','thread','keepsakes','ferry','dinner','loft','sewing','cook','kiosk','suit'])assert.deepEqual(obj[k],base[k])
   assert.equal(obj.mido.walls.home[2].id,5)
   assert.equal(obj.mido.lili,'guard');assert.equal(obj.mido.job,'runner')
  }

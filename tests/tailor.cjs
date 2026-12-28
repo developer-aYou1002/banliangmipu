@@ -1,0 +1,35 @@
+const run=require('./letters.cjs'),assert=require('node:assert/strict')
+run(async({page:p,tap,state,stage,snap})=>{
+ const act=async(...a)=>{for(let x of a){if(x.startsWith('~')){await p.waitForTimeout(300);await snap(x.slice(1));continue}await tap(x.startsWith('#')?x:'[data-se="'+x+'"]')}}
+ const home=async()=>{await act('#dnSuit');if(await p.isVisible('#skipLesson'))await tap('#skipLesson');await p.waitForTimeout(250)}
+ const old=await state()
+ await home();await snap('衣橱');await act('#seLaunch','~初见绵绵','next','~月牙眼里','next','next','~新朋友','shop','tint3')
+ assert(await p.isDisabled('[data-se=save]'))
+ await act('tint0','shape1','save','shop','shape2','up','save','dress','cook','sheep','tao','~花窗春衫','keep','set0','try','tao','keep','set1','set0','no','use0','back','back')
+ assert.equal((await state()).suit,31)
+ assert.deepEqual((await state()).silk,old.silk)
+ await snap('穿上春衫')
+ const reload=async v=>{if(v)await p.evaluate(data=>localStorage.setItem('miban-shop.v1',JSON.stringify(data)),v);await p.reload({timeout:70000});await stage('order')}
+ const look=await state()
+ assert(look.sewing.sheep&&look.sewing.cook)
+ look.loft.stock=[1,1,1];look.home.level=2;look.farm.pet='cat';look.loft.opened=true;look.stalls.rows[2].n=12
+ await reload(look);await p.waitForTimeout(500);await snap('春衫值班')
+ await home();await act('#seLaunch','home','shape1','tint3','pin3','trim','~蓝花试挂','save','no')
+ assert.equal((await state()).loft.stock[2],1)
+ await act('save','yes','home','tint3','save')
+ const saved=await state()
+ assert.equal(saved.loft.stock[2],0);assert.equal(saved.sewing.home.tint,3);assert.equal(saved.sewing.shop.tint,0)
+ assert.equal(saved.sewing.home.pin,3)
+ saved.orders=280;saved.route.frontier=280
+ await reload(saved);await home();await act('#seLaunch','home')
+ assert(await p.isVisible('.seCurtain.seEdge.gold'))
+ await act('trim');assert.equal(await p.locator('.seCurtain.seEdge.gold').count(),0)
+ await act('trim','save')
+ await reload();await act('#dnHome')
+ if(await p.isVisible('#skipLesson'))await tap('#skipLesson')
+ await act('#loftLink','~回家');await tap('[data-lf="play"]');await snap('踩奶')
+ assert.equal((await state()).suit,31)
+ assert.deepEqual((await state()).loft.stock,[1,1,0])
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1))
+ console.log('初见、三种帘、预览取消、染样去重、三套衣裳、存取搭配和猫咪通过')
+}).catch(e=>{console.error(e);process.exitCode=1})

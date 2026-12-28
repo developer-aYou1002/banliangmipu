@@ -106,6 +106,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   window.alleyBook.mount(room)
   window.kiosk.mount(room)
   window.loft.shop(room)
+  window.sewing.paint()
   room.style.backgroundImage=find('.dnTables').style.backgroundImage='url("'+art['dining'+m.level]+'")'
   shopDecor.paint(room,s.decor)
   window.needle.paint()

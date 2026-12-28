@@ -13,7 +13,7 @@
   const keepsakes=Array.from({length:4},(_,k)=>{
    const t=v.keepsakes?.[k]
    if(!t||typeof t!=='object'||!Array.isArray(t.guests)||t.guests.length!==2)return null
-   return {...read(t),...(k?window.tableLog.detail(t):{}),suit:clean(t.suit,30),stage:clean(t.stage,2),guests:t.guests.map(n=>clean(n,3))}
+   return {...read(t),...(k?window.tableLog.detail(t):{}),suit:clean(t.suit,31),stage:clean(t.stage,2),guests:t.guests.map(n=>clean(n,3))}
   })
   return {thread,keepsakes}
  }

@@ -89,6 +89,20 @@ function simulation(){
  const final={ice:[],wood:[],mission:trail.restore(259)}
  assert.equal(trail.label(trail.advance(final,[7,12,17,16,18]).mission),'')
  assert.equal(trail.label(trail.advance(final,[1,6,11,16,21,3,8,13,18,23]).mission),'')
+ const loom={ice:[],wood:[],mission:trail.restore(261)}
+ const point=0 // 第 262 关从第一行起梭
+ const interim=trail.advance(loom,[point],false)
+ assert.equal(interim.mission.woven,0)
+ assert.equal(interim.mission.stop,0)
+ const woven=trail.advance(interim,[point],true)
+ assert.equal(woven.mission.woven,1)
+ assert.equal(woven.mission.stop,1)
+ assert.deepEqual(trail.restore(261,woven.mission),woven.mission)
+ const chain=trail.advance(interim,[(point+6)%25],true)
+ assert.equal(chain.mission.woven,1)
+ const missed=trail.advance(loom,[(point+6)%25])
+ assert.equal(missed.mission.woven,0)
+ assert.equal(missed.mission.stop,1)
  const rates=[]
  const start=Math.max(1,Number(process.env.FROM||1))
  let worst=36

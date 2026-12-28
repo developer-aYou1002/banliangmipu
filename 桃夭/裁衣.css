@@ -1,0 +1,52 @@
+.seRow,.seLineup,.seHello,.seSet{display:flex;align-items:center;gap:1.5cqw;margin:2.4cqw auto}
+#seRoom .seRow button,#seLaunch{flex:1;border:.5cqw solid #a86737;box-shadow:0 .65cqw #9c5332,inset 0 0 0 .4cqw #fff2b0;background:linear-gradient(#fffcde,#ffdfa2);color:#6e301b;min-height:11cqw;padding:.9cqw .55cqw;border-radius:3.3cqw;font-weight:800;font-size:3.45cqw;line-height:1.25}
+#seRoom .seRow button[aria-pressed=true]{background:linear-gradient(#478777,#225346);color:#fff7dc;border-color:#426253;box-shadow:0 .6cqw #23483e,inset 0 0 0 .45cqw #b3cd96}
+#seRoom button[disabled]{opacity:.53}
+#seRoom button:active{translate:0 .65cqw}
+#seLaunch{font-size:3.2cqw;min-height:9cqw}
+.seScene{position:relative;width:100%;height:42cqw;overflow:hidden;border-radius:3.4cqw;background:var(--room) center 46%/cover;box-shadow:0 0 0 .5cqw #99502d}
+.seCounter,.seClerk,.seKid,.seHanging,.seCurtain,.seRabbit i{position:absolute}
+.seClerk{width:40%;bottom:9%;left:30%}
+.seKid{width:30%;left:6%;bottom:0}
+.seCounter{width:100%;height:22%;bottom:0;background:linear-gradient(#ffc877,#c86532);border-top:.9cqw solid #ae572e}
+.seCounter img{width:24%;margin:-13% auto auto 58%}
+.seLow .seClerk{width:55%;bottom:-19%}
+.seLow .seCounter{height:13%}
+.seLow .seKid{left:0;bottom:-7%}
+.seHello .swSheep{width:35%;height:29cqw;flex:none}
+.seHello p{font-size:3.7cqw}
+.seCurtain{inset:0 0 auto;height:37%;display:flex;pointer-events:none;overflow:visible;filter:drop-shadow(0 .75cqw .5cqw #4e150c47);color:#fff4c5;transform-origin:center top}
+.seCurtain.tooLong{height:69%}
+.seLow .tooLong{height:90%}
+.sePanel{flex:1;display:grid;place-items:center;height:100%;position:relative;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);background:repeating-linear-gradient(88deg,#ffddab18 0%,#ffffff29 12%,#87412717 27%),var(--dye);transform-origin:top;animation:seWind 4.3s ease-in-out infinite}
+.sePanel:nth-child(even){animation-delay:-1.7s}
+.sePanel svg,.sePanel i{width:42%;font:normal 4.2cqw serif;height:45%}
+.seEdge .sePanel{background:linear-gradient(transparent 60%,#fff5bc 60% 68%,var(--edging,#fbede2) 68% 78%,transparent 78%),repeating-linear-gradient(88deg,#ffddab18 0%,#ffffff29 12%,#87412717 27%),var(--dye)}
+.seCurtain.tooLong .sePanel{clip-path:none;border-bottom:1cqw solid #ffd492}
+.seCurtain.tooLong:after{content:"";position:absolute;top:42%;left:0;right:0;border-bottom:.65cqw dashed #fffbee}
+.seType1{height:57%}
+.seType1 .sePanel{clip-path:polygon(0 0,100% 0,85% 30%,48% 64%,36% 78%,40% 100%,0 100%)}
+.seType1 .sePanel:last-child{scale:-1 1}
+.seType1 .sePanel>*{translate:-56% -35%}
+.seType2 .sePanel{clip-path:none;background:repeating-linear-gradient(0deg,#81492088 0 .4cqw,#fff1aa40 .4cqw 1.5cqw),var(--dye);border-bottom:1cqw solid #774523}
+.seType2.raised{height:15%}
+.seHanging{width:66%;height:36%;top:16%;left:17%;overflow:hidden;pointer-events:none}
+#dining:not([data-stage="0"]) .seHanging{top:25%;height:28%}
+.kwScene .seCurtain{z-index:1}
+.seSw{width:2.6cqw;height:2.6cqw;border-radius:100%;border:.3cqw solid #fff2ba}
+.seLineup{min-height:30cqw;background:linear-gradient(#fef9dc,#ffe2b9);border-radius:4cqw;padding:3cqw 0}
+#seRoom .seLineup>*{width:32%;height:27cqw;position:relative;flex-shrink:0}
+.seRabbit img,.seClerk img,.seKid svg{display:block;width:100%;height:auto}
+.seRabbit i{width:51%;right:-3%;bottom:15%;animation:seGive 3.1s infinite ease-in-out}
+.seRabbit{transform-origin:bottom center;animation:seBow 3.1s infinite ease-in-out}
+.seSet{display:block;background:#fff4cf;border:.42cqw solid #cb8c53;padding:2cqw;border-radius:3cqw}
+.seMsg{color:#844427;background:#fffbda;padding:1cqw 2cqw;border-radius:2cqw;font-size:3.6cqw}
+@keyframes seGive{0%,80%,100%{transform:translate(-38%,0)}40%,60%{transform:translate(12%,-12%)}}
+@keyframes seBow{40%,60%{transform:rotate(8deg)}}
+@keyframes seWind{50%{transform:skew(-3deg) scaleY(.95)}}
+@media(prefers-reduced-motion:reduce){.sePanel,.seRabbit,.seRabbit i{animation:none}}
+
+.seEdge.gold{--edging:#d49527}
+.seEdge.gold .sePanel:after{content:"";position:absolute;bottom:25%;width:95%;height:9%;background:repeating-linear-gradient(45deg,#fff2a5 0 .75cqw,#c4821c .75cqw 1.35cqw)}
+#seRoom .seRow button{min-height:max(11cqw,42px)}
+#seRoom .seRow button:disabled{color:#824b29;background:#dfd3ae;opacity:.83}
