@@ -1679,6 +1679,48 @@ header h1 span{cursor:pointer}
 #dining[data-phase=prep] #dnAct{background:linear-gradient(#72bca0,#1d6652);box-shadow:0 0 0 .85cqw #8a3c1e,0 1.3cqw #783814,inset 0 .8cqw #b9edd6}
 .frSide{display:grid;place-items:center;position:absolute;top:52%;right:-25%;width:8cqw;height:8cqw;background:#ffefc6;border:.5cqw solid #9f5c2b;border-radius:50%;box-shadow:0 .6cqw #804e2a}
 .frSide img{width:90%;height:90%}
+
+/* 排班入口和分工牌 */
+.liArt{display:block;width:100%;height:auto;overflow:visible}
+#mdCrew{width:100%;display:flex;justify-content:space-between;align-items:center;gap:2cqw;min-height:14cqw;background:linear-gradient(100deg,#fff3c9 10%,#f2e2ab);border-radius:3cqw;border:.5cqw solid #c99759;padding:.8cqw 2.4cqw;margin:2cqw auto;box-shadow:0 .6cqw #b97a40;text-align:left}
+#mdCrew .liArt{width:14cqw;flex:none;filter:drop-shadow(0 .5cqw .2cqw #63220842)}
+#mdCrew span{flex:1;font:bold 4.25cqw/1.4 var(--kai)}
+#mdCrew small{display:block;font:normal 3.45cqw/1.4 sans-serif}
+#mdCrew strong{padding:1.2cqw 2.2cqw;border-radius:4cqw;background:#236653;color:#fff2be;font-size:3.4cqw}
+#crList>small{font-size:3.5cqw;color:#753e1e}
+.crCard{display:flex;gap:1.3cqw;align-items:center;padding:2cqw 1.6cqw;margin:2.8cqw auto;border:.45cqw solid #dcad71;background:linear-gradient(130deg,#f7d997,#fff4d8 42%,#fff4d8 85%,#fbe5b6);border-radius:3.6cqw;box-shadow:0 .55cqw #d5a66b,inset 0 0 0 .55cqw #fff8e3;font-size:3.6cqw;line-height:1.45}
+.crCard>div+div{flex:1;text-align:left}
+.crFace{width:19cqw;flex:none}
+.crFace b{display:block;font-size:3.7cqw;color:#8d441e}
+.crCard .mdJobs{gap:.75cqw;margin:.5cqw auto 1.6cqw}
+.crCard .mdJobs button{font-size:3.6cqw;text-align:center;min-height:10cqw}
+.crCard span{display:block;min-height:4.35em}
+#crList .buttons button{font-size:4cqw;padding:0 1.2cqw}
+#dnRun{position:absolute;left:19%;top:26.5%;transform:translateX(-50%);color:#fffde1;background:#216652;box-shadow:0 .7cqw #5d291d;border:.6cqw solid #ffdb8d;border-radius:6cqw;z-index:4;white-space:nowrap;font-size:3.6cqw;min-height:10cqw;padding:1.35cqw 2.6cqw}
+#dining[data-stage="0"] #dnRun{left:77%;top:37%}
+#dnPrep:has(.crFruit){width:94%;left:3%}
+#dnPrep .crFruit{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#225f45;white-space:nowrap;gap:0;width:17cqw;flex:none;background:#fff6cb;border-radius:2.6cqw;border:.4cqw solid #c98440;padding:.4cqw 0}
+#dnPrep .crFruit:not(:disabled){box-shadow:0 .5cqw #9b6839;background:#d6f2ce;border-color:#579063}
+#dnPrep .crFruit b{font-size:3.25cqw;line-height:1.25}
+#dnPrep .crFruit .liArt{height:9.6cqw}
+#dnPrep .crFruit:disabled{opacity:.9}
+#dnPrep .crFruit:disabled:after{display:none}
+#dnPrep .crFruit.liUsed{background:#f5deaa;color:#804922;box-shadow:none}
+@media(prefers-reduced-motion:no-preference){
+ .liBreathe{transform-origin:935px 554px;animation:liBow 3.5s infinite}
+ .liApple{transform-origin:1050px 132px;animation:liTilt 2.7s infinite}
+ .liBasket{transform-origin:1000px 389px;animation:liOffer 3.5s infinite}
+ .liUsed .liArt{animation:mdHop .54s ease}
+ .shRoom.runner .shStaff{animation:shRun 4s infinite}
+ #dining[data-stage="0"]:has(#dnHelper.crRun) #dnHost{margin-left:-19cqw}
+ #dnHelper.crRun{animation:crRun 1.4s ease-in-out}
+ #dnHelper.crRun .mdArt{animation:dnStep .31s infinite}
+ @keyframes liBow{35%,65%{transform:scale(1.01,.98)}50%{transform:scale(.98,1.02)}}
+ @keyframes liTilt{50%{transform:rotate(-6deg)}}
+ @keyframes liOffer{40%,55%{transform:translate(-5px,-12px) rotate(3deg)}}
+ @keyframes crRun{55%{margin-left:var(--crX);margin-top:var(--crY)}}
+}
+#dnPrep span.crFruit:not(.liUsed){background:#ffecad;color:#794319;border:.4cqw dashed #b76f31;box-shadow:none}
 </style>
 </head>
 <body>
@@ -6107,6 +6149,96 @@ window.alley=(()=>{
   }
 })()
 
+// 米兜与栗栗各守一道工序。没有离线结账，也不替掌柜决定是否加菜。
+;window.shopCrew=(()=>{
+ const roles={help:'随行',counter:'守柜',runner:'跑堂',rest:'休息'}
+ const hedgehog={pick:'备菜',guard:'验菜',rest:'休息'}
+ const has=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k)
+ // 栗栗来自同一页角色原画右上格。分离篮子、袖口与苹果，移开时补上背刺和围裙。
+ const cut=(id,path)=>'<clipPath id="li'+id+'"><path d="'+path+'"/></clipPath>'
+ const outline='M723 208Q702 168 725 162Q743 155 756 152Q756 115 771 116Q786 112 800 114Q799 101 810 83Q813 74 854 86Q870 40 900 69Q920 42 925 43Q937 45 952 61Q970 43 984 61L1033 89L1084 121Q1128 102 1118 152Q1164 165 1151 191Q1184 197 1156 235Q1202 258 1160 292Q1200 327 1150 345Q1178 383 1139 393Q1158 430 1111 435Q1129 479 1088 482Q1094 532 1050 529Q1046 540 1026 542Q1020 575 966 563Q953 559 950 548Q929 557 896 550Q891 565 863 566Q825 567 819 547Q806 545 795 534Q751 540 760 490Q719 490 731 450Q684 447 712 399Q689 388 687 381Q686 374 705 341Q649 325 703 278Q682 260 681 244Q682 231 723 208Z'
+ const apple='M982 89Q980 54 1014 31Q1042 15 1067 45Q1080 24 1087 25Q1094 27 1094 39L1079 47L1074 54L1088 53C1116 27 1161 48 1153 101L1150 104Q1146 95 1134 94Q1114 93 1104 86Q1106 131 1062 140Q1060 102 1009 122Q1003 85 982 89Z'
+ const basket='M715 372Q743 354 765 355Q768 318 811 302Q851 288 887 338Q905 334 918 340Q988 326 1022 397L996 414Q942 424 911 420L900 450Q892 491 835 495L831 502L835 527Q832 541 795 532L802 496Q752 489 738 439Q720 426 743 387Z'
+ const sheet=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ sheet.setAttribute('aria-hidden','true')
+ sheet.style.cssText='position:absolute;width:0;height:0;overflow:hidden'
+ sheet.innerHTML='<defs>'+cut('Body',outline)+cut('Apple',apple)+cut('Basket',basket)+
+  '<clipPath id="liBase"><path clip-rule="evenodd" d="M650 0H1200V580H650Z'+apple+basket+'"/></clipPath></defs>'
+ document.body.append(sheet)
+ const part=id=>'<g clip-path="url(#li'+id+')"><use href="#mdOriginal"/></g>'
+ function lili(){
+  return '<svg class="liArt" viewBox="636 0 566 593" aria-hidden="true"><g class="liBreathe">'+
+   '<g clip-path="url(#liBody)"><path fill="#84452b" d="M975 63L1073 99L1094 134L1010 155Z"/><path fill="#fff0d7" d="'+basket+'"/><path fill="#8b492d" d="M716 335L831 454L820 528L710 453Z"/><path fill="#979855" d="M771 401L990 399L941 476L805 495Z"/>'+part('Base')+'</g>'+
+   '<g class="liApple">'+part('Apple')+'</g><g class="liBasket">'+part('Basket')+'</g></g></svg>'
+ }
+ function init(m,old,locked){
+  m.lili=has(hedgehog,old.lili)?old.lili:'rest'
+  // 在闯关途中调整堂食班次时，闯关沿用开单时的岗位，避免同单拆箱又赚守柜加成。
+  if(m.joined&&locked()&&has(roles,old.inPlay))m.inPlay=old.inPlay
+ }
+ function entry(m){
+  return '<button id="mdCrew">'+lili()+'<span>伙计分工<small>'+(m.joined?'米兜 · '+roles[m.job]+'　':'')+'栗栗 · '+hedgehog[m.lili]+'</small></span><strong>排班 ›</strong></button>'
+ }
+ function show({m,heading,popup,main,tool,hide,mouse,shop,locked,commit,sfx,due,s,meet,mode}){
+  const shifts={help:'消消乐中积攒 3 次消除，能拆箱或补货。',counter:'点「代收」收齐餐费。闯关交单另加 '+due()+' 文。',runner:'点「帮送」给已出锅的桌子上菜，两桌齐备时和桃夭各送一桌。',rest:'米兜歇歇脚，暂停帮忙和积累好感。'}
+  const tasks={pick:'备料时点栗栗的「帮拣」，帮你挑第一份食材。另一份留给你。',guard:'每桌首次选错食材，栗栗帮你拦下，不扣星。',rest:'「掌柜，我去河边洗苹果啦！」'}
+  const options=(names,key)=>'<div class="mdJobs">'+Object.entries(names).map(([k,v])=>'<button data-'+key+'="'+k+'">'+v+'</button>').join('')+'</div>'
+  const card=(pic,name,body)=>'<div class="crCard"><div class="crFace">'+pic+'<b>'+name+'</b></div><div>'+body+'</div></div>'
+  const previous=m.inPlay||m.job
+  let job=m.job,liliJob=m.lili
+  popup('<section class="mdShop" id="crList">'+heading('伙计分工')+
+   '<small>掌柜随时可以亲自备菜、上菜和收钱</small>'+
+   card(mouse(m.wear),'米兜',m.joined?options(roles,'post')+'<span id="crMouse"></span>':s.orders>=5?tool('crMeet','请米兜来帮忙 ›'):'闯过第 5 关，可请米兜随行、守柜或跑堂。')+
+   card(lili(),'栗栗',options(hedgehog,'lili')+'<span id="crFruit"></span>')+
+   (m.joined&&locked()?'<small>这单闯关仍按「'+roles[previous]+'」结算，堂食马上换班。</small>':'')+
+   '<div class="buttons">'+tool('crBack','回铺务')+main('crApply','确认排班')+'</div></section>')
+  const root=document.getElementById('crList'),find=q=>root.querySelector(q)
+  const post=root.querySelectorAll('[data-post]'),pick=root.querySelectorAll('[data-lili]')
+  function refresh(){
+   if(m.joined)find('#crMouse').textContent=shifts[job]
+   find('#crFruit').textContent=tasks[liliJob]
+   for(const b of post)b.setAttribute('aria-pressed',String(job===b.dataset.post))
+   for(const b of pick)b.setAttribute('aria-pressed',String(liliJob===b.dataset.lili))
+   find('#crApply').textContent=liliJob===m.lili&&job===m.job?(mode()===8?'继续经营':'继续游戏'):'确认排班'
+  }
+  refresh()
+  for(const b of post)b.onclick=()=>{job=b.dataset.post;refresh();sfx('tap')}
+  for(const b of pick)b.onclick=()=>{liliJob=b.dataset.lili;refresh();sfx('tap')}
+  if(find('#crMeet'))find('#crMeet').onclick=meet
+  find('#crBack').onclick=()=>shop()
+  find('#crApply').onclick=()=>{
+   if(!root.isConnected)return
+   if(m.joined&&locked()&&job!==previous)m.inPlay=previous
+   else delete m.inPlay
+   m.job=job;m.lili=liliJob
+   commit();hide();sfx('pop')
+  }
+ }
+ // 栗栗只点击本桌的一份常备食材，沿用手选的校验和存档。
+ function tray(m,prep,t){
+  if(m.lili==='rest')return
+  const pick=m.lili==='pick'
+  let icon=prep.querySelector('.crFruit')
+  if(!icon){
+   icon=document.createElement(pick?'button':'span')
+   icon.className='crFruit'
+   icon.innerHTML=lili()+'<b></b>'
+   if(pick)icon.onclick=()=>{
+    if(!icon.isConnected||t.picked||t.step!==2)return
+    prep.querySelector('[data-first]')?.click()
+   }
+   prep.prepend(icon)
+  }
+  const used=pick?!!t.picked:!!t.wrong
+  if(pick)icon.disabled=used
+  const text=pick?(used?'已备一份':'帮拣'):used?(t.miss?'已验菜':'已拦下'):'自动验菜'
+  icon.classList.toggle('liUsed',used)
+  icon.querySelector('b').textContent=text
+  icon.setAttribute('aria-label','栗栗 · '+text)
+ }
+ return {init,roles,entry,show,tray}
+})()
+
 ;(()=>{
 const suits=[
  ['R','稻香伙计',0,0,'#318778','#13534d','#ffcc60','捧米献礼'],
@@ -6230,18 +6362,20 @@ window.midoShop=api=>{
  const {current,s,nat,save,head,popup,heading,main,tool,hide,react,sfx,note,obstacles,targets,names,left,collectOrder,route,challenge,refresh,shot}=api
  const $=q=>document.querySelector(q)
  const old=s.mido||{},joined=s.orders>=5&&old.joined===true
- const m=s.mido={joined,job:joined&&['counter','rest'].includes(old.job)?old.job:'help',
+ const m=s.mido={joined,job:joined&&['counter','runner','rest'].includes(old.job)?old.job:'help',
   bond:joined?Math.min(nat(old.bond),s.orders-5):0,charge:Math.min(3,nat(old.charge)),used:!!old.used,
   owned:[0],wear:0,level:Math.min(2,nat(old.level)),plan:old.plan==='fast'?'fast':'flower',photo:!!old.photo}
  for(let i=1;i<5;i++)if(m.bond>=suits[i][2]&&(!suits[i][3]||old.owned?.includes?.(i)))m.owned.push(i)
  if(m.owned.includes(old.wear))m.wear=old.wear
- const jobNames={help:'随行',counter:'守柜',rest:'休息'}
+ const jobNames=shopCrew.roles
  const sign=$('header h1'),button=document.createElement('button')
  button.id='mdSign';button.textContent='铺务 ›';sign.append(button)
  const buddy=document.createElement('button')
  buddy.id='mdBuddy';$('.scene').append(buddy)
  const busy=()=>!!$('.mb-grid[aria-busy=true]')
  const locked=()=>challenge.used>0||m.used||Object.keys(s.progress).length>0
+ shopCrew.init(m,old,locked)
+ const battle=()=>m.inPlay||m.job
  const {duets,paired}=shopFriends
  const fits=i=>m.joined&&m.owned.includes(i)&&s.owned.includes(duets[i][0])
  const wearing=i=>m.wear===i&&paired(s.suit,i)&&fits(i)
@@ -6334,7 +6468,7 @@ window.midoShop=api=>{
  // 只在掌柜停手后借用左边的人物区。第一下操作直接交给原控件。
  let idleTimer,ambient,nextChance=0
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- const available=()=>api.mode()===0&&(pair()||starsOn())&&m.job!=='rest'&&!reduced.matches&&!document.hidden
+ const available=()=>api.mode()===0&&(pair()||starsOn())&&battle()!=='rest'&&!reduced.matches&&!document.hidden
  function idle(){
   clearTimeout(idleTimer)
   if(ambient){ambient.remove();ambient=null;$('.scene').classList.remove('duetNow')}
@@ -6380,7 +6514,7 @@ window.midoShop=api=>{
  const backdrop=document.createElement('div')
  backdrop.className='shopBackdrop';$('#porch').prepend(backdrop)
  function shopView(){
-  const caption=!m.joined?'桃夭在看顾摊子':[['米兜在备米','米兜在送桂花茶','米兜在送货','米兜在挂鱼灯','米兜在捣米','米兜在收集星光'][m.wear],'米兜在称米收钱','米兜在歇脚'][['help','counter','rest'].indexOf(m.job)]
+  const caption=!m.joined?'桃夭在看顾摊子':[['米兜在备米','米兜在送桂花茶','米兜在送货','米兜在挂鱼灯','米兜在捣米','米兜在收集星光'][m.wear],'米兜在称米收钱','米兜在歇脚','米兜在跑堂'][['help','counter','rest','runner'].indexOf(m.job)]
   return '<div class="shRoom lv'+m.level+' '+m.job+'" role="group" aria-label="'+caption+'">'+decor()+frame('shop')+
    '<div class="shBoss">'+shot('suit'+s.suit,'桃夭掌柜')+'</div>'+
    (m.joined?'<div class="shStaff">'+mouse(m.wear)+(m.job==='rest'?'<b>z Z</b>':m.job==='counter'?'<b class="sale">'+api.icon('coin')+'</b>':m.wear?'':'<b class="sale">'+shot('rice')+'</b>')+'</div>':'')+
@@ -6395,7 +6529,7 @@ window.midoShop=api=>{
    backdrop.innerHTML=m.level?decor():''
   }
   backdrop.hidden=![0,1,3,4].includes(api.mode())
-  buddy.dataset.duty=m.job
+  buddy.dataset.duty=battle()
 
   $(".scene").classList.toggle("withPic",api.mode()===0&&count('shop')>0)
   const oldFrame=$('.scene .wallPic')
@@ -6410,7 +6544,7 @@ window.midoShop=api=>{
   button.textContent=api.mode()===3?'米兜衣箱 ›':'铺务 ›'
   sign.dataset.rank=m.level
   const ready=m.charge===3&&!m.used
-  const status=!m.joined?'遇见米兜':m.job!=='help'?jobNames[m.job]:m.used?'已帮忙':ready?'来帮忙！':('米兜 '+m.charge+'/3')
+  const status=!m.joined?'遇见米兜':battle()!=='help'?jobNames[battle()]:m.used?'已帮忙':ready?'来帮忙！':('米兜 '+m.charge+'/3')
   buddy.hidden=api.mode()!==0||s.orders<5
   buddy.className=(ready||!m.joined?'mdReady ':'')+(left()<=3?'mdWorry':'')
   if(buddy.dataset.look!==String(m.wear)){
@@ -6470,35 +6604,33 @@ window.midoShop=api=>{
   const cost=[90,200][m.level],need=[5,15][m.level]
   panel(heading(['临街早铺','水巷食堂','月下庭院'][m.level])+
    '<small>掌柜 · 桃夭　｜　账上 '+s.coins+' 文</small>'+
-   shopView()+(m.memories.length?'<button class="toWall" data-open-wall="shop">布置米铺照片墙 · 已挂 '+count('shop')+' 张 ›</button>':'')+(m.joined?'<div class="duoLinks"><button id="mdMoments">和米兜玩一会儿 ›</button>'+albumButton()+'</div>':'')+'<button id="mdOrders"><span>'+current().guest.name+' · '+current().name+'</span><b>'+(locked()||!s.orders?'本单详情':'自选订单')+' ›</b></button>'+
+   shopView()+shopCrew.entry(m)+(m.memories.length?'<button class="toWall" data-open-wall="shop">布置米铺照片墙 · 已挂 '+count('shop')+' 张 ›</button>':'')+(m.joined?'<div class="duoLinks"><button id="mdMoments">和米兜玩一会儿 ›</button>'+albumButton()+'</div>':'')+'<button id="mdOrders"><span>'+current().guest.name+' · '+current().name+'</span><b>'+(locked()||!s.orders?'本单详情':'自选订单')+' ›</b></button>'+
    (msg?'<p class="quote">'+msg+'</p>':'')+
    (m.photo?'<button id="mdFrame" aria-label="取下合照">'+duo()+'</button>':'')+
-   (m.joined?'<div class="mdStaff">'+mouse(m.wear)+'<div><b>米兜 · '+jobNames[m.job]+'　♥ '+m.bond+'</b><br>'+suits[m.wear][1]+' · '+m.owned.length+'/'+(complete()?6:5)+' 套<br>'+tool('mdCloset','伙计衣橱 ›')+'</div></div>'+
-   '<div class="mdJobs">'+Object.entries(jobNames).map(([k,v])=>'<button data-post="'+k+'" aria-pressed="'+(m.job===k)+'">'+v+'</button>').join('')+'</div>'+
-   '<p>随行帮忙清障或补货。守柜时点「代收」可收齐堂食餐费，闯关每单多收 '+due()+' 文。休息时暂停积累好感。</p>':s.orders>=5?'<p>'+main('mdRecruit','米缸里有动静 · 认识米兜')+'</p>':'<p class="quote">米缸旁有几枚小脚印……<br>通过第 5 关，看看是谁来了。</p>')+
+   (m.joined?'<div class="mdStaff">'+mouse(m.wear)+'<div><b>米兜 · '+jobNames[m.job]+'　♥ '+m.bond+'</b><br>'+suits[m.wear][1]+' · '+m.owned.length+'/'+(complete()?6:5)+' 套<br>'+tool('mdCloset','伙计衣橱 ›')+'</div></div>':s.orders>=5?'<p>'+main('mdRecruit','米缸里有动静 · 认识米兜')+'</p>':'<p class="quote">米缸旁有几枚小脚印……<br>通过第 5 关，看看是谁来了。</p>')+
    '<b>闯关加赏 · '+(5+m.level*2)+' 文</b><div class="mdJobs">'+['flower','fast'].map((k,i)=>'<button data-plan="'+k+'" aria-pressed="'+(m.plan===k)+'">'+(i?'取得步数星':'采齐桃花')+'</button>').join('')+'</div>'+
-   '<small>'+(locked()?'本单已开工，下一单可重新安排':'开工前可改排班和加赏目标')+'</small>'+
+   '<small>'+(locked()?'本关已开工，加赏目标下关可改':'堂食随时换班，闯关按开局分工结算')+'</small>'+
    (cost?'<p>'+tool('mdExpand','扩建至'+['水巷食堂','月下庭院'][m.level]+' · '+cost+' 文')+'</p><small>堂食与闯关共 '+delivered+'/'+need+' 单 · '+(m.level?'解锁三道新菜':'再开一桌')+'</small>':'<p>食坊已开张，街坊都来捧场啦！</p>')+
    buttons(main('mdBack','继续经营')))
   if(m.joined&&m.job!=='rest')shopFriends.visit($('.shRoom'),s.suit,m.wear)
   bind('mdAlbum',album);bind('mdMoments',moments);bind('mdRecruit',meet);bind('mdOrders',()=>{if(api.mode()===8){hide();api.go(0)}choose()})
   bind('mdFrame',()=>{m.photo=false;commit();shop('收好合照啦，可以在桂花跑堂衣装页重新挂上。')})
+  bind('mdCrew',()=>shopCrew.show({m,heading,popup,main,tool,hide,mouse,shop,locked,commit,sfx,due,s,meet,mode:api.mode}))
   bind('mdBack',hide);bind('mdCloset',()=>closet())
   bind('mdExpand',()=>{
    if(delivered<need||s.coins<cost)return shop(delivered<need?'还要交 '+(need-delivered)+' 单':'还差 '+(cost-s.coins)+' 文')
    s.coins-=cost;m.level++;commit();head();shop(m.level===1?'双桌开张！点上方桌牌切换。备料可以分两次，等菜时也能招呼另一桌。':'新上桃花酿丸、双鲜煲、红果薯泥。每桌再多收 2 文！')
   })
-  for(const b of document.querySelectorAll('.mdJobs button'))b.onclick=()=>{
+  for(const b of document.querySelectorAll('[data-plan]'))b.onclick=()=>{
    if(locked())return shop('这单已开工，交单后再调换吧。')
-   if(b.dataset.post)m.job=b.dataset.post
-   else m.plan=b.dataset.plan
+   m.plan=b.dataset.plan
    commit();shop()
   }
  }
  function closet(i=m.wear){
   const [tier,name,need,price,,,,act]=suits[i],own=m.owned.includes(i)
   const trial=i===1&&m.bond<3
-  panel(heading('米兜的小衣箱')+'<small>好感 ♥ '+m.bond+'　·　随行或守柜每单 +1</small>'+
+  panel(heading('米兜的小衣箱')+'<small>好感 ♥ '+m.bond+'　·　当班闯关每单 +1</small>'+
    '<button class="mdPreview" id="mdZoom" aria-label="放大查看'+name+'">'+mouse(i)+'<small>放大</small></button><b>'+tier+' · '+name+'　'+act+'</b>'+
    '<div class="mdList">'+suits.slice(0,complete()?6:5).map(([r,n],k)=>'<button data-md="'+k+'" aria-pressed="'+(i===k)+'">'+mouse(k)+'<b>'+r+'</b><small>'+(k===m.wear?'穿戴中':m.owned.includes(k)?'已收集':'♥ '+suits[k][2])+'</small></button>').join('')+'</div>'+
    '<p>'+(own?'换装改变演出，帮忙本领不变。':trial?'先试试拍合照吧，合作满 3 单永久拥有。':'好感达到 '+need+(price?'，再用 '+price+' 文购入':' 自动获得'))+'</p>'+
@@ -6525,7 +6657,7 @@ window.midoShop=api=>{
  function assist(){
   if(busy())return
   if(!m.joined)return meet()
-  if(m.job!=='help')return shop()
+  if(battle()!=='help')return shop()
   if(!left())return api.out()
   if(m.used||m.charge<3){
    react('happy')
@@ -6557,23 +6689,24 @@ window.midoShop=api=>{
   }
  }
  function turn(combo,hits){
-  if(!m.joined||m.job!=='help'||m.used||!hits.length)return
+  if(!m.joined||battle()!=='help'||m.used||!hits.length)return
   m.charge=Math.min(3,m.charge+combo)
   if(combo>1||m.charge===3)requestAnimationFrame(cheer)
  }
- function reset(){m.charge=0;m.used=false}
+ function reset(){m.charge=0;m.used=false;delete m.inPlay}
  function finish(bloom,fast){
+  const post=battle()
   reset()
   let coins=0,text=''
-  if(m.joined&&m.job!=='rest'){
+  if(m.joined&&post!=='rest'){
    m.bond++
-   if(m.job==='counter')coins+=due()
+   if(post==='counter')coins+=due()
    const unlock=suits.findIndex(a=>a[2]===m.bond)
    if(unlock>0&&!suits[unlock][3])m.owned.push(unlock)
    text='米兜 ♥ '+m.bond+(coins?' · 守柜 +'+coins+' 文':'')+(unlock>0?' · '+suits[unlock][1]+(suits[unlock][3]?' 可购':' 到手！'):'')
   }
   if(m.plan==='flower'?bloom:fast){coins+=5+m.level*2;text+='　'+mark()+' +'+(5+m.level*2)+' 文'}
-  return {coins,html:(s.orders===4?'<p>'+tool('mdMeet','米缸里有动静！去看看')+'</p>':'')+(m.joined&&m.job!=='rest'?shopFriends.stage('five',s.suit)+(pair()?'<small>'+duets[m.wear][1]+' · 默契搭档</small>':''):'')+(text?'<p class="quote">'+text+'</p>':'')}
+  return {coins,html:(s.orders===4?'<p>'+tool('mdMeet','米缸里有动静！去看看')+'</p>':'')+(m.joined&&post!=='rest'?shopFriends.stage('five',s.suit)+(pair()?'<small>'+duets[m.wear][1]+' · 默契搭档</small>':''):'')+(text?'<p class="quote">'+text+'</p>':'')}
  }
  button.onclick=()=>api.mode()===3?closet():shop();buddy.onclick=assist
  return {shop,mouse,choose,paint,turn,finish,reset,remember,after(){
@@ -6952,7 +7085,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   if(day!==d.day){d.day=day;d.today=d.income=d.perfect=0;d.claimed=false;save()}
  }
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- const sceneKey=()=>[m.level,m.wear,m.joined,m.job,s.suit,JSON.stringify(m.walls.shop)].join('/')
+ const sceneKey=()=>[m.level,m.wear,m.joined,m.job,m.lili,s.suit,JSON.stringify(m.walls.shop)].join('/')
  const guestName=t=>alley.neighbors[t.guest][0]
  const seatName=i=>i?'右桌':'左桌'
  const fresh=freshKitchen.mount({s,shot,heading,popup,hide,save,sfx,draw,go,menu})
@@ -6984,7 +7117,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   root.innerHTML='<div class="dnRoom"><div class="dnTop"><button id="dnLedger" aria-label="查看今日堂食账本">'+icon('coin')+'<span></span></button><strong>'+stages[m.level]+'</strong><button id="dnSettings" aria-label="设置">'+icon('gear')+'</button></div>'+
    '<button id="dnStars"></button><button id="dnSignature"></button><div id="dnSeats"></div>'+window.mipuFrame('shop')+
    '<div id="dnHost">'+shot('suit'+s.suit,'桃夭')+'</div>'+
-   (m.joined&&m.job!=='rest'?'<div id="dnHelper">'+mido.mouse(m.wear)+'</div>'+(m.job==='counter'?'<button id="dnCollect" hidden></button>':''):'')+
+   (m.joined&&m.job!=='rest'?'<div id="dnHelper">'+mido.mouse(m.wear)+'</div>'+(m.job==='counter'?'<button id="dnCollect" hidden></button>':m.job==='runner'?'<button id="dnRun" hidden></button>':''):'')+
    '<div class="dnTables"></div><div id="dnPrep"></div><div id="dnHint" aria-live="polite"></div></div>'+
    '<div class="dnDock"><button id="dnHome">'+alley.houseIcon+'小家</button><button id="dnSuit">'+shot('dress')+'衣橱</button><button id="dnAct"></button><button id="dnPlay">'+shot('basket')+'闯关</button><button id="dnShop">'+shot('book')+'铺务</button></div>'
   const room=find('.dnRoom')
@@ -6998,6 +7131,14 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   find('#dnLedger').onclick=find('#dnStars').onclick=ledger
   find('#dnSignature').onclick=()=>regular.open(d.seats[d.active])
   find('#dnAct').onclick=()=>act(d.active)
+  const runner=find('#dnRun')
+  if(runner)runner.onclick=()=>{
+   if(runner.hidden||!runner.isConnected||views.some(v=>v.phase==='serve'&&v.runner))return
+   const ready=views.filter(v=>v.phase==='ready')
+   // 一桌交给米兜，两桌都出锅时桃夭和米兜各送一桌。
+   if(ready.length)ship(ready[0],true)
+   if(ready[1])ship(ready[1],false)
+  }
   const collect=find('#dnCollect')
   if(collect)collect.onclick=()=>{
    if(collect.hidden||!collect.isConnected)return
@@ -7048,6 +7189,13 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   const stars=find('#dnStars')
   stars.classList.toggle('bonus',readyGift())
   stars.textContent='★ 口碑 '+d.stars+'　│　'+(d.claimed?'今日账本':readyGift()?'领 12 文':'三星单 '+d.perfect+'/3')+' ›'
+  const runner=find('#dnRun')
+  if(runner){
+   const total=views.filter(v=>v.phase==='ready').length
+   runner.hidden=!total||views.some(v=>v.phase==='serve'&&v.runner)
+   runner.textContent='帮送 '+total+' 桌'
+   runner.setAttribute('aria-label','米兜帮送 '+total+' 桌')
+  }
   const collect=find('#dnCollect')
   if(collect){
    const total=views.reduce((n,v)=>v.phase==='bill'?n+charge(v.t):n,0)
@@ -7099,6 +7247,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    items.unshift(...items.splice((t.recipe*3+t.guest)%4))
    for(const k of items){
     const btn=document.createElement('button'),bit=k===a?1:k===b?2:0,flag=1<<kinds.indexOf(k)
+    if(bit===1)btn.dataset.first=''
     btn.innerHTML=shot(k)+pantry[k]
     btn.disabled=!!((bit&t.picked)||(flag&t.wrong))
     btn.classList.toggle('wrong',!!(flag&t.wrong))
@@ -7106,7 +7255,8 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
      if(btn.disabled||!btn.isConnected||v.phase!=='prep'||v!==views[d.active])return
      btn.disabled=true
      if(!bit){
-      t.wrong|=flag;t.miss=Math.min(2,t.miss+1);sfx('tap')
+      if(m.lili!=='guard'||t.wrong)t.miss=Math.min(2,t.miss+1)
+      t.wrong|=flag;sfx('tap')
       btn.classList.add('wrong')
      }else{
       t.picked|=bit;sfx('pop')
@@ -7117,12 +7267,19 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
     prep.append(btn)
    }
   }
+  shopCrew.tray(m,prep,t)
  }
  function draw(){
   hud()
   views.forEach(updateSeat)
   const v=views[d.active],{phase}=v,t=offer(v.t),[name,a,b]=menu[t.recipe],button=find('#dnAct')
-  const serving=views.findIndex(w=>w.phase==='serve')
+  const serving=views.findIndex(w=>w.phase==='serve'&&!w.runner)
+  const drop=views.findIndex(w=>w.phase==='serve'&&w.runner),helper=find('#dnHelper')
+  if(helper&&m.job==='runner'){
+   helper.classList.toggle('crRun',drop!==-1)
+   helper.style.setProperty('--crX',m.level?(drop===1?'44cqw':'15cqw'):'-27cqw')
+   helper.style.setProperty('--crY',m.level?'23cqw':'9cqw')
+  }
   const busy=phase==='ready'&&serving>=0
   v.talk.disabled=busy
   root.dataset.phase=phase
@@ -7145,7 +7302,9 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   }
   const line=prefix+hint[phase]
   const voice=phase==='order'?specials.greet(s.regulars,t.guest):
-   phase==='bill'&&t.signature?specials.profiles[t.guest].thanks:phase==='leave'?v.review:fresh.voice(t,phase)
+   phase==='bill'&&t.signature?specials.profiles[t.guest].thanks:phase==='leave'?v.review:
+   phase==='prep'&&m.lili==='guard'&&t.wrong&&!t.miss?
+    (t.fresh?'栗栗拦下错料，不扣星 · 已加菜可退':'栗栗拦下了错料，这次不扣星'):fresh.voice(t,phase)
   const hintNode=find('#dnHint')
   if(hintNode.dataset.line!==line+voice){
    hintNode.dataset.line=line+voice;hintNode.textContent=line
@@ -7168,6 +7327,12 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   v.t=d.seats[views.indexOf(v)];fill(v)
   run(v,'enter',1500,()=>settle(v,1))
  }
+ function ship(v,runner){
+  // 保存到待结账，离店或重开不会让出锅的餐点再做一遍。
+  v.runner=runner
+  v.t.step=4;save();sfx('pop')
+  run(v,'serve',1400,()=>run(v,'eat',1600,()=>{sfx('pop');settle(v,4)}))
+ }
  function act(i){
   const v=views[i],t=v.t
   if(v.phase==='prep')return fresh.open()
@@ -7176,11 +7341,8 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    v.node.querySelector('.dnDish').innerHTML=plate(t.recipe)+'<i></i><i></i>'
    sfx('tap');settle(v,2)
   }
-  else if(v.phase==='ready'&&!views.some(w=>w.phase==='serve')){
-   // 离开页面时已出锅或已上菜的单子无需重做。
-   t.step=4;save();sfx('pop')
-   run(v,'serve',1400,()=>run(v,'eat',1600,()=>{sfx('pop');settle(v,4)}))
-  }else if(v.phase==='bill')cashOut([v])
+  else if(v.phase==='ready'&&!views.some(w=>w.phase==='serve'&&!w.runner))ship(v,false)
+  else if(v.phase==='bill')cashOut([v])
  }
  function cashOut(bills){
   if(!bills.length)return 0

@@ -190,9 +190,12 @@
     }
     if(v.mido!==undefined){
       const m=record(v.mido)
-      check(['help','counter','rest'].includes(m.job)&&['flower','fast'].includes(m.plan))
+      const jobs=['help','counter','runner','rest']
+      check(jobs.includes(m.job)&&['flower','fast'].includes(m.plan))
       result.mido={joined:flag(m.joined),job:m.job,plan:m.plan,used:flag(m.used),photo:flag(m.photo),
         memories:m.memories===undefined?[]:ids(m.memories,5),owned:ids(m.owned,6),wear:integer(m.wear,5),charge:integer(m.charge,3),level:integer(m.level,2),bond:integer(m.bond)}
+      if(m.inPlay!==undefined){check(jobs.includes(m.inPlay));result.mido.inPlay=m.inPlay}
+      if(m.lili!==undefined){check(['pick','guard','rest'].includes(m.lili));result.mido.lili=m.lili}
     }
     if (v.dining !== undefined) result.dining = diningData(v.dining, result.mido?.level)
     if(v.regulars!==undefined){

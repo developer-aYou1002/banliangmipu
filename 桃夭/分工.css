@@ -1,0 +1,41 @@
+/* 排班入口和分工牌 */
+.liArt{display:block;width:100%;height:auto;overflow:visible}
+#mdCrew{width:100%;display:flex;justify-content:space-between;align-items:center;gap:2cqw;min-height:14cqw;background:linear-gradient(100deg,#fff3c9 10%,#f2e2ab);border-radius:3cqw;border:.5cqw solid #c99759;padding:.8cqw 2.4cqw;margin:2cqw auto;box-shadow:0 .6cqw #b97a40;text-align:left}
+#mdCrew .liArt{width:14cqw;flex:none;filter:drop-shadow(0 .5cqw .2cqw #63220842)}
+#mdCrew span{flex:1;font:bold 4.25cqw/1.4 var(--kai)}
+#mdCrew small{display:block;font:normal 3.45cqw/1.4 sans-serif}
+#mdCrew strong{padding:1.2cqw 2.2cqw;border-radius:4cqw;background:#236653;color:#fff2be;font-size:3.4cqw}
+#crList>small{font-size:3.5cqw;color:#753e1e}
+.crCard{display:flex;gap:1.3cqw;align-items:center;padding:2cqw 1.6cqw;margin:2.8cqw auto;border:.45cqw solid #dcad71;background:linear-gradient(130deg,#f7d997,#fff4d8 42%,#fff4d8 85%,#fbe5b6);border-radius:3.6cqw;box-shadow:0 .55cqw #d5a66b,inset 0 0 0 .55cqw #fff8e3;font-size:3.6cqw;line-height:1.45}
+.crCard>div+div{flex:1;text-align:left}
+.crFace{width:19cqw;flex:none}
+.crFace b{display:block;font-size:3.7cqw;color:#8d441e}
+.crCard .mdJobs{gap:.75cqw;margin:.5cqw auto 1.6cqw}
+.crCard .mdJobs button{font-size:3.6cqw;text-align:center;min-height:10cqw}
+.crCard span{display:block;min-height:4.35em}
+#crList .buttons button{font-size:4cqw;padding:0 1.2cqw}
+#dnRun{position:absolute;left:19%;top:26.5%;transform:translateX(-50%);color:#fffde1;background:#216652;box-shadow:0 .7cqw #5d291d;border:.6cqw solid #ffdb8d;border-radius:6cqw;z-index:4;white-space:nowrap;font-size:3.6cqw;min-height:10cqw;padding:1.35cqw 2.6cqw}
+#dining[data-stage="0"] #dnRun{left:77%;top:37%}
+#dnPrep:has(.crFruit){width:94%;left:3%}
+#dnPrep .crFruit{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#225f45;white-space:nowrap;gap:0;width:17cqw;flex:none;background:#fff6cb;border-radius:2.6cqw;border:.4cqw solid #c98440;padding:.4cqw 0}
+#dnPrep .crFruit:not(:disabled){box-shadow:0 .5cqw #9b6839;background:#d6f2ce;border-color:#579063}
+#dnPrep .crFruit b{font-size:3.25cqw;line-height:1.25}
+#dnPrep .crFruit .liArt{height:9.6cqw}
+#dnPrep .crFruit:disabled{opacity:.9}
+#dnPrep .crFruit:disabled:after{display:none}
+#dnPrep .crFruit.liUsed{background:#f5deaa;color:#804922;box-shadow:none}
+@media(prefers-reduced-motion:no-preference){
+ .liBreathe{transform-origin:935px 554px;animation:liBow 3.5s infinite}
+ .liApple{transform-origin:1050px 132px;animation:liTilt 2.7s infinite}
+ .liBasket{transform-origin:1000px 389px;animation:liOffer 3.5s infinite}
+ .liUsed .liArt{animation:mdHop .54s ease}
+ .shRoom.runner .shStaff{animation:shRun 4s infinite}
+ #dining[data-stage="0"]:has(#dnHelper.crRun) #dnHost{margin-left:-19cqw}
+ #dnHelper.crRun{animation:crRun 1.4s ease-in-out}
+ #dnHelper.crRun .mdArt{animation:dnStep .31s infinite}
+ @keyframes liBow{35%,65%{transform:scale(1.01,.98)}50%{transform:scale(.98,1.02)}}
+ @keyframes liTilt{50%{transform:rotate(-6deg)}}
+ @keyframes liOffer{40%,55%{transform:translate(-5px,-12px) rotate(3deg)}}
+ @keyframes crRun{55%{margin-left:var(--crX);margin-top:var(--crY)}}
+}
+#dnPrep span.crFruit:not(.liUsed){background:#ffecad;color:#794319;border:.4cqw dashed #b76f31;box-shadow:none}

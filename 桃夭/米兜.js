@@ -121,18 +121,20 @@ window.midoShop=api=>{
  const {current,s,nat,save,head,popup,heading,main,tool,hide,react,sfx,note,obstacles,targets,names,left,collectOrder,route,challenge,refresh,shot}=api
  const $=q=>document.querySelector(q)
  const old=s.mido||{},joined=s.orders>=5&&old.joined===true
- const m=s.mido={joined,job:joined&&['counter','rest'].includes(old.job)?old.job:'help',
+ const m=s.mido={joined,job:joined&&['counter','runner','rest'].includes(old.job)?old.job:'help',
   bond:joined?Math.min(nat(old.bond),s.orders-5):0,charge:Math.min(3,nat(old.charge)),used:!!old.used,
   owned:[0],wear:0,level:Math.min(2,nat(old.level)),plan:old.plan==='fast'?'fast':'flower',photo:!!old.photo}
  for(let i=1;i<5;i++)if(m.bond>=suits[i][2]&&(!suits[i][3]||old.owned?.includes?.(i)))m.owned.push(i)
  if(m.owned.includes(old.wear))m.wear=old.wear
- const jobNames={help:'随行',counter:'守柜',rest:'休息'}
+ const jobNames=shopCrew.roles
  const sign=$('header h1'),button=document.createElement('button')
  button.id='mdSign';button.textContent='铺务 ›';sign.append(button)
  const buddy=document.createElement('button')
  buddy.id='mdBuddy';$('.scene').append(buddy)
  const busy=()=>!!$('.mb-grid[aria-busy=true]')
  const locked=()=>challenge.used>0||m.used||Object.keys(s.progress).length>0
+ shopCrew.init(m,old,locked)
+ const battle=()=>m.inPlay||m.job
  const {duets,paired}=shopFriends
  const fits=i=>m.joined&&m.owned.includes(i)&&s.owned.includes(duets[i][0])
  const wearing=i=>m.wear===i&&paired(s.suit,i)&&fits(i)
@@ -225,7 +227,7 @@ window.midoShop=api=>{
  // 只在掌柜停手后借用左边的人物区。第一下操作直接交给原控件。
  let idleTimer,ambient,nextChance=0
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- const available=()=>api.mode()===0&&(pair()||starsOn())&&m.job!=='rest'&&!reduced.matches&&!document.hidden
+ const available=()=>api.mode()===0&&(pair()||starsOn())&&battle()!=='rest'&&!reduced.matches&&!document.hidden
  function idle(){
   clearTimeout(idleTimer)
   if(ambient){ambient.remove();ambient=null;$('.scene').classList.remove('duetNow')}
@@ -271,7 +273,7 @@ window.midoShop=api=>{
  const backdrop=document.createElement('div')
  backdrop.className='shopBackdrop';$('#porch').prepend(backdrop)
  function shopView(){
-  const caption=!m.joined?'桃夭在看顾摊子':[['米兜在备米','米兜在送桂花茶','米兜在送货','米兜在挂鱼灯','米兜在捣米','米兜在收集星光'][m.wear],'米兜在称米收钱','米兜在歇脚'][['help','counter','rest'].indexOf(m.job)]
+  const caption=!m.joined?'桃夭在看顾摊子':[['米兜在备米','米兜在送桂花茶','米兜在送货','米兜在挂鱼灯','米兜在捣米','米兜在收集星光'][m.wear],'米兜在称米收钱','米兜在歇脚','米兜在跑堂'][['help','counter','rest','runner'].indexOf(m.job)]
   return '<div class="shRoom lv'+m.level+' '+m.job+'" role="group" aria-label="'+caption+'">'+decor()+frame('shop')+
    '<div class="shBoss">'+shot('suit'+s.suit,'桃夭掌柜')+'</div>'+
    (m.joined?'<div class="shStaff">'+mouse(m.wear)+(m.job==='rest'?'<b>z Z</b>':m.job==='counter'?'<b class="sale">'+api.icon('coin')+'</b>':m.wear?'':'<b class="sale">'+shot('rice')+'</b>')+'</div>':'')+
@@ -286,7 +288,7 @@ window.midoShop=api=>{
    backdrop.innerHTML=m.level?decor():''
   }
   backdrop.hidden=![0,1,3,4].includes(api.mode())
-  buddy.dataset.duty=m.job
+  buddy.dataset.duty=battle()
 
   $(".scene").classList.toggle("withPic",api.mode()===0&&count('shop')>0)
   const oldFrame=$('.scene .wallPic')
@@ -301,7 +303,7 @@ window.midoShop=api=>{
   button.textContent=api.mode()===3?'米兜衣箱 ›':'铺务 ›'
   sign.dataset.rank=m.level
   const ready=m.charge===3&&!m.used
-  const status=!m.joined?'遇见米兜':m.job!=='help'?jobNames[m.job]:m.used?'已帮忙':ready?'来帮忙！':('米兜 '+m.charge+'/3')
+  const status=!m.joined?'遇见米兜':battle()!=='help'?jobNames[battle()]:m.used?'已帮忙':ready?'来帮忙！':('米兜 '+m.charge+'/3')
   buddy.hidden=api.mode()!==0||s.orders<5
   buddy.className=(ready||!m.joined?'mdReady ':'')+(left()<=3?'mdWorry':'')
   if(buddy.dataset.look!==String(m.wear)){
@@ -361,35 +363,33 @@ window.midoShop=api=>{
   const cost=[90,200][m.level],need=[5,15][m.level]
   panel(heading(['临街早铺','水巷食堂','月下庭院'][m.level])+
    '<small>掌柜 · 桃夭　｜　账上 '+s.coins+' 文</small>'+
-   shopView()+(m.memories.length?'<button class="toWall" data-open-wall="shop">布置米铺照片墙 · 已挂 '+count('shop')+' 张 ›</button>':'')+(m.joined?'<div class="duoLinks"><button id="mdMoments">和米兜玩一会儿 ›</button>'+albumButton()+'</div>':'')+'<button id="mdOrders"><span>'+current().guest.name+' · '+current().name+'</span><b>'+(locked()||!s.orders?'本单详情':'自选订单')+' ›</b></button>'+
+   shopView()+shopCrew.entry(m)+(m.memories.length?'<button class="toWall" data-open-wall="shop">布置米铺照片墙 · 已挂 '+count('shop')+' 张 ›</button>':'')+(m.joined?'<div class="duoLinks"><button id="mdMoments">和米兜玩一会儿 ›</button>'+albumButton()+'</div>':'')+'<button id="mdOrders"><span>'+current().guest.name+' · '+current().name+'</span><b>'+(locked()||!s.orders?'本单详情':'自选订单')+' ›</b></button>'+
    (msg?'<p class="quote">'+msg+'</p>':'')+
    (m.photo?'<button id="mdFrame" aria-label="取下合照">'+duo()+'</button>':'')+
-   (m.joined?'<div class="mdStaff">'+mouse(m.wear)+'<div><b>米兜 · '+jobNames[m.job]+'　♥ '+m.bond+'</b><br>'+suits[m.wear][1]+' · '+m.owned.length+'/'+(complete()?6:5)+' 套<br>'+tool('mdCloset','伙计衣橱 ›')+'</div></div>'+
-   '<div class="mdJobs">'+Object.entries(jobNames).map(([k,v])=>'<button data-post="'+k+'" aria-pressed="'+(m.job===k)+'">'+v+'</button>').join('')+'</div>'+
-   '<p>随行帮忙清障或补货。守柜时点「代收」可收齐堂食餐费，闯关每单多收 '+due()+' 文。休息时暂停积累好感。</p>':s.orders>=5?'<p>'+main('mdRecruit','米缸里有动静 · 认识米兜')+'</p>':'<p class="quote">米缸旁有几枚小脚印……<br>通过第 5 关，看看是谁来了。</p>')+
+   (m.joined?'<div class="mdStaff">'+mouse(m.wear)+'<div><b>米兜 · '+jobNames[m.job]+'　♥ '+m.bond+'</b><br>'+suits[m.wear][1]+' · '+m.owned.length+'/'+(complete()?6:5)+' 套<br>'+tool('mdCloset','伙计衣橱 ›')+'</div></div>':s.orders>=5?'<p>'+main('mdRecruit','米缸里有动静 · 认识米兜')+'</p>':'<p class="quote">米缸旁有几枚小脚印……<br>通过第 5 关，看看是谁来了。</p>')+
    '<b>闯关加赏 · '+(5+m.level*2)+' 文</b><div class="mdJobs">'+['flower','fast'].map((k,i)=>'<button data-plan="'+k+'" aria-pressed="'+(m.plan===k)+'">'+(i?'取得步数星':'采齐桃花')+'</button>').join('')+'</div>'+
-   '<small>'+(locked()?'本单已开工，下一单可重新安排':'开工前可改排班和加赏目标')+'</small>'+
+   '<small>'+(locked()?'本关已开工，加赏目标下关可改':'堂食随时换班，闯关按开局分工结算')+'</small>'+
    (cost?'<p>'+tool('mdExpand','扩建至'+['水巷食堂','月下庭院'][m.level]+' · '+cost+' 文')+'</p><small>堂食与闯关共 '+delivered+'/'+need+' 单 · '+(m.level?'解锁三道新菜':'再开一桌')+'</small>':'<p>食坊已开张，街坊都来捧场啦！</p>')+
    buttons(main('mdBack','继续经营')))
   if(m.joined&&m.job!=='rest')shopFriends.visit($('.shRoom'),s.suit,m.wear)
   bind('mdAlbum',album);bind('mdMoments',moments);bind('mdRecruit',meet);bind('mdOrders',()=>{if(api.mode()===8){hide();api.go(0)}choose()})
   bind('mdFrame',()=>{m.photo=false;commit();shop('收好合照啦，可以在桂花跑堂衣装页重新挂上。')})
+  bind('mdCrew',()=>shopCrew.show({m,heading,popup,main,tool,hide,mouse,shop,locked,commit,sfx,due,s,meet,mode:api.mode}))
   bind('mdBack',hide);bind('mdCloset',()=>closet())
   bind('mdExpand',()=>{
    if(delivered<need||s.coins<cost)return shop(delivered<need?'还要交 '+(need-delivered)+' 单':'还差 '+(cost-s.coins)+' 文')
    s.coins-=cost;m.level++;commit();head();shop(m.level===1?'双桌开张！点上方桌牌切换。备料可以分两次，等菜时也能招呼另一桌。':'新上桃花酿丸、双鲜煲、红果薯泥。每桌再多收 2 文！')
   })
-  for(const b of document.querySelectorAll('.mdJobs button'))b.onclick=()=>{
+  for(const b of document.querySelectorAll('[data-plan]'))b.onclick=()=>{
    if(locked())return shop('这单已开工，交单后再调换吧。')
-   if(b.dataset.post)m.job=b.dataset.post
-   else m.plan=b.dataset.plan
+   m.plan=b.dataset.plan
    commit();shop()
   }
  }
  function closet(i=m.wear){
   const [tier,name,need,price,,,,act]=suits[i],own=m.owned.includes(i)
   const trial=i===1&&m.bond<3
-  panel(heading('米兜的小衣箱')+'<small>好感 ♥ '+m.bond+'　·　随行或守柜每单 +1</small>'+
+  panel(heading('米兜的小衣箱')+'<small>好感 ♥ '+m.bond+'　·　当班闯关每单 +1</small>'+
    '<button class="mdPreview" id="mdZoom" aria-label="放大查看'+name+'">'+mouse(i)+'<small>放大</small></button><b>'+tier+' · '+name+'　'+act+'</b>'+
    '<div class="mdList">'+suits.slice(0,complete()?6:5).map(([r,n],k)=>'<button data-md="'+k+'" aria-pressed="'+(i===k)+'">'+mouse(k)+'<b>'+r+'</b><small>'+(k===m.wear?'穿戴中':m.owned.includes(k)?'已收集':'♥ '+suits[k][2])+'</small></button>').join('')+'</div>'+
    '<p>'+(own?'换装改变演出，帮忙本领不变。':trial?'先试试拍合照吧，合作满 3 单永久拥有。':'好感达到 '+need+(price?'，再用 '+price+' 文购入':' 自动获得'))+'</p>'+
@@ -416,7 +416,7 @@ window.midoShop=api=>{
  function assist(){
   if(busy())return
   if(!m.joined)return meet()
-  if(m.job!=='help')return shop()
+  if(battle()!=='help')return shop()
   if(!left())return api.out()
   if(m.used||m.charge<3){
    react('happy')
@@ -448,23 +448,24 @@ window.midoShop=api=>{
   }
  }
  function turn(combo,hits){
-  if(!m.joined||m.job!=='help'||m.used||!hits.length)return
+  if(!m.joined||battle()!=='help'||m.used||!hits.length)return
   m.charge=Math.min(3,m.charge+combo)
   if(combo>1||m.charge===3)requestAnimationFrame(cheer)
  }
- function reset(){m.charge=0;m.used=false}
+ function reset(){m.charge=0;m.used=false;delete m.inPlay}
  function finish(bloom,fast){
+  const post=battle()
   reset()
   let coins=0,text=''
-  if(m.joined&&m.job!=='rest'){
+  if(m.joined&&post!=='rest'){
    m.bond++
-   if(m.job==='counter')coins+=due()
+   if(post==='counter')coins+=due()
    const unlock=suits.findIndex(a=>a[2]===m.bond)
    if(unlock>0&&!suits[unlock][3])m.owned.push(unlock)
    text='米兜 ♥ '+m.bond+(coins?' · 守柜 +'+coins+' 文':'')+(unlock>0?' · '+suits[unlock][1]+(suits[unlock][3]?' 可购':' 到手！'):'')
   }
   if(m.plan==='flower'?bloom:fast){coins+=5+m.level*2;text+='　'+mark()+' +'+(5+m.level*2)+' 文'}
-  return {coins,html:(s.orders===4?'<p>'+tool('mdMeet','米缸里有动静！去看看')+'</p>':'')+(m.joined&&m.job!=='rest'?shopFriends.stage('five',s.suit)+(pair()?'<small>'+duets[m.wear][1]+' · 默契搭档</small>':''):'')+(text?'<p class="quote">'+text+'</p>':'')}
+  return {coins,html:(s.orders===4?'<p>'+tool('mdMeet','米缸里有动静！去看看')+'</p>':'')+(m.joined&&post!=='rest'?shopFriends.stage('five',s.suit)+(pair()?'<small>'+duets[m.wear][1]+' · 默契搭档</small>':''):'')+(text?'<p class="quote">'+text+'</p>':'')}
  }
  button.onclick=()=>api.mode()===3?closet():shop();buddy.onclick=assist
  return {shop,mouse,choose,paint,turn,finish,reset,remember,after(){

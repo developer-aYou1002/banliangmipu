@@ -50,7 +50,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   if(day!==d.day){d.day=day;d.today=d.income=d.perfect=0;d.claimed=false;save()}
  }
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- const sceneKey=()=>[m.level,m.wear,m.joined,m.job,s.suit,JSON.stringify(m.walls.shop)].join('/')
+ const sceneKey=()=>[m.level,m.wear,m.joined,m.job,m.lili,s.suit,JSON.stringify(m.walls.shop)].join('/')
  const guestName=t=>alley.neighbors[t.guest][0]
  const seatName=i=>i?'右桌':'左桌'
  const fresh=freshKitchen.mount({s,shot,heading,popup,hide,save,sfx,draw,go,menu})
@@ -82,7 +82,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   root.innerHTML='<div class="dnRoom"><div class="dnTop"><button id="dnLedger" aria-label="查看今日堂食账本">'+icon('coin')+'<span></span></button><strong>'+stages[m.level]+'</strong><button id="dnSettings" aria-label="设置">'+icon('gear')+'</button></div>'+
    '<button id="dnStars"></button><button id="dnSignature"></button><div id="dnSeats"></div>'+window.mipuFrame('shop')+
    '<div id="dnHost">'+shot('suit'+s.suit,'桃夭')+'</div>'+
-   (m.joined&&m.job!=='rest'?'<div id="dnHelper">'+mido.mouse(m.wear)+'</div>'+(m.job==='counter'?'<button id="dnCollect" hidden></button>':''):'')+
+   (m.joined&&m.job!=='rest'?'<div id="dnHelper">'+mido.mouse(m.wear)+'</div>'+(m.job==='counter'?'<button id="dnCollect" hidden></button>':m.job==='runner'?'<button id="dnRun" hidden></button>':''):'')+
    '<div class="dnTables"></div><div id="dnPrep"></div><div id="dnHint" aria-live="polite"></div></div>'+
    '<div class="dnDock"><button id="dnHome">'+alley.houseIcon+'小家</button><button id="dnSuit">'+shot('dress')+'衣橱</button><button id="dnAct"></button><button id="dnPlay">'+shot('basket')+'闯关</button><button id="dnShop">'+shot('book')+'铺务</button></div>'
   const room=find('.dnRoom')
@@ -96,6 +96,14 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   find('#dnLedger').onclick=find('#dnStars').onclick=ledger
   find('#dnSignature').onclick=()=>regular.open(d.seats[d.active])
   find('#dnAct').onclick=()=>act(d.active)
+  const runner=find('#dnRun')
+  if(runner)runner.onclick=()=>{
+   if(runner.hidden||!runner.isConnected||views.some(v=>v.phase==='serve'&&v.runner))return
+   const ready=views.filter(v=>v.phase==='ready')
+   // 一桌交给米兜，两桌都出锅时桃夭和米兜各送一桌。
+   if(ready.length)ship(ready[0],true)
+   if(ready[1])ship(ready[1],false)
+  }
   const collect=find('#dnCollect')
   if(collect)collect.onclick=()=>{
    if(collect.hidden||!collect.isConnected)return
@@ -146,6 +154,13 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   const stars=find('#dnStars')
   stars.classList.toggle('bonus',readyGift())
   stars.textContent='★ 口碑 '+d.stars+'　│　'+(d.claimed?'今日账本':readyGift()?'领 12 文':'三星单 '+d.perfect+'/3')+' ›'
+  const runner=find('#dnRun')
+  if(runner){
+   const total=views.filter(v=>v.phase==='ready').length
+   runner.hidden=!total||views.some(v=>v.phase==='serve'&&v.runner)
+   runner.textContent='帮送 '+total+' 桌'
+   runner.setAttribute('aria-label','米兜帮送 '+total+' 桌')
+  }
   const collect=find('#dnCollect')
   if(collect){
    const total=views.reduce((n,v)=>v.phase==='bill'?n+charge(v.t):n,0)
@@ -197,6 +212,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    items.unshift(...items.splice((t.recipe*3+t.guest)%4))
    for(const k of items){
     const btn=document.createElement('button'),bit=k===a?1:k===b?2:0,flag=1<<kinds.indexOf(k)
+    if(bit===1)btn.dataset.first=''
     btn.innerHTML=shot(k)+pantry[k]
     btn.disabled=!!((bit&t.picked)||(flag&t.wrong))
     btn.classList.toggle('wrong',!!(flag&t.wrong))
@@ -204,7 +220,8 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
      if(btn.disabled||!btn.isConnected||v.phase!=='prep'||v!==views[d.active])return
      btn.disabled=true
      if(!bit){
-      t.wrong|=flag;t.miss=Math.min(2,t.miss+1);sfx('tap')
+      if(m.lili!=='guard'||t.wrong)t.miss=Math.min(2,t.miss+1)
+      t.wrong|=flag;sfx('tap')
       btn.classList.add('wrong')
      }else{
       t.picked|=bit;sfx('pop')
@@ -215,12 +232,19 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
     prep.append(btn)
    }
   }
+  shopCrew.tray(m,prep,t)
  }
  function draw(){
   hud()
   views.forEach(updateSeat)
   const v=views[d.active],{phase}=v,t=offer(v.t),[name,a,b]=menu[t.recipe],button=find('#dnAct')
-  const serving=views.findIndex(w=>w.phase==='serve')
+  const serving=views.findIndex(w=>w.phase==='serve'&&!w.runner)
+  const drop=views.findIndex(w=>w.phase==='serve'&&w.runner),helper=find('#dnHelper')
+  if(helper&&m.job==='runner'){
+   helper.classList.toggle('crRun',drop!==-1)
+   helper.style.setProperty('--crX',m.level?(drop===1?'44cqw':'15cqw'):'-27cqw')
+   helper.style.setProperty('--crY',m.level?'23cqw':'9cqw')
+  }
   const busy=phase==='ready'&&serving>=0
   v.talk.disabled=busy
   root.dataset.phase=phase
@@ -243,7 +267,9 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   }
   const line=prefix+hint[phase]
   const voice=phase==='order'?specials.greet(s.regulars,t.guest):
-   phase==='bill'&&t.signature?specials.profiles[t.guest].thanks:phase==='leave'?v.review:fresh.voice(t,phase)
+   phase==='bill'&&t.signature?specials.profiles[t.guest].thanks:phase==='leave'?v.review:
+   phase==='prep'&&m.lili==='guard'&&t.wrong&&!t.miss?
+    (t.fresh?'栗栗拦下错料，不扣星 · 已加菜可退':'栗栗拦下了错料，这次不扣星'):fresh.voice(t,phase)
   const hintNode=find('#dnHint')
   if(hintNode.dataset.line!==line+voice){
    hintNode.dataset.line=line+voice;hintNode.textContent=line
@@ -266,6 +292,12 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   v.t=d.seats[views.indexOf(v)];fill(v)
   run(v,'enter',1500,()=>settle(v,1))
  }
+ function ship(v,runner){
+  // 保存到待结账，离店或重开不会让出锅的餐点再做一遍。
+  v.runner=runner
+  v.t.step=4;save();sfx('pop')
+  run(v,'serve',1400,()=>run(v,'eat',1600,()=>{sfx('pop');settle(v,4)}))
+ }
  function act(i){
   const v=views[i],t=v.t
   if(v.phase==='prep')return fresh.open()
@@ -274,11 +306,8 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    v.node.querySelector('.dnDish').innerHTML=plate(t.recipe)+'<i></i><i></i>'
    sfx('tap');settle(v,2)
   }
-  else if(v.phase==='ready'&&!views.some(w=>w.phase==='serve')){
-   // 离开页面时已出锅或已上菜的单子无需重做。
-   t.step=4;save();sfx('pop')
-   run(v,'serve',1400,()=>run(v,'eat',1600,()=>{sfx('pop');settle(v,4)}))
-  }else if(v.phase==='bill')cashOut([v])
+  else if(v.phase==='ready'&&!views.some(w=>w.phase==='serve'&&!w.runner))ship(v,false)
+  else if(v.phase==='bill')cashOut([v])
  }
  function cashOut(bills){
   if(!bills.length)return 0
