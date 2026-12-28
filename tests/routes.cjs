@@ -34,7 +34,7 @@ function solve(i,n){
   assert.ok(step,'棋盘停滞 '+dish)
   const result=turn(board,step.i,step.j,wants,powers)
   assert.ok(result)
-  for(const wave of result.waves)zone=trail.advance(zone,wave.hits)
+  for(const wave of result.waves)zone=trail.advance(zone,wave.hits,wave===result.waves.at(-1))
   board=result.board;powers=result.powers
   assert.ok(playable(board))
   keys.forEach((key,j)=>need[j]-=result.counts[key]||0)
@@ -58,14 +58,32 @@ function simulation(){
  assert.deepEqual(trail.advance(test,[10]).ice,[13,14])
  assert.deepEqual(trail.advance(test,[11]).ice,[13,14])
  assert.deepEqual(trail.advance(trail.advance(test,[7]),[10]).ice,[])
+ const bowl={ice:[],wood:[],mission:trail.restore(200)}
+ const hot=trail.advance(bowl,[16])
+ assert.equal(hot.mission.heat,3)
+ assert.deepEqual(trail.restore(200,hot.mission),hot.mission)
+ const last=trail.advance(trail.advance(hot,[16]),[2])
+ assert.equal(last.mission.heat,1)
+ assert.equal(trail.advance(last,[2]).mission.hot,-1)
+ assert.equal(trail.advance(trail.advance(last,[8],false),[17]).mission.served,true)
+ assert.equal(trail.advance(trail.advance(bowl,[16],false),[17]).mission.served,true)
+ assert.equal(trail.advance(bowl,[16,17]).mission.served,true)
  const rates=[]
- for(let i=-100;i<stages.length;i++){
+ const start=Math.max(1,Number(process.env.FROM||1))
+ let worst=36
+ for(let i=start-101;i<stages.length;i++){
   let successes=0
   for(let n=0;n<36;n++){seed(171*(i+1)+n);if(solve(i,n))successes++}
   assert(successes,'第 '+(101+i)+' 关未找到通路')
+  if(i>=100){
+   const flag=i%20?22:30
+   if(successes<flag)console.warn('提示走法需要复查',101+i,successes+'/36')
+   worst=Math.min(worst,successes)
+  }
   rates.push(successes)
  }
- console.log('1～'+total+' 关各测 36 盘，按提示且不用库存的过关数',rates.join(' '))
+ console.log('新关最低通过盘数',worst)
+ console.log(start+'～'+total+' 关各测 36 盘，按提示且不用库存的过关数',rates.join(' '))
 }
 simulation()
 

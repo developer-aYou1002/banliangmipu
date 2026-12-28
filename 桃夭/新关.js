@@ -138,6 +138,31 @@
    ['两盏清茶','40504',15,[6,12,18],'row',{lamps:true,bags:[6,8],needle:[7,17,22]}],
    ['小满的灯笼','04604',16,[-7,12,-17],'cross',{lamps:true,bags:[5,9],needle:[11,7,13,17]},[],[10,14]],
    ['给掌柜的半块糕','55004',15,[-6,12,-18],'cross',{lamps:true,bags:[6,8],needle:[7,10,17,14]},[],[11,13]])
+  add('一碗软糕',
+   ['双耳软糕','33000',11,[16,17],null,{bowls:[16,17]}],
+   ['花瓣蘸蜜','03003',11,[7,17],null,{bowls:[7,17]}],
+   ['桂香糯米','40300',12,[10,12,14],'row',{bowls:[10,14]}],
+   ['春芽小饼','30400',12,[6,12,18],null,{bowls:[6,18]}])
+  add('并排坐坐',
+   ['两勺薯泥','30040',11,[11,13],'row',{bowls:[11,13]},[7,17]],
+   ['小笼红果','40004',12,[7,11,17],null,{bowls:[6,16]},[11,13]],
+   ['叶裹樱桃','00404',13,[7,-12,17],'col',{bowls:[2,22]},[6,12,18]],
+   ['半月双拼','04040',13,[9,12,15],null,{bowls:[8,16]},[7,11,13,17]])
+  add('隔桌递碗',
+   ['春露花茶','04500',12,[6,10,18],'row',{bowls:[5,9]},[],[12]],
+   ['红玉小盏','00054',13,[7,12,17],'col',{bowls:[1,21]},[10,14],[11]],
+   ['长巷茶糕','40303',14,[6,-12,18],null,{bowls:[1,18]},[6,8,16,18],[12]],
+   ['早荷笼糕','40400',14,[3,-7,21],'cross',{bowls:[3,21]},[],[6,8,16,18]])
+  add('窗边留热',
+   ['杏花圆子','54000',13,[7,11,13],'row',{bowls:[10,13]},[10,14],[12]],
+   ['银丝紫团','50040',14,[6,-12,18],'col',{bowls:[7,24]},[6,8,18],[11,17]],
+   ['双喜果盘','03304',15,[3,11,-17],null,{bowls:[3,15]},[1,9,17],[6,12,18]],
+   ['踏青春卷','40500',15,[5,-12,19],'cross',{bowls:[5,19]},[7,11,13,17],[2,22]])
+  add('月牙自己挑',
+   ['兔耳糕','35003',13,[6,8,12],'row',{bowls:[6,8]},[12],[11,13]],
+   ['两弯月亮','03053',14,[7,-11,19],'col',{bowls:[8,21]},[7,17],[6,12,18]],
+   ['门边的画','04503',15,[6,11,-18],'cross',{bowls:[4,20]},[6,8,16,18],[2,10,14,22]],
+   ['月牙请客','54004',16,[-6,12,-18],'cross',{bowls:[0,24]},[7,11,13,17],[1,5,19,23]])
   // 新章接在这里。
  }
  const task=i=>stages[i-100]
@@ -152,7 +177,14 @@
   })
   const scents=(def.scents||[]).filter(p=>!Array.isArray(prior.scents)||prior.scents.includes(p))
   const sewn=Number.isInteger(prior.sewn)&&prior.sewn>=0&&prior.sewn<=def.needle?.length?prior.sewn:0
-  return {stage:i,bags,scents,sewn}
+  const result={stage:i,bags,scents,sewn}
+  if(def.bowls){
+   result.served=prior.served===true
+   const active=!result.served&&def.bowls.includes(prior.hot)&&[1,2,3].includes(prior.heat)
+   result.hot=active?prior.hot:-1
+   result.heat=active?prior.heat:0
+  }
+  return result
  }
  function describe(i){
   const t=task(i)
@@ -162,6 +194,7 @@
   if(t.scents)rules.push('桂花碟的上下左右能添香。在有蒸汽的格子消除，点香所有笼屉。')
   if(t.rails)rules.push('消除带箭头的冰格，冰啵沿直线滑到底。先拆木箱，才能滑过。')
   if(t.needle)rules.push(t.lamps?'按数字顺序在灯笼格消除，点亮席边的小灯。':'从红色针脚开始，按数字顺序消除针脚上的食材。提前碰到后面的针脚不会扣分。')
+  if(t.bowls)rules.push('两碗趁热。在碗格消除，再用 3 步点亮另一碗。同一步点亮两碗也行，超时只需重新点亮。')
   return rules.join('')
  }
  function label(m){
@@ -171,10 +204,11 @@
   if(m.scents.length)todo.push('桂'+m.scents.length)
   const nPins=task(m.stage).needle?.length
   if(m.sewn<nPins)todo.push((task(m.stage).lamps?'灯':'针')+(m.sewn+1)+'/'+nPins)
+  if(m.served===false)todo.push(m.hot<0?'热碗×2':'余'+m.heat+'步')
   return todo.join(' · ')
  }
  // 一次消除与每一轮连消都各自推进。木箱被拆后，从这一轮起就可通过。
- function advance(zone,hits){
+ function advance(zone,hits,last=true){
   const m=zone.mission
   const broken=window.breakTiles(zone,hits)
   const slides=[]
@@ -207,6 +241,19 @@
   // 同一轮花炮可一次穿过数个连续针脚，提早碰到的离散针脚仍需重新命中。
   const pins=task(m.stage).needle
   while(next.sewn<pins?.length&&hits.includes(pins[next.sewn]))next.sewn++
+  // 头一碗用 0 暂存本次交换中刚加热的状态。只在最后一轮连消后结算倒计时。
+  const def=task(m.stage)
+  if(def.bowls&&!m.served){
+   for(const p of def.bowls)if(hits.includes(p)){
+    if(next.hot<0)next.hot=p
+    else if(next.hot!==p)next.served=true
+   }
+   if(next.served){next.hot=-1;next.heat=0}
+   else if(last&&next.hot>=0){
+    next.heat=next.heat===0?3:next.heat-1
+    if(!next.heat)next.hot=-1
+   }
+  }
   return {ice,wood,mission:next}
  }
  function value(zone,hits){
@@ -218,6 +265,9 @@
   })
   score+=36*(zone.mission.scents.length-next.mission.scents.length)
   score+=64*(next.mission.sewn-zone.mission.sewn)
+  const m=zone.mission,n=next.mission
+  if(!m.served&&n.served)score+=164
+  else if(m.hot===-1&&n.hot>=0)score+=52
   return score
  }
  function paint(root,m,old){
@@ -231,6 +281,12 @@
    el.setAttribute('aria-label',name)
    el.innerHTML=html;cells[i].appendChild(el)
    return el
+  }
+  const def=task(m.stage)
+  if(def.bowls&&!m.served)for(const i of def.bowls){
+   const hot=i===m.hot
+   pin(i,'riverBowl'+(hot?' hot':m.hot>=0?' target':''),hot?'热碗，剩 '+m.heat+' 步':'在这里消除热一碗',
+    '<svg viewBox="0 0 44 40" aria-hidden="true"><path d="M12 15C6 9 17 9 12 3M22 15Q18 12 22 9T22 2M32 15C26 9 37 9 32 3" stroke="'+(hot?'#ffed92':'#ee8637')+'" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M3 18Q8 35 15 34V37H29V34Q36 35 41 18Z" fill="'+(hot?'#feae37':'#b9ebdc')+'" stroke="#814522" stroke-width="2.3"/><ellipse cx="22" cy="18" rx="19" ry="4" fill="#fff8da" stroke="#814522" stroke-width="2"/></svg>'+(m.hot>=0&&!hot?'<b>'+m.heat+'</b>':''))
   }
   const pins=task(m.stage).needle
   if(pins){
@@ -286,7 +342,7 @@
  // 练习只借用棋盘引擎，真实的订单、米兜蓄力、菜篮与花炮均不接入。
  function practice({idx,demo,onBack,popup,hide,sfx,route,entries,art,shot,save,budgets,barriers,petals,layers,boosts,decorateBoard}){
   const [dish,goal]=entries[idx]
-  const lesson=idx>=180?['渡口送香','交换亮起的两格，一次送米又添香。','两笼沾桂香，米袋也装船啦！']:idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
+  const lesson=idx>=200?['两碗趁热','交换亮起的两格，一起点亮两只碗。','两碗都热啦！分开点亮时，第二碗要在三步内赶上。']:idx>=180?['渡口送香','交换亮起的两格，一次送米又添香。','两笼沾桂香，米袋也装船啦！']:idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
   const $=id=>document.getElementById(id)
   const max=demo?6:budgets[idx]
   let game,run,zone,state,progress,finished,exited
@@ -363,11 +419,16 @@
   if(next.sewn>before.sewn)effects.push(task(next.stage).lamps?'亮起 '+next.sewn+' 盏灯':'绣好 '+next.sewn+' 针')
   if(delivered)effects.push('米袋上船 ×'+delivered)
   if(before.scents.length>next.scents.length)effects.push('蒸笼添香 ×'+(before.scents.length-next.scents.length))
+  if(next.served&&!before.served)effects.push('两碗齐啦')
+  else if(next.served===false&&before.hot>=0&&next.hot<0)effects.push('凉啦，重新热两碗')
+  else if(next.hot>=0)effects.push('再热一碗 · 余'+next.heat+'步')
   return effects.join(' · ')
  }
  function request(i,alley,dish){
   const id=[2,1,0,3][i%4]
   const guest={...alley.order(id)}
+  if(i===200)return {...alley.order(0),wish:'月牙今天自己去挑糕。劳你把盘子端低些呀。',reply:'她自己付的钱，回来一路都在笑。'}
+  if(i===219)return {...alley.order(0),wish:'今天她说要请我一起吃，两只碗都得是热的。',reply:'这块价牌是月牙写的，挂在小窗正合适。'}
   if(i===199)return {...alley.order(3),wish:'这是最后一份请帖。掌柜，我帮你把灯点起来吧。',reply:'桃花糕留了一半，大的那块给你！长桌合影可以换上夜景啦。'}
   if(i===180)return {...alley.order(2),wish:'今晚一条船，正好把米袋和桂花糕一起送去长桌。',reply:'浮浮已经替你留好座位啦。'}
   if(i===160)return {...alley.order(0),wish:'你来给我送一份茶点，顺道学绣只小兔好不好？',reply:'耳朵歪一点儿，像你！铃枝说这下可以拆掉铃铛上的布了。'}

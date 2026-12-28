@@ -1,5 +1,11 @@
 # 半两米铺
 
+## 1.36.0 够不着的柜台
+
+累计结清三桌堂食后，点米铺里的小兔，或从店匾进「点心窗」。帮月牙挑糕、给木伯量窗，选一张预订单，按嘱咐打包交给街坊。做错可以重试，没做的料能退，成品放取餐架。月牙下回带来的画会一直留在窗边。盖好房后可以在小家门口比身高。
+
+闯关新增第 201～220 关。点亮一碗后，在接下来的三个有效交换内点亮另一碗，同一轮连消都打到也算成功。点心窗和关卡图里可免费试学，第 220 关送手写价牌。
+
 ## 1.35.0 收摊后的长桌饭
 
 第一桌结账后，点米铺上方的店匾或窗边信封，选「长桌饭」。给阿笼留饭或试航可以认识浮浮。蒸点、刨冰和刺绣各过第一题，分别认识芋圆、冰啵和铃枝。结识任意两位就能收下请帖。
@@ -194,9 +200,9 @@
 
 | 版本 | 文件 | 使用方法 |
 | --- | --- | --- |
-| Android 1.35.0 | [下载 APK](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-1.35.0.apk) | 安卓 10 及以上，使用新版系统 WebView。安装后可离线游玩。 |
-| iPhone 1.35.0 | [下载 Xcode 工程](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-iPhone%E5%B7%A5%E7%A8%8B-1.35.0.zip) | iOS 16.4 及以上。解压后在 Mac 上用 Xcode 选择自己的团队和设备运行。[签名步骤](桃夭/App/iOS/README.md) |
-| 网页 1.35.0 | [下载离线单文件](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA.html) | 下载后用浏览器打开。原版文档和二维码中的私人试玩页需要访问权限。 |
+| Android 1.36.0 | [下载 APK](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-1.36.0.apk) | 安卓 10 及以上，使用新版系统 WebView。安装后可离线游玩。 |
+| iPhone 1.36.0 | [下载 Xcode 工程](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-iPhone%E5%B7%A5%E7%A8%8B-1.36.0.zip) | iOS 16.4 及以上。解压后在 Mac 上用 Xcode 选择自己的团队和设备运行。[签名步骤](桃夭/App/iOS/README.md) |
+| 网页 1.36.0 | [下载离线单文件](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA.html) | 下载后用浏览器打开。原版文档和二维码中的私人试玩页需要访问权限。 |
 | 仓鼠原版 1.0 | [米半两](米半两/游戏/说明.md) | 保留初版角色、玩法、源码和美术。 |
 
 安卓包已在断网的 Android 16 模拟器上从 1.4.1 覆盖升级，盘面和铜钱均保留。iPhone 工程尚待签名与真机验证，仓库不提供签名 IPA。可用 [SHA-256 校验清单](桃夭/App/SHA256.txt) 核对四个 App 交付文件。

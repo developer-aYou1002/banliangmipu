@@ -314,7 +314,7 @@
       let zone=api.obstacles()
       if(pending&&zone.mission)for(const wave of pending.waves){
         wave.from=zone.mission
-        zone=wave.zone=window.riverTrail.advance(zone,wave.hits)
+        zone=wave.zone=window.riverTrail.advance(zone,wave.hits,wave===pending.waves.at(-1))
       }
       try{
         if(!pending) api.sfx('fail')

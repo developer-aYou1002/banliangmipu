@@ -43,3 +43,10 @@
 .riverStitch.lamp.sewn{background:#ffbb3e;border-color:#fff0a7;color:#742c13;box-shadow:0 0 2.3cqw #ffae17}
 .riverStitch.lamp::after{content:"";position:absolute;bottom:-24%;left:36%;width:26%;height:30%;border-radius:30%;background:#d76d23}
 .mb-tile:has(.riverStitch,.riverRail,.riverBag) .riverWisp{right:0;width:42%;bottom:6%}
+
+.riverBowl{left:1%;bottom:1%;width:47%;aspect-ratio:1;background:linear-gradient(#fff8d5,#ffd98f);border:.43cqw solid #aa602f;box-shadow:0 .5cqw .6cqw #71382244;border-radius:50%;z-index:4}
+.riverBowl svg{width:95%;overflow:visible}
+.riverBowl.hot{background:#ec562a;box-shadow:0 0 2cqw .4cqw #ff8a20;border-color:#ffdf63}
+.riverBowl.target{outline:.56cqw solid #a33122}
+.riverBowl b{position:absolute;bottom:-2%;left:86%;color:white;font:900 3.25cqw/1 system-ui;background:#a33122;border:.35cqw solid #fff5d3;border-radius:50%;width:58%;aspect-ratio:1;display:grid;place-items:center}
+@media(prefers-reduced-motion:no-preference){.riverBowl.hot svg{animation:readyBowl .9s ease-in-out infinite alternate}@keyframes readyBowl{to{transform:translateY(-10%) rotate(-5deg)}}}

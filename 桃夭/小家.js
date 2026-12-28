@@ -232,7 +232,7 @@ window.alley=(()=>{
      '<button id="yardBunny" class="'+(hasFriend?'with-guest':'')+'" aria-label="和'+ROLE.name+'说话">'+shot('suit'+s.suit)+'</button>'+
      (hasFriend?'<button id="yardGuest" aria-label="和'+neighbors[guest][0]+'说话">'+window.visitorSprites[guest]+'</button>':'')+
      place.map((id,i)=>id<0?'':'<button data-spot="'+i+'" aria-label="'+items[id].name+'">'+items[id].art+'</button>').join('')+'</div>'
-   farm.stage(stage);api.portrait();window.needle.paint()
+   farm.stage(stage);window.kiosk.yard(stage);api.portrait();window.needle.paint()
    const showLine=(name,words)=>{if($('#lesson').hidden){info.innerHTML='<b>'+name+'</b><small>'+words+'</small>'}else note(words)}
    $('#yardBunny').onclick=()=>{api.react('shy');sfx('tap');showLine(ROLE.name,!h.level?'想在桥边盖一间能闻到花香的小屋。':hasFriend?'茶还热着，今天晚一点关铺吧。':'在自己的小院里，穿哪件衣裳都自在。')}
    if(hasFriend)$('#yardGuest').onclick=()=>{sfx('tap');showLine(neighbors[guest][0],farmstead.closeWords(s,guest)||(h.placed[1]>=0?'这桌点心真香！下次换我带点心来。':neighbors[guest][3]))}

@@ -68,6 +68,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   const bind=(id,fn)=>{document.getElementById(id).onclick=fn}
   document.getElementById('dnMarket').style.setProperty('--nmPoster','url("'+art.dining2+'")')
   identity.bind()
+  window.kiosk.menu(document.getElementById("dnMenu"),events)
   if(d.served)window.longTable.link(document.getElementById('dnMenu'),events)
   bind('dnMenuBack',hide)
   bind('dnLogLink',ledger)
@@ -103,6 +104,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    '<div class="dnDock"><button id="dnHome">'+alley.houseIcon+'小家</button><button id="dnSuit">'+shot('dress')+'衣橱</button><button id="dnAct"></button><button id="dnPlay">'+shot('basket')+'闯关</button><button id="dnShop">'+shot('book')+'铺务</button></div>'
   const room=find('.dnRoom')
   window.alleyBook.mount(room)
+  window.kiosk.mount(room)
   room.style.backgroundImage=find('.dnTables').style.backgroundImage='url("'+art['dining'+m.level]+'")'
   shopDecor.paint(room,s.decor)
   window.needle.paint()
@@ -167,6 +169,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   today()
   identity.hud()
   window.alleyBook.hud()
+  window.kiosk.hud()
   find('#dnLedger span').textContent=s.coins
   const quick=find('#dnNight')
   if(quick){

@@ -176,7 +176,7 @@ const continuing=challenge.used>0||Object.keys(s.progress).length>0
 const oldRound=s.route?.span===60||(s.route?.edition===2&&s.orders>=60&&continuing)
 // 累计交单号、已走完的主线关数与当前关卡分开记。保留旧循环的未完单，交付后接首个未玩新关。
 const oldPath=s.route||{}
-const former=legacy?12:oldRound?60:[100,120,140,160,180,200].includes(oldPath.span)?Math.min(oldPath.span,total):100
+const former=legacy?12:oldRound?60:[100,120,140,160,180,200,220,240,260,280,300].includes(oldPath.span)?Math.min(oldPath.span,total):100
 const frontier=Math.min(s.orders,former,oldPath.edition===4&&oldPath.frontier?nat(oldPath.frontier):s.orders)
 const previous=oldPath.edition===4&&oldPath.cursor?Math.min(s.orders,nat(oldPath.cursor)):s.orders
 const hold=former<total&&previous>=former&&(continuing||s.dispatch.pick!==0||!!s.mido?.used)
@@ -252,6 +252,13 @@ function showRoute(page=Math.floor(route.cursor/4)){
   rules(base%range)+'<p>'+(range<total?'旧单完成后进入第 '+(route.frontier+1)+' 关':'共 '+total+' 关 · 第 '+(Math.floor(page/(range/4))+1)+' 轮')+'　✿² 要消两次</p><p>交单得一星，剩至少三分之一步数再得一星。采齐桃花加一星和 5 文。</p>'+
   '<div class="buttons">'+(page?tool('prevPage','上一章'):'')+main('resumeRoute','回第 '+(route.cursor+1)+' 关')+(page<(Math.floor(last/(range/4))+1)*(range/4)-1?tool('nextPage','下一章'):'')+'</div>')
  $('.stops').after($('#resumeRoute').parentElement)
+ if(base%range>=200){
+  const trial=201+20*Math.floor((base%range-200)/20)
+  const b=document.createElement('button')
+  b.className='soft';b.id='kwTrial';b.textContent='免费试学 · '+['两碗趁热','翻面竹筛','引水过花畦','穿梭送布','全巷开张'][(trial-201)/20]
+  b.onclick=()=>window.previewRoute(()=>showRoute(page),trial)
+  $('.routeGift').before(b)
+ }
  $('#rJump').onchange=e=>showRoute(Number(e.target.value))
  if($('#rMissing'))$('#rMissing').onclick=()=>practice(nextMissing,false,()=>showRoute(Math.floor(nextMissing/4)))
  $('#page img[alt="桃夭和街坊"]').className='routeArt'
@@ -495,6 +502,8 @@ function collectOrder(counts,combo,hits=[],after){
  }
  const stamps=left()>=par()?2:1
  const bloom=route.picked.length===flowers().length
+ const milestone=route.frontier<=stage()&&stage()>=200&&(stage()+1)%20===0?['月牙的手写价牌 · 点心窗的街坊回忆里可挂','小熊猫竹筛架','滴水小风铃','绣金燕尾帘边','桃花巷百窗全景'][Math.floor((stage()-200)/20)]:''
+ if(milestone&&stage()===219)s.kiosk.sign=true
  const firstLights=stage()===199&&route.frontier<200
  const continued=route.span<total,cleared=route.cursor+1,stars=stamps+Number(bloom),chest=cleared%4===0
  const shift=mido.finish(bloom,stamps===2)
@@ -515,7 +524,7 @@ function collectOrder(counts,combo,hits=[],after){
  sfx('win')
  if(s.orders===12){ending(fee+extra+bonus,guest,stamps,result);mido.after();return}
  const title=continued?'旧单送达 · 新章开启':route.cursor%total===0?chapters.at(-1)+' · 全程通关':s.orders%4===0&&s.orders<=12?tales[s.orders/4][0]:'第 '+cleared+' 关通过'
- const story=(firstLights?'<p class="quote" id="ftPrize">百家灯火亮啦！在长桌饭分工时切换夜景，收一张灯下合照。</p>':'')+([60,68,76].includes(stage())||stage()>=100&&stage()%20===0?rules(stage()):'')+(s.orders%4===0&&s.orders<=12?'<p>'+tales[s.orders/4][1]+'</p>':'')
+ const story=(milestone?'<p class="kwQuote">首通礼 · '+milestone+'</p>':'')+(firstLights?'<p class="quote" id="ftPrize">百家灯火亮啦！在长桌饭分工时切换夜景，收一张灯下合照。</p>':'')+([60,68,76].includes(stage())||stage()>=100&&stage()%20===0?rules(stage()):'')+(s.orders%4===0&&s.orders<=12?'<p>'+tales[s.orders/4][1]+'</p>':'')
  const lead=(!s.home.level&&s.orders===1)?'<div class="houseLead">'+alley.houseIcon+' 攒够 20 文啦，点左上「小家」能盖房。</div>':''
  popup(alley.face(guest)+heading(title)+result+'<br><b>'+name+'送到了'+guest.name+'手上</b><p class="quote">「'+guest.reply+'」</p><div class="g-line">花印 +'+stamps+' · 好感 +1　'+farmstead.friendship(s,guest.id)+'</div><div class="reward">'+icon('coin')+' +'+(fee+extra+bonus)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+lead+'<p>'+tool('nextPick','自选下一单 ›')+'</p>'+main('more',(route.cursor%total===0?'新一轮':'下一关')+' · '+current().name))
  $('#nextPick').onclick=mido.choose
@@ -855,6 +864,8 @@ const mido=window.midoShop({go,
 window.alleyBook=window.mountLetters({s,save,sfx,shot,art,icon,go,hide,popup,heading,note,pay,alley,mido,mode:()=>mode})
 Object.assign(window.alleyBook,window.mountStalls({mode:()=>mode,go,s,popup,heading,hide,shot,icon,art,sfx,save},window.alleyBook))
 window.longTable=window.startTable({s,popup,hide,save,heading,shot,sfx,go,mode:()=>mode})
+const windowApi={s,popup,hide,heading,save,sfx,shot,art,pay,head,go,note,mode:()=>mode,mido,refresh:()=>engine?.redraw?.()}
+window.kiosk=window.startKiosk(windowApi)
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:8)
 window.addEventListener('hashchange',()=>{

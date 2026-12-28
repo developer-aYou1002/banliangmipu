@@ -35,8 +35,8 @@ const pack=JSON.stringify(art)
 const safeRole=JSON.stringify(role).replaceAll('<','\\u003c')
 
 if(rolePath)delete art.part0
-const parts=['节服','赴宴','水巷明信片','兔兔动作','同伴','照片墙','新关','来信','长桌','航线','绣坊','刺绣','雪花','小摊','蒸笼','match','merge','fish','外送','花签','锦衣阁','pairs','bamboo','catch','garden','街坊','家具','农趣图','小家','田园','教学','分工','米兜','餐点','招牌','自家菜','晚市','铺装','招牌铺','经营','米铺']
-const block=s=>(s==='js'?parts:['新关','来信','长桌','航线','绣坊','刺绣','雪花','小摊','蒸笼','match','merge','fish','外送','米铺','锦衣阁','pairs','bamboo','catch','garden','教学','街坊','小家','田园','米兜','经营','招牌','自家菜','分工','晚市','铺装','招牌铺']).map(n=>get(n+'.'+s)).join('\n')
+const parts=['节服','赴宴','水巷明信片','兔兔动作','同伴','照片墙','新关','来信','矮窗','长桌','航线','绣坊','刺绣','雪花','小摊','蒸笼','match','merge','fish','外送','花签','锦衣阁','pairs','bamboo','catch','garden','街坊','家具','农趣图','小家','田园','教学','分工','米兜','餐点','招牌','自家菜','晚市','铺装','招牌铺','经营','米铺']
+const block=s=>(s==='js'?parts:['新关','来信','矮窗','长桌','航线','绣坊','刺绣','雪花','小摊','蒸笼','match','merge','fish','外送','米铺','锦衣阁','pairs','bamboo','catch','garden','教学','街坊','小家','田园','米兜','经营','招牌','自家菜','分工','晚市','铺装','招牌铺']).map(n=>get(n+'.'+s)).join('\n')
 const js='const ROLE='+safeRole+';\n'+block('js')
 new Function(js)
 const html=get('米铺模板.html').replaceAll('{{name}}',()=>role.name).replaceAll('{{species}}',()=>role.species).replace('/*styles*/',()=>block('css')).replace('/*art*/{}',()=>pack).replace('/*logic*/',()=>js)
