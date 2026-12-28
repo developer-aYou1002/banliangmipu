@@ -548,6 +548,12 @@ function go(index){
   engine=alley.mount({s,react,portrait,names,current,readOrder,tray,tools,shot,icon,tool,main,heading,popup,hide,save,lesson,pay,sfx,note,go,spark})
  }else ledger()
 }
+window.bindLopTouch(root=>root!==ham||mode!==1,(kind,root)=>{
+ const line={pat:'再摸一下嘛～',poke:'咦！脸蛋不是糯米团呀～',pull:'啵！耳朵弹回来啦～'}[kind]
+ sfx('pop')
+ if(root.matches('.large'))$('.petHint').textContent=line
+ else note(line)
+})
 ham.onclick=()=>{
  animate(ham,'nod')
  if(mode===1){engine.pocket();return}
@@ -638,6 +644,7 @@ function closet(focus=false){
   })
   const mirror=$('.large img'),link=$('#saveLook')
   $('.large').insertAdjacentHTML('afterend','<div class="earChoices">'+Object.entries(expressions).map(([key,name])=>'<button data-ear="'+key+'" aria-pressed="'+(key==='suit')+'">'+name+'</button>').join('')+'</div>')
+  $('.earChoices').insertAdjacentHTML('afterend','<small class="petHint" aria-live="polite">摸摸头、戳戳脸，或轻轻拉一下长耳朵</small>')
   function preview(key){
    for(const b of $$('.earChoices button'))b.setAttribute('aria-pressed',b.dataset.ear===key)
    mirror.alt=looks[selected]+' · '+expressions[key]
