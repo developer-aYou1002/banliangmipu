@@ -464,7 +464,7 @@ function collectOrder(counts,combo,hits=[]){
  pay(fee+extra+bonus);head()
  if(leaving){return}
  sfx('win')
- if(s.orders===12){ending(fee+extra+bonus,guest,stamps,result);return}
+ if(s.orders===12){ending(fee+extra+bonus,guest,stamps,result);mido.after();return}
  const title=s.orders%total===0?'百味春宴 · 全程通关':s.orders%4===0&&s.orders<=12?tales[s.orders/4][0]:'第 '+s.orders+' 关通过'
  const story=([60,68,76].includes(stage())?rules(stage()):'')+(s.orders%4===0&&s.orders<=12?'<p>'+tales[s.orders/4][1]+'</p>':'')
  const lead=(!s.home.level&&s.orders===1)?'<div class="houseLead">'+alley.houseIcon+' 攒够 20 文啦，点左上「小家」能盖房。</div>':''

@@ -183,3 +183,14 @@ h1[data-rank="2"]{background:linear-gradient(#c85c52,#791931)}
 }
 @keyframes mdNear{0%,100%{transform:none}35%{transform:rotate(-16deg);animation-timing-function:ease-in}56%{transform:rotate(-93deg)}65%{transform:rotate(-84deg)}}
 @keyframes mdFar{0%,100%{transform:none}35%{transform:rotate(-25deg);animation-timing-function:ease-in}56%{transform:rotate(15deg) scaleX(2.4)}65%{transform:rotate(5deg) scaleX(2)}}
+.friends{position:relative;display:block;overflow:hidden;width:100%;aspect-ratio:800/440;border-radius:4cqw;isolation:isolate;background:linear-gradient(#ffefc578,#fff4dc90 79%,#f7c789 80%,#e79f5e),var(--shop) center/cover;box-shadow:inset 0 0 0 .5cqw #bd7a40,inset 0 0 6cqw #ac5a2844;margin:2cqw auto}
+.friends .friendBunny{position:absolute;width:52.5%;aspect-ratio:1;left:0;top:0}
+.friends img,.friends canvas{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+.friends small{position:absolute;right:2%;top:5%;background:#fffcdf;color:#794127;border:.4cqw solid #d29250;font-size:3.3cqw;border-radius:4cqw;padding:1cqw 2cqw;box-shadow:0 .55cqw #8f491f38}
+.friends small:empty{display:none}
+#mdMoments{display:flex;align-items:center;justify-content:center;margin:1.5cqw auto;background:#a94237;color:#fff7df;border-radius:5cqw;padding:1.5cqw 3cqw;font-weight:700;box-shadow:0 .7cqw #722825}
+.friends.dropIn{aspect-ratio:2/1}
+.friends.dropIn>canvas{object-fit:fill}
+.friends.dropIn .friendBunny{height:95.45%;aspect-ratio:auto}
+.friends.dropIn .friendBunny>*{object-fit:fill}
+#page .friendNext button{font-size:3.4cqw;padding-inline:1cqw}

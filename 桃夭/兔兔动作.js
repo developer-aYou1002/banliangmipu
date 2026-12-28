@@ -135,7 +135,7 @@
    if(!host.isConnected||!canvas.isConnected){active.delete(host);return}
    frame=requestAnimationFrame(loop)
    if(!assets||document.hidden||now-last<32)return
-   if(!host.getClientRects().length||(!host.closest('dialog')&&document.querySelector('dialog[open]'))){last=now;return}
+   if((host.closest('dialog')&&!host.closest('dialog[open]'))||!host.getClientRects().length||(!host.closest('dialog')&&document.querySelector('dialog[open]'))){last=now;return}
    const dt=last?Math.min(.06,(now-last)/1000):.033
    last=now;life+=dt
    const age=life-stamp,happy=pose==='happy',shy=pose==='shy',sleep=pose==='sleep'
@@ -167,7 +167,8 @@
    c.setTransform(canvas.width/680,0,0,canvas.height/680,0,0)
    c.clearRect(0,0,680,680)
    const rise=breathe*(6+z*3)-compress*21-q*7-z*13+pat*(5+6*Math.sin(t*8))-poke*8
-   const lean=turn+.022*Math.sin(life*2)+q*.072+z*.094-j*.045
+   const shared=host.partner
+   const lean=(shared?.lean||0)+turn+.022*Math.sin(life*2)+q*.072+z*.094-j*.045
    // 只有跳起才移动脚底，胸口的呼吸和落地缓冲以脚为支点。
    const dy=jump*35
    function headSpace(){
@@ -186,7 +187,7 @@
     const bend=lift+o.bounce(rise*.65+dy*.55+side*5*Math.sin(life*2.4),dt)
     // 给耳尖留出圆弧半径和歪头时的垂直距离。
     const limit=39+(rise+dy)/1.06-Math.max(0,side*lean)*213
-    return [side,Math.min(bend,limit),o.up(j,dt),o.inward(q,dt),z,Math.min(45,offset+dx)]
+    return [side,Math.min(bend,limit),o.up(Math.max(j,(shared?.lift||0)*.78),dt),o.inward(q,dt),z,Math.min(45,offset+dx)]
    })
    headSpace();for(const bone of bones)ear(c,...bone);c.restore()
    c.save();c.translate(340,640-dy);c.scale(1+compress*.036,1+rise/316)
@@ -202,9 +203,14 @@
     c.restore()
    }
    c.restore()
+   if(shared&&!host.cuff){
+    const a=canvas.width/680
+    const rgb=c.getImageData(414*a,486*a,1,1).data
+    host.cuff=rgb[3]>130?'rgb('+Array.from(rgb.slice(0,3)).join(',')+')':'#faaf99'
+   }
    headSpace();c.save();c.translate(-327,-205);c.clip(face)
    c.drawImage(head,66,57)
-   eyes(c,Math.max(blink,j,z,pat),Math.max(j,pat),z,poke*side)
+   eyes(c,Math.max(blink,j,z,pat,shared?.smile||0),Math.max(j,pat,shared?.smile||0),z,poke*side)
    mouth(c,Math.max(j,poke*.58,pulling?strength*.82:0))
    if(poke){
     const x=327+side*103,g=c.createRadialGradient(x,279,0,x,279,46)
