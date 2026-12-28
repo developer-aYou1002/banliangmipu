@@ -14,3 +14,9 @@
 #page .rScore img{display:inline-block;width:5cqw;height:5cqw;object-fit:contain;vertical-align:middle}
 #counter[data-mode="0"] #tools #route{font-size:3cqw}
 #counter[data-mode="0"] #tools #learn{font-size:3.05cqw}
+.riverScent{left:0;bottom:0;padding:1%;width:46%;aspect-ratio:1;background:radial-gradient(circle,#fff7c5,#ffcc58);border-radius:50%;color:#853809;font:bold 4.15cqw/1 var(--kai);border:.5cqw solid #d77529;box-shadow:inset 0 0 0 .4cqw #fffaed,0 .55cqw .1cqw #88431d}
+.riverWisp{bottom:1%;width:53%;height:23%;z-index:2;color:#bc5408;font:bold 3.5cqw/1 sans-serif;letter-spacing:.06em;border-radius:60%;background:#fff7bddd;text-shadow:0 0 .25cqw white}
+.riverMark.riverWisp svg{width:100%;height:100%}
+@keyframes riverAroma{to{transform:translateY(-90%) scale(1.15);opacity:0}}
+@media(prefers-reduced-motion:no-preference){.riverScent.done{animation:riverAroma .3s ease-out forwards}}
+.mb-tile:has(.firework) .riverWisp{left:2%;width:41%;bottom:5%}

@@ -199,6 +199,7 @@
     }
     if (v.dining !== undefined) result.dining = diningData(v.dining, result.mido?.level)
     if(v.market!==undefined)result.market=nightMarket.read(v.market,result.mido?.level)
+    if(v.stalls!==undefined&&window.readStalls)result.stalls=window.readStalls(v.stalls)
     if(v.letters!==undefined&&window.readLetters)result.letters=window.readLetters(v.letters)
     if(v.decor!==undefined)result.decor=shopIdentity.read(v.decor,result.dining?.stars||0)
     if(v.regulars!==undefined){
@@ -250,6 +251,7 @@
         if(r.mission){
           const m=record(r.mission)
           path.mission={stage:integer(m.stage,199),bags:seq(m.bags,19,5)}
+          if(m.scents!==undefined)path.mission.scents=seq(m.scents,24,5)
         }
       }
     }

@@ -1,0 +1,35 @@
+.acBanner,.acLink,.acWorker{display:flex;align-items:center;gap:2cqw;text-align:left;flex:1}
+.acBanner{justify-content:center;color:#734122}
+.acBanner small{display:block;margin-top:1cqw;font-size:3.65cqw;color:#2e7265}
+.acLink,.acWorker{background:#fff6d7;border:.5cqw solid #bd7a3d;border-radius:3.6cqw;box-shadow:0 .65cqw #dfa767;width:100%;margin:2cqw auto;padding:1.4cqw 3cqw;justify-content:space-between}
+.acLink .acBanner{justify-content:start}
+.acLink strong,.acWorker strong{color:#a13b25;font-size:3.4cqw}
+.acWorker span{flex:1}
+.acWorker .alActor,.acLink .alActor{width:14cqw;height:14cqw;flex-shrink:0}
+.acWorker .alWho1,.acLink .alWho1{width:8cqw}
+.acLevels,.acPicks,.acGifts{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw;margin:2cqw 0}
+.acPicks,.acGifts{grid-template-columns:repeat(3,1fr)}
+.acLevels button,.acPicks button{background:#fff8e0;border:.45cqw solid #b17636;min-height:10cqw;border-radius:3cqw}
+.acPicks button{flex-direction:column;padding:1.5cqw .5cqw}
+.acPicks img{width:12cqw;height:12cqw}
+.acPicks button[aria-pressed=true],.acLevels button.done,.acGifts .earned{border-color:#549076;background:#d8edc8;color:#215348}
+.acLevels button:not(:disabled):not(.done){background:#b74529;color:#fff}
+.acLevels button:disabled{opacity:.55}
+.acGifts span{font-size:3.15cqw;white-space:nowrap;background:#efd9aa;padding:.8cqw 0;border-radius:2cqw}
+#acMore{display:flex;align-items:center;justify-content:space-evenly}
+#acGame{margin:3cqw auto 1cqw}
+#page:has(#acGame){padding:4cqw 2cqw 1cqw}
+#page:has(#acGame) h2{font-size:5.15cqw}
+#page #acPause{min-height:9cqw}
+.fg-map #acStreet{left:1.2%;top:84%;width:27%;height:13%;font-weight:700;color:#fff8d8;border:.5cqw solid #ffdb8c;border-radius:4cqw;background:#276355;box-shadow:0 1cqw .5cqw #68382299;justify-content:center;font-size:3.7cqw;z-index:2}
+#alFirstStalls{margin-top:2cqw}
+#page .sgOrders svg{height:9cqw}
+.alActor.alWho1{object-position:right center;mask-image:none;mix-blend-mode:normal;clip-path:polygon(3% 48%,1% 44%,4% 40%,10% 34%,14% 31%,13% 27%,23% 20%,30% 18%,31% 14%,36% 14%,42% 17%,51% 17%,63% 20%,72% 23%,80% 26%,86% 30%,94% 32%,99% 36%,97% 41%,89% 44%,96% 47%,97% 51%,92% 55%,83% 57%,92% 74%,91% 79%,86% 80%,84% 87%,74% 88%,65% 86%,61% 83%,46% 83%,42% 87%,28% 88%,22% 85%,24% 83%,14% 83%,10% 78%,15% 74%,11% 71%,9% 62%,14% 55%,20% 52%,17% 49%)}
+.acWorker .alWho1,.acLink .alWho1{height:16cqw;width:9cqw}
+#acWorkNotice{font-size:3.8cqw;color:#216057;display:flex;align-items:center;justify-content:center;gap:1cqw}
+.alSheet:has(#acWorkNotice) .alWho1{animation:acPull .8s both}
+@keyframes acPull{0%,35%{transform:translateY(1cqw) rotate(9deg)}60%{transform:translateY(-2cqw) rotate(-6deg)}}
+#acGoFarm{display:inline-flex;margin:1.6cqw auto 0;padding:.9cqw 2.6cqw;min-height:10cqw;border-radius:4cqw;background:#226451;color:#fff}
+#acOff,#acExit{margin-inline:2cqw}
+.acPicks:has(:nth-child(2):last-child){grid-template-columns:1fr 1fr}
+@media(prefers-reduced-motion:reduce){.alSheet:has(#acWorkNotice) .alWho1{animation:none}}

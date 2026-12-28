@@ -455,7 +455,7 @@ function collectOrder(counts,combo,hits=[],after){
  mido.turn(combo,hits)
  const zone=obstacles()
  const broken=after?[...zone.ice.filter(i=>!after.ice.includes(i)),...zone.wood.filter(i=>!after.wood.includes(i))]:window.breakTiles(zone,hits)
- const delivered=after&&zone.mission.bags.filter(p=>p>=0).length-after.mission.bags.filter(p=>p>=0).length
+ const delivered=trail.notice(zone,after)
  if(after)route.mission=after.mission
  route.cleared.push(...broken)
  for(const i of hits){
@@ -476,7 +476,7 @@ function collectOrder(counts,combo,hits=[],after){
  if(targets().length||obstacleText()){
   head();save()
   if(!targets().length)note('食材已齐，还需'+obstacleText())
-  else if(delivered)note('米袋上船 ×'+delivered+'　'+goods.join(' '))
+  else if(delivered)note(delivered+'　'+goods.join(' '))
   else if(broken.length)note('清障 ×'+broken.length+'　'+goods.join(' '))
   else if(goods.length){if(combo>1)react('happy');note((combo>1?combo+' 连消！':'')+goods.join('　'));animate(ham,'nod')}
   else note('消掉订单里的食材就能交单啦')
@@ -616,7 +616,7 @@ function go(index,route={}){
   showMoney()
  }else if(mode===7){
   engine=alley.mount({s,meal:route.meal,react,portrait,names,current,readOrder,tray,tools,shot,icon,tool,main,heading,popup,hide,save,lesson,pay,sfx,note,go,spark})
-  if(route.meal)engine.garden()
+  if(route.meal||route.tend)engine.garden()
  }else ledger()
 }
 window.bindLopTouch(root=>root!==ham||mode!==1,(kind,root)=>{
@@ -835,6 +835,7 @@ const mido=window.midoShop({go,
  findLook(id){hide();if(mode!==3)go(3);category='全';selected=id;closet(true)},
  icon,s,nat,save,head,popup,heading,main,tool,hide,react,sfx,note,obstacles,current,targets,names,left,collectOrder,route,challenge,shot,out,mode:()=>mode,refresh:()=>engine.refreshLesson()})
 window.alleyBook=window.mountLetters({s,save,sfx,shot,art,icon,go,hide,popup,heading,note,pay,alley,mido,mode:()=>mode})
+Object.assign(window.alleyBook,window.mountStalls({mode:()=>mode,go,s,popup,heading,hide,shot,icon,art,sfx,save},window.alleyBook))
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:8)
 window.addEventListener('hashchange',()=>{

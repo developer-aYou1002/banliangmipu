@@ -106,7 +106,7 @@ async function ui(){
   await page.evaluate(level=>window.previewRoute(null,level),level)
   if(level===101){await tap('#rBoard [data-i="17"]');await tap('#rBoard [data-i="22"]')}
   else await complete('#rBoard')
-  assert.match(await page.innerText('.rResult'),/送到啦/)
+  assert.match(await page.innerText('.rResult'),/送到啦|成功啦/)
   await tap('#rBack')
   assert.deepEqual(await read(),live)
  }

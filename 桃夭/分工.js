@@ -42,6 +42,7 @@
    (m.joined&&locked()?'<small>这单闯关仍按「'+roles[previous]+'」结算，堂食马上换班。</small>':'')+
    '<div class="buttons">'+tool('crBack','回铺务')+main('crApply','确认排班')+'</div></section>')
   const root=document.getElementById('crList'),find=q=>root.querySelector(q)
+  window.alleyBook.workEntry(root,shop)
   const post=root.querySelectorAll('[data-post]'),pick=root.querySelectorAll('[data-lili]')
   function refresh(){
    if(m.joined)find('#crMouse').textContent=shifts[job]

@@ -1,0 +1,27 @@
+.sgPot{max-width:326px;margin:auto;text-align:center;color:#703c21;font-weight:700;line-height:1.28;font-size:13px;user-select:none}
+.sgOrders,.sgActs,.sgSpices{display:flex;gap:5px;justify-content:center}
+.sgOrders>div{position:relative;display:grid;grid-template-columns:40% 60%;flex:1;min-height:45px;background:#fff8df;border:1px solid #d99b51;border-radius:14px;align-items:center;padding:3px}
+.sgOrders svg{width:100%;grid-row:1/3}.sgOrders span{font-size:12px;color:#a35025}
+.sgOrders .sgDone{box-shadow:0 1px #a1ad63;background:#eaf6cb;border-color:#91ad6a}
+.sgOrders .sgDone span{color:#28684d}
+.sgTray{width:min(95%,232px);aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);margin:9px auto 8px;gap:4px;background:repeating-linear-gradient(45deg,#d9954f 0 6px,#e5af66 7px 11px);padding:8px;box-shadow:0 4px #a55527,inset 0 0 0 4px #ffe0a1,inset 0 0 0 6px #a75b28,inset 0 0 12px 7px #b06b2b;border:2px solid #a35626;border-radius:23%;overflow:visible;touch-action:none}
+.sgTray button{--sg:#fbe2ab;position:relative;display:grid;place-items:center;min-width:0;min-height:0;touch-action:none;padding:1px;border-radius:24%;background:radial-gradient(#fff8cf70,#fff6c600 65%),repeating-linear-gradient(#ffffff13 0 8px,#a95f3015 8px 10px),var(--sg);box-shadow:inset 0 1.5px 3px #8b481672,0 1px #fff6c9}
+.sgTray button:nth-child(1){border-top-left-radius:62%}.sgTray button:nth-child(3){border-top-right-radius:62%}.sgTray button:nth-child(7){border-bottom-left-radius:62%}.sgTray button:nth-child(9){border-bottom-right-radius:62%}
+.sgTray button svg{width:87%;height:87%;position:absolute;left:6%;top:5%;filter:drop-shadow(0 2px 1px #85401c33)}
+.sgTray button span{position:absolute;right:0;bottom:0;line-height:17px;width:17px;font-size:11px;background:#a25819;color:#fffce5;border-radius:50%}
+.sgTray .sgS1{--sg:#ffcd52}.sgTray .sgS2{--sg:#adce76}.sgTray .sgS3{--sg:linear-gradient(120deg,#ffcd52 50%,#adce76 50%)}
+.sgTray .sgS2 span{background:#436c33}.sgTray .sgS3 span{background:#954360}
+.sgTray .sgPin:after{content:"";position:absolute;top:5%;right:4%;width:10px;height:10px;background:radial-gradient(circle at 35% 30%,white,#ffb897 16%,#9f3323 57%);border:1px solid #782012;border-radius:50%;box-shadow:0 2px 2px #62201f66}
+.sgTray button.sgSel{outline:3px solid #16826d;z-index:1}.sgTray button.sgHint{outline:3px dashed #b6321d;outline-offset:-3px}
+.sgSpices{gap:9px;font-size:12px;line-height:22px;color:#95440c}.sgSpices span+span{color:#356740}
+.sgMsg{font-size:13px;color:#7f361e;display:grid;place-items:center;min-height:32px;text-wrap:balance}
+.sgActs button{flex:1;min-height:38px;background:#fff4d4;border:1px solid #d9a463;border-radius:19px;box-shadow:0 2px #c18b48;font-size:14px;font-weight:bold}
+.sgActs button:last-child{flex:1.3;background:#e7b856}
+.sgActs .sgGo:last-child{background:linear-gradient(#53a975,#328359);border-color:#377d54;box-shadow:0 2px #21643c;color:white}
+@media(prefers-reduced-motion:no-preference){
+ .sgTray .sgSel svg{transform:translateY(-3px) scale(1.05)}
+ .sgTray button.sgPlate{z-index:2;animation:sgSteam .61s ease-in forwards}
+ .sgServe .sgOrders>div{animation:sgThank .6s ease}
+ @keyframes sgSteam{35%{transform:translateY(-5px) scale(1.07)}100%{transform:translate(var(--sx),var(--sy)) scale(.45);opacity:.2}}
+ @keyframes sgThank{85%{transform:translateY(-6px)}}
+}

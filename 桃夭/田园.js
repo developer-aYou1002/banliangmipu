@@ -100,8 +100,8 @@
    if(ripe(p)){
     const k=p.crop,n=yieldSize()
     if(bag[k]>Number.MAX_SAFE_INTEGER-n)return garden('菜篮装满啦，先去做份订单吧。')
-    bag[k]+=n;f.plots[i]=null;save();sfx('win');draw()
-    return garden(names[k]+' +'+n+'，收进菜篮啦！')
+    bag[k]+=n;f.plots[i]=null;const extra=window.alleyBook.sow(i);save();sfx('win');draw()
+    return garden(names[k]+' +'+n+'，收进菜篮啦！'+extra)
    }
    if(!p.watered){
     p.watered=true;p.ready-=20000;save();sfx('tap')
@@ -122,6 +122,7 @@
     '<div class="g-paper">'+face(customer.id)+'<span><b>'+customer.name+' · '+dish+'</b><small>还差 '+missing.join('、')+'</small></span></div>')+
     '<p class="g-sub">每块地收 '+yieldSize()+' 份 · '+(meal?'任选 1 份，结账多 4 文':hint)+'</p>'+
     '<div class="buttons">'+tool('toPets','看宠物')+main('toOrder',meal?'回铺加菜':useful?'去补订单':'查看订单')+'</div>')
+   window.alleyBook.workEntry($('#gardenBook'),()=>garden(),true)
    bind('data-plot',i=>tend(+i))
    $('#toOrder').onclick=()=>{hide();if(meal)return go(8,{addSide:true});go(0);readOrder()}
    $('#toPets').onclick=()=>pets()

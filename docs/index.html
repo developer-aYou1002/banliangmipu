@@ -37,6 +37,12 @@
 #page .rScore img{display:inline-block;width:5cqw;height:5cqw;object-fit:contain;vertical-align:middle}
 #counter[data-mode="0"] #tools #route{font-size:3cqw}
 #counter[data-mode="0"] #tools #learn{font-size:3.05cqw}
+.riverScent{left:0;bottom:0;padding:1%;width:46%;aspect-ratio:1;background:radial-gradient(circle,#fff7c5,#ffcc58);border-radius:50%;color:#853809;font:bold 4.15cqw/1 var(--kai);border:.5cqw solid #d77529;box-shadow:inset 0 0 0 .4cqw #fffaed,0 .55cqw .1cqw #88431d}
+.riverWisp{bottom:1%;width:53%;height:23%;z-index:2;color:#bc5408;font:bold 3.5cqw/1 sans-serif;letter-spacing:.06em;border-radius:60%;background:#fff7bddd;text-shadow:0 0 .25cqw white}
+.riverMark.riverWisp svg{width:100%;height:100%}
+@keyframes riverAroma{to{transform:translateY(-90%) scale(1.15);opacity:0}}
+@media(prefers-reduced-motion:no-preference){.riverScent.done{animation:riverAroma .3s ease-out forwards}}
+.mb-tile:has(.firework) .riverWisp{left:2%;width:41%;bottom:5%}
 
 #alMail,#alSign{position:absolute;z-index:4;left:3%;top:18.4%;background:#fff4ca;border:.55cqw solid #95502b;color:#78351a;border-radius:3cqw;padding:.6cqw 1.4cqw;box-shadow:0 .75cqw #69270988;font-size:3.35cqw}
 #alMail{flex-direction:column;gap:0;line-height:1.2;min-height:12cqw;min-width:13cqw}
@@ -85,6 +91,70 @@
 @keyframes alDrip{60%{opacity:0}70%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translate(-5cqw,9cqw)}}
 @keyframes alDry{62%,80%{transform:rotate(-8deg)}72%,90%{transform:rotate(8deg)}}
 @media(prefers-reduced-motion:reduce){.alArrive .alFace,.alArrive .alFace:after{animation:none}}
+
+.acBanner,.acLink,.acWorker{display:flex;align-items:center;gap:2cqw;text-align:left;flex:1}
+.acBanner{justify-content:center;color:#734122}
+.acBanner small{display:block;margin-top:1cqw;font-size:3.65cqw;color:#2e7265}
+.acLink,.acWorker{background:#fff6d7;border:.5cqw solid #bd7a3d;border-radius:3.6cqw;box-shadow:0 .65cqw #dfa767;width:100%;margin:2cqw auto;padding:1.4cqw 3cqw;justify-content:space-between}
+.acLink .acBanner{justify-content:start}
+.acLink strong,.acWorker strong{color:#a13b25;font-size:3.4cqw}
+.acWorker span{flex:1}
+.acWorker .alActor,.acLink .alActor{width:14cqw;height:14cqw;flex-shrink:0}
+.acWorker .alWho1,.acLink .alWho1{width:8cqw}
+.acLevels,.acPicks,.acGifts{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw;margin:2cqw 0}
+.acPicks,.acGifts{grid-template-columns:repeat(3,1fr)}
+.acLevels button,.acPicks button{background:#fff8e0;border:.45cqw solid #b17636;min-height:10cqw;border-radius:3cqw}
+.acPicks button{flex-direction:column;padding:1.5cqw .5cqw}
+.acPicks img{width:12cqw;height:12cqw}
+.acPicks button[aria-pressed=true],.acLevels button.done,.acGifts .earned{border-color:#549076;background:#d8edc8;color:#215348}
+.acLevels button:not(:disabled):not(.done){background:#b74529;color:#fff}
+.acLevels button:disabled{opacity:.55}
+.acGifts span{font-size:3.15cqw;white-space:nowrap;background:#efd9aa;padding:.8cqw 0;border-radius:2cqw}
+#acMore{display:flex;align-items:center;justify-content:space-evenly}
+#acGame{margin:3cqw auto 1cqw}
+#page:has(#acGame){padding:4cqw 2cqw 1cqw}
+#page:has(#acGame) h2{font-size:5.15cqw}
+#page #acPause{min-height:9cqw}
+.fg-map #acStreet{left:1.2%;top:84%;width:27%;height:13%;font-weight:700;color:#fff8d8;border:.5cqw solid #ffdb8c;border-radius:4cqw;background:#276355;box-shadow:0 1cqw .5cqw #68382299;justify-content:center;font-size:3.7cqw;z-index:2}
+#alFirstStalls{margin-top:2cqw}
+#page .sgOrders svg{height:9cqw}
+.alActor.alWho1{object-position:right center;mask-image:none;mix-blend-mode:normal;clip-path:polygon(3% 48%,1% 44%,4% 40%,10% 34%,14% 31%,13% 27%,23% 20%,30% 18%,31% 14%,36% 14%,42% 17%,51% 17%,63% 20%,72% 23%,80% 26%,86% 30%,94% 32%,99% 36%,97% 41%,89% 44%,96% 47%,97% 51%,92% 55%,83% 57%,92% 74%,91% 79%,86% 80%,84% 87%,74% 88%,65% 86%,61% 83%,46% 83%,42% 87%,28% 88%,22% 85%,24% 83%,14% 83%,10% 78%,15% 74%,11% 71%,9% 62%,14% 55%,20% 52%,17% 49%)}
+.acWorker .alWho1,.acLink .alWho1{height:16cqw;width:9cqw}
+#acWorkNotice{font-size:3.8cqw;color:#216057;display:flex;align-items:center;justify-content:center;gap:1cqw}
+.alSheet:has(#acWorkNotice) .alWho1{animation:acPull .8s both}
+@keyframes acPull{0%,35%{transform:translateY(1cqw) rotate(9deg)}60%{transform:translateY(-2cqw) rotate(-6deg)}}
+#acGoFarm{display:inline-flex;margin:1.6cqw auto 0;padding:.9cqw 2.6cqw;min-height:10cqw;border-radius:4cqw;background:#226451;color:#fff}
+#acOff,#acExit{margin-inline:2cqw}
+.acPicks:has(:nth-child(2):last-child){grid-template-columns:1fr 1fr}
+@media(prefers-reduced-motion:reduce){.alSheet:has(#acWorkNotice) .alWho1{animation:none}}
+
+.sgPot{max-width:326px;margin:auto;text-align:center;color:#703c21;font-weight:700;line-height:1.28;font-size:13px;user-select:none}
+.sgOrders,.sgActs,.sgSpices{display:flex;gap:5px;justify-content:center}
+.sgOrders>div{position:relative;display:grid;grid-template-columns:40% 60%;flex:1;min-height:45px;background:#fff8df;border:1px solid #d99b51;border-radius:14px;align-items:center;padding:3px}
+.sgOrders svg{width:100%;grid-row:1/3}.sgOrders span{font-size:12px;color:#a35025}
+.sgOrders .sgDone{box-shadow:0 1px #a1ad63;background:#eaf6cb;border-color:#91ad6a}
+.sgOrders .sgDone span{color:#28684d}
+.sgTray{width:min(95%,232px);aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);margin:9px auto 8px;gap:4px;background:repeating-linear-gradient(45deg,#d9954f 0 6px,#e5af66 7px 11px);padding:8px;box-shadow:0 4px #a55527,inset 0 0 0 4px #ffe0a1,inset 0 0 0 6px #a75b28,inset 0 0 12px 7px #b06b2b;border:2px solid #a35626;border-radius:23%;overflow:visible;touch-action:none}
+.sgTray button{--sg:#fbe2ab;position:relative;display:grid;place-items:center;min-width:0;min-height:0;touch-action:none;padding:1px;border-radius:24%;background:radial-gradient(#fff8cf70,#fff6c600 65%),repeating-linear-gradient(#ffffff13 0 8px,#a95f3015 8px 10px),var(--sg);box-shadow:inset 0 1.5px 3px #8b481672,0 1px #fff6c9}
+.sgTray button:nth-child(1){border-top-left-radius:62%}.sgTray button:nth-child(3){border-top-right-radius:62%}.sgTray button:nth-child(7){border-bottom-left-radius:62%}.sgTray button:nth-child(9){border-bottom-right-radius:62%}
+.sgTray button svg{width:87%;height:87%;position:absolute;left:6%;top:5%;filter:drop-shadow(0 2px 1px #85401c33)}
+.sgTray button span{position:absolute;right:0;bottom:0;line-height:17px;width:17px;font-size:11px;background:#a25819;color:#fffce5;border-radius:50%}
+.sgTray .sgS1{--sg:#ffcd52}.sgTray .sgS2{--sg:#adce76}.sgTray .sgS3{--sg:linear-gradient(120deg,#ffcd52 50%,#adce76 50%)}
+.sgTray .sgS2 span{background:#436c33}.sgTray .sgS3 span{background:#954360}
+.sgTray .sgPin:after{content:"";position:absolute;top:5%;right:4%;width:10px;height:10px;background:radial-gradient(circle at 35% 30%,white,#ffb897 16%,#9f3323 57%);border:1px solid #782012;border-radius:50%;box-shadow:0 2px 2px #62201f66}
+.sgTray button.sgSel{outline:3px solid #16826d;z-index:1}.sgTray button.sgHint{outline:3px dashed #b6321d;outline-offset:-3px}
+.sgSpices{gap:9px;font-size:12px;line-height:22px;color:#95440c}.sgSpices span+span{color:#356740}
+.sgMsg{font-size:13px;color:#7f361e;display:grid;place-items:center;min-height:32px;text-wrap:balance}
+.sgActs button{flex:1;min-height:38px;background:#fff4d4;border:1px solid #d9a463;border-radius:19px;box-shadow:0 2px #c18b48;font-size:14px;font-weight:bold}
+.sgActs button:last-child{flex:1.3;background:#e7b856}
+.sgActs .sgGo:last-child{background:linear-gradient(#53a975,#328359);border-color:#377d54;box-shadow:0 2px #21643c;color:white}
+@media(prefers-reduced-motion:no-preference){
+ .sgTray .sgSel svg{transform:translateY(-3px) scale(1.05)}
+ .sgTray button.sgPlate{z-index:2;animation:sgSteam .61s ease-in forwards}
+ .sgServe .sgOrders>div{animation:sgThank .6s ease}
+ @keyframes sgSteam{35%{transform:translateY(-5px) scale(1.07)}100%{transform:translate(var(--sx),var(--sy)) scale(.45);opacity:.2}}
+ @keyframes sgThank{85%{transform:translateY(-6px)}}
+}
 
 /* 半两米铺 · 暖瓷棋盘。盘框及外层木纹由游戏主界面提供。 */
 .mb-grid {
@@ -2980,6 +3050,31 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
    ['船夫的早饭','40500',14,[6,12,18],'col',{bags:[0,2,4]},[11,13],[7,17]],
    ['同舟甜汤','04303',15,[8,-12,16],'row',{bags:[5,7,9]},[6,8,12],[15,17,19]],
    ['渡口团圆饭','50403',15,[6,-12,18],'col',{bags:[1,2,3]},[5,9,22],[11,12,13]])
+  add('芋圆的小灶',
+   ['一笼春天','30300',10,[16,18],null,{scents:[12]}],
+   ['叶香馒头','30500',12,[8,18],null,{scents:[6]}],
+   ['桃瓣小包','44000',12,[5,9],null,{scents:[2,22]}],
+   ['两笼米糕','50300',11,[6,12,18],'row',{scents:[11,13]}])
+  add('巷口花摊',
+   ['桂香软酪','50003',12,[11,13],null,{scents:[7,17]}],
+   ['双花藕粉','03303',12,[7,-12,17],null,{scents:[6,18]}],
+   ['紫米蒸糕','40050',13,[6,8,17],null,{scents:[1,3,22]}],
+   ['花笺糖糕','34003',13,[1,3,-12,17],'col',{scents:[10,14,22]}])
+  add('满院木樨',
+   ['荷香糯卷','50400',12,[6,8,12],'row',{scents:[10,14]}],
+   ['花影甜果','04005',12,[7,12,17],'col',{scents:[2,8,22]}],
+   ['十里桂香','30403',13,[11,13,-17],'row',{scents:[0,4,20,24]}],
+   ['四合香酥','50430',12,[6,-12,18],'cross',{scents:[7,11,13,17]}])
+  add('蒸笼深巷',
+   ['蜜渍紫薯','05040',12,[8,12,16],null,{scents:[6,18]},[],[7,17]],
+   ['茶露冰糕','00504',13,[5,12,19],null,{scents:[2,22]},[6,8,16,18]],
+   ['碧玉花糕','40500',13,[6,-12,18],'row',{scents:[5,7,9]},[16,18],[11,13]],
+   ['南巷栗饼','40440',13,[7,12,17],'col',{scents:[6,8,16,18]},[11,13],[2,22]])
+  add('向晚双笼',
+   ['白露凉糕','50005',13,[6,8,16,18],'row',{scents:[2,22]},[12],[5,9]],
+   ['糯香果盏','43004',13,[7,11,13,17],null,{scents:[0,4,20,24]},[6,18],[8,16]],
+   ['小满桂圆','05404',13,[6,12,18],'row',{scents:[1,3,21,23]},[5,9,15,19],[7,17]],
+   ['两笼一家亲','50503',14,[-6,12,-18],'cross',{scents:[11,13]},[7,17,21,23],[0,4,20,24]])
   // 新章接在这里。
  }
  const task=i=>stages[i-100]
@@ -2992,19 +3087,22 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
    const n=prior.bags?.[k]
    return n===-1||Number.isInteger(n)&&n>=p&&n<20&&n%5===p%5?n:p
   })
-  return {stage:i,bags}
+  const scents=(def.scents||[]).filter(p=>!Array.isArray(prior.scents)||prior.scents.includes(p))
+  return {stage:i,bags,scents}
  }
  function describe(i){
   const t=task(i)
   if(!t)return ''
   let rules=[]
   if(t.bags)rules.push('消除米袋同列下方的食材，送到底行船舱。木箱挡路要先拆箱。')
+  if(t.scents)rules.push('桂花碟的上下左右能添香。在有蒸汽的格子消除，点香所有笼屉。')
   return rules.join('')
  }
  function label(m){
   if(!m)return ''
   const n=m.bags.filter(i=>i>=0).length
   let todo=n?['送米'+n]:[]
+  if(m.scents.length)todo.push('桂'+m.scents.length)
   return todo.join(' · ')
  }
  // 一次消除与每一轮连消都各自推进。木箱被拆后，从这一轮起就可通过。
@@ -3019,6 +3117,7 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
    for(const i of hits)if(i>p&&i%5===p%5&&!wood.includes(to+5))to+=5
    return to>=20?-1:to
   })}
+  next.scents=m.scents.filter(p=>!hits.some(i=>adjacent(p,i)))
   return {ice,wood,mission:next}
  }
  function value(zone,hits){
@@ -3028,6 +3127,7 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
   zone.mission.bags.forEach((p,k)=>{
    if(p>=0)score+=26*((next.mission.bags[k]<0?20+p%5:next.mission.bags[k])-p)/5
   })
+  score+=36*(zone.mission.scents.length-next.mission.scents.length)
   return score
  }
  function paint(root,m,old){
@@ -3042,6 +3142,13 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
    el.innerHTML=html;cells[i].appendChild(el)
    return el
   }
+  if(m.scents.length){
+   for(const p of m.scents)pin(p,'riverScent','桂花碟，在上下左右消除','桂')
+   cells.forEach((_,i)=>{
+    if(m.scents.some(p=>adjacent(i,p)))pin(i,'riverWisp','在此消除给蒸笼添香','<svg viewBox="0 0 28 12"><path d="M7 10Q4 8 7 5T7 1M14 10Q11 8 14 5T14 1M21 10Q18 8 21 5T21 1" fill="none" stroke="#aa4e0e" stroke-width="2" stroke-linecap="round"/></svg>')
+   })
+  }
+  if(old)for(const p of old.scents)if(!m.scents.includes(p))pin(p,'riverScent done','已添香','香')
   m.bags.forEach((p,k)=>{
    const src=old?.bags[k]??p
    if(src<0)return
@@ -3057,10 +3164,11 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
  // 练习只借用棋盘引擎，真实的订单、米兜蓄力、菜篮与花炮均不接入。
  function practice({idx,demo,onBack,popup,hide,sfx,route,entries,art,shot,save,budgets,barriers,petals,layers,boosts,decorateBoard}){
   const [dish,goal]=entries[idx]
+  const lesson=idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
   const $=id=>document.getElementById(id)
   const max=demo?6:budgets[idx]
   let game,run,zone,state,progress,finished,exited
-  popup('<h2 id="dtitle">'+(demo?'米袋上船 · 试一手':'第 '+(idx+1)+' 关 · 补星')+'</h2><div class="rTip" id="rTip"></div><div class="rBoard" id="rBoard"></div><div id="rScore" class="rScore" aria-live="polite"></div><div class="buttons"><button class="soft" id="rHint">提示</button><button class="soft" id="rRetry">再来</button><button class="primary" id="rBack">'+(demo?'返回':'关卡图')+'</button></div>',()=>{
+  popup('<h2 id="dtitle">'+(demo?lesson[0]+' · 试一手':'第 '+(idx+1)+' 关 · 补星')+'</h2><div class="rTip" id="rTip"></div><div class="rBoard" id="rBoard"></div><div id="rScore" class="rScore" aria-live="polite"></div><div class="buttons"><button class="soft" id="rHint">提示</button><button class="soft" id="rRetry">再来</button><button class="primary" id="rBack">'+(demo?'返回':'关卡图')+'</button></div>',()=>{
    exited=true;game?.destroy()
    if(typeof onBack==='function')onBack()
   })
@@ -3080,8 +3188,8 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
   function end(win){
    if(exited||finished)return
    finished=true
-   note(win?(demo?'米袋到了船舱，随时可以再练。':'本次回玩已完成。'):'重来不会影响原单。')
-   let msg=win?'送到啦！':'步数用完啦',detail=win?'这份试学不会改变原来的订单。':'可以免费重试，原单不会变。'
+   note(win?(demo?lesson[2]:'本次回玩已完成。'):'重来不会影响原单。')
+   let msg=win?(demo&&idx>=120?'成功啦！':'送到啦！'):'步数用完啦',detail=win?'这份试学不会改变原来的订单。':'可以免费重试，原单不会变。'
    if(win&&!demo){
     const stars=1+Number(left()>=Math.ceil(max/3))+Number(petals[idx].length===run.picked.length)
     const prior=route.best[idx]||0
@@ -3118,18 +3226,27 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
    game=window.mountMatch(board,{state,targets,art,sfx,note,obstacles:()=>zone,save(){},head:draw,left,out:()=>end(false),collect})
    $('rHint').disabled=false
    draw()
-   note(demo?'交换亮起的两格，把米袋送入船舱。':dish+' · '+(describe(idx)||'回玩只补星，采齐桃花和节省步数各加一星。'))
+   note(demo?lesson[1]:dish+' · '+(describe(idx)||'回玩只补星，采齐桃花和节省步数各加一星。'))
    if(demo)for(const i of [17,22])board.querySelector('[data-i="'+i+'"]').dataset.move=i===17?'down':'up'
   }
   start()
  }
+ function notice(zone,after){
+  if(!after)return ''
+  const before=zone.mission,next=after.mission
+  const delivered=before.bags.filter(p=>p>=0).length-next.bags.filter(p=>p>=0).length
+  if(delivered)return '米袋上船 ×'+delivered
+  if(before.scents.length>next.scents.length)return '蒸笼添香 ×'+(before.scents.length-next.scents.length)
+  return ''
+ }
  function request(i,alley,dish){
   const id=[2,1,0,3][i%4]
   const guest={...alley.order(id)}
+  if(i===120)return {...alley.order(1),wish:'芋圆说有新蒸笼，能替我试试花铺的桂花吗？',reply:'闻一闻，像是整个春天都住进来了。'}
   if(i===100)return {...guest,wish:'我去捎最后一船客人，还能给我留一笼青团吗？',reply:'是热的！掰一半给在岸边等我的浮浮。'}
   return {...guest,wish:['绣坊的姑娘们想尝','替花铺的客人捎一份','今晚靠岸，我来领','送完信想吃'][id]+dish+'。',reply:['把空盒留下，下次给你带绣样。','明早我把花送到窗前。','浮浮已经把空盘子洗好啦！','这次我把信送到船上了！'][id]}
  }
- return {request,practice,install,restore,describe,label,advance,value,paint}
+ return {notice,request,practice,install,restore,describe,label,advance,value,paint}
 })()
 
 // 这一捆信独立记录，接桌和闯关的账目不会因回看故事而改变。
@@ -3186,7 +3303,8 @@ window.mountLetters=ctx=>{
   popup(shell('末班船的青团',poster(avatar(0)+face(2))+
     '<p class="alBy">阿翎捎来的信　·　小鸭浮浮</p>'+
     '<p class="alPaper">掌柜，阿笼每晚都捎大伙儿过河。等最后一个人下船，卖吃的早收摊了。能给他留一笼热青团吗？</p>'+
-    '<p>故事另开一笼，不占桌、不扣库存。</p><div class="buttons">'+btn('alWindow','留在窗边','primary')+btn('alBoat','送到船头')+'</div>'+tryLink()+btn('alLater','晚点再来','alText')))
+    '<p>故事另开一笼，不占桌、不扣库存。</p><div class="buttons">'+btn('alWindow','留在窗边','primary')+btn('alBoat','送到船头')+'</div>'+tryLink()+btn('alLater','晚点再来','alText')+'<div id="alFirstStalls"></div>'))
+  window.alleyBook.links($('#alFirstStalls'),()=>first(back))
   const start=i=>{data.choice=i;data.meal=0;persist();prepare(back)}
   bind('alWindow',()=>start(1));bind('alBoat',()=>start(2));bind('alLater',back)
   bind('alTry',()=>window.previewRoute(()=>first(back)))
@@ -3226,6 +3344,7 @@ window.mountLetters=ctx=>{
  function hub(back=hide){
   popup(shell('桃花巷信匣','<div class="alChits">'+stories.map((name,i)=>btn('alReplay'+i,paper+'<span>'+name+'</span><small>'+(data.done&(1<<i)?'读回信':'去留饭')+' ›</small>','alLetter')).join('')+'</div>'+
    '<div id="alExtras"></div><div class="buttons">'+btn('alSignToggle',data.sign?'收起留座牌':'挂留座牌')+btn('alBack','返回','primary')+'</div>'+tryLink()))
+  window.alleyBook.links($('#alExtras'),()=>hub(back))
   stories.forEach((_,i)=>bind('alReplay'+i,()=>{
    if(data.done&(1<<i))return reply(i+1,back)
    data.choice=i+1;data.meal=0;persist();prepare(back)
@@ -3237,6 +3356,267 @@ window.mountLetters=ctx=>{
  return {open,hub,hud,mount,inBook,avatar,poster,btn,bind,face,shell}
 }
 })()
+
+// 沿河新摊各记一份未完成的题，花朝游园原来的印章和奖励独立保留。
+;(()=>{
+const games=[
+ {title:'一笼春天',who:1,name:'芋圆',job:'菜园',run:'steamGame',demo:121,
+  mail:'我头顶这片叶子也能给点心添香！来帮栗栗摆一笼点心吧。谁要桂花、谁爱原味，看准客签再开蒸。',gifts:['桂花笼盖','荷叶食签','双香食盒'],line:'一笼三味，大家都吃到喜欢的了！'}
+]
+const num=(x,max)=>Number.isInteger(x)&&x>=0&&x<=max?x:0
+const $=q=>document.querySelector(q)
+const crops=['水稻','青菜','紫薯']
+const keys=['rice','leaf','yam']
+function read(v={}){
+ const rows=games.map((_,i)=>{
+  const r=v?.rows?.[i],n=num(r?.n,12),lv=num(r?.lv,12)
+  const seed=r?.seed
+  const safe=lv<=n+1&&seed&&typeof seed==='object'&&JSON.stringify(seed).length<2000
+  return {n,lv:safe?lv:0,seed:safe?seed:null,joined:n>0&&r?.joined===true,rest:!!r?.rest}
+ })
+ const farm=rows[0]
+ return {rows,plot:farm.joined?num(v?.plot,3):0,crop:num(v?.crop,2)}
+}
+window.readStalls=read
+window.mountStalls=(ctx,book)=>{
+ const {s,popup,heading,hide,shot,icon,art,sfx,save}=ctx
+ const {btn,bind,avatar,shell}=book
+ const data=s.stalls=read(s.stalls),rows=data.rows
+ const banner=(i,sub)=>'<div class="acBanner">'+avatar(games[i].who)+'<span>'+games[i].name+' · '+games[i].title+'<small>'+sub+'</small></span></div>'
+ const sub=i=>rows[i].lv?'续玩第 '+rows[i].lv+' 题':rows[i].n?'已过 '+rows[i].n+' / 12 题':'有封新信'
+ let back=hide
+
+ function links(root,home){
+  for(let i=0;i<games.length;i++){
+   const line=document.createElement('button')
+   line.className='acLink';line.id='acLetter'+i
+   line.innerHTML=banner(i,sub(i))+'<strong>›</strong>'
+   line.onclick=()=>{back=home;intro(i)}
+   root.append(line)
+  }
+ }
+ function street(home=hide){
+  popup(shell('沿河小摊','<p>每摊十二题，第四、八、十二题有回礼。</p><div id="acRows"></div>'+btn('acLeave','回去','alText')))
+  links($('#acRows'),()=>street(home));bind('acLeave',home)
+ }
+ function intro(i){
+  const g=games[i],r=rows[i],lv=r.lv||Math.min(12,r.n+1)
+  const select=Array.from({length:12},(_,j)=>'<button data-ac="'+(j+1)+'" '+(j>r.n?'disabled':'')+' class="'+(j<r.n?'done':'')+'">'+(j+1)+(j<r.n?' ✓':j+1===lv?' ◂':'')+'</button>').join('')
+  popup(shell(g.title,banner(i,sub(i))+'<p class="alPaper">'+g.mail+'</p><div class="acLevels">'+select+'</div><div class="acGifts">'+g.gifts.map((x,j)=>'<span class="'+(r.n>=4*j+4?'earned':'')+'">'+(r.n>=4*j+4?'✓ ':4*j+4+' · ')+x+'</span>').join('')+'</div>'+
+   '<div class="buttons">'+btn('acBack','返回')+btn('acStart',(r.lv?'继续':r.n===12?'重玩':'开始')+'第 '+lv+' 题','primary')+'</div><div id="acMore"></div>'))
+  document.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>play(i,+b.dataset.ac))
+  bind('acStart',()=>play(i,lv));bind('acBack',back)
+  if(g.job&&r.n)quick('acWork',(r.joined?'安排':'邀请')+g.name,()=>work(i,()=>intro(i)))
+  if(g.demo)quick('acPreview','学新关 ›',()=>window.previewRoute(()=>intro(i),g.demo))
+ }
+ function quick(id,name,fn){
+  $('#acMore').insertAdjacentHTML('beforeend',btn(id,name,'alText'));bind(id,fn)
+ }
+ function play(i,level){
+  const g=games[i],r=rows[i]
+  if(!Number.isInteger(level)||level<1||level>Math.min(12,r.n+1))return
+  const replay=level<=r.n
+  let active=true,root
+  popup(shell(g.title+' · '+level,'<div id="acGame"></div>'+btn('acPause',replay?'回到题册':'存好，回题册','alText')),()=>{
+   active=false;root?.replaceChildren()
+  })
+  root=$('#acGame')
+  bind('acPause',()=>intro(i))
+  const store=seed=>{if(active&&!replay){r.lv=level;r.seed=seed;save()}}
+  function onWin(){
+   if(!active)return
+   active=false
+   if(!replay){r.n=level;r.lv=0;r.seed=null;save()}
+   sfx('win')
+   popup(shell('第 '+level+' 题完成',banner(i,g.line)+
+    '<p class="alPaper">'+(replay?'这一题的回礼已经记好啦。':level%4===0?'收下'+g.name+'送的「'+g.gifts[level/4-1]+'」。已放进小摊题册。':g.job&&level===1?g.name+'想去'+g.job+'帮忙。可以现在邀请，也可以从伙计分工再请。':'还差 '+(4-level%4)+' 题就有一份回礼。')+'</p>'+
+    '<div class="buttons">'+btn('acList','题册')+btn('acContinue',level===12?'回去':'下一题','primary')+'</div><div id="acMore"></div>'))
+   bind('acList',()=>intro(i));bind('acContinue',level===12?back:()=>play(i,level+1))
+   if(g.job)quick('acWork',(r.joined?'安排':'邀请')+g.name+' ›',()=>work(i,()=>intro(i)))
+  }
+  window[g.run]({root,level,slow:!!s.slow,onWin,save:store,state:r.lv===level?r.seed:null,art,icon})
+ }
+ function work(i,home){
+  const g=games[i],r=rows[i]
+  if(!r.n){back=home;return intro(i)}
+  if(!r.joined){
+   popup(shell('邀请'+g.name,banner(i,'去'+g.job+'帮忙')+'<p>我会在你收菜后，把选好的种子补种一次。你还要亲自来收哦！</p><div class="buttons">'+btn('acWait','下次再说')+btn('acJoin','欢迎加入','primary')+'</div>'))
+   bind('acWait',home);bind('acJoin',()=>{r.joined=true;r.rest=false;save();sfx('win');work(i,home)})
+   return
+  }
+  let plot=data.plot||1,crop=data.crop
+  function form(msg=''){
+   popup(shell('芋圆的菜园',banner(0,r.rest?'休息中':data.plot?'待收第 '+data.plot+' 畦，补种'+crops[data.crop]:'还没安排补种')+
+    (msg?'<div id="acWorkNotice" role="status">'+msg+'</div>':'<p>你亲手收菜后，芋圆只补种一次。空地要先种上菜，种子免费。</p>')+
+    '<div class="acPicks">'+s.farm.plots.slice(0,s.home.level?3:2).map((p,j)=>'<button data-land="'+(j+1)+'" aria-pressed="'+(plot===j+1)+'">第 '+(j+1)+' 畦<small>'+(p?crops[keys.indexOf(p.crop)]:'空地')+'</small></button>').join('')+'</div>'+
+    '<p>收完这一畦，种什么？</p><div class="acPicks">'+crops.map((k,j)=>'<button data-crop="'+j+'" aria-pressed="'+(crop===j)+'">'+shot(keys[j])+k+'</button>').join('')+'</div>'+
+    '<div class="buttons">'+btn('acStop','取消安排')+btn('acConfirm','确认补种','primary')+'</div>'+btn('acOff',r.rest?'继续当班':'让她休息','alText')+btn('acExit','返回','alText')+(data.plot&&ctx.mode()!==7?btn('acGoFarm','去菜园看看','') :'')))
+   bind('acGoFarm',()=>{hide();ctx.go(7,{tend:true})})
+   for(const b of document.querySelectorAll('[data-land]'))b.onclick=()=>{plot=+b.dataset.land;form()}
+   for(const b of document.querySelectorAll('[data-crop]'))b.onclick=()=>{crop=+b.dataset.crop;form()}
+   bind('acConfirm',()=>{data.plot=plot;data.crop=crop;r.rest=false;save();sfx('tap');form('记好啦！收菜后种'+crops[crop]+'。')})
+   bind('acStop',()=>{data.plot=0;save();form('好，先不补种。')})
+   bind('acOff',()=>{r.rest=!r.rest;save();form(r.rest?'我先去歇一会儿。':'我回来帮忙啦！')})
+   bind('acExit',home)
+  }
+  form()
+ }
+ function sow(idx){
+  if(!rows[0].joined||rows[0].rest||idx+1!==data.plot)return ''
+  const k=data.crop
+  s.farm.plots[idx]={crop:keys[k],ready:Date.now()+[40,50,60][k]*1000,watered:false}
+  data.plot=0
+  return '芋圆补种了'+crops[k]+'。'
+ }
+ function workEntry(root,home,garden=false){
+  games.forEach((g,i)=>{
+   if(!g.job||garden&&i!==0||garden&&!rows[0].joined)return
+   const status=!rows[i].n?'先玩第一题':!rows[i].joined?'去邀请':rows[i].rest?'休息中':!i&&data.plot?'补种第 '+data.plot+' 畦':'安排 ›'
+   const b=document.createElement('button');b.className='acWorker';b.id='acJob'+i
+   b.innerHTML=avatar(g.who)+'<span>'+g.name+' · '+g.job+'</span><strong>'+status+'</strong>'
+   b.onclick=()=>work(i,home)
+   root.querySelector('.buttons').before(b)
+  })
+ }
+ return {play,links,street,workEntry,sow}
+}
+})()
+
+// 三位客人的点心、桂花碟、荷叶依次占据的格号。0～8 按行编号。
+// 口味位 1 为桂花，2 为荷叶。最后一栏为固定的物品编号。
+;window.steamGame=function({root,level,save,state,onWin}){
+ const puzzles=[
+  ['0138','011'],['0136','110'],['0641','010'],['0382','111'],
+  ['04216','220'],['02458','120'],['02431','212'],['40276','021'],
+  ['01473','310','3'],['50236','321','0'],['10325','032','34'],['50271','331','04']
+ ]
+ const [start,tastes,locks='']=puzzles[level-1]||puzzles[0]
+ const letters=str=>Array.from(str,Number)
+ const first=letters(start),want=letters(tastes),fixed=letters(locks),lotus=first.length===5
+ const valid=a=>Array.isArray(a)&&a.length===first.length&&new Set(a).size===a.length&&a.every(i=>Number.isInteger(i)&&i>=0&&i<9)&&fixed.every(i=>a[i]===first[i])
+ let pos=valid(state?.pos)?state.pos.slice():first.slice(),sel=-1,drag=null,hint=-1,won=false
+ const guests=['阿笼','小满','栗栗'],food=['白馒头','桃包','金馒头','桂花碟','荷叶'],taste=['原味','桂花','荷香','双香']
+ const drawing=[
+  '<path fill="#fff4d3" d="M6 34C5 16 17 9 31 9s25 9 25 25C56 50 43 52 31 52S6 50 6 34Z"/><path fill="#fffdfa" stroke="none" d="M9 32C13 1 53 8 53 32q-23 24-44 0"/><path stroke="#dea464" fill="none" d="M17 23q2-6 7-7m0 9q2-7 8-10m0 10 6-7"/>',
+  '<path fill="#ffadad" d="M31 3C31 13 6 12 7 35 7 48 17 53 30 53s25-6 25-19C55 15 40 13 31 3Z"/><path fill="#ffe7be" stroke="none" d="M9 34q24-11 44 0Q48 52 31 51T9 34"/><path fill="none" d="M25 17q-6 3-8 9" stroke="white"/><path fill="#8cc073" d="M22 51Q1 53 3 37q15 0 19 14m14 1q6-13 21-14-2 16-21 14Z"/>',
+  '<path fill="#ffcf65" d="M6 37C6 23 15 14 30 11Q55 11 56 36 55 52 31 52T6 37"/><path fill="#ffe791" d="M31 10Q11 0 14 17q9 6 17-1 6 8 15 2 4-13-15-8Z"/><ellipse fill="#fff9d4" stroke="none" cx="17" cy="24" rx="4" ry="2"/>',
+  '<ellipse fill="#eea451" cx="31" cy="40" rx="25" ry="12"/><ellipse fill="#fff6d9" cx="31" cy="35" rx="26" ry="14"/><path fill="#f6a328" d="M31 12C25-3 5 11 16 23 3 22 6 42 21 35 16 48 43 50 39 35 54 42 60 21 45 22 56 11 38 0 31 12Z"/><circle cx="31" cy="25" r="7" fill="#fff0a2"/>',
+  '<path stroke="#456334" fill="#94ca71" d="M52 17C37-2 4 9 5 30 3 56 52 61 56 34L33 30Z"/><path stroke="#4f843e" fill="none" d="M47 43 31 30 24 11m12 40-5-21-19 12m5-25 14 13L8 29m30-18-7 19 19-14"/><circle stroke="#fff" fill="#c5fdf3" cx="20" cy="23" r="4"/>'
+ ]
+ const pic=i=>'<svg viewBox="0 0 62 60" aria-hidden="true" fill="#733713" stroke="#753a1d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'+drawing[i]+(i<3?'<path d="M23 33v2m15-2v2m-11 2q3 4 6 0" fill="none"/><path stroke="#f69481" stroke-width="4" d="M17 37h2m22 0h2"/>':'')+'</svg>'
+ const distance=(a,b)=>(a%3-b%3)**2+((a/3|0)-(b/3|0))**2
+ const scent=(i,a)=>+(distance(i,a[3])===1)+(lotus&&distance(i,a[4])===2?2:0)
+ const done=a=>want.every((n,i)=>scent(a[i],a)===n)
+ const intro=()=>level===1?'先点右下桂花碟，再点正中间。':level===5?'荷叶给斜角添香，原味要避开两种香。':fixed.length?'两香重叠是双香，红钉格不能动。':'点中再换位，也能直接拖动。'
+ root.innerHTML='<section class="sgPot"><div class="sgOrders">'+guests.map((g,i)=>'<div>'+pic(i)+'<b>'+g+'</b><span>'+taste[want[i]]+'</span></div>').join('')+'</div><div class="sgTray">'+Array.from({length:9},(_,i)=>'<button type="button" data-cell="'+i+'"></button>').join('')+'</div><div class="sgSpices"><span>桂花 ＋ 上下左右</span>'+(lotus?'<span>荷叶 × 四个斜角</span>':'<span>无香为原味</span>')+'</div><div class="sgMsg" role="status"></div><div class="sgActs"><button type="button">重摆</button><button type="button">提示</button><button type="button">开蒸</button></div></section>'
+ const box=root.firstElementChild,grid=box.querySelector('.sgTray'),msg=box.querySelector('.sgMsg'),[reset,coach,ok]=box.querySelectorAll('.sgActs button')
+ const tile=i=>['左上','上方','右上','左边','中间','右边','左下','下方','右下'][i]
+ const announce=s=>{msg.textContent=s}
+ function paint(a=pos,note=''){
+  Array.from(grid.children).forEach((el,j)=>{
+   const i=a.indexOf(j),lock=fixed.includes(i),f=i<3?scent(j,a):0
+   el.className='sgS'+f+(lock?' sgPin':'')+(i>=0&&sel===i?' sgSel':'')+(hint===j?' sgHint':'')
+   el.innerHTML=(i<0?'':pic(i))+(f?'<span>'+['','桂','荷','双'][f]+'</span>':'')
+   el.setAttribute('aria-label',tile(j)+'，'+(i<0?'空':food[i])+(i<3?'，'+taste[f]:'')+(lock?'，固定':''))
+   el.setAttribute('aria-pressed',String(i>=0&&sel===i))
+  })
+  want.forEach((n,i)=>{
+   const card=box.querySelector('.sgOrders').children[i],match=scent(a[i],a)===n
+   card.classList.toggle('sgDone',match)
+   card.lastElementChild.textContent=taste[n]+(match?' ✓':'')
+   card.setAttribute('aria-label',guests[i]+'的'+food[i]+'想要'+taste[n]+'，现在是'+taste[scent(a[i],a)])
+  })
+  ok.classList.toggle('sgGo',done(a))
+  announce(done(a)?'三位都满意啦，点「开蒸」！':note||intro())
+ }
+ function swap(i,j){
+  const a=pos.slice(),other=a.indexOf(j)
+  if(other>=0)a[other]=pos[i]
+  a[i]=j
+  return a
+ }
+ function tap(j){
+  if(won)return
+  const i=pos.indexOf(j)
+  if(fixed.includes(i))return announce('有钉子，试着移动别的点心。')
+  if(sel<0&&i<0)return announce('先选点心或香碟，再点这里。')
+  hint=-1
+  if(sel<0){sel=i;return paint(pos,level===1&&i===3&&pos.join('')===start?'点正中间，看看谁能沾上桂花香。':'已选'+food[i]+'，点另一格换位。')}
+  if(sel!==i){pos=swap(sel,j);save({pos:pos.slice()})}
+  sel=-1;paint(pos,'看客签上的勾，还差谁的口味？')
+ }
+ // 穷举至多 15120 种摆法，找最接近当前摆法的一个解。提示只挪一件。
+ coach.onclick=()=>{
+  if(won||done(pos))return
+  let closest,score=10
+  function solve(a,cost){
+   if(cost>=score)return
+   const i=a.length
+   if(i===pos.length){if(done(a)){score=cost;closest=a}return}
+   for(let j=0;j<9;j++){
+    if((fixed.includes(i)&&j!==first[i])||a.includes(j))continue
+    solve([...a,j],cost+(pos[i]!==j))
+   }
+  }
+  solve([],0)
+  const i=pos.findIndex((n,k)=>closest[k]!==n)
+  sel=i;hint=closest[i]
+  paint(pos,'已选'+food[i]+'，点'+tile(hint)+'的虚线格。')
+ }
+ reset.onclick=()=>{if(!won){pos=first.slice();sel=hint=-1;save({pos:pos.slice()});paint()}}
+ ok.onclick=()=>{
+  if(won)return
+  if(!done(pos)){
+   const i=want.findIndex((v,j)=>v!==scent(pos[j],pos))
+   return announce(guests[i]+'要'+taste[want[i]]+'，'+food[i]+'现在是'+taste[scent(pos[i],pos)]+'。')
+  }
+  won=true;sel=hint=-1;paint();box.classList.add('sgServe')
+  announce('揭盖啦！一人一只，趁热吃。')
+  ;[...grid.children].forEach((el,j)=>{
+   const k=pos.indexOf(j)
+   if(k<0||k>=3)return
+   const from=el.getBoundingClientRect(),to=box.querySelector('.sgOrders').children[k].getBoundingClientRect()
+   el.style.setProperty('--sx',to.x+to.width/2-from.x-from.width/2+'px')
+   el.style.setProperty('--sy',to.y+to.height/2-from.y-from.height/2+'px')
+   el.classList.add('sgPlate')
+  })
+  setTimeout(()=>{if(box.isConnected)onWin()},matchMedia('(prefers-reduced-motion:reduce)').matches?150:670)
+ }
+ const at=e=>{
+  const cell=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-cell]')
+  return cell&&grid.contains(cell)?Number(cell.dataset.cell):-1
+ }
+ grid.onpointerdown=e=>{
+  const j=at(e),i=pos.indexOf(j)
+  if(won||!e.isPrimary||e.button!==0||i<0||fixed.includes(i))return
+  drag={id:e.pointerId,i,x:e.clientX,y:e.clientY,over:j,held:false}
+  grid.setPointerCapture(e.pointerId)
+ }
+ grid.onpointermove=e=>{
+  if(!drag||e.pointerId!==drag.id||won)return
+  if(!drag.held&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return
+  drag.held=true
+  const j=at(e);if(j===drag.over)return
+  drag.over=j;hint=-1;sel=drag.i
+  if(j<0||fixed.includes(pos.indexOf(j)))paint(pos,'松开取消换位。')
+  else paint(swap(sel,j),'松开就摆好啦。')
+ }
+ grid.onpointercancel=()=>{drag=null;sel=hint=-1;paint()}
+ grid.onpointerup=e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  const {held,i}=drag,j=at(e);drag=null
+  if(!held){tap(pos[i]);return}
+  if(j<0||fixed.includes(pos.indexOf(j))){sel=-1;paint();return}
+  sel=i;tap(j)
+ }
+ grid.onclick=e=>{
+  const el=e.target.closest('[data-cell]')
+  if(!el)return
+  const j=Number(el.dataset.cell),i=pos.indexOf(j)
+  if(!e.detail||i<0||fixed.includes(i))tap(j)
+ }
+ paint(pos,done(pos)?'':pos.join('')===start?intro():'接着摆，三张客签都打勾就能开蒸。')
+}
 
 // 小掌柜 · 五行五列的食材盘。每手先算出稳定局面，再按各轮的来源格播放掉落。
 ;(() => {
@@ -5256,6 +5636,8 @@ const festival=(()=>{
     }).join('')+'</section>'
    root.querySelectorAll('[data-fair]').forEach(b=>b.onclick=()=>{sfx('tap');choose(Number(b.dataset.fair))})
    tools.innerHTML=tool('fairRules','玩法')+'<button id="fairPass" class="primary">'+shot('lantern')+'游园集章册</button>'+tool('fairDress','新衣')
+   root.querySelector('.fg-map').insertAdjacentHTML('beforeend','<button id="acStreet">沿河小摊 ›</button>')
+   $('#acStreet').onclick=()=>window.alleyBook.street()
    $('#fairPass').onclick=album
    $('#fairRules').onclick=rules
    $('#fairDress').onclick=()=>openCloset(21+Math.min(2,goals.filter(n=>n<=sets(f)).length))
@@ -6185,8 +6567,8 @@ window.alley=(()=>{
    if(ripe(p)){
     const k=p.crop,n=yieldSize()
     if(bag[k]>Number.MAX_SAFE_INTEGER-n)return garden('菜篮装满啦，先去做份订单吧。')
-    bag[k]+=n;f.plots[i]=null;save();sfx('win');draw()
-    return garden(names[k]+' +'+n+'，收进菜篮啦！')
+    bag[k]+=n;f.plots[i]=null;const extra=window.alleyBook.sow(i);save();sfx('win');draw()
+    return garden(names[k]+' +'+n+'，收进菜篮啦！'+extra)
    }
    if(!p.watered){
     p.watered=true;p.ready-=20000;save();sfx('tap')
@@ -6207,6 +6589,7 @@ window.alley=(()=>{
     '<div class="g-paper">'+face(customer.id)+'<span><b>'+customer.name+' · '+dish+'</b><small>还差 '+missing.join('、')+'</small></span></div>')+
     '<p class="g-sub">每块地收 '+yieldSize()+' 份 · '+(meal?'任选 1 份，结账多 4 文':hint)+'</p>'+
     '<div class="buttons">'+tool('toPets','看宠物')+main('toOrder',meal?'回铺加菜':useful?'去补订单':'查看订单')+'</div>')
+   window.alleyBook.workEntry($('#gardenBook'),()=>garden(),true)
    bind('data-plot',i=>tend(+i))
    $('#toOrder').onclick=()=>{hide();if(meal)return go(8,{addSide:true});go(0);readOrder()}
    $('#toPets').onclick=()=>pets()
@@ -6705,6 +7088,7 @@ window.alley=(()=>{
    (m.joined&&locked()?'<small>这单闯关仍按「'+roles[previous]+'」结算，堂食马上换班。</small>':'')+
    '<div class="buttons">'+tool('crBack','回铺务')+main('crApply','确认排班')+'</div></section>')
   const root=document.getElementById('crList'),find=q=>root.querySelector(q)
+  window.alleyBook.workEntry(root,shop)
   const post=root.querySelectorAll('[data-post]'),pick=root.querySelectorAll('[data-lili]')
   function refresh(){
    if(m.joined)find('#crMouse').textContent=shifts[job]
@@ -8896,7 +9280,7 @@ function collectOrder(counts,combo,hits=[],after){
  mido.turn(combo,hits)
  const zone=obstacles()
  const broken=after?[...zone.ice.filter(i=>!after.ice.includes(i)),...zone.wood.filter(i=>!after.wood.includes(i))]:window.breakTiles(zone,hits)
- const delivered=after&&zone.mission.bags.filter(p=>p>=0).length-after.mission.bags.filter(p=>p>=0).length
+ const delivered=trail.notice(zone,after)
  if(after)route.mission=after.mission
  route.cleared.push(...broken)
  for(const i of hits){
@@ -8917,7 +9301,7 @@ function collectOrder(counts,combo,hits=[],after){
  if(targets().length||obstacleText()){
   head();save()
   if(!targets().length)note('食材已齐，还需'+obstacleText())
-  else if(delivered)note('米袋上船 ×'+delivered+'　'+goods.join(' '))
+  else if(delivered)note(delivered+'　'+goods.join(' '))
   else if(broken.length)note('清障 ×'+broken.length+'　'+goods.join(' '))
   else if(goods.length){if(combo>1)react('happy');note((combo>1?combo+' 连消！':'')+goods.join('　'));animate(ham,'nod')}
   else note('消掉订单里的食材就能交单啦')
@@ -9057,7 +9441,7 @@ function go(index,route={}){
   showMoney()
  }else if(mode===7){
   engine=alley.mount({s,meal:route.meal,react,portrait,names,current,readOrder,tray,tools,shot,icon,tool,main,heading,popup,hide,save,lesson,pay,sfx,note,go,spark})
-  if(route.meal)engine.garden()
+  if(route.meal||route.tend)engine.garden()
  }else ledger()
 }
 window.bindLopTouch(root=>root!==ham||mode!==1,(kind,root)=>{
@@ -9276,6 +9660,7 @@ const mido=window.midoShop({go,
  findLook(id){hide();if(mode!==3)go(3);category='全';selected=id;closet(true)},
  icon,s,nat,save,head,popup,heading,main,tool,hide,react,sfx,note,obstacles,current,targets,names,left,collectOrder,route,challenge,shot,out,mode:()=>mode,refresh:()=>engine.refreshLesson()})
 window.alleyBook=window.mountLetters({s,save,sfx,shot,art,icon,go,hide,popup,heading,note,pay,alley,mido,mode:()=>mode})
+Object.assign(window.alleyBook,window.mountStalls({mode:()=>mode,go,s,popup,heading,hide,shot,icon,art,sfx,save},window.alleyBook))
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:8)
 window.addEventListener('hashchange',()=>{

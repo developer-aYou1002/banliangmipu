@@ -78,6 +78,8 @@ const festival=(()=>{
     }).join('')+'</section>'
    root.querySelectorAll('[data-fair]').forEach(b=>b.onclick=()=>{sfx('tap');choose(Number(b.dataset.fair))})
    tools.innerHTML=tool('fairRules','玩法')+'<button id="fairPass" class="primary">'+shot('lantern')+'游园集章册</button>'+tool('fairDress','新衣')
+   root.querySelector('.fg-map').insertAdjacentHTML('beforeend','<button id="acStreet">沿河小摊 ›</button>')
+   $('#acStreet').onclick=()=>window.alleyBook.street()
    $('#fairPass').onclick=album
    $('#fairRules').onclick=rules
    $('#fairDress').onclick=()=>openCloset(21+Math.min(2,goals.filter(n=>n<=sets(f)).length))

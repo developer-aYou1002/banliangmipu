@@ -52,7 +52,8 @@ window.mountLetters=ctx=>{
   popup(shell('末班船的青团',poster(avatar(0)+face(2))+
     '<p class="alBy">阿翎捎来的信　·　小鸭浮浮</p>'+
     '<p class="alPaper">掌柜，阿笼每晚都捎大伙儿过河。等最后一个人下船，卖吃的早收摊了。能给他留一笼热青团吗？</p>'+
-    '<p>故事另开一笼，不占桌、不扣库存。</p><div class="buttons">'+btn('alWindow','留在窗边','primary')+btn('alBoat','送到船头')+'</div>'+tryLink()+btn('alLater','晚点再来','alText')))
+    '<p>故事另开一笼，不占桌、不扣库存。</p><div class="buttons">'+btn('alWindow','留在窗边','primary')+btn('alBoat','送到船头')+'</div>'+tryLink()+btn('alLater','晚点再来','alText')+'<div id="alFirstStalls"></div>'))
+  window.alleyBook.links($('#alFirstStalls'),()=>first(back))
   const start=i=>{data.choice=i;data.meal=0;persist();prepare(back)}
   bind('alWindow',()=>start(1));bind('alBoat',()=>start(2));bind('alLater',back)
   bind('alTry',()=>window.previewRoute(()=>first(back)))
@@ -92,6 +93,7 @@ window.mountLetters=ctx=>{
  function hub(back=hide){
   popup(shell('桃花巷信匣','<div class="alChits">'+stories.map((name,i)=>btn('alReplay'+i,paper+'<span>'+name+'</span><small>'+(data.done&(1<<i)?'读回信':'去留饭')+' ›</small>','alLetter')).join('')+'</div>'+
    '<div id="alExtras"></div><div class="buttons">'+btn('alSignToggle',data.sign?'收起留座牌':'挂留座牌')+btn('alBack','返回','primary')+'</div>'+tryLink()))
+  window.alleyBook.links($('#alExtras'),()=>hub(back))
   stories.forEach((_,i)=>bind('alReplay'+i,()=>{
    if(data.done&(1<<i))return reply(i+1,back)
    data.choice=i+1;data.meal=0;persist();prepare(back)

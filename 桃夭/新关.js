@@ -34,6 +34,31 @@
    ['船夫的早饭','40500',14,[6,12,18],'col',{bags:[0,2,4]},[11,13],[7,17]],
    ['同舟甜汤','04303',15,[8,-12,16],'row',{bags:[5,7,9]},[6,8,12],[15,17,19]],
    ['渡口团圆饭','50403',15,[6,-12,18],'col',{bags:[1,2,3]},[5,9,22],[11,12,13]])
+  add('芋圆的小灶',
+   ['一笼春天','30300',10,[16,18],null,{scents:[12]}],
+   ['叶香馒头','30500',12,[8,18],null,{scents:[6]}],
+   ['桃瓣小包','44000',12,[5,9],null,{scents:[2,22]}],
+   ['两笼米糕','50300',11,[6,12,18],'row',{scents:[11,13]}])
+  add('巷口花摊',
+   ['桂香软酪','50003',12,[11,13],null,{scents:[7,17]}],
+   ['双花藕粉','03303',12,[7,-12,17],null,{scents:[6,18]}],
+   ['紫米蒸糕','40050',13,[6,8,17],null,{scents:[1,3,22]}],
+   ['花笺糖糕','34003',13,[1,3,-12,17],'col',{scents:[10,14,22]}])
+  add('满院木樨',
+   ['荷香糯卷','50400',12,[6,8,12],'row',{scents:[10,14]}],
+   ['花影甜果','04005',12,[7,12,17],'col',{scents:[2,8,22]}],
+   ['十里桂香','30403',13,[11,13,-17],'row',{scents:[0,4,20,24]}],
+   ['四合香酥','50430',12,[6,-12,18],'cross',{scents:[7,11,13,17]}])
+  add('蒸笼深巷',
+   ['蜜渍紫薯','05040',12,[8,12,16],null,{scents:[6,18]},[],[7,17]],
+   ['茶露冰糕','00504',13,[5,12,19],null,{scents:[2,22]},[6,8,16,18]],
+   ['碧玉花糕','40500',13,[6,-12,18],'row',{scents:[5,7,9]},[16,18],[11,13]],
+   ['南巷栗饼','40440',13,[7,12,17],'col',{scents:[6,8,16,18]},[11,13],[2,22]])
+  add('向晚双笼',
+   ['白露凉糕','50005',13,[6,8,16,18],'row',{scents:[2,22]},[12],[5,9]],
+   ['糯香果盏','43004',13,[7,11,13,17],null,{scents:[0,4,20,24]},[6,18],[8,16]],
+   ['小满桂圆','05404',13,[6,12,18],'row',{scents:[1,3,21,23]},[5,9,15,19],[7,17]],
+   ['两笼一家亲','50503',14,[-6,12,-18],'cross',{scents:[11,13]},[7,17,21,23],[0,4,20,24]])
   // 新章接在这里。
  }
  const task=i=>stages[i-100]
@@ -46,19 +71,22 @@
    const n=prior.bags?.[k]
    return n===-1||Number.isInteger(n)&&n>=p&&n<20&&n%5===p%5?n:p
   })
-  return {stage:i,bags}
+  const scents=(def.scents||[]).filter(p=>!Array.isArray(prior.scents)||prior.scents.includes(p))
+  return {stage:i,bags,scents}
  }
  function describe(i){
   const t=task(i)
   if(!t)return ''
   let rules=[]
   if(t.bags)rules.push('消除米袋同列下方的食材，送到底行船舱。木箱挡路要先拆箱。')
+  if(t.scents)rules.push('桂花碟的上下左右能添香。在有蒸汽的格子消除，点香所有笼屉。')
   return rules.join('')
  }
  function label(m){
   if(!m)return ''
   const n=m.bags.filter(i=>i>=0).length
   let todo=n?['送米'+n]:[]
+  if(m.scents.length)todo.push('桂'+m.scents.length)
   return todo.join(' · ')
  }
  // 一次消除与每一轮连消都各自推进。木箱被拆后，从这一轮起就可通过。
@@ -73,6 +101,7 @@
    for(const i of hits)if(i>p&&i%5===p%5&&!wood.includes(to+5))to+=5
    return to>=20?-1:to
   })}
+  next.scents=m.scents.filter(p=>!hits.some(i=>adjacent(p,i)))
   return {ice,wood,mission:next}
  }
  function value(zone,hits){
@@ -82,6 +111,7 @@
   zone.mission.bags.forEach((p,k)=>{
    if(p>=0)score+=26*((next.mission.bags[k]<0?20+p%5:next.mission.bags[k])-p)/5
   })
+  score+=36*(zone.mission.scents.length-next.mission.scents.length)
   return score
  }
  function paint(root,m,old){
@@ -96,6 +126,13 @@
    el.innerHTML=html;cells[i].appendChild(el)
    return el
   }
+  if(m.scents.length){
+   for(const p of m.scents)pin(p,'riverScent','桂花碟，在上下左右消除','桂')
+   cells.forEach((_,i)=>{
+    if(m.scents.some(p=>adjacent(i,p)))pin(i,'riverWisp','在此消除给蒸笼添香','<svg viewBox="0 0 28 12"><path d="M7 10Q4 8 7 5T7 1M14 10Q11 8 14 5T14 1M21 10Q18 8 21 5T21 1" fill="none" stroke="#aa4e0e" stroke-width="2" stroke-linecap="round"/></svg>')
+   })
+  }
+  if(old)for(const p of old.scents)if(!m.scents.includes(p))pin(p,'riverScent done','已添香','香')
   m.bags.forEach((p,k)=>{
    const src=old?.bags[k]??p
    if(src<0)return
@@ -111,10 +148,11 @@
  // 练习只借用棋盘引擎，真实的订单、米兜蓄力、菜篮与花炮均不接入。
  function practice({idx,demo,onBack,popup,hide,sfx,route,entries,art,shot,save,budgets,barriers,petals,layers,boosts,decorateBoard}){
   const [dish,goal]=entries[idx]
+  const lesson=idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
   const $=id=>document.getElementById(id)
   const max=demo?6:budgets[idx]
   let game,run,zone,state,progress,finished,exited
-  popup('<h2 id="dtitle">'+(demo?'米袋上船 · 试一手':'第 '+(idx+1)+' 关 · 补星')+'</h2><div class="rTip" id="rTip"></div><div class="rBoard" id="rBoard"></div><div id="rScore" class="rScore" aria-live="polite"></div><div class="buttons"><button class="soft" id="rHint">提示</button><button class="soft" id="rRetry">再来</button><button class="primary" id="rBack">'+(demo?'返回':'关卡图')+'</button></div>',()=>{
+  popup('<h2 id="dtitle">'+(demo?lesson[0]+' · 试一手':'第 '+(idx+1)+' 关 · 补星')+'</h2><div class="rTip" id="rTip"></div><div class="rBoard" id="rBoard"></div><div id="rScore" class="rScore" aria-live="polite"></div><div class="buttons"><button class="soft" id="rHint">提示</button><button class="soft" id="rRetry">再来</button><button class="primary" id="rBack">'+(demo?'返回':'关卡图')+'</button></div>',()=>{
    exited=true;game?.destroy()
    if(typeof onBack==='function')onBack()
   })
@@ -134,8 +172,8 @@
   function end(win){
    if(exited||finished)return
    finished=true
-   note(win?(demo?'米袋到了船舱，随时可以再练。':'本次回玩已完成。'):'重来不会影响原单。')
-   let msg=win?'送到啦！':'步数用完啦',detail=win?'这份试学不会改变原来的订单。':'可以免费重试，原单不会变。'
+   note(win?(demo?lesson[2]:'本次回玩已完成。'):'重来不会影响原单。')
+   let msg=win?(demo&&idx>=120?'成功啦！':'送到啦！'):'步数用完啦',detail=win?'这份试学不会改变原来的订单。':'可以免费重试，原单不会变。'
    if(win&&!demo){
     const stars=1+Number(left()>=Math.ceil(max/3))+Number(petals[idx].length===run.picked.length)
     const prior=route.best[idx]||0
@@ -172,16 +210,25 @@
    game=window.mountMatch(board,{state,targets,art,sfx,note,obstacles:()=>zone,save(){},head:draw,left,out:()=>end(false),collect})
    $('rHint').disabled=false
    draw()
-   note(demo?'交换亮起的两格，把米袋送入船舱。':dish+' · '+(describe(idx)||'回玩只补星，采齐桃花和节省步数各加一星。'))
+   note(demo?lesson[1]:dish+' · '+(describe(idx)||'回玩只补星，采齐桃花和节省步数各加一星。'))
    if(demo)for(const i of [17,22])board.querySelector('[data-i="'+i+'"]').dataset.move=i===17?'down':'up'
   }
   start()
  }
+ function notice(zone,after){
+  if(!after)return ''
+  const before=zone.mission,next=after.mission
+  const delivered=before.bags.filter(p=>p>=0).length-next.bags.filter(p=>p>=0).length
+  if(delivered)return '米袋上船 ×'+delivered
+  if(before.scents.length>next.scents.length)return '蒸笼添香 ×'+(before.scents.length-next.scents.length)
+  return ''
+ }
  function request(i,alley,dish){
   const id=[2,1,0,3][i%4]
   const guest={...alley.order(id)}
+  if(i===120)return {...alley.order(1),wish:'芋圆说有新蒸笼，能替我试试花铺的桂花吗？',reply:'闻一闻，像是整个春天都住进来了。'}
   if(i===100)return {...guest,wish:'我去捎最后一船客人，还能给我留一笼青团吗？',reply:'是热的！掰一半给在岸边等我的浮浮。'}
   return {...guest,wish:['绣坊的姑娘们想尝','替花铺的客人捎一份','今晚靠岸，我来领','送完信想吃'][id]+dish+'。',reply:['把空盒留下，下次给你带绣样。','明早我把花送到窗前。','浮浮已经把空盘子洗好啦！','这次我把信送到船上了！'][id]}
  }
- return {request,practice,install,restore,describe,label,advance,value,paint}
+ return {notice,request,practice,install,restore,describe,label,advance,value,paint}
 })()
