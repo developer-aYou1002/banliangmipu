@@ -1665,6 +1665,31 @@ header h1 span{cursor:pointer}
  .spPrints .spGot:before{animation:spSeal .48s ease-out both}
  @keyframes spSeal{0%{opacity:0;transform:scale(2.4) rotate(-16deg)}68%{opacity:1;transform:scale(.86)}}
 }
+
+/* 加菜面板沿用堂食的账本配色，货架占一行，窄屏也能看清余量。 */
+#frMeal{color:#643718;font-size:4cqw}
+#frMeal .frFor{width:fit-content;margin:0 auto 1cqw;padding:.8cqw 3cqw;border-radius:5cqw;background:#f4dcad;color:#86411b;font-size:3.65cqw}
+.frSource{display:flex;align-items:center;justify-content:space-between;color:#276756;font-size:3.85cqw}
+.frSource button{min-height:10.5cqw;color:#99421b;font-size:3.8cqw;gap:1cqw;padding:0 1cqw;text-decoration:underline;text-underline-offset:.6cqw}
+.frShelf{display:flex;gap:1.35cqw}
+.frShelf button{flex:1;min-width:0;position:relative;flex-direction:column;gap:.2cqw;background:#fff9e7;border:.5cqw solid #d7a869;border-radius:3cqw;box-shadow:0 .6cqw #ca965f;padding:1.2cqw .2cqw;font-size:3.6cqw}
+.frShelf img{width:10cqw;height:10cqw;filter:drop-shadow(0 .45cqw .2cqw #794b2629)}
+.frShelf small{font-size:3.4cqw;color:#376554}
+.frShelf button:disabled{background:#f2e0c8;color:#806247;box-shadow:none}
+.frShelf button:disabled img{opacity:.48}
+.frShelf button:disabled small{color:inherit}
+.frShelf button[aria-pressed=true]{background:#dff0cd;border-color:#225f4c;box-shadow:0 .6cqw #184c3d;color:#175444}
+.frShelf button[aria-pressed=true]:after{content:'✓';position:absolute;right:-.8cqw;top:-.8cqw;border-radius:50%;color:white;background:#29715b;width:5cqw;height:5cqw;font-size:3.6cqw}
+#frQuote{margin:3.5cqw 0 0;padding:2cqw;border-radius:3cqw;background:#fbf4d2;border:.42cqw dashed #d39650;color:#804325;line-height:1.52}
+#frQuote b{display:block;color:#973b18;font-size:4cqw}
+#frQuote small{display:block;font-size:3.55cqw}
+#frMeal .buttons{gap:2cqw}
+#frMeal .buttons button{padding:0 1.5cqw;font-size:3.95cqw;min-height:11.5cqw}
+#frOK:disabled{background:#ead6b6;color:#835939;text-shadow:none;box-shadow:none;border-color:#c5986a}
+.frAdded img{width:23cqw;height:23cqw;margin:4cqw auto}
+#dining[data-phase=prep] #dnAct{background:linear-gradient(#72bca0,#1d6652);box-shadow:0 0 0 .85cqw #8a3c1e,0 1.3cqw #783814,inset 0 .8cqw #b9edd6}
+.frSide{display:grid;place-items:center;position:absolute;top:52%;right:-25%;width:8cqw;height:8cqw;background:#ffefc6;border:.5cqw solid #9f5c2b;border-radius:50%;box-shadow:0 .6cqw #804e2a}
+.frSide img{width:90%;height:90%}
 </style>
 </head>
 <body>
@@ -3614,7 +3639,7 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
       if(perfect) stats.perfectCount++
       elapsed=0
       render('reel','收线中','收线啦！',true)
-      api.save()
+      // 钓鱼记录、鱼篓和赏钱在 collect 里一起存档。
       api.sfx('win')
       api.collect(fish,perfect)
     }
@@ -5627,6 +5652,7 @@ window.alley=(()=>{
    garden('已经浇过水啦，离开菜园也会长大。')
   }
   function garden(msg){
+   const meal=api.meal
    const {name:dish,goal}=current(),customer=current().guest
    const missing=Object.entries(goal).filter(([k,n])=>n>(s.progress[k]||0)).map(([k,n])=>names[k]+' × '+(n-(s.progress[k]||0)))
    const useful=Object.keys(portion(s,goal)).length
@@ -5634,11 +5660,12 @@ window.alley=(()=>{
    const tip=f.plots.some(ripe)?'点金色田地收菜，空地可以免费播种。':f.plots.some(p=>p&&!p.watered)?'点幼苗浇水，能早熟 20 秒。':'点空地播种，离开游戏也会生长。'
    pane('gardenBook',heading('屋前小菜园')+caption(msg||tip)+
     '<div class="g-row">'+[0,1,2].map(plot).join('')+'</div>'+basket()+
-    '<div class="g-paper">'+face(customer.id)+'<span><b>'+customer.name+' · '+dish+'</b><small>还差 '+missing.join('、')+'</small></span></div>'+
-    '<p class="g-sub">每块地收 '+yieldSize()+' 份 · '+hint+'</p>'+
-    '<div class="buttons">'+tool('toPets','看宠物')+main('toOrder',useful?'去补订单':'查看订单')+'</div>')
+    (meal?'<div class="g-paper">'+face(meal.guest)+'<span><b>'+meal.label+'</b><small>收菜后回铺，确认加菜才取用</small></span></div>':
+    '<div class="g-paper">'+face(customer.id)+'<span><b>'+customer.name+' · '+dish+'</b><small>还差 '+missing.join('、')+'</small></span></div>')+
+    '<p class="g-sub">每块地收 '+yieldSize()+' 份 · '+(meal?'任选 1 份，结账多 4 文':hint)+'</p>'+
+    '<div class="buttons">'+tool('toPets','看宠物')+main('toOrder',meal?'回铺加菜':useful?'去补订单':'查看订单')+'</div>')
    bind('data-plot',i=>tend(+i))
-   $('#toOrder').onclick=()=>{hide();go(0);readOrder()}
+   $('#toOrder').onclick=()=>{hide();if(meal)return go(8,{addSide:true});go(0);readOrder()}
    $('#toPets').onclick=()=>pets()
    timer=setInterval(()=>{
     for(const b of document.querySelectorAll('#gardenBook [data-plot]')){
@@ -6777,6 +6804,113 @@ window.diningPlate=(()=>{
  return {menu,profiles,init,bits,likes,summary,mount,greet,total,count}
 })()
 
+// 自家菜是随主菜送出的可选小碟。只扣菜篮、鱼篓，不动图鉴与钓鱼成就。
+;window.freshKitchen=(()=>{
+ 'use strict'
+ const garden=['rice','leaf','yam'],fish=['carp','blue','shrimp','pink']
+ const items={
+  rice:['稻穗','竹叶小饭团'],leaf:['翠叶','翡翠拌青蔬'],yam:['紫薯','蜜烤紫薯'],
+  carp:['金锦鲤','锦鲤放流礼'],blue:['青鱼','葱香鱼片'],shrimp:['大虾','盐水鲜虾'],pink:['粉兰寿','兰寿放流礼']
+ }
+ const valid=k=>garden.includes(k)||fish.includes(k)
+ const natural=n=>Number.isSafeInteger(n)&&n>=0?n:0
+ function init(s){
+  const old=s.creel
+  s.creel=Object.fromEntries(fish.map(k=>[k,natural(old?.[k])]))
+ }
+ const bag=(s,k)=>garden.includes(k)?s.farm?.produce:s.creel
+ const stock=(s,k)=>valid(k)?natural(bag(s,k)?.[k]):0
+ const total=s=>fish.reduce((n,k)=>n+stock(s,k),0)
+ const bonus=t=>garden.includes(t.fresh)?4:fish.includes(t.fresh)?6:0
+ const title=t=>valid(t.fresh)?items[t.fresh][1]:''
+ function land(s,k){
+  if(!fish.includes(k)||stock(s,k)>=Number.MAX_SAFE_INTEGER)return false
+  s.creel[k]=stock(s,k)+1
+  return true
+ }
+ // 引用与备料步骤均吻合，才能提交。切桌、结账、重复点击不会影响另一份单据。
+ const available=(s,t)=>t?.step===2&&s.dining?.seats?.[s.dining.active]===t
+ function place(s,t,k){
+  if(!available(s,t)||t.fresh||!stock(s,k))return false
+  bag(s,k)[k]--
+  t.fresh=k
+  return true
+ }
+ function undo(s,t){
+  if(!available(s,t)||!valid(t.fresh))return false
+  const k=t.fresh,n=stock(s,k)
+  if(n>=Number.MAX_SAFE_INTEGER)return false
+  bag(s,k)[k]=n+1
+  t.fresh=''
+  return true
+ }
+ function mount({s,shot,heading,popup,hide,save,sfx,draw,go,menu}){
+  const offer=t=>shot(t.fresh||'basket')+(t.fresh?'已加菜':'加菜')
+  function mark(node,t){
+   const dish=node.querySelector('.dnDish'),prev=dish.querySelector('.frSide')
+   if(!t.fresh||prev?.dataset.freshKey!==t.fresh)prev?.remove()
+   if(bonus(t)&&prev?.dataset.freshKey!==t.fresh){
+    dish.insertAdjacentHTML('beforeend','<span class="frSide" data-fresh-key="'+t.fresh+'">'+shot(t.fresh,title(t))+'</span>')
+   }
+  }
+  function voice(t,phase){
+   if(phase==='prep')return bonus(t)?title(t)+' +'+bonus(t)+' 文 · 点已加菜可退':'普通备料免费，想加菜可点下方'
+   if(phase==='bill'&&bonus(t))return '含'+title(t)+' '+bonus(t)+' 文'
+   return ''
+  }
+  function open(){
+   const d=s.dining,t=d.seats[d.active]
+   if(!available(s,t))return
+   const guest=window.alley.neighbors[t.guest][0],sig=(d.seats.length===2?(d.active?'右桌':'左桌')+' · ':'')+guest+'的'+menu[t.recipe][0]
+   const held=!!t.fresh
+   const row=(keys,name,extra,id,link)=>'<div class="frSource"><b>'+name+' · 加收 '+extra+' 文</b><button id="'+id+'">'+link+' ›</button></div><div class="frShelf">'+keys.map(k=>{
+    const amount=stock(s,k)
+    return '<button data-fresh="'+k+'" aria-pressed="false" '+(amount?'':'disabled')+'>'+shot(k)+'<span>'+items[k][0]+'</span><small>余 '+amount+'</small></button>'
+   }).join('')+'</div>'
+   popup('<section id="frMeal">'+heading(held?'已添一份':'自家加菜')+
+    '<div class="frFor">'+sig+'</div>'+
+    (held?'<div class="frAdded">'+shot(t.fresh)+'</div>':
+      row(garden,'菜篮',4,'frGrow','去菜园')+row(fish,'鱼篓',6,'frCatch','去钓鱼'))+
+    '<div id="frQuote" role="status"></div>'+
+    '<div class="buttons"><button id="frBack" class="soft">继续备料</button><button id="frOK" class="primary" disabled>'+(held?'撤销并退回':'确认加菜')+'</button></div></section>')
+   const panel=document.getElementById('frMeal'),find=q=>panel.querySelector(q)
+   const quote=find('#frQuote'),submit=find('#frOK')
+   let choice=''
+   function explain(k){
+    const amount=stock(s,k),source=garden.includes(k)?'菜篮':'鱼篓'
+    const result=held?'已取 1，余 '+amount:amount+' → '+(amount-1)
+    quote.innerHTML='<b>'+items[k][1]+' · 结账 +'+bonus({fresh:k})+' 文</b><small>'+source+' · '+items[k][0]+' '+result+'</small><small>'+
+      (held?'撤销后退回 1 份，取消加收。':k==='pink'||k==='carp'?'取出一尾，随客人赏鱼后放归小河。':'取一份配餐，开火前可以退回。')+'</small>'
+    submit.disabled=false
+   }
+   if(held)explain(t.fresh)
+   else{
+    const buttons=panel.querySelectorAll('[data-fresh]')
+    const empty=![...buttons].some(btn=>!btn.disabled)
+    quote.innerHTML='<b>'+(empty?'还没有自家食材':'任选一份，确认后才取用')+'</b><small>'+
+     (empty?'收菜或钓鱼后可加菜，回来仍能续单。':'不加菜也能照常做出三星餐点。')+'</small><small>普通备料免费</small>'
+    for(const btn of buttons)btn.onclick=()=>{
+     choice=btn.dataset.fresh
+     for(const option of buttons)option.setAttribute('aria-pressed',String(btn===option))
+     sfx('tap');explain(choice)
+    }
+    find('#frGrow').onclick=()=>{hide();go(7,{meal:{guest:t.guest,label:sig}})}
+    find('#frCatch').onclick=()=>{hide();go(2,{fishingForMeal:true})}
+   }
+   find('#frBack').onclick=hide
+   submit.onclick=()=>{
+    if(!panel.isConnected||submit.disabled)return
+    submit.disabled=true
+    if(held?undo(s,t):place(s,t,choice)){
+     save();hide();draw();sfx(held?'tap':'pop')
+    }else quote.textContent='这份订单或库存已有变化，请回到备料重新查看。'
+   }
+  }
+  return {open,offer,mark,voice}
+ }
+ return {init,land,stock,total,bonus,title,valid,place,undo,mount}
+})()
+
 // 堂食每桌单独存单据。动画只占用当前桌，上菜时才需要共用桃夭。
 window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hide,alley,nat})=>{
  const root=document.createElement('section')
@@ -6802,6 +6936,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  function ticket(guest,recipe,src={}){
   return {guest:nat(guest)%4,recipe:nat(recipe)%menu.length,step:Math.min(4,nat(src.step)),
    picked:nat(src.picked)%3,miss:Math.min(2,nat(src.miss)),wrong:nat(src.wrong)&255,
+   fresh:src.step>=2&&freshKitchen.valid(src.fresh)?src.fresh:'',
    signature:src.step>=2&&src.signature===true&&specials.likes(guest,recipe)}
  }
  if(Array.isArray(old.seats)){
@@ -6831,7 +6966,8 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  const sceneKey=()=>[m.level,m.wear,m.joined,m.job,s.suit,JSON.stringify(m.walls.shop)].join('/')
  const guestName=t=>alley.neighbors[t.guest][0]
  const seatName=i=>i?'右桌':'左桌'
- const charge=t=>12+m.level*2+(3-t.miss)*2
+ const fresh=freshKitchen.mount({s,shot,heading,popup,hide,save,sfx,draw,go,menu})
+ const charge=t=>12+m.level*2+(3-t.miss)*2+freshKitchen.bonus(t)
  const readyGift=()=>!d.claimed&&d.perfect>=3
  let key='',tipTimer
  function ledger(){
@@ -6935,6 +7071,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  function updateSeat(v,i){
   const {node,phase,talk,tab}=v,active=i===d.active,t=offer(v.t)
   talk.classList.toggle('spHouse',phase==='order'&&!!t.signature)
+  fresh.mark(node,t)
   node.dataset.phase=phase
   node.classList.toggle('current',active)
   talk.id=active?'dnTalk':''
@@ -7005,21 +7142,21 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   const other=views[1-d.active]
   const prompt=other&&['order','ready','bill','prep'].includes(other.phase)?'，可切到'+seatName(1-d.active):'…'
   const hint={
-   enter:'来客啦，准备接单',order:guestName(t)+' · '+(s.regulars.visits[t.guest]?'第 '+(s.regulars.visits[t.guest]+1)+' 次来':'初次来')+' · '+(t.signature?'♥ +1':'最高 '+charge(t)+' 文'),
+   enter:'来客啦，准备接单',order:guestName(t)+' · '+(s.regulars.visits[t.guest]?'第 '+(s.regulars.visits[t.guest]+1)+' 次来':'初次来')+' · '+(t.signature?'♥ +1':'主菜最高 '+charge(t)+' 文'),
    prep:name+' · '+(t.picked?'还差 '+pantry[t.picked===1?b:a]:(t.miss?'再找找 ':'点选 ')+pantry[a]+' 和 '+pantry[b])+' · '+'★'.repeat(3-t.miss),
    cook:name+'在锅里'+prompt,ready:busy?'桃夭正在送菜，稍等一下':name+'出锅啦，趁热送去吧',
-   serve:'小心烫，慢慢吃～',eat:'客人用餐中'+prompt,bill:'★'.repeat(3-t.miss)+'　收取 '+charge(t)+' 文',
+   serve:'小心烫，慢慢吃～',eat:'客人用餐中'+prompt,bill:'★'.repeat(3-t.miss)+'　收取 '+charge(t)+' 文'+(t.fresh&&t.signature?'（含加菜 '+freshKitchen.bonus(t)+' 文）':''),
    leave:'已收 '+v.paid+' 文 · 下一位 '+guestName(d.seats[d.active])
   }
-  button.disabled=busy||!['order','ready','bill'].includes(phase)
-  const buttonKey=phase+'-'+t.recipe
+  button.disabled=busy||!['order','prep','ready','bill'].includes(phase)
+  const buttonKey=phase+'-'+t.recipe+'-'+t.fresh
   if(button.dataset.key!==buttonKey){
    button.dataset.key=buttonKey
-   button.innerHTML=(phase==='bill'||phase==='leave'?icon('coin'):['order','ready'].includes(phase)?plate(t.recipe):shot('steam'))+labels[phase]
+   button.innerHTML=phase==='prep'?fresh.offer(t):(phase==='bill'||phase==='leave'?icon('coin'):['order','ready'].includes(phase)?plate(t.recipe):shot('steam'))+labels[phase]
   }
   const line=prefix+hint[phase]
   const voice=phase==='order'?specials.greet(s.regulars,t.guest):
-   phase==='bill'&&t.signature?specials.profiles[t.guest].thanks:phase==='leave'?v.review:''
+   phase==='bill'&&t.signature?specials.profiles[t.guest].thanks:phase==='leave'?v.review:fresh.voice(t,phase)
   const hintNode=find('#dnHint')
   if(hintNode.dataset.line!==line+voice){
    hintNode.dataset.line=line+voice;hintNode.textContent=line
@@ -7044,6 +7181,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  }
  function act(i){
   const v=views[i],t=v.t
+  if(v.phase==='prep')return fresh.open()
   if(v.phase==='order'){
    Object.assign(t,offer(t))
    v.node.querySelector('.dnDish').innerHTML=plate(t.recipe)+'<i></i><i></i>'
@@ -7088,7 +7226,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   draw()
  }
  redraw()
- return {redraw,destroy(){clearTimeout(tipTimer);for(const v of views)clearTimeout(v.timer);root.remove()}}
+ return {redraw,addSide:fresh.open,destroy(){clearTimeout(tipTimer);for(const v of views)clearTimeout(v.timer);root.remove()}}
 }
 
 ;(function(){
@@ -7145,6 +7283,7 @@ s.dispatch={
 }
 specials.init(s)
 farmstead.init(s)
+freshKitchen.init(s)
 const nat=v=>Number.isSafeInteger(v)&&v>=0?v:0
 const prior=s.challenge||{}
 const challenge=s.challenge={used:nat(prior.used),stamps:nat(prior.stamps),
@@ -7453,7 +7592,7 @@ function head(){
  }else if(mode===1){
   html=alley.badge(alley.cake(s.cakes),'预订')+'<h2>桃花糕笼</h2><p>相同食材两两合成<br>稻穗每束 1 文</p>'+feature(shot('cake')+'每笼卖 '+icon('coin')+' 20')
  }else if(mode===2){
-  html=ribbon('石桥垂钓')+'<h2>春溪鱼篓</h2><p>鱼咬钩时点提竿<br>金色区里有加赏</p>'+feature('已钓 '+(s.fish.total||0)+' 尾 · '+s.foundFish()+'/4 种')
+  html=ribbon('石桥垂钓')+'<h2>春溪鱼篓</h2><p>鱼咬钩时点提竿<br>鱼篓 '+freshKitchen.total(s)+' 尾可加菜</p>'+feature('已钓 '+(s.fish.total||0)+' 尾 · '+s.foundFish()+'/4 种')
  }else if(mode===3){
   html=ribbon(!s.owned.includes(selected)?'试穿中':selected===s.suit?'穿戴中':'已拥有')+'<h2>'+looks[selected]+'</h2><p>'+about[selected]+'</p>'
  }else {
@@ -7605,7 +7744,7 @@ function sell(){
 }
 function caught(key,perfect){
  const fresh=!s.found[key],coin=(perfect?12:6)+(fresh?4:0)
- discover(key);pay(coin);head()
+ freshKitchen.land(s,key);discover(key);pay(coin);head()
  if(fresh||perfect)spark()
  if(!lesson.landed(key,coin,perfect))note((fresh?'新图鉴 · ':'')+names[key]+'　铜钱 +'+coin)
 }
@@ -7633,19 +7772,23 @@ function recipe(){
  popup(heading('一笼桃花糕')+'<div class="chain">'+['rice','bag','flour','mochi','cake'].map((k,i)=>'<span>'+shot(k)+['稻穗','米袋','米粉','桂花糕','桃花糕'][i]+'</span>').join('')+'</div><p>拖到一起，或依次点两份相同的食材。桃花糕出笼就会自动卖出。</p><p class="muted">稻穗每束 1 文，一次最多取 2 束。<br>从头做一笼用 16 束，卖 20 文，净赚 4 文。</p><p>消消乐每交一单，就能免费取两次米袋。优先用米袋，能省下买稻穗的钱。</p><p>选一格，再点小掌柜存进袖袋。再点一下就能取回。袖袋和所选格里各有食材时可以互换，相同就能合成。</p>'+main('ok','知道啦'))
  $('#ok').onclick=hide
 }
-function go(index){
+function go(index,route={}){
  if(index===mode)return
  react('suit')
  leaving=true;engine?.destroy?.();engine=null;leaving=false
  tray.replaceChildren();tools.replaceChildren()
  $('#cheek').hidden=true;$('#toast').classList.remove('show');$('#spark').innerHTML=''
  mode=index;$('#counter').dataset.mode=index
- $('header h1 span').textContent=index===7?ROLE.name+'小家':'‹ 回米铺'
+ returnSign.textContent=index===7?ROLE.name+'小家':route.fishingForMeal?'‹ 回铺加菜':'‹ 回米铺'
+ returnSign.onclick=()=>go(8,{addSide:route.fishingForMeal})
  $('#homeTab b').textContent=index===7?'回铺':'小家'
  $('#homeTab').setAttribute('aria-label',index===7?'回到米铺':ROLE.name+'的小家')
  lesson.enter(index)
  $$('#tabs button').forEach((b,i)=>b.setAttribute('aria-current',String(index===Number(b.dataset.game))))
- if(mode===8){engine=window.mountDining({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hide,alley,nat});return}
+ if(mode===8){engine=window.mountDining({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hide,alley,nat})
+  if(route.addSide)engine.addSide()
+  return
+ }
  if(mode===3){category='全';selected=s.suit}
  head()
  if(mode===0){
@@ -7668,7 +7811,8 @@ function go(index){
   })
   showMoney()
  }else if(mode===7){
-  engine=alley.mount({s,react,portrait,names,current,readOrder,tray,tools,shot,icon,tool,main,heading,popup,hide,save,lesson,pay,sfx,note,go,spark})
+  engine=alley.mount({s,meal:route.meal,react,portrait,names,current,readOrder,tray,tools,shot,icon,tool,main,heading,popup,hide,save,lesson,pay,sfx,note,go,spark})
+  if(route.meal)engine.garden()
  }else ledger()
 }
 window.bindLopTouch(root=>root!==ham||mode!==1,(kind,root)=>{
@@ -7794,7 +7938,7 @@ function closet(focus=false){
 }
 function inspect(k){
  let msg={rice:'点选或滑动相邻两格，连起三束稻穗。',bag:'在后厨合起两束稻穗。',flour:'在后厨把两袋米磨成一碗米粉。',mochi:'两份米粉合到一起，撒上桂花。',cake:'两个桂花糕就能蒸出一笼，卖 20 文。'}[k]
- if(fishes.includes(k))msg='去石桥边钓鱼，等游标进入金色区再提竿。'
+ if(fishes.includes(k))msg='鱼篓还有 '+freshKitchen.stock(s,k)+' 尾，可在米铺备料时加菜。<br>去石桥边钓鱼，等游标进入金色区再提竿。'
  popup(heading(names[k])+'<div class="gift">'+shot(k)+'</div><p>'+(s.found[k]?'累计收集 '+s.found[k]+' 次':'还没收集到')+'</p><p>'+(msg||'在消消乐里把三个'+names[k]+'连成一排。')+'</p>'+main('find','去收集'))
  $('#find').onclick=()=>{hide();go(fishes.includes(k)?2:keys.indexOf(k)>4?1:0)}
 }
@@ -7880,8 +8024,7 @@ $('#settings').insertAdjacentHTML('afterend','<button id="homeTab" class="round"
 $('#homeTab').onclick=()=>{sfx('tap');go(mode===7?8:7)}
 const returnSign=$('header h1 span')
 returnSign.setAttribute('role','button');returnSign.tabIndex=0
-returnSign.onclick=()=>go(8)
-returnSign.onkeydown=e=>{if(['Enter',' '].includes(e.key))go(8)}
+returnSign.onkeydown=e=>{if(['Enter',' '].includes(e.key))returnSign.click()}
 $('#settings').onclick=guide
 const mido=window.midoShop({go,
  refreshLook(){if(mode===3){category='全';selected=s.suit;closet(true)}else head()},

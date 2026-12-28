@@ -23,6 +23,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  function ticket(guest,recipe,src={}){
   return {guest:nat(guest)%4,recipe:nat(recipe)%menu.length,step:Math.min(4,nat(src.step)),
    picked:nat(src.picked)%3,miss:Math.min(2,nat(src.miss)),wrong:nat(src.wrong)&255,
+   fresh:src.step>=2&&freshKitchen.valid(src.fresh)?src.fresh:'',
    signature:src.step>=2&&src.signature===true&&specials.likes(guest,recipe)}
  }
  if(Array.isArray(old.seats)){
@@ -52,7 +53,8 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  const sceneKey=()=>[m.level,m.wear,m.joined,m.job,s.suit,JSON.stringify(m.walls.shop)].join('/')
  const guestName=t=>alley.neighbors[t.guest][0]
  const seatName=i=>i?'右桌':'左桌'
- const charge=t=>12+m.level*2+(3-t.miss)*2
+ const fresh=freshKitchen.mount({s,shot,heading,popup,hide,save,sfx,draw,go,menu})
+ const charge=t=>12+m.level*2+(3-t.miss)*2+freshKitchen.bonus(t)
  const readyGift=()=>!d.claimed&&d.perfect>=3
  let key='',tipTimer
  function ledger(){
@@ -156,6 +158,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  function updateSeat(v,i){
   const {node,phase,talk,tab}=v,active=i===d.active,t=offer(v.t)
   talk.classList.toggle('spHouse',phase==='order'&&!!t.signature)
+  fresh.mark(node,t)
   node.dataset.phase=phase
   node.classList.toggle('current',active)
   talk.id=active?'dnTalk':''
@@ -226,21 +229,21 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   const other=views[1-d.active]
   const prompt=other&&['order','ready','bill','prep'].includes(other.phase)?'，可切到'+seatName(1-d.active):'…'
   const hint={
-   enter:'来客啦，准备接单',order:guestName(t)+' · '+(s.regulars.visits[t.guest]?'第 '+(s.regulars.visits[t.guest]+1)+' 次来':'初次来')+' · '+(t.signature?'♥ +1':'最高 '+charge(t)+' 文'),
+   enter:'来客啦，准备接单',order:guestName(t)+' · '+(s.regulars.visits[t.guest]?'第 '+(s.regulars.visits[t.guest]+1)+' 次来':'初次来')+' · '+(t.signature?'♥ +1':'主菜最高 '+charge(t)+' 文'),
    prep:name+' · '+(t.picked?'还差 '+pantry[t.picked===1?b:a]:(t.miss?'再找找 ':'点选 ')+pantry[a]+' 和 '+pantry[b])+' · '+'★'.repeat(3-t.miss),
    cook:name+'在锅里'+prompt,ready:busy?'桃夭正在送菜，稍等一下':name+'出锅啦，趁热送去吧',
-   serve:'小心烫，慢慢吃～',eat:'客人用餐中'+prompt,bill:'★'.repeat(3-t.miss)+'　收取 '+charge(t)+' 文',
+   serve:'小心烫，慢慢吃～',eat:'客人用餐中'+prompt,bill:'★'.repeat(3-t.miss)+'　收取 '+charge(t)+' 文'+(t.fresh&&t.signature?'（含加菜 '+freshKitchen.bonus(t)+' 文）':''),
    leave:'已收 '+v.paid+' 文 · 下一位 '+guestName(d.seats[d.active])
   }
-  button.disabled=busy||!['order','ready','bill'].includes(phase)
-  const buttonKey=phase+'-'+t.recipe
+  button.disabled=busy||!['order','prep','ready','bill'].includes(phase)
+  const buttonKey=phase+'-'+t.recipe+'-'+t.fresh
   if(button.dataset.key!==buttonKey){
    button.dataset.key=buttonKey
-   button.innerHTML=(phase==='bill'||phase==='leave'?icon('coin'):['order','ready'].includes(phase)?plate(t.recipe):shot('steam'))+labels[phase]
+   button.innerHTML=phase==='prep'?fresh.offer(t):(phase==='bill'||phase==='leave'?icon('coin'):['order','ready'].includes(phase)?plate(t.recipe):shot('steam'))+labels[phase]
   }
   const line=prefix+hint[phase]
   const voice=phase==='order'?specials.greet(s.regulars,t.guest):
-   phase==='bill'&&t.signature?specials.profiles[t.guest].thanks:phase==='leave'?v.review:''
+   phase==='bill'&&t.signature?specials.profiles[t.guest].thanks:phase==='leave'?v.review:fresh.voice(t,phase)
   const hintNode=find('#dnHint')
   if(hintNode.dataset.line!==line+voice){
    hintNode.dataset.line=line+voice;hintNode.textContent=line
@@ -265,6 +268,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  }
  function act(i){
   const v=views[i],t=v.t
+  if(v.phase==='prep')return fresh.open()
   if(v.phase==='order'){
    Object.assign(t,offer(t))
    v.node.querySelector('.dnDish').innerHTML=plate(t.recipe)+'<i></i><i></i>'
@@ -309,5 +313,5 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   draw()
  }
  redraw()
- return {redraw,destroy(){clearTimeout(tipTimer);for(const v of views)clearTimeout(v.timer);root.remove()}}
+ return {redraw,addSide:fresh.open,destroy(){clearTimeout(tipTimer);for(const v of views)clearTimeout(v.timer);root.remove()}}
 }

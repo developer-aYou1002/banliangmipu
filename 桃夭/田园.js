@@ -110,6 +110,7 @@
    garden('已经浇过水啦，离开菜园也会长大。')
   }
   function garden(msg){
+   const meal=api.meal
    const {name:dish,goal}=current(),customer=current().guest
    const missing=Object.entries(goal).filter(([k,n])=>n>(s.progress[k]||0)).map(([k,n])=>names[k]+' × '+(n-(s.progress[k]||0)))
    const useful=Object.keys(portion(s,goal)).length
@@ -117,11 +118,12 @@
    const tip=f.plots.some(ripe)?'点金色田地收菜，空地可以免费播种。':f.plots.some(p=>p&&!p.watered)?'点幼苗浇水，能早熟 20 秒。':'点空地播种，离开游戏也会生长。'
    pane('gardenBook',heading('屋前小菜园')+caption(msg||tip)+
     '<div class="g-row">'+[0,1,2].map(plot).join('')+'</div>'+basket()+
-    '<div class="g-paper">'+face(customer.id)+'<span><b>'+customer.name+' · '+dish+'</b><small>还差 '+missing.join('、')+'</small></span></div>'+
-    '<p class="g-sub">每块地收 '+yieldSize()+' 份 · '+hint+'</p>'+
-    '<div class="buttons">'+tool('toPets','看宠物')+main('toOrder',useful?'去补订单':'查看订单')+'</div>')
+    (meal?'<div class="g-paper">'+face(meal.guest)+'<span><b>'+meal.label+'</b><small>收菜后回铺，确认加菜才取用</small></span></div>':
+    '<div class="g-paper">'+face(customer.id)+'<span><b>'+customer.name+' · '+dish+'</b><small>还差 '+missing.join('、')+'</small></span></div>')+
+    '<p class="g-sub">每块地收 '+yieldSize()+' 份 · '+(meal?'任选 1 份，结账多 4 文':hint)+'</p>'+
+    '<div class="buttons">'+tool('toPets','看宠物')+main('toOrder',meal?'回铺加菜':useful?'去补订单':'查看订单')+'</div>')
    bind('data-plot',i=>tend(+i))
-   $('#toOrder').onclick=()=>{hide();go(0);readOrder()}
+   $('#toOrder').onclick=()=>{hide();if(meal)return go(8,{addSide:true});go(0);readOrder()}
    $('#toPets').onclick=()=>pets()
    timer=setInterval(()=>{
     for(const b of document.querySelectorAll('#gardenBook [data-plot]')){

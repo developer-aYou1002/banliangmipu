@@ -118,9 +118,11 @@
     check(Array.isArray(d.seats) && d.seats.length >= 1 && d.seats.length <= (level ? 2 : 1))
     const seats = d.seats.map(item => {
       const seat = record(item)
+      const fresh=seat.fresh===undefined?'':seat.fresh
+      check(['','rice','leaf','yam','carp','blue','shrimp','pink'].includes(fresh)&&(!fresh||seat.step>=2))
       return {guest:integer(seat.guest,3), recipe:integer(seat.recipe,8), step:integer(seat.step,4),
         picked:integer(seat.picked,2), miss:integer(seat.miss,2), wrong:integer(seat.wrong,255),
-        signature:seat.signature===undefined?false:flag(seat.signature)}
+        fresh, signature:seat.signature===undefined?false:flag(seat.signature)}
     })
     return {...totals, active:integer(d.active,seats.length-1), next:integer(d.next), seats,
       perfect:integer(d.perfect), claimed:flag(d.claimed)}
@@ -180,6 +182,7 @@
       cakes:integer(v.cakes), bonus:integer(v.bonus), found:counts(v.found,collection),
       owned, suit:v.suit, claimed:ids(v.claimed,legacy ? 9 : 12),
       sound:flag(v.sound), silk:silkData(v.silk), home:homeData(v.home), farm:farmData(v.farm)}
+    if(v.creel!==undefined)result.creel=counts(v.creel,['carp','blue','shrimp','pink'])
     if(v.dispatch!==undefined){
       const d=record(v.dispatch),sent=list(d.sent,4).map(n=>integer(n))
       check(sent.reduce((a,b)=>a+b,0)===result.orders)

@@ -1,0 +1,24 @@
+/* 加菜面板沿用堂食的账本配色，货架占一行，窄屏也能看清余量。 */
+#frMeal{color:#643718;font-size:4cqw}
+#frMeal .frFor{width:fit-content;margin:0 auto 1cqw;padding:.8cqw 3cqw;border-radius:5cqw;background:#f4dcad;color:#86411b;font-size:3.65cqw}
+.frSource{display:flex;align-items:center;justify-content:space-between;color:#276756;font-size:3.85cqw}
+.frSource button{min-height:10.5cqw;color:#99421b;font-size:3.8cqw;gap:1cqw;padding:0 1cqw;text-decoration:underline;text-underline-offset:.6cqw}
+.frShelf{display:flex;gap:1.35cqw}
+.frShelf button{flex:1;min-width:0;position:relative;flex-direction:column;gap:.2cqw;background:#fff9e7;border:.5cqw solid #d7a869;border-radius:3cqw;box-shadow:0 .6cqw #ca965f;padding:1.2cqw .2cqw;font-size:3.6cqw}
+.frShelf img{width:10cqw;height:10cqw;filter:drop-shadow(0 .45cqw .2cqw #794b2629)}
+.frShelf small{font-size:3.4cqw;color:#376554}
+.frShelf button:disabled{background:#f2e0c8;color:#806247;box-shadow:none}
+.frShelf button:disabled img{opacity:.48}
+.frShelf button:disabled small{color:inherit}
+.frShelf button[aria-pressed=true]{background:#dff0cd;border-color:#225f4c;box-shadow:0 .6cqw #184c3d;color:#175444}
+.frShelf button[aria-pressed=true]:after{content:'✓';position:absolute;right:-.8cqw;top:-.8cqw;border-radius:50%;color:white;background:#29715b;width:5cqw;height:5cqw;font-size:3.6cqw}
+#frQuote{margin:3.5cqw 0 0;padding:2cqw;border-radius:3cqw;background:#fbf4d2;border:.42cqw dashed #d39650;color:#804325;line-height:1.52}
+#frQuote b{display:block;color:#973b18;font-size:4cqw}
+#frQuote small{display:block;font-size:3.55cqw}
+#frMeal .buttons{gap:2cqw}
+#frMeal .buttons button{padding:0 1.5cqw;font-size:3.95cqw;min-height:11.5cqw}
+#frOK:disabled{background:#ead6b6;color:#835939;text-shadow:none;box-shadow:none;border-color:#c5986a}
+.frAdded img{width:23cqw;height:23cqw;margin:4cqw auto}
+#dining[data-phase=prep] #dnAct{background:linear-gradient(#72bca0,#1d6652);box-shadow:0 0 0 .85cqw #8a3c1e,0 1.3cqw #783814,inset 0 .8cqw #b9edd6}
+.frSide{display:grid;place-items:center;position:absolute;top:52%;right:-25%;width:8cqw;height:8cqw;background:#ffefc6;border:.5cqw solid #9f5c2b;border-radius:50%;box-shadow:0 .6cqw #804e2a}
+.frSide img{width:90%;height:90%}

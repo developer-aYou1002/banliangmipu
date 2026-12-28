@@ -52,6 +52,7 @@ s.dispatch={
 }
 specials.init(s)
 farmstead.init(s)
+freshKitchen.init(s)
 const nat=v=>Number.isSafeInteger(v)&&v>=0?v:0
 const prior=s.challenge||{}
 const challenge=s.challenge={used:nat(prior.used),stamps:nat(prior.stamps),
@@ -360,7 +361,7 @@ function head(){
  }else if(mode===1){
   html=alley.badge(alley.cake(s.cakes),'预订')+'<h2>桃花糕笼</h2><p>相同食材两两合成<br>稻穗每束 1 文</p>'+feature(shot('cake')+'每笼卖 '+icon('coin')+' 20')
  }else if(mode===2){
-  html=ribbon('石桥垂钓')+'<h2>春溪鱼篓</h2><p>鱼咬钩时点提竿<br>金色区里有加赏</p>'+feature('已钓 '+(s.fish.total||0)+' 尾 · '+s.foundFish()+'/4 种')
+  html=ribbon('石桥垂钓')+'<h2>春溪鱼篓</h2><p>鱼咬钩时点提竿<br>鱼篓 '+freshKitchen.total(s)+' 尾可加菜</p>'+feature('已钓 '+(s.fish.total||0)+' 尾 · '+s.foundFish()+'/4 种')
  }else if(mode===3){
   html=ribbon(!s.owned.includes(selected)?'试穿中':selected===s.suit?'穿戴中':'已拥有')+'<h2>'+looks[selected]+'</h2><p>'+about[selected]+'</p>'
  }else {
@@ -512,7 +513,7 @@ function sell(){
 }
 function caught(key,perfect){
  const fresh=!s.found[key],coin=(perfect?12:6)+(fresh?4:0)
- discover(key);pay(coin);head()
+ freshKitchen.land(s,key);discover(key);pay(coin);head()
  if(fresh||perfect)spark()
  if(!lesson.landed(key,coin,perfect))note((fresh?'新图鉴 · ':'')+names[key]+'　铜钱 +'+coin)
 }
@@ -540,19 +541,23 @@ function recipe(){
  popup(heading('一笼桃花糕')+'<div class="chain">'+['rice','bag','flour','mochi','cake'].map((k,i)=>'<span>'+shot(k)+['稻穗','米袋','米粉','桂花糕','桃花糕'][i]+'</span>').join('')+'</div><p>拖到一起，或依次点两份相同的食材。桃花糕出笼就会自动卖出。</p><p class="muted">稻穗每束 1 文，一次最多取 2 束。<br>从头做一笼用 16 束，卖 20 文，净赚 4 文。</p><p>消消乐每交一单，就能免费取两次米袋。优先用米袋，能省下买稻穗的钱。</p><p>选一格，再点小掌柜存进袖袋。再点一下就能取回。袖袋和所选格里各有食材时可以互换，相同就能合成。</p>'+main('ok','知道啦'))
  $('#ok').onclick=hide
 }
-function go(index){
+function go(index,route={}){
  if(index===mode)return
  react('suit')
  leaving=true;engine?.destroy?.();engine=null;leaving=false
  tray.replaceChildren();tools.replaceChildren()
  $('#cheek').hidden=true;$('#toast').classList.remove('show');$('#spark').innerHTML=''
  mode=index;$('#counter').dataset.mode=index
- $('header h1 span').textContent=index===7?ROLE.name+'小家':'‹ 回米铺'
+ returnSign.textContent=index===7?ROLE.name+'小家':route.fishingForMeal?'‹ 回铺加菜':'‹ 回米铺'
+ returnSign.onclick=()=>go(8,{addSide:route.fishingForMeal})
  $('#homeTab b').textContent=index===7?'回铺':'小家'
  $('#homeTab').setAttribute('aria-label',index===7?'回到米铺':ROLE.name+'的小家')
  lesson.enter(index)
  $$('#tabs button').forEach((b,i)=>b.setAttribute('aria-current',String(index===Number(b.dataset.game))))
- if(mode===8){engine=window.mountDining({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hide,alley,nat});return}
+ if(mode===8){engine=window.mountDining({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hide,alley,nat})
+  if(route.addSide)engine.addSide()
+  return
+ }
  if(mode===3){category='全';selected=s.suit}
  head()
  if(mode===0){
@@ -575,7 +580,8 @@ function go(index){
   })
   showMoney()
  }else if(mode===7){
-  engine=alley.mount({s,react,portrait,names,current,readOrder,tray,tools,shot,icon,tool,main,heading,popup,hide,save,lesson,pay,sfx,note,go,spark})
+  engine=alley.mount({s,meal:route.meal,react,portrait,names,current,readOrder,tray,tools,shot,icon,tool,main,heading,popup,hide,save,lesson,pay,sfx,note,go,spark})
+  if(route.meal)engine.garden()
  }else ledger()
 }
 window.bindLopTouch(root=>root!==ham||mode!==1,(kind,root)=>{
@@ -701,7 +707,7 @@ function closet(focus=false){
 }
 function inspect(k){
  let msg={rice:'点选或滑动相邻两格，连起三束稻穗。',bag:'在后厨合起两束稻穗。',flour:'在后厨把两袋米磨成一碗米粉。',mochi:'两份米粉合到一起，撒上桂花。',cake:'两个桂花糕就能蒸出一笼，卖 20 文。'}[k]
- if(fishes.includes(k))msg='去石桥边钓鱼，等游标进入金色区再提竿。'
+ if(fishes.includes(k))msg='鱼篓还有 '+freshKitchen.stock(s,k)+' 尾，可在米铺备料时加菜。<br>去石桥边钓鱼，等游标进入金色区再提竿。'
  popup(heading(names[k])+'<div class="gift">'+shot(k)+'</div><p>'+(s.found[k]?'累计收集 '+s.found[k]+' 次':'还没收集到')+'</p><p>'+(msg||'在消消乐里把三个'+names[k]+'连成一排。')+'</p>'+main('find','去收集'))
  $('#find').onclick=()=>{hide();go(fishes.includes(k)?2:keys.indexOf(k)>4?1:0)}
 }
@@ -787,8 +793,7 @@ $('#settings').insertAdjacentHTML('afterend','<button id="homeTab" class="round"
 $('#homeTab').onclick=()=>{sfx('tap');go(mode===7?8:7)}
 const returnSign=$('header h1 span')
 returnSign.setAttribute('role','button');returnSign.tabIndex=0
-returnSign.onclick=()=>go(8)
-returnSign.onkeydown=e=>{if(['Enter',' '].includes(e.key))go(8)}
+returnSign.onkeydown=e=>{if(['Enter',' '].includes(e.key))returnSign.click()}
 $('#settings').onclick=guide
 const mido=window.midoShop({go,
  refreshLook(){if(mode===3){category='全';selected=s.suit;closet(true)}else head()},

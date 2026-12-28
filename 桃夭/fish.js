@@ -165,7 +165,7 @@
       if(perfect) stats.perfectCount++
       elapsed=0
       render('reel','收线中','收线啦！',true)
-      api.save()
+      // 钓鱼记录、鱼篓和赏钱在 collect 里一起存档。
       api.sfx('win')
       api.collect(fish,perfect)
     }
