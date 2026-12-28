@@ -57,14 +57,16 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  const charge=t=>12+m.level*2+(3-t.miss)*2+freshKitchen.bonus(t)
  const readyGift=()=>!d.claimed&&d.perfect>=3
  let key='',tipTimer
+ const identity=shopIdentity.mount({s,root,find,popup,heading,hide,sfx,save,pay,draw,events})
  const openMarket=()=>nightMarket.open({s,art,icon,shot,popup,heading,hide,save,sfx,pay,draw})
  function events(){
   const caption=m.level?(s.market.run?'已暂停，接着做第 '+(s.market.run.next+1)+' 单':'八位街坊 · 连续上菜有加赏'):'扩建到水巷食堂后开市'
   popup(heading('我的米铺')+
-   '<section id="dnMenu"><button id="dnMarket"><span>水巷晚市</span><small>'+caption+'</small><b>'+(m.level?(s.market.run?'续摊':'看看'):'扩建')+' ›</b></button>'+
+   '<section id="dnMenu">'+identity.entries()+'<button id="dnMarket"><span>水巷晚市</span><small>'+caption+'</small><b>'+(m.level?(s.market.run?'续摊':'看看'):'扩建')+' ›</b></button>'+
    '<div class="buttons"><button class="soft" id="dnLogLink">今日堂食</button><button class="primary" id="dnMenuBack">回去招待</button></div></section>')
   const bind=(id,fn)=>{document.getElementById(id).onclick=fn}
   document.getElementById('dnMarket').style.setProperty('--nmPoster','url("'+art.dining2+'")')
+  identity.bind()
   bind('dnMenuBack',hide)
   bind('dnLogLink',ledger)
   bind('dnMarket',m.level?openMarket:()=>mido.shop())
@@ -99,6 +101,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    '<div class="dnDock"><button id="dnHome">'+alley.houseIcon+'小家</button><button id="dnSuit">'+shot('dress')+'衣橱</button><button id="dnAct"></button><button id="dnPlay">'+shot('basket')+'闯关</button><button id="dnShop">'+shot('book')+'铺务</button></div>'
   const room=find('.dnRoom')
   room.style.backgroundImage=find('.dnTables').style.backgroundImage='url("'+art['dining'+m.level]+'")'
+  shopDecor.paint(room,s.decor)
   window.lopPose(find('#dnHost img'),s.suit,'suit',true)
   find('#dnEvents').onclick=events
   if(m.level)find('#dnNight').onclick=openMarket
@@ -107,7 +110,8 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   find('#dnSuit').onclick=()=>go(3)
   find('#dnPlay').onclick=()=>go(0)
   find('#dnSettings').onclick=guide
-  find('#dnLedger').onclick=find('#dnStars').onclick=ledger
+  find('#dnLedger').onclick=ledger
+  find('#dnStars').onclick=()=>identity.banner()?identity.list():ledger()
   find('#dnSignature').onclick=()=>regular.open(d.seats[d.active])
   find('#dnAct').onclick=()=>act(d.active)
   const runner=find('#dnRun')
@@ -157,6 +161,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  }
  function hud(){
   today()
+  identity.hud()
   find('#dnLedger span').textContent=s.coins
   const quick=find('#dnNight')
   if(quick){
@@ -173,7 +178,9 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   }
   const stars=find('#dnStars')
   stars.classList.toggle('bonus',readyGift())
-  stars.textContent='★ 口碑 '+d.stars+'　│　'+(d.claimed?'今日账本':readyGift()?'领 12 文':'三星单 '+d.perfect+'/3')+' ›'
+  const banquet=identity.banner()
+  stars.classList.toggle('sdActive',!!banquet)
+  stars.textContent='★ 口碑 '+d.stars+'　│　'+(banquet||(d.claimed?'今日账本':readyGift()?'日赏 12 文':'三星单 '+d.perfect+'/3'))+' ›'
   const runner=find('#dnRun')
   if(runner){
    const total=views.filter(v=>v.phase==='ready').length
@@ -286,10 +293,13 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    button.innerHTML=phase==='prep'?fresh.offer(t):(phase==='bill'||phase==='leave'?icon('coin'):['order','ready'].includes(phase)?plate(t.recipe):shot('steam'))+labels[phase]
   }
   const line=prefix+hint[phase]
-  const voice=phase==='order'?specials.greet(s.regulars,t.guest):
-   phase==='bill'&&t.signature?specials.profiles[t.guest].thanks:phase==='leave'?v.review:
-   phase==='prep'&&m.lili==='guard'&&t.wrong&&!t.miss?
-    (t.fresh?'栗栗拦下错料，不扣星 · 已加菜可退':'栗栗拦下了错料，这次不扣星'):fresh.voice(t,phase)
+  let voice=fresh.voice(t,phase)
+  if(phase==='order')voice=specials.greet(s.regulars,t.guest)
+  if(phase==='ready')voice=identity.anticipate(t)
+  if(phase==='bill'&&t.signature)voice=specials.profiles[t.guest].thanks
+  if(phase==='leave')voice=v.review
+  if(phase==='prep'&&m.lili==='guard'&&t.wrong&&!t.miss)
+   voice=t.fresh?'栗栗拦下错料，不扣星 · 已加菜可退':'栗栗拦下了错料，这次不扣星'
   const hintNode=find('#dnHint')
   if(hintNode.dataset.line!==line+voice){
    hintNode.dataset.line=line+voice;hintNode.textContent=line
@@ -336,7 +346,8 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   for(const v of bills){
    const t=v.t,i=views.indexOf(v)
    v.paid=charge(t)
-   v.review=regular.record(t)
+   const message=regular.record(t)
+   v.review=identity.record(t)||message
    d.served++;d.today++;d.income+=v.paid;d.stars+=3-t.miss
    if(!t.miss)d.perfect++
    // 收款和换单在同一次存档完成，离店动画仅展示上一位客人。

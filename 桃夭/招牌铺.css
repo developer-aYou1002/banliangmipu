@@ -1,0 +1,36 @@
+.sdEntry{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;margin:3cqw 0}
+.sdEntry button{flex-direction:column;gap:0;border-radius:3.5cqw;background:linear-gradient(#fffdf2,#ffe3b4);border:.5cqw solid #b76728;box-shadow:0 .6cqw #984a21;color:#84381f;padding:2.5cqw .5cqw;font-size:4.5cqw}
+.sdEntry span{height:11cqw;display:grid;place-items:center;margin-bottom:1cqw}
+.sdEntry span svg{height:11cqw;max-width:32cqw}
+.sdEntry small{display:block;font-size:3.4cqw;line-height:1.8;color:#2b6750}
+#dnEvents.sdNew:before{position:absolute;content:"";top:-2cqw;right:-1.5cqw;border-radius:6cqw;background:#ee5226;width:3.6cqw;height:3.6cqw;border:.5cqw solid #fff8cb}
+#sdList p{margin:1cqw 0;font-size:3.7cqw;line-height:1.45}
+.sdBanquet{display:flex;align-items:center;gap:2.2cqw;padding:2.5cqw 1.8cqw;background:#fff6dc;border:.45cqw solid #dbb57c;border-radius:3cqw;text-align:left;margin-top:2cqw}
+.sdBanquet[data-active=true]{background:#e1f3d3;border-color:#578257}
+.sdBanquet aside svg{display:block;width:10cqw;height:16cqw}
+.sdBanquet>div{flex:1;line-height:1.45}
+.sdBanquet strong{font-size:4.15cqw;color:#7f3916}
+.sdBanquet small{display:block;font-size:3.25cqw}
+.sdBanquet small:last-child{color:#18674c}
+.sdBanquet button,.sdBanquet>b{font-size:3.65cqw;min-width:19cqw;padding:1cqw;min-height:10cqw;display:grid;place-content:center}
+.sdBanquet button:disabled,#sdEdit button:disabled{background:#e9d4ad;color:#754c34;text-shadow:none;box-shadow:none;border-color:#cb9c66;opacity:1}
+#sdEdit{position:absolute;inset:0;z-index:9;pointer-events:auto;color:#73351c}
+#dining.sdEditing :is(#dnSeats,#dnHint,#dnPrep,#dnRun,#dnCollect,.dnDock,#dnStars,#dnSignature){visibility:hidden}
+.sdActions,.sdDrawer{position:absolute;left:2.5%;width:95%;background:#fff1d0;border:.6cqw solid #9e5722;box-shadow:0 .8cqw .1cqw #70321599,inset 0 0 0 .6cqw #ffd497;border-radius:4cqw;padding:1.4cqw}
+.sdActions{display:flex;top:14.4cqw;gap:1.4cqw;align-items:center}
+.sdActions button,.sdTabs button{font-size:3.85cqw;color:#853d1d;background:#ffe1a7;min-height:10.5cqw;padding:1cqw 3.2cqw;border-radius:3cqw}
+.sdActions #sdSave:enabled,.sdTabs button[aria-pressed=true]{background:#24694e;color:#fff6cd}
+#sdInfo{flex:1;text-align:center;font-size:3.36cqw;line-height:1.4}
+.sdDrawer{bottom:1.4cqw}
+.sdTabs,#sdChoices{display:flex;gap:1.2cqw}
+.sdTabs{margin-bottom:1cqw}
+.sdTabs button,#sdChoices button{flex:1;min-width:0}
+#sdChoices button{display:block;border:.5cqw solid #d9af77;border-radius:2.5cqw;padding:1cqw .25cqw;background:#fffcf0;color:#783418}
+#sdChoices button[aria-pressed=true]{border-color:#23765c;background:#e2f1d4;box-shadow:inset 0 0 0 .4cqw #23765c}
+#sdChoices span{display:grid;place-items:center;height:10cqw;font-size:7cqw}
+#sdChoices svg{height:10cqw;width:6.6cqw}
+#sdChoices[data-series=sign] svg{width:18cqw;height:6.5cqw}
+.sdEntry button:first-child span svg{width:29cqw;height:10cqw}
+#dining #dnStars.sdActive{background:linear-gradient(#466949,#1e5543);color:#fff4c3}
+#sdChoices b,#sdChoices small{display:block;line-height:1.35;font-size:3.6cqw}
+#sdChoices small{font-size:3cqw;color:#7e4e28}

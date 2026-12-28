@@ -1,0 +1,57 @@
+// 断网模拟 Android 存储桥和 iOS 本地页，走设置面板导出和导入，分享面板用测试替身。
+'use strict'
+const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright-core')
+const path=require('node:path')
+const toURL=p=>require('url').pathToFileURL(path.resolve(__dirname,'../桃夭',p)).href
+async function run(){
+ const chrome=await chromium.launch({channel:'chrome'}),wk=await webkit.launch()
+ try{
+ const pages=[]
+ for(let [browser,src] of [[chrome,'App/Android/app/src/main/assets/game.html'],[wk,'App/iOS/Mipu/game.html']]){
+  let p=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:360,height:740},reducedMotion:'reduce',offline:true})
+  if(browser===chrome)await p.addInitScript(()=>{window.MipuNative={readProgress:()=>sessionStorage.slot||null,writeProgress:v=>{sessionStorage.slot=v;return true}}})
+  p.setDefaultTimeout(8000)
+  await p.goto(toURL(src));await p.waitForSelector('#dining[data-phase=order]')
+  let tap=q=>p.tap(q)
+  const read=()=>p.evaluate(()=>JSON.parse(window.MipuNative?.readProgress()||localStorage['miban-shop.v1']))
+  async function menu(){if(await p.isVisible('#bkImport'))return;await tap('#dnSettings');await tap('#openBackup')}
+  async function load(buf){
+   await menu();await p.setInputFiles('#bkFile',{name:'mipu.json',mimeType:'application/json',buffer:buf})
+   await Promise.all([p.waitForEvent('load'),tap('#bkConfirm')])
+   await p.waitForSelector('#dining')
+   return read()
+  }
+  async function dump(){
+   await p.evaluate(()=>window.mipuShare=(n,text)=>{window.backup=text;return true})
+   await menu();await tap('#bkExport')
+   return Buffer.from((await p.evaluate(()=>window.backup)).split(',')[1],'base64')
+  }
+  pages.push({load,dump,tap,p,read})
+ }
+ const [android,ios]=pages
+ // 构造没有印章、鱼篓、分工、晚市或装饰字段的旧档。所有数据来自隔离浏览器。
+ const old=await android.read()
+ for(const key of ['regulars','market','creel','decor'])delete old[key]
+ delete old.mido.lili
+ old.mido.level=1
+ const seat=old.dining.seats[0]
+ delete seat.fresh;delete seat.signature
+ old.dining.next=2
+ old.dining.seats.push({...seat,guest:2,recipe:1,step:4})
+ const base=await android.load(Buffer.from(JSON.stringify({game:'miban-shop',version:1,data:old})))
+ assert.equal(base.dining.seats[1].step,4)
+ assert.equal(base.mido.lili,'rest')
+ const d=base.dining
+ Object.assign(d,{stars:39,served:16});base.orders=5;base.dispatch={sent:[1,2,1,1],pick:0};Object.assign(base.mido,{joined:true,job:'runner',lili:'guard'})
+ Object.assign(base,{decor:{sign:2,cloth:1,light:3,active:2,counts:[3,1,0],claimed:1},creel:{carp:2,blue:1,pink:1,shrimp:0},market:{day:20261228,best:7,run:{seed:123,next:2,served:2,streak:2,score:4,index:1,spent:500,elapsed:3000}}})
+ await android.load(Buffer.from(JSON.stringify({game:'miban-shop',version:1,data:base})))
+ const one=await ios.load(await android.dump())
+ const two=await android.load(await ios.dump())
+ for(const obj of [one,two]){
+  for(const k of ['dining','market','creel','decor','regulars'])assert.deepEqual(obj[k],base[k])
+  assert.equal(obj.mido.lili,'guard');assert.equal(obj.mido.job,'runner')
+ }
+ console.log('PASS Chrome Android 旧版双桌导入 → WebKit iOS → Chrome Android 备份，断网；营业单、鱼篓、印章、排班、暂停半份晚市单、装饰和宴席一致')
+ }finally{await chrome.close();await wk.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

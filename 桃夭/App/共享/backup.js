@@ -199,6 +199,7 @@
     }
     if (v.dining !== undefined) result.dining = diningData(v.dining, result.mido?.level)
     if(v.market!==undefined)result.market=nightMarket.read(v.market,result.mido?.level)
+    if(v.decor!==undefined)result.decor=shopIdentity.read(v.decor,result.dining?.stars||0)
     if(v.regulars!==undefined){
       const r=record(v.regulars),limit=3+3*(result.mido?.level||0)
       result.regulars={special:integer(r.special,limit-1,-1),visits:list(r.visits,4).map(n=>integer(n)),

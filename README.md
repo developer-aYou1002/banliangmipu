@@ -1,5 +1,11 @@
 # 半两米铺
 
+## 1.29.0 我的招牌铺
+
+点米铺上方的店匾打开「我的米铺」。累计口碑达到 3、12、24 星，依次解锁桃花酿、荷风渡、星月辞三套装饰。店匾、灯饰、桌布可混搭。没解锁也能进店试摆。点撤销退一步，取消整次试摆，保存后才更改铺面。口碑和铜钱都不会扣除。
+
+口碑达到 6、15、30 星可分别开清明踏青席、夏至荷风席、白露赏月席。开席后，结账时分别计入三星单、自家加菜单、合口味的招牌单。可暂停、换席，三席各自保留进度。满席后点店匾，在「节气宴席」里领取一次宴赏。每日三星单的日赏仍从铜钱账本里领。
+
 ## 1.28.0 水巷晚市
 
 水巷食堂开张后，点店名旁的「晚市」自愿摆摊。30 秒内按菜签从左到右点菜，招待八位街坊。每客 2 文，连续上到第 3 位起每位多 1 文，第 5 位起每位多 2 文。点错会断连，客人耐心用完就换下一位。每天最多 26 文，重玩补发比当天最好成绩多出的部分。
@@ -150,9 +156,9 @@
 
 | 版本 | 文件 | 使用方法 |
 | --- | --- | --- |
-| Android 1.28.0 | [下载 APK](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-1.28.0.apk) | 安卓 10 及以上，使用新版系统 WebView。安装后可离线游玩。 |
-| iPhone 1.28.0 | [下载 Xcode 工程](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-iPhone%E5%B7%A5%E7%A8%8B-1.28.0.zip) | iOS 16.4 及以上。解压后在 Mac 上用 Xcode 选择自己的团队和设备运行。[签名步骤](桃夭/App/iOS/README.md) |
-| 网页 1.28.0 | [下载离线单文件](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA.html) | 下载后用浏览器打开。原版文档和二维码中的私人试玩页需要访问权限。 |
+| Android 1.29.0 | [下载 APK](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-1.29.0.apk) | 安卓 10 及以上，使用新版系统 WebView。安装后可离线游玩。 |
+| iPhone 1.29.0 | [下载 Xcode 工程](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-iPhone%E5%B7%A5%E7%A8%8B-1.29.0.zip) | iOS 16.4 及以上。解压后在 Mac 上用 Xcode 选择自己的团队和设备运行。[签名步骤](桃夭/App/iOS/README.md) |
+| 网页 1.29.0 | [下载离线单文件](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA.html) | 下载后用浏览器打开。原版文档和二维码中的私人试玩页需要访问权限。 |
 | 仓鼠原版 1.0 | [米半两](米半两/游戏/说明.md) | 保留初版角色、玩法、源码和美术。 |
 
 安卓包已在断网的 Android 16 模拟器上从 1.4.1 覆盖升级，盘面和铜钱均保留。iPhone 工程尚待签名与真机验证，仓库不提供签名 IPA。可用 [SHA-256 校验清单](桃夭/App/SHA256.txt) 核对四个 App 交付文件。

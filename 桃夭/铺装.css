@@ -1,0 +1,17 @@
+/* 视觉层不接管任何触控。单桌桌旗在客人身后，扩建后的桌旗贴在桌面与盘子之间。 */
+.sdPiece{position:absolute;display:block;pointer-events:none;inset:0}
+.sdPiece svg{width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
+#dining .dnTop strong.sdPanel{background:none;outline:0;border-color:transparent;box-shadow:none;text-shadow:0 .4cqw .2cqw #5d241f}
+.sdPiece[data-piece=sign]{inset:-18% -16%;z-index:-1;filter:drop-shadow(0 .45cqw .25cqw #50231288)}
+.sdPiece[data-piece=cloth]{z-index:1;}
+#dining[data-stage="0"] .sdPiece[data-piece=cloth]{z-index:-1}
+.sdPiece[data-piece=light]{z-index:-1}
+.sdPiece[data-piece=light] svg{position:absolute;transform-origin:50% 0;top:calc(18% + 12cqw);left:.2%;width:8.75%;height:min(16cqw,calc(13.35% - 11.9cqw));filter:drop-shadow(0 .6cqw .6cqw #81360055) drop-shadow(0 0 2cqw #ffe89d)}
+.sdPiece[data-piece=light] svg+svg{left:auto;right:1%}
+#dining[data-stage="0"] .sdPiece[data-piece=light] svg{left:-.55%;top:20.5%;width:18.8%;height:19.5%}
+#dining[data-stage="0"] .sdPiece[data-piece=light] svg+svg{left:auto;right:1%;top:21%;width:13.5%;height:15.1%}
+@media(prefers-reduced-motion:no-preference){
+ .sdPiece[data-piece=light] svg{animation:sdLantern 4.8s ease-in-out infinite}
+ .sdPiece[data-piece=light] svg+svg{animation-delay:-2.4s}
+ @keyframes sdLantern{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+}

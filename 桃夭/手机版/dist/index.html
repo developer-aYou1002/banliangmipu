@@ -1801,6 +1801,61 @@ header h1 span{cursor:pointer}
 .nmResume>div{display:flex;align-items:center;justify-content:center;gap:1.8cqw;padding:1.2cqw 0}
 .nmResume span{display:grid;justify-items:center;min-width:17cqw}
 .nmResume .dnPlate{width:10cqw;height:10cqw}
+
+/* 视觉层不接管任何触控。单桌桌旗在客人身后，扩建后的桌旗贴在桌面与盘子之间。 */
+.sdPiece{position:absolute;display:block;pointer-events:none;inset:0}
+.sdPiece svg{width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
+#dining .dnTop strong.sdPanel{background:none;outline:0;border-color:transparent;box-shadow:none;text-shadow:0 .4cqw .2cqw #5d241f}
+.sdPiece[data-piece=sign]{inset:-18% -16%;z-index:-1;filter:drop-shadow(0 .45cqw .25cqw #50231288)}
+.sdPiece[data-piece=cloth]{z-index:1;}
+#dining[data-stage="0"] .sdPiece[data-piece=cloth]{z-index:-1}
+.sdPiece[data-piece=light]{z-index:-1}
+.sdPiece[data-piece=light] svg{position:absolute;transform-origin:50% 0;top:calc(18% + 12cqw);left:.2%;width:8.75%;height:min(16cqw,calc(13.35% - 11.9cqw));filter:drop-shadow(0 .6cqw .6cqw #81360055) drop-shadow(0 0 2cqw #ffe89d)}
+.sdPiece[data-piece=light] svg+svg{left:auto;right:1%}
+#dining[data-stage="0"] .sdPiece[data-piece=light] svg{left:-.55%;top:20.5%;width:18.8%;height:19.5%}
+#dining[data-stage="0"] .sdPiece[data-piece=light] svg+svg{left:auto;right:1%;top:21%;width:13.5%;height:15.1%}
+@media(prefers-reduced-motion:no-preference){
+ .sdPiece[data-piece=light] svg{animation:sdLantern 4.8s ease-in-out infinite}
+ .sdPiece[data-piece=light] svg+svg{animation-delay:-2.4s}
+ @keyframes sdLantern{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+}
+
+.sdEntry{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;margin:3cqw 0}
+.sdEntry button{flex-direction:column;gap:0;border-radius:3.5cqw;background:linear-gradient(#fffdf2,#ffe3b4);border:.5cqw solid #b76728;box-shadow:0 .6cqw #984a21;color:#84381f;padding:2.5cqw .5cqw;font-size:4.5cqw}
+.sdEntry span{height:11cqw;display:grid;place-items:center;margin-bottom:1cqw}
+.sdEntry span svg{height:11cqw;max-width:32cqw}
+.sdEntry small{display:block;font-size:3.4cqw;line-height:1.8;color:#2b6750}
+#dnEvents.sdNew:before{position:absolute;content:"";top:-2cqw;right:-1.5cqw;border-radius:6cqw;background:#ee5226;width:3.6cqw;height:3.6cqw;border:.5cqw solid #fff8cb}
+#sdList p{margin:1cqw 0;font-size:3.7cqw;line-height:1.45}
+.sdBanquet{display:flex;align-items:center;gap:2.2cqw;padding:2.5cqw 1.8cqw;background:#fff6dc;border:.45cqw solid #dbb57c;border-radius:3cqw;text-align:left;margin-top:2cqw}
+.sdBanquet[data-active=true]{background:#e1f3d3;border-color:#578257}
+.sdBanquet aside svg{display:block;width:10cqw;height:16cqw}
+.sdBanquet>div{flex:1;line-height:1.45}
+.sdBanquet strong{font-size:4.15cqw;color:#7f3916}
+.sdBanquet small{display:block;font-size:3.25cqw}
+.sdBanquet small:last-child{color:#18674c}
+.sdBanquet button,.sdBanquet>b{font-size:3.65cqw;min-width:19cqw;padding:1cqw;min-height:10cqw;display:grid;place-content:center}
+.sdBanquet button:disabled,#sdEdit button:disabled{background:#e9d4ad;color:#754c34;text-shadow:none;box-shadow:none;border-color:#cb9c66;opacity:1}
+#sdEdit{position:absolute;inset:0;z-index:9;pointer-events:auto;color:#73351c}
+#dining.sdEditing :is(#dnSeats,#dnHint,#dnPrep,#dnRun,#dnCollect,.dnDock,#dnStars,#dnSignature){visibility:hidden}
+.sdActions,.sdDrawer{position:absolute;left:2.5%;width:95%;background:#fff1d0;border:.6cqw solid #9e5722;box-shadow:0 .8cqw .1cqw #70321599,inset 0 0 0 .6cqw #ffd497;border-radius:4cqw;padding:1.4cqw}
+.sdActions{display:flex;top:14.4cqw;gap:1.4cqw;align-items:center}
+.sdActions button,.sdTabs button{font-size:3.85cqw;color:#853d1d;background:#ffe1a7;min-height:10.5cqw;padding:1cqw 3.2cqw;border-radius:3cqw}
+.sdActions #sdSave:enabled,.sdTabs button[aria-pressed=true]{background:#24694e;color:#fff6cd}
+#sdInfo{flex:1;text-align:center;font-size:3.36cqw;line-height:1.4}
+.sdDrawer{bottom:1.4cqw}
+.sdTabs,#sdChoices{display:flex;gap:1.2cqw}
+.sdTabs{margin-bottom:1cqw}
+.sdTabs button,#sdChoices button{flex:1;min-width:0}
+#sdChoices button{display:block;border:.5cqw solid #d9af77;border-radius:2.5cqw;padding:1cqw .25cqw;background:#fffcf0;color:#783418}
+#sdChoices button[aria-pressed=true]{border-color:#23765c;background:#e2f1d4;box-shadow:inset 0 0 0 .4cqw #23765c}
+#sdChoices span{display:grid;place-items:center;height:10cqw;font-size:7cqw}
+#sdChoices svg{height:10cqw;width:6.6cqw}
+#sdChoices[data-series=sign] svg{width:18cqw;height:6.5cqw}
+.sdEntry button:first-child span svg{width:29cqw;height:10cqw}
+#dining #dnStars.sdActive{background:linear-gradient(#466949,#1e5543);color:#fff4c3}
+#sdChoices b,#sdChoices small{display:block;line-height:1.35;font-size:3.6cqw}
+#sdChoices small{font-size:3cqw;color:#7e4e28}
 </style>
 </head>
 <body>
@@ -7340,6 +7395,293 @@ window.diningPlate=(()=>{
  return {open,read,init}
 })()
 
+// 三景的桌沿透视不同。场景丝绸与原背景使用同样的横纵缩放，匾额和灯笼则按字号及可用高度摆放。
+;window.shopDecor=(()=>{
+ 'use strict'
+ const names={
+  sign:['原木匾','桃花笺','碧荷匾','金月匾'],
+  light:['原灯','桃花灯','碧荷灯','月兔灯'],
+  cloth:['原桌','绯桃锦','青莲绫','星河缎']
+ }
+ const themes=['原貌','桃花酿','荷风渡','星月辞']
+ // 纹样以中心为原点，约 66 × 66。灯笼、金边匾、桌旗共用刺绣。
+ const colors=[
+  ['#b67942','#7d411d','#572914','#f0ba76','#fff3c4'],
+  ['#ec7964','#b54245','#7a2836','#ffb592','#fff3c4'],
+  ['#62baa0','#256b66','#114742','#a5dcc4','#fff1ad'],
+  ['#6466af','#3d437e','#262653','#b8c0f7','#ffdf8d']
+ ]
+ const flower='<g fill="#ffe9cd" stroke="#b44e39" stroke-width="1.3">'+[0,72,144,216,288].map(a=>
+  '<g transform="rotate('+a+')"><path d="M0 1C-4 1-18-13-12-26Q-6-35 0-28Q8-35 13-23C16-12 7-3 0 1Z"/><path d="M0-3Q-6-9-4-19Q4-17 0-3" fill="#ff9c8c" stroke="none"/></g>'
+ ).join('')+'<circle r="8" fill="#f8b733"/><circle cy="-2.5" r="3" fill="#fffcd1" stroke="none"/></g>'
+ const lotus='<g fill="#ffebae" stroke="#327867" stroke-width="1.6"><path d="M0 21Q-26 23-35-4Q-19-5 0 7Q20-5 35-4Q26 23 0 21Z"/><path d="M0 21Q-24 13-25-18Q-2-9 0 2Q2-9 25-18Q24 13 0 21Z" fill="#fff9df"/><path d="M0 20Q-21 0 0-30Q21 0 0 20" fill="#ffc0a4"/><path d="M0 17Q-8 9 0-16Q8 9 0 17" fill="#fff4ce" stroke="none"/><path d="M-26 22Q-13 21-7 27Q-20 29-26 22M26 22Q13 21 7 27Q20 29 26 22" fill="#a4e6c3"/></g>'
+ const star='<path fill="#ffe799" d="M0-14Q1-2 10 0Q1 2 0 14Q-2 2-10 0Q-2-2 0-14"/>'
+ const moon='<path d="M10-31A32 32 0 1 0 31 9C1 19-21-11 10-31Z" fill="#ffdc70" stroke="#884422" stroke-width="1.4"/><path d="M4-29Q-40-16-19 20Q-35-17 4-29" fill="#fffbc1"/><g transform="translate(11 -10)">'+star+'</g><g transform="translate(26 -23)scale(.5)">'+star+'</g>'
+ const bunny='<g stroke="#744740" stroke-width="2.8" stroke-linecap="round"><path fill="#fffae0" d="M-14-8C-32-39-8-45-5-14C-4-47 17-44 5-11C26-8 23 19 0 17C-14 16-24 1-14-8Z"/><path d="M-12-29L-10-19M4-30L2-20" stroke="#ffa29a"/><circle cx="10" cy="0" r="2" fill="#6a3e32"/><circle cx="5" cy="6" r="3.8" fill="#ffbb9b" stroke="none"/></g>'
+ const motifs=[flower,flower,lotus,moon]
+ const at=(x,y,k,art,angle=0)=>'<g transform="translate('+x+' '+y+')rotate('+angle+')scale('+k+')">'+art+'</g>'
+ let id=0
+ function material(i){
+  const [high,mid,low,edge,stitch]=colors[i],prefix='riceDecor'+(++id)
+  let defs=''
+  function shade(name,stops,vertical=false,glow=false){
+   const tag=glow?'radialGradient':'linearGradient',dir=glow?'cx="46%" cy="44%" r="62%"':vertical?'x1="0" x2="0" y1="0" y2="1"':''
+   defs+='<'+tag+' id="'+prefix+name+'" '+dir+'>'+stops.map((color,j)=>'<stop offset="'+j/(stops.length-1)+'" stop-color="'+color+'"/>').join('')+'</'+tag+'>'
+   return 'url(#'+prefix+name+')'
+  }
+  const gold=shade('g',['#a55723','#ffda75','#ffefaa','#f1a63d','#ffdd82','#a74a1c'])
+  const silk=shade('s',[mid,high,edge,high,mid,high,mid,low])
+  const plate=shade('p',[high,mid,low,mid],true)
+  const glow=shade('l',[edge,high,mid,low],false,true)
+  return {gold,silk,plate,glow,high,mid,low,edge,stitch,pattern:motifs[i],defs:'<defs>'+defs+'</defs>'}
+ }
+ const svg=(view,defs,art)=>'<svg aria-hidden="true" focusable="false" viewBox="'+view+'" preserveAspectRatio="none" stroke-linejoin="round">'+defs+art+'</svg>'
+ function board(i,icon){
+  const {plate,gold,pattern,stitch,low,defs}=material(i)
+  const d=['M15 5H285Q297 5 297 16V88Q297 100 285 100H15Q3 100 3 88V16Q3 5 15 5Z',
+   'M3 25Q19 24 23 9L98 9Q150-4 202 9H277Q281 24 297 25V79Q281 80 277 95H202Q150 108 98 95H23Q19 80 3 79Z',
+   'M15 5H285Q284 17 297 19V85Q284 87 285 99H15Q16 87 3 85V19Q16 17 15 5Z',
+   'M5 16Q73 9 95 13Q150-8 205 13Q227 9 295 16L298 72Q280 96 211 93Q150 107 89 93Q20 96 2 72Z'][i]
+  const frame='<path d="'+d+'" stroke="#71381c" stroke-width="10"/><path d="'+d+'" stroke="'+gold+'" fill="'+plate+'" stroke-width="5"/><path d="'+d+'" stroke="'+stitch+'" fill="none" stroke-width="2" transform="translate(8 7)scale(.947 .865)"/>'
+  const side='<path d="M27 24l-4 5 4 4 4-4ZM27 72l-4 4 4 5 4-5Z" fill="'+stitch+'"/>'+at(27,52,.52,pattern)
+  return svg('-3 -2 306 109',defs,frame+side+'<g transform="translate(300)scale(-1 1)">'+side+'</g>'+(icon?'<g stroke="'+low+'" stroke-width="5" fill="'+gold+'"><circle cx="150" cy="52" r="35"/></g>'+at(150,52,.87,pattern):''))
+ }
+ function lantern(i){
+  const {glow,stitch,gold,low,edge,pattern,defs}=material(i)
+  const cap='<path d="M32 0Q60-6 88 0V10Q60 7 32 10Z" fill="'+gold+'" stroke="#874823" stroke-width="2.8"/><path d="M36 1Q60-2 84 1" stroke="#fff8ac" stroke-width="2" fill="none"/>'
+  const body=i===2?'M32 35L7 51V112L32 127H88L113 112V51L88 35Z':'M32 35C-2 42-6 116 32 127H88C126 116 122 42 88 35Z'
+  const ribs=i===2?'M36 37L25 53V109L36 124M84 37L95 53V109L84 124':'M36 38C18 55 18 107 36 124M84 38C102 55 102 107 84 124'
+  const lines=Array.from({length:7},(_,j)=>'<path d="M10 '+(51+10*j)+'q50 -9 100 0"/>').join('')
+  const charm=i===3?at(60,84,1.1,bunny)+at(86,61,.64,star)+at(35,96,.52,star):at(60,80,1.1,pattern)
+  return svg('0 0 120 218',defs,'<path d="M60 0V150" stroke="#6a3720" stroke-width="6"/><path d="M60 0V150" stroke="'+gold+'" stroke-width="3"/>'+
+   '<path d="'+body+'" fill="'+glow+'" stroke="#76371c" stroke-width="3.5"/>'+
+   '<g fill="none" stroke="'+edge+'" stroke-width="1.8" opacity=".45">'+lines+'</g><path d="'+ribs+'" fill="none" stroke="'+stitch+'" stroke-width="1.9"/>'+
+   '<path d="M20 61Q21 49 33 44" fill="none" stroke="#fffecc" stroke-width="5" stroke-linecap="round" opacity=".7"/>'+
+   charm+at(0,27,1,cap)+'<g transform="translate(0 135)scale(1 -1)">'+cap+'</g>'+
+   '<g stroke="#844820" stroke-width="2.8" fill="'+gold+'"><circle cx="60" cy="146" r="9"/><path d="M60 157C44 160 55 191 44 209Q59 215 76 209C65 191 76 160 60 157Z"/><rect x="47" y="162" width="26" height="9" rx="4" fill="'+low+'"/></g><path d="M57 175L53 208M63 176L65 208" stroke="#ffe88a" stroke-width="2"/>')
+ }
+ function cloth(i,stage){
+  const {gold,silk,mid,low,edge,stitch,pattern,defs:inks}=material(i)
+  const uid='riceWeave'+id
+  const defs=inks+'<defs><pattern id="'+uid+'" patternUnits="userSpaceOnUse" width="26" height="17"><path d="M0 17Q13-4 26 17M0 9Q13-13 26 9M-13 1Q0-18 13 1M13 1Q26-18 39 1" stroke="'+stitch+'" stroke-width="1.2" opacity=".2" fill="none"/><path d="M0 3H26M0 7H26M0 11H26M0 15H26" stroke="'+low+'" stroke-width=".55" opacity=".32"/></pattern></defs>'
+  const weave=d=>'<path d="'+d+'" fill="url(#'+uid+')"/>'
+  const stitches='<g stroke="'+stitch+'" fill="none" stroke-width="1.5" stroke-dasharray="1.6 3.1" stroke-linecap="round"><path d="M62 27Q28 32 28 64Q27 93 64 95M76 27Q110 32 110 64Q111 93 74 95"/></g>'
+  const seam=(y,width)=>'<path d="M0 '+y+'h'+width+'" fill="none" stroke="'+gold+'" stroke-width="3"/>'
+  const border=(x,y)=>'<path d="M'+x+' 2v'+y+'" stroke="'+stitch+'" stroke-width="2.8" fill="none"/><path d="M'+(x+3)+' 4v'+(y-4)+'" stroke="'+mid+'" stroke-width="1.2" stroke-dasharray="3 2" fill="none"/>'
+  const hem=y=>border(5,y)+'<g transform="translate(100)scale(-1 1)">'+border(5,y)+'</g>'
+  const starlets=at(21,39,.49,star)+at(76,23,.32,star)+at(75,118,.5,star)+at(30,134,.32,star)
+  const braid='<path d="M18 23Q34 33 44 10Q48 3 55 10Q64 33 82 23M25 23Q31 4 44 21Q51 32 58 19Q73 5 75 23" fill="none" stroke="'+stitch+'" stroke-width="2"/>'
+  const large=stage===0||stage===2
+  if(large){
+   const day=stage===0
+   const shape=day?'M17 1H119L138 108H0Z':'M26 0Q70-3 114 0L137 116Q68 133 1 111Z'
+   // 留出庭院茶具与前台蒸笼的空位。
+   const y=day?108:116
+   const panel=day?'M0 108H138V171L121 172L111 184H27L17 172H0Z':'M1 111Q68 133 137 116V141Q74 165 1 139Z'
+   const frill=day?'M5 113H133V165L117 166L107 178H31L21 166H5Z':'M5 116Q68 138 133 121V138Q74 156 5 135Z'
+   const front='<path d="'+panel+'" stroke="'+low+'" stroke-width="1.8" fill="'+silk+'"/><path d="'+panel+'" fill="'+low+'" opacity=".29"/>'+weave(panel)+'<path d="'+frill+'" fill="none" stroke="'+stitch+'" stroke-width="2.5"/>'+
+    (day?at(69,145,.86,pattern)+at(26,138,.8,star)+at(112,138,.8,star):'<path d="M9 128Q75 149 131 131" fill="none" stroke="'+stitch+'" stroke-dasharray="1 7" stroke-linecap="round" stroke-width="3"/>')
+   const lines=day?'M5 106L21 5H116L133 106ZM11 105L25 9H112L127 105':'M6 108L30 4Q70 1 110 4L132 113M11 110L34 8Q70 5 106 8L127 114'
+   const mat='<path d="'+shape+'" fill="'+silk+'" stroke="'+low+'" stroke-width="1.8"/><path d="'+shape+'" fill="'+edge+'" opacity=".19"/>'+weave(shape)+'<path d="'+lines+'" fill="none" stroke="'+stitch+'" stroke-width="2"/>'+
+    stitches+at(69,61,.92,pattern)+at(35,87,.65,star)+at(104,32,.65,star)+at(46,27,.51,star)+at(95,92,.5,star)+(day?seam(y,138):'')
+   const place=day?'translate(166 444)scale(.92 .90)':'translate(110 546)scale(1 .90)'
+   return svg('0 0 390 758',defs,'<g transform="'+place+'">'+front+mat+'</g>')
+  }
+  const upper='<path d="M0 0H100V160H0Z" fill="'+silk+'" stroke="'+low+'" stroke-width="3"/><path d="M0 0H100V160H0Z" fill="'+edge+'" opacity=".25"/>'+hem(156)+seam(4,100)+at(50,80,1.06,pattern)+starlets+braid+'<g transform="translate(0 160)scale(1 -1)">'+braid+'</g>'
+  const drop='<path d="M0 0H100V120L50 130L0 120Z" fill="'+silk+'" stroke="'+low+'" stroke-width="4"/><path d="M0 0H100V120L50 130L0 120Z" fill="'+low+'" opacity=".35"/>'+hem(115)+seam(4,100)+'<path d="M6 115L50 124L94 115" stroke="'+stitch+'" fill="none" stroke-width="5"/>'+at(50,68,1.05,pattern)+braid
+  if(stage<0)return svg('-2 -2 104 166',defs,upper)
+  // 水巷食堂两个方桌，前缘与桌旗分别投影。
+  const scarf=(x,y)=>'<g transform="translate('+x+' '+y+')"><g transform="matrix(-.24 .14 .33 .194 0 0)">'+upper+'</g><g transform="matrix(-.24 .14 0 .265 52.8 31.04)">'+drop+'</g></g>'
+  return svg('0 0 390 758',defs,scarf(75,523)+scarf(263,519))
+ }
+ const choice=v=>Number.isInteger(v)&&v>=0&&v<=3?v:0
+ function icon(key,index){
+  const i=choice(index)
+  if(key==='sign')return board(i,true)
+  if(key==='light')return lantern(i)
+  if(key==='cloth')return cloth(i,-1)
+  return ''
+ }
+ function paint(room,prefs={}){
+  if(!room)return
+  const stage=Number(room.closest('#dining')?.dataset.stage)||0
+  const title=room.querySelector('.dnTop strong')
+  function place(key,parent,render){
+   const i=choice(prefs?.[key]),old=parent.querySelector('.sdPiece[data-piece="'+key+'"]')
+   const mark=stage+'/'+i
+   if(old?.dataset.styleId===mark)return
+   old?.remove()
+   if(!i)return
+   const slot=document.createElement('span')
+   slot.className='sdPiece';slot.dataset.styleId=mark;slot.dataset.piece=key;slot.setAttribute('aria-hidden','true')
+   slot.innerHTML=render(i);parent.append(slot)
+  }
+  if(title){
+   title.classList.toggle('sdPanel',!!choice(prefs?.sign))
+   place('sign',title,i=>board(i,false))
+  }
+  place('cloth',room,i=>cloth(i,stage))
+  place('light',room,i=>lantern(i)+lantern(i))
+ }
+ return {paint,icon,names,themes}
+})()
+
+// 装修只改外观，累计口碑不会被扣除。各席按收钱时的排期计数。
+;window.shopIdentity=(()=>{
+ 'use strict'
+ const parts={sign:'店匾',light:'灯饰',cloth:'桌布'}
+ const limits=[0,3,12,24]
+ const banquets=[
+  {name:'清明踏青席',need:6,goal:3,prize:12,rule:'收下三份三星餐费',match:t=>!t.miss},
+  {name:'夏至荷风席',need:15,goal:2,prize:18,rule:'结算两桌自家加菜',match:t=>!!t.fresh},
+  {name:'白露赏月席',need:30,goal:2,prize:24,rule:'结算两桌合口味的招牌菜',match:t=>t.signature}
+ ]
+ function read(o,stars){
+  const check=ok=>{if(!ok)throw Error('铺子记录有误')}
+  function number(n,cap){
+   check(Number.isSafeInteger(n)&&n>=0&&n<=cap);return n
+  }
+  check(o&&typeof o==='object'&&!Array.isArray(o))
+  const a={active:number(o.active,3),claimed:number(o.claimed,7)}
+  for(const key in parts){
+   a[key]=number(o[key],3)
+   check(limits[a[key]]<=stars)
+  }
+  check(Array.isArray(o.counts)&&o.counts.length===3)
+  a.counts=banquets.map((b,i)=>{
+   const n=number(o.counts[i],b.goal)
+   if(n||a.active===i+1)check(stars>=b.need)
+   if(a.active===i+1)check(n<b.goal)
+   if(a.claimed&(1<<i))check(n===b.goal)
+   return n
+  })
+  return a
+ }
+ function init(s){
+  if(s.decor){
+   try{s.decor=read(s.decor,s.dining?.stars||0);return}catch{}
+  }
+  s.decor={sign:0,light:0,cloth:0,active:0,counts:[0,0,0],claimed:0}
+ }
+ function mount({s,root,find,popup,heading,hide,sfx,save,pay,draw,events}){
+  const a=s.decor,stars=()=>s.dining.stars
+  const ready=i=>a.counts[i]===banquets[i].goal&&!(a.claimed&(1<<i))
+  const progress=i=>a.counts[i]+'/'+banquets[i].goal
+  function anticipate(t){
+   const b=banquets[a.active-1]
+   if(!b)return ''
+   return b.match(t)?b.name+' · 结账可添一桌':b.name+' · 这桌照常收钱'
+  }
+  function record(t){
+   const i=a.active-1,b=banquets[i]
+   if(!b||!b.match(t))return ''
+   a.counts[i]++
+   if(ready(i)){a.active=0;return b.name+'已满席，点店匾领宴赏'}
+   return b.name+' · '+progress(i)
+  }
+  function status(){
+   if(banquets.some((_,i)=>ready(i)))return '点这里领宴赏'
+   if(a.active)return banquets[a.active-1].name+' · '+progress(a.active-1)
+   if(a.claimed===7)return '三席圆满 · 宴帖已集齐'
+   return '已完成 '+a.counts.filter((n,i)=>n===banquets[i].goal).length+' / 3'
+  }
+  function banner(){
+   const i=a.active-1
+   return i<0?'':banquets[i].name.slice(0,2)+'席 '+progress(i)
+  }
+  function hud(){
+   const sign=find('#dnEvents')
+   sign.classList.toggle('sdNew',banquets.some((_,i)=>ready(i)))
+   sign.setAttribute('aria-label','我的米铺 · 布置店铺 · '+status())
+  }
+  function entries(){
+   const n=limits.filter(v=>v<=stars()).length-1
+   return '<div class="sdEntry"><button id="dnDress"><span>'+shopDecor.icon('sign',a.sign||1)+'</span>布置米铺<small>已解锁 '+n*3+' / 9 件</small></button>'+
+    '<button id="dnFeast"><span>'+window.diningPlate(6)+'</span>节气宴席<small>'+status()+'</small></button></div>'
+  }
+  function bind(){
+   const by=id=>document.getElementById(id)
+   by('dnDress').onclick=edit
+   by('dnFeast').onclick=list
+  }
+  function list(){
+   popup(heading('节气宴席')+'<section id="sdList"><p>口碑 ★ '+stars()+'　只计开席后的结账<br>可随时换席，已完成的桌数保留。</p>'+
+    banquets.map((b,i)=>{
+     const n=i+1,done=a.claimed&(1<<i),locked=b.need>stars(),active=a.active===n
+     const action=done?'<b>已领赏</b>':ready(i)?'<button class="primary" data-prize="'+n+'">宴赏 '+b.prize+' 文</button>':
+      '<button class="'+(active?'soft':'primary')+'" data-feast="'+(active?0:n)+'" '+(locked?'disabled':'')+'>'+(active?'暂停':locked?'★ '+b.need+' 开':'开席')+'</button>'
+     return '<div class="sdBanquet" data-active="'+active+'"><aside>'+shopDecor.icon('light',n)+'</aside>'+
+      '<div><strong>'+b.name+'</strong><small>'+b.rule+'</small><small>'+(active?'开席中 · ':'')+progress(i)+'　赏 '+b.prize+' 文</small></div>'+action+'</div>'
+    }).join('')+'<div class="buttons"><button class="soft" id="sdListBack">我的米铺</button><button class="primary" id="sdReturn">回去招待</button></div></section>')
+   const panel=document.getElementById('sdList')
+   panel.querySelector('#sdListBack').onclick=events
+   panel.querySelector('#sdReturn').onclick=hide
+   for(const btn of panel.querySelectorAll('[data-feast]'))btn.onclick=()=>{
+    const n=Number(btn.dataset.feast),b=banquets[n-1]
+    if(!panel.isConnected||n&&(!b||b.need>stars()||a.counts[n-1]>=b.goal))return
+    a.active=n;save();sfx('pop');hide();draw()
+   }
+   for(const btn of panel.querySelectorAll('[data-prize]'))btn.onclick=()=>{
+    const i=Number(btn.dataset.prize)-1
+    if(!panel.isConnected||!ready(i))return
+    a.claimed|=1<<i
+    pay(banquets[i].prize);sfx('win');draw();list()
+   }
+  }
+  function edit(){
+   hide()
+   const room=find('.dnRoom'),dock=find('.dnDock'),history=[]
+   let part='sign'
+   const draft={sign:a.sign,light:a.light,cloth:a.cloth}
+   const locked=()=>Object.keys(parts).filter(k=>limits[draft[k]]>stars())
+   const controls=document.createElement('section')
+   controls.id='sdEdit'
+   room.inert=dock.inert=true;root.classList.add('sdEditing')
+   controls.innerHTML='<div class="sdActions"><button id="sdCancel">取消</button><button id="sdUndo">撤销</button><span id="sdInfo" role="status"></span><button id="sdSave">保存</button></div>'+
+    '<div class="sdDrawer"><div class="sdTabs">'+Object.entries(parts).map(([k,v])=>'<button data-part="'+k+'">'+v+'</button>').join('')+
+    '</div><div id="sdChoices"></div></div>'
+   root.append(controls)
+   const q=s=>controls.querySelector(s)
+   function paint(){
+    const blocked=locked()
+    q('#sdChoices').dataset.series=part
+    shopDecor.paint(room,draft)
+    q('#sdUndo').disabled=!history.length
+    q('#sdSave').disabled=!!blocked.length
+    q('#sdInfo').innerHTML=blocked.length?'仅试摆 · '+parts[blocked[0]]+'<br>口碑 ★ '+limits[draft[blocked[0]]]+' 解锁':'口碑 ★ '+stars()+'<br>装饰免费'
+    for(const btn of controls.querySelectorAll('[data-part]'))btn.setAttribute('aria-pressed',String(btn.dataset.part===part))
+    q('#sdChoices').innerHTML=shopDecor.names[part].map((name,i)=>
+     '<button data-look="'+i+'" aria-pressed="'+(draft[part]===i)+'"><span>'+(i?shopDecor.icon(part,i):'↺')+'</span><b>'+name+'</b><small>'+
+     (limits[i]>stars()?'★ '+limits[i]+' 试摆':a[part]===i?'已摆放':shopDecor.themes[i])+'</small></button>').join('')
+    for(const btn of controls.querySelectorAll('[data-look]'))btn.onclick=()=>{
+     const next=Number(btn.dataset.look)
+     if(!btn.isConnected||draft[part]===next)return
+     history.push([part,draft[part]])
+     draft[part]=next;sfx('tap');paint()
+    }
+   }
+   function close(){
+    controls.remove()
+    room.inert=dock.inert=false;root.classList.remove('sdEditing')
+    shopDecor.paint(room,a);draw()
+   }
+   for(const btn of controls.querySelectorAll('[data-part]'))btn.onclick=()=>{part=btn.dataset.part;sfx('tap');paint()}
+   q('#sdCancel').onclick=close
+   q('#sdUndo').onclick=()=>{
+    if(history.length){const [k,value]=history.pop();part=k;draft[k]=value;paint()}
+   }
+   q('#sdSave').onclick=()=>{
+    if(!controls.isConnected||locked().length)return
+    Object.assign(a,draft);save();sfx('pop');close()
+   }
+   controls.onkeydown=e=>{if(e.key==='Escape')close()}
+   paint();q('#sdCancel').focus({preventScroll:true})
+  }
+  return {entries,bind,hud,record,list,banner,anticipate}
+ }
+ return {init,read,mount}
+})()
+
 // 堂食每桌单独存单据。动画只占用当前桌，上菜时才需要共用桃夭。
 window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hide,alley,nat})=>{
  const root=document.createElement('section')
@@ -7399,14 +7741,16 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  const charge=t=>12+m.level*2+(3-t.miss)*2+freshKitchen.bonus(t)
  const readyGift=()=>!d.claimed&&d.perfect>=3
  let key='',tipTimer
+ const identity=shopIdentity.mount({s,root,find,popup,heading,hide,sfx,save,pay,draw,events})
  const openMarket=()=>nightMarket.open({s,art,icon,shot,popup,heading,hide,save,sfx,pay,draw})
  function events(){
   const caption=m.level?(s.market.run?'已暂停，接着做第 '+(s.market.run.next+1)+' 单':'八位街坊 · 连续上菜有加赏'):'扩建到水巷食堂后开市'
   popup(heading('我的米铺')+
-   '<section id="dnMenu"><button id="dnMarket"><span>水巷晚市</span><small>'+caption+'</small><b>'+(m.level?(s.market.run?'续摊':'看看'):'扩建')+' ›</b></button>'+
+   '<section id="dnMenu">'+identity.entries()+'<button id="dnMarket"><span>水巷晚市</span><small>'+caption+'</small><b>'+(m.level?(s.market.run?'续摊':'看看'):'扩建')+' ›</b></button>'+
    '<div class="buttons"><button class="soft" id="dnLogLink">今日堂食</button><button class="primary" id="dnMenuBack">回去招待</button></div></section>')
   const bind=(id,fn)=>{document.getElementById(id).onclick=fn}
   document.getElementById('dnMarket').style.setProperty('--nmPoster','url("'+art.dining2+'")')
+  identity.bind()
   bind('dnMenuBack',hide)
   bind('dnLogLink',ledger)
   bind('dnMarket',m.level?openMarket:()=>mido.shop())
@@ -7441,6 +7785,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    '<div class="dnDock"><button id="dnHome">'+alley.houseIcon+'小家</button><button id="dnSuit">'+shot('dress')+'衣橱</button><button id="dnAct"></button><button id="dnPlay">'+shot('basket')+'闯关</button><button id="dnShop">'+shot('book')+'铺务</button></div>'
   const room=find('.dnRoom')
   room.style.backgroundImage=find('.dnTables').style.backgroundImage='url("'+art['dining'+m.level]+'")'
+  shopDecor.paint(room,s.decor)
   window.lopPose(find('#dnHost img'),s.suit,'suit',true)
   find('#dnEvents').onclick=events
   if(m.level)find('#dnNight').onclick=openMarket
@@ -7449,7 +7794,8 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   find('#dnSuit').onclick=()=>go(3)
   find('#dnPlay').onclick=()=>go(0)
   find('#dnSettings').onclick=guide
-  find('#dnLedger').onclick=find('#dnStars').onclick=ledger
+  find('#dnLedger').onclick=ledger
+  find('#dnStars').onclick=()=>identity.banner()?identity.list():ledger()
   find('#dnSignature').onclick=()=>regular.open(d.seats[d.active])
   find('#dnAct').onclick=()=>act(d.active)
   const runner=find('#dnRun')
@@ -7499,6 +7845,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  }
  function hud(){
   today()
+  identity.hud()
   find('#dnLedger span').textContent=s.coins
   const quick=find('#dnNight')
   if(quick){
@@ -7515,7 +7862,9 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   }
   const stars=find('#dnStars')
   stars.classList.toggle('bonus',readyGift())
-  stars.textContent='★ 口碑 '+d.stars+'　│　'+(d.claimed?'今日账本':readyGift()?'领 12 文':'三星单 '+d.perfect+'/3')+' ›'
+  const banquet=identity.banner()
+  stars.classList.toggle('sdActive',!!banquet)
+  stars.textContent='★ 口碑 '+d.stars+'　│　'+(banquet||(d.claimed?'今日账本':readyGift()?'日赏 12 文':'三星单 '+d.perfect+'/3'))+' ›'
   const runner=find('#dnRun')
   if(runner){
    const total=views.filter(v=>v.phase==='ready').length
@@ -7628,10 +7977,13 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    button.innerHTML=phase==='prep'?fresh.offer(t):(phase==='bill'||phase==='leave'?icon('coin'):['order','ready'].includes(phase)?plate(t.recipe):shot('steam'))+labels[phase]
   }
   const line=prefix+hint[phase]
-  const voice=phase==='order'?specials.greet(s.regulars,t.guest):
-   phase==='bill'&&t.signature?specials.profiles[t.guest].thanks:phase==='leave'?v.review:
-   phase==='prep'&&m.lili==='guard'&&t.wrong&&!t.miss?
-    (t.fresh?'栗栗拦下错料，不扣星 · 已加菜可退':'栗栗拦下了错料，这次不扣星'):fresh.voice(t,phase)
+  let voice=fresh.voice(t,phase)
+  if(phase==='order')voice=specials.greet(s.regulars,t.guest)
+  if(phase==='ready')voice=identity.anticipate(t)
+  if(phase==='bill'&&t.signature)voice=specials.profiles[t.guest].thanks
+  if(phase==='leave')voice=v.review
+  if(phase==='prep'&&m.lili==='guard'&&t.wrong&&!t.miss)
+   voice=t.fresh?'栗栗拦下错料，不扣星 · 已加菜可退':'栗栗拦下了错料，这次不扣星'
   const hintNode=find('#dnHint')
   if(hintNode.dataset.line!==line+voice){
    hintNode.dataset.line=line+voice;hintNode.textContent=line
@@ -7678,7 +8030,8 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   for(const v of bills){
    const t=v.t,i=views.indexOf(v)
    v.paid=charge(t)
-   v.review=regular.record(t)
+   const message=regular.record(t)
+   v.review=identity.record(t)||message
    d.served++;d.today++;d.income+=v.paid;d.stars+=3-t.miss
    if(!t.miss)d.perfect++
    // 收款和换单在同一次存档完成，离店动画仅展示上一位客人。
@@ -7763,6 +8116,7 @@ specials.init(s)
 farmstead.init(s)
 freshKitchen.init(s)
 nightMarket.init(s)
+shopIdentity.init(s)
 const nat=v=>Number.isSafeInteger(v)&&v>=0?v:0
 const prior=s.challenge||{}
 const challenge=s.challenge={used:nat(prior.used),stamps:nat(prior.stamps),
