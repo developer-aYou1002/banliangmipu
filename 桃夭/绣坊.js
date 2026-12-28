@@ -13,7 +13,7 @@
   const keepsakes=Array.from({length:4},(_,k)=>{
    const t=v.keepsakes?.[k]
    if(!t||typeof t!=='object'||!Array.isArray(t.guests)||t.guests.length!==2)return null
-   return {...read(t),suit:clean(t.suit,30),stage:clean(t.stage,2),guests:t.guests.map(n=>clean(n,3))}
+   return {...read(t),...(k?window.tableLog.detail(t):{}),suit:clean(t.suit,30),stage:clean(t.stage,2),guests:t.guests.map(n=>clean(n,3))}
   })
   return {thread,keepsakes}
  }
@@ -63,12 +63,18 @@
    return cache.get(id)
   }
   window.rememberPic={ids,names:['绣坊茶会','长桌饭','百家灯火','全员福照'],ready,source:id=>art['photo'+id]||''}
-  function capture(id,guests,properties={}){
+  function capture(id,guests,properties={},retake=false){
+   if(retake&&id>5){
+    delete art['photo'+id];cache.delete(id);s.keepsakes[id-5]=null
+   }
    if(!s.keepsakes[id-5]){
     s.keepsakes[id-5]={...r,guests:[...guests],suit:s.suit,stage:s.mido.level,...properties}
     save()
    }
-   return ready(id)
+   return ready(id).then(src=>{
+    document.querySelectorAll('[data-gathering="'+id+'"]').forEach(img=>img.src=src)
+    return src
+   })
   }
   function show(back){
    const count=Math.floor(s.stalls.rows[2].n/4),draft={...r}

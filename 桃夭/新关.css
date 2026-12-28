@@ -38,3 +38,8 @@
 #page .rNav~.stops div{padding:.7cqw 1.5cqw;gap:1.6cqw;font-size:3.7cqw}
 #page:has(.rNav) .routeArt{height:21cqw;object-position:center 49%}
 #page .rNav~.zoneRule{font-size:3.3cqw;line-height:1.35}
+.riverStitch.lamp{outline:.3cqw solid #884321;background:#fdedc3;color:#8a371b;border-radius:40%;border-color:#c96629}
+.riverStitch.lamp.active{background:#b43722;border-color:#ffdc61;color:#ffffd1}
+.riverStitch.lamp.sewn{background:#ffbb3e;border-color:#fff0a7;color:#742c13;box-shadow:0 0 2.3cqw #ffae17}
+.riverStitch.lamp::after{content:"";position:absolute;bottom:-24%;left:36%;width:26%;height:30%;border-radius:30%;background:#d76d23}
+.mb-tile:has(.riverStitch,.riverRail,.riverBag) .riverWisp{right:0;width:42%;bottom:6%}

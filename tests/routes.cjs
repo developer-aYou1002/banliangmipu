@@ -43,6 +43,12 @@ function solve(i,n){
  return 0
 }
 function simulation(){
+ const lamp={ice:[],wood:[11,13],mission:trail.restore(199)}
+ assert.equal(trail.advance(lamp,[10]).mission.sewn,0)
+ assert.equal(trail.advance(lamp,[7,10]).mission.sewn,2)
+ assert.deepEqual(trail.advance(lamp,[21,23]).mission.bags,[6,8])
+ const mixed={ice:[],wood:[],mission:trail.restore(180)}
+ assert.equal(trail.label(trail.advance(mixed,[16,17,18,21,22,23]).mission),'')
  const pin={ice:[],wood:[],mission:trail.restore(160)}
  assert.equal(trail.advance(pin,[18]).mission.sewn,0)
  assert.equal(trail.advance(pin,[16,18]).mission.sewn,2)
@@ -148,6 +154,7 @@ async function ui(){
   assert.equal(s.route.frontier,i+1)
   assert.equal(s.route.cursor,i+1)
   assert(s.route.best[i]>0)
+  if(i===199)assert(await page.isVisible('#ftPrize'))
   if(i===total-1)await shot('第'+total+'关通过')
   process.stdout.write(' '+(i+1))
  }

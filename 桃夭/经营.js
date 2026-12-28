@@ -68,6 +68,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   const bind=(id,fn)=>{document.getElementById(id).onclick=fn}
   document.getElementById('dnMarket').style.setProperty('--nmPoster','url("'+art.dining2+'")')
   identity.bind()
+  if(d.served)window.longTable.link(document.getElementById('dnMenu'),events)
   bind('dnMenuBack',hide)
   bind('dnLogLink',ledger)
   bind('dnMarket',m.level?openMarket:()=>mido.shop())

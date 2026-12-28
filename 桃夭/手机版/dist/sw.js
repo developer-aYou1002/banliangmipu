@@ -1,4 +1,4 @@
-const version='mipu-1593eb5e7b43'
+const version='mipu-8230756fe6ca'
 const files=['./','./index.html','./manifest.webmanifest','./icon180.png','./icon192.png','./icon512.png'].map(n=>new URL(n,self.registration.scope).href)
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mipu-')&&k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))

@@ -48,3 +48,5 @@
 .alActor.alWho2,.alActor.alWho3{display:inline-block;position:relative;overflow:hidden}
 #app .alActor:is(.alWho2,.alWho3) img{width:200%;height:200%;max-width:none;position:absolute;top:auto;bottom:0;left:0;right:auto;object-fit:fill}
 #app .alActor.alWho3 img{left:-100%}
+.alPaths{display:flex;gap:1.5cqw;justify-content:center;margin-bottom:1.8cqw}
+.alPaths .alText{min-height:10.3cqw;padding:1.5cqw 3.1cqw;background:#fbe2b4;border-radius:3cqw;font-size:3.75cqw;border:.38cqw solid #d5a75e}

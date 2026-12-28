@@ -54,16 +54,20 @@ async function run(){
  Object.assign(base.thread,{cloth:1,frame:2,to:1,gift:1})
  base.keepsakes[0]={...base.thread,suit:0,stage:1,guests:[0,1]}
  base.mido.walls.home[2]={id:5,style:1}
+ const party={stage:1,mouse:0,night:false,all:false,food:[3,1,0],seats:[0,2,1],team:[1,2],fest:[0,0],decor:{sign:2,cloth:1,light:3},suit:0,...base.thread}
+ Object.assign(base.dinner,{step:6,receipt:15,tasks:[0,1,2],subs:[2],food:[3,1,0],seats:[0,2,1],team:[1,2],party,round:1})
+ base.keepsakes[1]={...party,guests:[2,0]}
+ base.mido.walls.shop[3]={id:6,style:3}
  base.stalls.plot=1;base.stalls.crop=2
  await android.load(Buffer.from(JSON.stringify({game:'miban-shop',version:1,data:base})))
  const one=await ios.load(await android.dump())
  const two=await android.load(await ios.dump())
  for(const obj of [one,two]){
-  for(const k of ['dining','market','creel','decor','regulars','letters','stalls','thread','keepsakes','ferry'])assert.deepEqual(obj[k],base[k])
+  for(const k of ['dining','market','creel','decor','regulars','letters','stalls','thread','keepsakes','ferry','dinner'])assert.deepEqual(obj[k],base[k])
   assert.equal(obj.mido.walls.home[2].id,5)
   assert.equal(obj.mido.lili,'guard');assert.equal(obj.mido.job,'runner')
  }
- console.log('PASS Chrome Android 旧版双桌导入 → WebKit iOS → Chrome Android 备份，断网；营业单、鱼篓、印章、排班、暂停半份晚市单、装饰、绣样、茶会照片墙、试航和一船两单在途货物一致')
+ console.log('PASS Chrome Android 旧版双桌导入 → WebKit iOS → Chrome Android 备份，断网；营业单、鱼篓、印章、排班、暂停半份晚市单、装饰、绣样、茶会照片墙、试航和在途货物、长桌座次与暂停场景一致')
  }finally{await chrome.close();await wk.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

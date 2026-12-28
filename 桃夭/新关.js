@@ -113,6 +113,31 @@
    ['花边紫酪','40053',15,[7,12,17],'col',{needle:[11,6,8,13]},[1,3,21,23],[10,14]],
    ['绣楼千层糕','05503',16,[6,12,18],'row',{needle:[7,11,17,13]},[5,9,15,19],[8,16]],
    ['桃夭绣春饼','50603',15,[2,-12,22],'cross',{needle:[6,16,17,18,8]},[1,3,21,23],[5,9,15,19]])
+  add('浮浮来送请帖',
+   ['一船花香','40400',12,[16,18],'row',{bags:[12],scents:[11,13]}],
+   ['花铺茶点','05400',13,[5,9,17],null,{bags:[2],scents:[6,8]}],
+   ['堤岸米卷','60300',14,[7,12,17],'row',{bags:[6,8],scents:[10,14]}],
+   ['香飘双渡','40404',15,[-6,12,-18],'cross',{bags:[1,3],scents:[7,17]}])
+  add('栗栗来添果',
+   ['果香冰粥','50005',13,[6,8,17],'row',{rails:[row(2)],scents:[7,17]}],
+   ['桃花冷酿','04304',13,[2,12,22],null,{rails:[col(1),col(3)],scents:[10,14]}],
+   ['金桂冰心','05403',14,[5,12,19],'col',{rails:[row(1),row(3)],scents:[2,22]},[],[7,17]],
+   ['两色雪花','50404',14,[2,-12,22],'cross',{rails:[row(0),row(4)],scents:[6,8,16,18]},[],[10,14]])
+  add('铃枝来铺席',
+   ['花绣饭包','50500',13,[7,12,17],'row',{needle:[6,8],scents:[11,13]}],
+   ['绣线银芽','04404',14,[6,12,18],'col',{needle:[7,17,22],scents:[10,14]}],
+   ['桃纹茶盏','40503',14,[7,11,13,17],'row',{needle:[6,12,18],scents:[8,16]},[],[2,22]],
+   ['花开满桌','50504',15,[-7,12,-17],'cross',{needle:[6,8,18,16],scents:[2,10,14,22]},[],[11,13]])
+  add('冰啵来开路',
+   ['山泉白露','40006',14,[6,12,18],'row',{bags:[2],rails:[col(1),col(3)]}],
+   ['船灯冷糕','50404',14,[5,9,12],'col',{bags:[6,8],rails:[col(2)]},[],[7,17]],
+   ['绣雪团花','50600',15,[7,-12,17],'row',{needle:[6,8,18],rails:[col(0),col(4)]},[],[10,14]],
+   ['桥头迎客酥','40405',15,[6,-12,18],'cross',{needle:[7,11,17,13],rails:[row(0),row(4)]},[],[2,22]])
+  add('百家灯火',
+   ['巷口第一盏','05005',14,[11,13],'col',{lamps:true,bags:[2],needle:[6,18]}],
+   ['两盏清茶','40504',15,[6,12,18],'row',{lamps:true,bags:[6,8],needle:[7,17,22]}],
+   ['小满的灯笼','04604',16,[-7,12,-17],'cross',{lamps:true,bags:[5,9],needle:[11,7,13,17]},[],[10,14]],
+   ['给掌柜的半块糕','55004',15,[-6,12,-18],'cross',{lamps:true,bags:[6,8],needle:[7,10,17,14]},[],[11,13]])
   // 新章接在这里。
  }
  const task=i=>stages[i-100]
@@ -136,7 +161,7 @@
   if(t.bags)rules.push('消除米袋同列下方的食材，送到底行船舱。木箱挡路要先拆箱。')
   if(t.scents)rules.push('桂花碟的上下左右能添香。在有蒸汽的格子消除，点香所有笼屉。')
   if(t.rails)rules.push('消除带箭头的冰格，冰啵沿直线滑到底。先拆木箱，才能滑过。')
-  if(t.needle)rules.push('从红色针脚开始，按数字顺序消除针脚上的食材。提前碰到后面的针脚不会扣分。')
+  if(t.needle)rules.push(t.lamps?'按数字顺序在灯笼格消除，点亮席边的小灯。':'从红色针脚开始，按数字顺序消除针脚上的食材。提前碰到后面的针脚不会扣分。')
   return rules.join('')
  }
  function label(m){
@@ -145,7 +170,7 @@
   let todo=n?['送米'+n]:[]
   if(m.scents.length)todo.push('桂'+m.scents.length)
   const nPins=task(m.stage).needle?.length
-  if(m.sewn<nPins)todo.push('针'+(m.sewn+1)+'/'+nPins)
+  if(m.sewn<nPins)todo.push((task(m.stage).lamps?'灯':'针')+(m.sewn+1)+'/'+nPins)
   return todo.join(' · ')
  }
  // 一次消除与每一轮连消都各自推进。木箱被拆后，从这一轮起就可通过。
@@ -209,7 +234,7 @@
   }
   const pins=task(m.stage).needle
   if(pins){
-   if(m.sewn>=2){
+   if(m.sewn>=2&&!task(m.stage).lamps){
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
     svg.setAttribute('class','riverMark thread');svg.setAttribute('viewBox','0 0 100 100')
     svg.setAttribute('aria-hidden','true')
@@ -225,7 +250,7 @@
     }
     cells[0].parentElement.append(svg)
    }
-   pins.forEach((i,k)=>pin(i,'riverStitch '+(k<m.sewn?'sewn':k===m.sewn?'active':''),'第 '+(k+1)+' 针'+(k<m.sewn?'已完成':k===m.sewn?'，在此消除':''),k<m.sewn?'✓':String(k+1)))
+   pins.forEach((i,k)=>pin(i,'riverStitch '+(task(m.stage).lamps?'lamp ':'')+(k<m.sewn?'sewn':k===m.sewn?'active':''),'第 '+(k+1)+(task(m.stage).lamps?' 盏灯':' 针')+(k<m.sewn?'已完成':k===m.sewn?'，在此消除':''),k<m.sewn?'✓':String(k+1)))
   }
   const rails=task(m.stage).rails
   if(rails){
@@ -261,7 +286,7 @@
  // 练习只借用棋盘引擎，真实的订单、米兜蓄力、菜篮与花炮均不接入。
  function practice({idx,demo,onBack,popup,hide,sfx,route,entries,art,shot,save,budgets,barriers,petals,layers,boosts,decorateBoard}){
   const [dish,goal]=entries[idx]
-  const lesson=idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
+  const lesson=idx>=180?['渡口送香','交换亮起的两格，一次送米又添香。','两笼沾桂香，米袋也装船啦！']:idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
   const $=id=>document.getElementById(id)
   const max=demo?6:budgets[idx]
   let game,run,zone,state,progress,finished,exited
@@ -332,15 +357,19 @@
   if(!after)return ''
   const before=zone.mission,next=after.mission
   const delivered=before.bags.filter(p=>p>=0).length-next.bags.filter(p=>p>=0).length
-  if(before.stage>=140&&zone.ice.length-after.ice.length>=2)return '冰啵滑行 ×'+(zone.ice.length-after.ice.length)
-  if(next.sewn>before.sewn)return '绣好 '+next.sewn+' 针'
-  if(delivered)return '米袋上船 ×'+delivered
-  if(before.scents.length>next.scents.length)return '蒸笼添香 ×'+(before.scents.length-next.scents.length)
-  return ''
+  const effects=[]
+  const melt=zone.ice.length-after.ice.length
+  if(task(next.stage).rails&&melt>=2)effects.push('冰啵滑行 ×'+melt)
+  if(next.sewn>before.sewn)effects.push(task(next.stage).lamps?'亮起 '+next.sewn+' 盏灯':'绣好 '+next.sewn+' 针')
+  if(delivered)effects.push('米袋上船 ×'+delivered)
+  if(before.scents.length>next.scents.length)effects.push('蒸笼添香 ×'+(before.scents.length-next.scents.length))
+  return effects.join(' · ')
  }
  function request(i,alley,dish){
   const id=[2,1,0,3][i%4]
   const guest={...alley.order(id)}
+  if(i===199)return {...alley.order(3),wish:'这是最后一份请帖。掌柜，我帮你把灯点起来吧。',reply:'桃花糕留了一半，大的那块给你！长桌合影可以换上夜景啦。'}
+  if(i===180)return {...alley.order(2),wish:'今晚一条船，正好把米袋和桂花糕一起送去长桌。',reply:'浮浮已经替你留好座位啦。'}
   if(i===160)return {...alley.order(0),wish:'你来给我送一份茶点，顺道学绣只小兔好不好？',reply:'耳朵歪一点儿，像你！铃枝说这下可以拆掉铃铛上的布了。'}
   if(i===140)return {...alley.order(3),wish:'给我留点碎冰好不好？给冰啵的第一碗雪当个小山尖。',reply:'小山尖还没融化呢，我送到啦！'}
   if(i===120)return {...alley.order(1),wish:'芋圆说有新蒸笼，能替我试试花铺的桂花吗？',reply:'闻一闻，像是整个春天都住进来了。'}

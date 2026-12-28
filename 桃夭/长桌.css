@@ -1,0 +1,37 @@
+#ftInvite{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#993e2f,#c36338);color:#ffedc1;gap:1cqw;border:.55cqw solid #edb267;padding:1.9cqw 3cqw;width:100%;border-radius:3.8cqw;min-height:11.5cqw;font-size:4.5cqw;grid-column:1/-1;margin-block:1.4cqw;box-shadow:0 .75cqw #76321d}
+#ftInvite small{color:#fff2ca;font-size:3.7cqw}
+.ftFaces{display:flex;justify-content:space-evenly;align-items:end;padding:2.7cqw 0;background:linear-gradient(#fffdf043,#ffe9b8);border-radius:4cqw}
+.ftFaces .alActor,.ftFaces .alWho0{height:20cqw;width:19cqw}
+.ftFaces .alWho0,.ftFaces .alWho1{width:10cqw}
+.ft :is(small,button){line-height:1.4}
+.ft p{line-height:1.55;margin:2.4cqw auto}
+.ft small{font-size:3.6cqw;color:#734628;display:block}
+.ftTasks,.ftSeats,.ftMenu,.ftTeam{display:grid;gap:1.7cqw;margin-block:3cqw}
+.ftTasks button,.ftSeats button,.ftMenu button,.ftTeam button{background:#fffbeb;color:#723e23;border:.45cqw solid #dfad6d;min-height:11cqw;padding:1cqw 2.4cqw;border-radius:3cqw;font-size:4.1cqw;display:flex;align-items:center;justify-content:space-between}
+.ftTasks .alActor,.ftSeats .alActor{height:12cqw;width:12cqw;flex-shrink:0}
+:is(.ftTasks,.ftSeats) :is(.alWho0,.alWho1){width:6.5cqw;margin-inline:2.75cqw}
+.ftTasks button[aria-pressed=true],.ftMenu button[aria-pressed=true],.ftTeam button[aria-pressed=true]{background:#def1d6;border-color:#589174;color:#18584c;opacity:1}
+.ftTasks span:not(.alActor),.ftSeats span:not(.alActor){min-width:28cqw;text-align:center;font-size:3.65cqw;color:#206d60}
+.ftMenu{grid-template-columns:repeat(3,1fr)}
+.ftMenu button,.ftTeam button{flex-direction:column;padding:1.5cqw .5cqw;justify-content:center;font-size:3.8cqw}
+.ftMenu .dnPlate,.ftMenu svg{width:14cqw;height:11.5cqw}
+.ftTeam{grid-template-columns:1fr 1fr}
+.ftTeam button{min-height:14cqw;font-size:4cqw}
+.ftTeam button small{font-weight:normal;font-size:3.55cqw}
+.ftSeats strong{color:#9b4625;min-width:18cqw}
+.ft canvas{width:100%;height:auto;display:block;border:.6cqw solid #bd773a;border-radius:4cqw;box-shadow:0 .9cqw #e4ab67;margin-block:2.5cqw;background:linear-gradient(#fff8d5,#ffd59d)}
+.ft #ftHint{color:#267259;font-weight:bold}
+.ft .buttons{margin-top:3cqw}
+.ft :disabled{opacity:.53}
+.ft :is(.primary,.soft){min-height:11cqw}
+.ft .alText{margin:.2cqw 1cqw}
+.acWorker canvas,.acBanner canvas{width:14cqw;aspect-ratio:1;flex-shrink:0}
+#ftHint:empty{display:none}
+#app .ft :is(canvas,img),#app [data-gathering],#app :is(.alActor,.alWho2,.alWho3) img,#app .alActor{image-rendering:auto}
+#app .ftFaces .ftUniform{width:17cqw;height:17cqw}
+#app .ft :is(.ftTasks,.ftSeats) b{white-space:nowrap}
+#app .ft .ftTasks [aria-pressed=true] span{color:#35655b;font-size:3.4cqw}
+#app .ft .ftTasks button{min-height:10.6cqw;padding-block:.2cqw}
+#app .ft .ftTasks .alActor{height:10cqw}
+#app .ft .ftTasks .alWho0,#app .ft .ftTasks .alWho1{width:5.3cqw}
+#app .ft :is(.ftTasks,.ftSeats) .ftUniform{width:10.3cqw;height:10.3cqw}

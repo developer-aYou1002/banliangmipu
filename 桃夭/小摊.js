@@ -34,6 +34,7 @@ window.mountStalls=(ctx,book)=>{
  let back=hide
 
  function links(root,home){
+  if(root.id!=='acRows')window.longTable.link(root,home)
   for(let i=0;i<games.length;i++){
    const line=document.createElement('button')
    line.className='acLink';line.id='acLetter'+i
@@ -49,10 +50,11 @@ window.mountStalls=(ctx,book)=>{
  function intro(i){
   const g=games[i],r=rows[i],lv=r.lv||Math.min(12,r.n+1)
   const select=Array.from({length:12},(_,j)=>'<button data-ac="'+(j+1)+'" '+(j>r.n?'disabled':'')+' class="'+(j<r.n?'done':'')+'">'+(j+1)+(j<r.n?' ✓':j+1===lv?' ◂':'')+'</button>').join('')
-  popup(shell(g.title,banner(i,sub(i))+'<p class="alPaper">'+g.mail+'</p><div class="acLevels">'+select+'</div><div class="acGifts">'+g.gifts.map((x,j)=>'<span class="'+(r.n>=4*j+4?'earned':'')+'">'+(r.n>=4*j+4?'✓ ':4*j+4+' · ')+x+'</span>').join('')+'</div>'+
+  popup(shell(g.title,banner(i,sub(i))+'<p class="alPaper">'+g.mail+(i===2&&(s.regulars.stamps[1]&67)===67?' 小满说，这就是那封手信里提到的桃花。':'')+(i===2&&(s.regulars.stamps[0]&37)===37?' 阿婆特意留了一针，把兔耳朵绣歪。':'')+'</p><div class="acLevels">'+select+'</div><div class="acGifts">'+g.gifts.map((x,j)=>'<span class="'+(r.n>=4*j+4?'earned':'')+'">'+(r.n>=4*j+4?'✓ ':4*j+4+' · ')+x+'</span>').join('')+'</div>'+
    '<div class="buttons">'+btn('acBack','返回')+btn('acStart',(r.lv?'继续':r.n===12?'重玩':'开始')+'第 '+lv+' 题','primary')+'</div><div id="acMore"></div>'))
   document.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>play(i,+b.dataset.ac))
   bind('acStart',()=>play(i,lv));bind('acBack',back)
+  if(g.job&&r.joined)quick('acDress','节服',()=>window.longTable.closet(()=>intro(i)))
   if(g.job&&r.n)quick('acWork',(r.joined?'安排':'邀请')+g.name,()=>work(i,()=>intro(i)))
   if(i===2)quick('acSew','试穿绣样 ›',()=>window.needle.show(()=>intro(i)))
   if(i===3)port(r)
@@ -156,6 +158,6 @@ window.mountStalls=(ctx,book)=>{
   back=()=>{back=prev;home()}
   intro(3)
  }
- return {play,links,street,workEntry,sow,voyage}
+ return {play,links,street,workEntry,sow,voyage,visit(i,home){back=home;intro(i)}}
 }
 })()

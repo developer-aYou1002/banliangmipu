@@ -13,7 +13,7 @@ window.mountLetters=ctx=>{
  const {s,popup,hide,heading,save,art,shot,sfx}=ctx
  const data=s.letters=window.readLetters(s.letters)
  const ready=()=>s.dining?.served>0
- const avatar=i=>i>=2?'<span class="alActor alWho'+i+'"><img draggable="false" src="'+art.midou+'" alt="'+(i===2?'冰啵':'铃枝')+'"></span>':'<img draggable="false" class="alActor alWho'+i+'" src="'+(i<2?art.riverFriends:art.midou)+'" alt="'+['浮浮','芋圆','冰啵','铃枝'][i]+'">'
+ const avatar=i=>window.longTable?.uniform(i)||(i>=2?'<span class="alActor alWho'+i+'"><img draggable="false" src="'+art.midou+'" alt="'+(i===2?'冰啵':'铃枝')+'"></span>':'<img draggable="false" class="alActor alWho'+i+'" src="'+(i<2?art.riverFriends:art.midou)+'" alt="'+['浮浮','芋圆','冰啵','铃枝'][i]+'">')
  const face=i=>'<span class="alFace">'+window.portraits[i]+'</span>'
  const poster=(inside,stage=1)=>'<div class="alScene" style="--street:url(&quot;'+art['dining'+stage]+'&quot;)">'+inside+'</div>'
  const plate=()=>'<span class="alPlate">'+window.diningPlate(1)+'</span>'
@@ -48,11 +48,21 @@ window.mountLetters=ctx=>{
   if(!data.done)return first(back)
   hub(back)
  }
+ // 窄屏读信时，小摊和席位不必翻到信底。返回仍是这封信和原来的半笼。
+ function shortcuts(home){
+  const menu=document.createElement('div')
+  menu.className='alPaths'
+  menu.innerHTML=btn('alSideStalls','沿河小摊 ›','alText')+btn('alSideTable','长桌饭 ›','alText')
+  $('#page .alScene').before(menu)
+  bind('alSideStalls',()=>window.alleyBook.street(home))
+  bind('alSideTable',()=>window.longTable.open(home))
+ }
  function first(back){
   popup(shell('末班船的青团',poster(avatar(0)+face(2))+
     '<p class="alBy">阿翎捎来的信　·　小鸭浮浮</p>'+
     '<p class="alPaper">掌柜，阿笼每晚都捎大伙儿过河。等最后一个人下船，卖吃的早收摊了。能给他留一笼热青团吗？</p>'+
     '<p>故事另开一笼，不占桌、不扣库存。</p><div class="buttons">'+btn('alWindow','留在窗边','primary')+btn('alBoat','送到船头')+'</div>'+tryLink()+btn('alLater','晚点再来','alText')+'<div id="alFirstStalls"></div>'))
+  shortcuts(()=>first(back))
   window.alleyBook.links($('#alFirstStalls'),()=>first(back))
   const start=i=>{data.choice=i;data.meal=0;persist();prepare(back)}
   bind('alWindow',()=>start(1));bind('alBoat',()=>start(2));bind('alLater',back)
@@ -67,6 +77,7 @@ window.mountLetters=ctx=>{
   popup(shell(stories[data.choice-1],poster(avatar(0)+(ready?plate():shot('steam','蒸笼')))+
    '<p class="alBy">给阿笼的青团　·　'+places[data.choice-1]+'</p><p role="status">'+(msg||(ready?'热青团出笼啦！':data.meal?'还差一份'+(data.meal===1?'茶叶':'香米'):'请放入香米和茶叶，各一份。'))+'</p><div class="alTray">'+list+'</div>'+
    '<div class="buttons">'+btn('alChoose',data.choice===1?'改送船头':'改留窗边')+(ready?btn('alSend',data.choice===1?'请他入座':'交给浮浮','primary'):btn('alPause','待会儿做','primary'))+'</div>'))
+  shortcuts(()=>prepare(back))
   for(const item of document.querySelectorAll('[data-alfood]'))item.onclick=()=>{
    const i=+item.dataset.alfood
    if(i===2)return prepare(back,'米粉留给桃花糕，这笼用香米和茶叶。')
@@ -88,6 +99,7 @@ window.mountLetters=ctx=>{
   const detail=n===1?'坐在这儿看自己的船，才知道我每天摇过的水巷这么好看。下回换我给你带份热的。':'我把青团分给浮浮一半。信上这两只空碗，是他非要画给你看的。'
   popup(shell('阿笼的回信',poster(face(2)+(n===1?plate():avatar(0)))+'<p class="alPaper">'+detail+((s.regulars.stamps?.[2]&138)===138?' 船还是你家招牌的颜色。':'')+'</p>'+
    '<p class="alBy">留座牌已收下 · 回看不影响订单</p><div class="buttons">'+btn('alShelf','看信匣')+btn('alReturn','回去招待','primary')+'</div>'+tryLink()))
+  shortcuts(()=>reply(n,back))
   bind('alShelf',()=>hub(back));bind('alReturn',back);bind('alTry',()=>window.previewRoute(()=>reply(n,back)))
  }
  function hub(back=hide){

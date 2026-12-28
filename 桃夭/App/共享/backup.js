@@ -217,6 +217,7 @@
     }
     if (v.dining !== undefined) result.dining = diningData(v.dining, result.mido?.level)
     if(v.market!==undefined)result.market=nightMarket.read(v.market,result.mido?.level)
+    if(window.tableLog)result.dinner=window.tableLog.read(v)
     if(window.readNeedle)Object.assign(result,window.readNeedle(v))
     if(v.stalls!==undefined&&window.readStalls)result.stalls=window.readStalls(v.stalls)
     if(v.letters!==undefined&&window.readLetters)result.letters=window.readLetters(v.letters)
