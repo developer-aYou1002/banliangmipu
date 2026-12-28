@@ -1,7 +1,7 @@
 // Each project under github.io shares the same origin. Only touch this game's cache.
 const root = self.registration.scope
 const prefix = 'mipu:'+root+':'
-const cacheId = prefix+'83589d3378fa7b27'
+const cacheId = prefix+'ec79c4b25abf39f4'
 const entries = ["index.html","icon180.png","icon192.png","icon512.png","manifest.webmanifest"].map(name => new URL(name,root).href)
 const entry = new URL('index.html',root).href
 self.addEventListener('install', event => event.waitUntil((async () => {

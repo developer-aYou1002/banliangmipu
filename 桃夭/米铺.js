@@ -188,8 +188,8 @@ function obstacleText(){
  return [trail.label(route.mission),ice.length?'冰 '+ice.length:'',wood.length?'箱 '+wood.length:''].filter(Boolean).join(' · ')
 }
 function shortGoal(){
- const todo=obstacleText()
- return todo.length>8?todo.replace(/ · /g,'').replace('送米','米').replaceAll(' ',''):todo||'花炮规则'
+ const a=obstacleText().split(' · ').filter(Boolean).map(x=>x.replaceAll(' ',''))
+ return a.length>2?a.slice(0,2).join(' ')+'\n'+a.slice(2).join(' '):a.join(' ')||'花炮规则'
 }
 function rules(i){
  const z=barriers[i],rule=trail.describe(i)
@@ -403,7 +403,7 @@ function head(){
    return '<div class="need">'+shot(k,names[k])+'<b class="'+(have>=n?'done':'')+'">'+(have>=n?icon('tick'):'')+have+'/'+n+'</b></div>'
   }).join('')+'</div>'+prize('<button id="moveMeter" class="'+(left()<=3?'lastMoves':'')+'"><i style="width:'+left()/limit()*100+'%"></i><b>剩 '+left()+'/'+limit()+' 步 ›</b></button>'+icon('coin')+fee)
  }else if(mode===1){
-  html=alley.badge(alley.cake(s.cakes),'预订')+'<h2>桃花糕笼</h2><p>'+(delivery.armed()?'已预留':'每笼 20 文')+' · 稻穗 1 文</p>'+delivery.dockButton()
+  html=alley.badge(alley.cake(s.cakes),'预订')+'<h2>桃花糕笼</h2><p>'+(delivery.armed()?'已预留':window.cook.pair()?'整笼20 · 分装24文':'每笼 20 文')+' · 稻穗 1 文</p>'+delivery.dockButton()
  }else if(mode===2){
   html=delivery.fishHead()
  }else if(mode===3){
@@ -434,7 +434,7 @@ function readOrder(){
  const take=Object.entries(farmstead.portion(s,goal)),orderNo=s.orders
  const text=take.map(([k,n])=>names[k]+' × '+n).join('、')
  const offer=kitchen?'':take.length?'<p class="g-offer">从菜篮取出 '+text+'</p>'+main('fillOrder','用收成补单'):'<button id="orderGarden" class="g-link">'+ruralArt('garden')+' 去小家种菜补订单 ›</button>'
- popup(alley.face(guest)+heading(guest.name+'的订单')+'<p class="quote">「'+guest.wish+'」</p><b>'+(kitchen?'桃花糕笼':name)+'</b><div class="letter-items">'+needs+'</div><p class="muted">送达后收 '+(kitchen?'20 文':fee+' 文和两次米袋补给')+' · 好感 +1</p>'+(!kitchen&&mode===0?'<p>'+tool('pickOrder','查看可接订单 ›')+'</p>':'')+offer+(take.length&&!kitchen?tool:main)('backOrder',kitchen?'继续合米糕':'继续消消乐'))
+ popup(alley.face(guest)+heading(guest.name+'的订单')+'<p class="quote">「'+guest.wish+'」</p><b>'+(kitchen?'桃花糕笼':name)+'</b><div class="letter-items">'+needs+'</div><p class="muted">送达后收 '+(kitchen?(window.cook.pair()?'整笼 20 文或分装 24 文':'20 文'):fee+' 文和两次米袋补给')+' · 好感 +1</p>'+(!kitchen&&mode===0?'<p>'+tool('pickOrder','查看可接订单 ›')+'</p>':'')+offer+(take.length&&!kitchen?tool:main)('backOrder',kitchen?'继续合米糕':'继续消消乐'))
  if($('#pickOrder'))$('#pickOrder').onclick=mido.choose
  $('#backOrder').onclick=hide
  if($('#orderGarden'))$('#orderGarden').onclick=()=>{hide();go(7);engine.garden()}
@@ -458,7 +458,7 @@ function hide(){
 }
 // 消消乐在 pointerup 结算。减少动态效果时，紧接着的 click 可能落到新弹窗。
 let fromBoard=false
-document.addEventListener('pointerdown',e=>{fromBoard=!!e.target.closest?.('.mb-grid')},true)
+document.addEventListener('pointerdown',e=>{fromBoard=!!e.target.closest?.('.mb-grid,.mg-board')},true)
 document.addEventListener('pointercancel',()=>{fromBoard=false},true)
 document.addEventListener('click',e=>{
  const stray=fromBoard&&e.detail&&e.target.closest?.('dialog[open]')
@@ -596,7 +596,7 @@ function mergeTools(){
  $('#stash').onclick=()=>engine.pocket()
 }
 function recipe(){
- popup(heading('一笼桃花糕')+'<div class="chain">'+['rice','bag','flour','mochi','cake'].map((k,i)=>'<span>'+shot(k)+['稻穗','米袋','米粉','桂花糕','桃花糕'][i]+'</span>').join('')+'</div><p>拖到一起，或依次点两份相同的食材。平时出笼自动卖出。接外送委托后，点「留一笼」可改为送到后结账。</p><p class="muted">稻穗每束 1 文，一次最多取 2 束。<br>从头做一笼用 16 束，卖 20 文，净赚 4 文。</p><p>消消乐每交一单，就能免费取两次米袋。优先用米袋，能省下买稻穗的钱。</p><p>选一格，再点小掌柜存进袖袋。再点一下就能取回。袖袋和所选格里各有食材时可以互换，相同就能合成。</p>'+main('ok','知道啦'))
+ popup(heading('一笼桃花糕')+'<div class="chain">'+['rice','bag','flour','mochi','cake'].map((k,i)=>'<span>'+shot(k)+['稻穗','米袋','米粉','桂花糕','桃花糕'][i]+'</span>').join('')+'</div><p>拖到一起，或依次点两份相同的食材。平时出笼自动卖出。小窗有分装单时，可以压两枚糕，交齐 24 文。接外送委托后，点「留一笼」可改为送到后结账。</p><p class="muted">稻穗每束 1 文，一次最多取 2 束。<br>从头做一笼用 16 束，卖 20 文，净赚 4 文。</p><p>消消乐每交一单，就能免费取两次米袋。优先用米袋，能省下买稻穗的钱。</p><p>选一格，再点小掌柜存进袖袋。再点一下就能取回。袖袋和所选格里各有食材时可以互换，相同就能合成。</p>'+main('ok','知道啦'))
  $('#ok').onclick=hide
 }
 function go(index,route={}){
@@ -627,7 +627,8 @@ function go(index,route={}){
   $('#hint').onclick=()=>engine.hint();$('#swap').onclick=()=>engine.shuffle()
  }else if(mode===1){
   mergeTools()
-  engine=window.mountMerge(tray,{...base,collect:sell,pouch:(k,b)=>{pouch(k,b);$('#stash').textContent=k?'取回':'暂存'}})
+  engine=window.mountMerge(tray,{...base,cook:window.cook,collect:sell,pouch:(k,b)=>{pouch(k,b);$('#stash').textContent=k?'取回':'暂存'}})
+  window.cook.mount()
  }else if(mode===2){
   tools.innerHTML=tip(shot('carp')+'上钩 6 文 · 完美 12 文')+main('cast','抛竿')
   engine=window.mountFish(tray,{...base,collect:caught,pick:delivery.pick,names});delivery.styleLake();$('#cast').onclick=()=>engine.cast()
@@ -823,7 +824,7 @@ function guide(){
   ['rice','菜园','点「小家」里的菜园，收菜后点空地播种，点幼苗浇水。点消消乐的街坊头像，确认用收成补单。'],
   ['yam','宠物','选橘饼或芝麻作伴。用收成喂它，菜会长得更快。喂到 3 心，作伴时每块地多收一份。'],
   ['leaf','街坊簿','交单或送糕加 1 点好感，送喜欢的菜加 2 点。好感到 5 和 10 时，街坊有新话想对你说。盖屋认识两位街坊后，备茶点请他们一起喝茶，交情到 3 和 6 时有新故事。'],
-  ['steam','合米糕','交一单可免费取两次米袋，用完后稻穗每束 1 文。点两份相同食材合成，出笼自动卖 20 文，也可以先在外送委托里留一笼。选中一格再点小掌柜，可以寄存在袖袋里。'],
+  ['steam','合米糕','交一单可免费取两次米袋，用完后稻穗每束 1 文。点两份相同食材合成，出笼自动卖 20 文，小窗分装单可选压糕卖 24 文，也可以先在外送委托里留一笼。选中一格再点小掌柜，可以寄存在袖袋里。'],
   ['pole','钓鱼','点水面抛竿，咬钩后再点提竿。命中金色区奖 12 文，首次钓到每种鱼获另奖 4 文。点钓点牌能换水域，石桥鱼获可加菜，另两处只护送放流。'],
   ['lantern','游园','翻花牌、接桃子、引水开花各通关一次就能凑成一套章。集齐 1、3、6 套章解锁限定新衣。'],
   ['box','抽卡','开阁礼送 20 文和 2 花印。单抽 20 文加 2 印、十连 180 文加 16 印，重复衣裳会变成锦缎。'],
@@ -866,6 +867,7 @@ Object.assign(window.alleyBook,window.mountStalls({mode:()=>mode,go,s,popup,head
 window.longTable=window.startTable({s,popup,hide,save,heading,shot,sfx,go,mode:()=>mode})
 const windowApi={s,popup,hide,heading,save,sfx,shot,art,pay,head,go,note,mode:()=>mode,mido,refresh:()=>engine?.redraw?.()}
 window.kiosk=window.startKiosk(windowApi)
+window.cook=window.cookClub({...windowApi,lesson,refresh:()=>engine?.refreshLesson?.()})
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:8)
 window.addEventListener('hashchange',()=>{

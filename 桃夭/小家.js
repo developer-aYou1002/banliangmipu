@@ -155,6 +155,8 @@ window.alley=(()=>{
      return '<button data-friend="'+i+'"><span class="neighbor-face">'+window.portraits[i]+'</span><span><b>'+name+'　'+farmstead.friendship(s,i)+'</b><small>'+(served?'堂食 '+served+' 次 · 印章 '+specials.count(s.regulars,i)+'/3':count?'已送达 '+count+' 份':'还没尝过你的点心')+'</small></span><em>'+(!h.level||!knownGuest(s,i)?'看看':(guest===i||s.farm.guests.includes(i))?'做客中':'邀请')+' ›</em></button>'
     }).join('')+'</section><div class="buttons">'+tool('backHome','回小家')+main('teaParty',ruralArt('tea')+'街坊茶会')+'</div>')
    window.alleyBook?.inBook(meet)
+   $('#addressBook').insertAdjacentHTML('beforebegin','<button id="ckAtHome" class="soft">小家的点心盘 ›</button>')
+   $('#ckAtHome').onclick=()=>window.cook.home(meet)
    $('#teaParty').onclick=farm.teaList
    $('#backHome').onclick=hide
    for(const b of document.querySelectorAll('[data-friend]'))b.onclick=()=>introduce(+b.dataset.friend)

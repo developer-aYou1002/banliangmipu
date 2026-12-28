@@ -122,7 +122,11 @@
     }
 
     // src=-1 时从袖袋取出，可以直接与选中格合成。
-    function merge(src,dst,dragged=false){
+    function merge(src,dst,dragged=false,choice=null){
+      const split=choice&&choice!=='whole'
+      if(choice&&(disposed||state.board[dst]!=='mochi'||(src<0?state.pocket:state.board[src])!=='mochi'))return
+      if(!choice&&state.board[dst]==='mochi'&&api.cook?.ask(ticket=>merge(src,dst,dragged,ticket))){selected=-1;paint();return}
+      if(split&&!api.cook.approve(choice))return
       const incoming=state.board[dst],result=next[incoming]
       if(!dragged) flight(incoming,src<0?hamster:cells[src],cells[dst])
       if(src<0) state.pocket=null
@@ -137,7 +141,8 @@
       if(result==='cake'){
         flight('cake',cells[dst],cells[dst],true)
         api.sfx('pop')
-        api.collect()
+        if(split)api.cook.settle(choice)
+        else api.collect()
       }else{
         bump(dst,dragged?0:95)
         api.sfx('merge')

@@ -34,7 +34,7 @@ function solve(i,n){
   assert.ok(step,'棋盘停滞 '+dish)
   const result=turn(board,step.i,step.j,wants,powers)
   assert.ok(result)
-  for(const wave of result.waves)zone=trail.advance(zone,wave.hits,wave===result.waves.at(-1))
+  for(const wave of result.waves)zone=trail.advance(zone,wave.hits,wave===result.waves.at(-1),wave.axes)
   board=result.board;powers=result.powers
   assert.ok(playable(board))
   keys.forEach((key,j)=>need[j]-=result.counts[key]||0)
@@ -68,6 +68,19 @@ function simulation(){
  assert.equal(trail.advance(trail.advance(last,[8],false),[17]).mission.served,true)
  assert.equal(trail.advance(trail.advance(bowl,[16],false),[17]).mission.served,true)
  assert.equal(trail.advance(bowl,[16,17]).mission.served,true)
+ const sieve={ice:[],wood:[],mission:trail.restore(220)}
+ const shot=Array(25).fill('')
+ shot[22]='cross'
+ const {hits,axes}=turn(first,17,22,[],shot).waves[0]
+ assert.equal(axes[17],3)
+ assert.equal(axes[16],1)
+ assert.equal(axes[12],2)
+ assert.equal(trail.label(trail.advance(sieve,hits,true,axes).mission),'')
+ const row=Array(25).fill(1),col=Array(25).fill(2)
+ const once=trail.advance(sieve,[17],true,row)
+ assert.deepEqual(trail.restore(220,once.mission).faces,[2])
+ assert.deepEqual(trail.advance(once,[17],true,row).mission.faces,[2])
+ assert.equal(trail.label(trail.advance(once,[17],true,col).mission),'')
  const rates=[]
  const start=Math.max(1,Number(process.env.FROM||1))
  let worst=36

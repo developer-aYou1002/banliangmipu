@@ -41,8 +41,8 @@
         if(powers[j]&&!hits.includes(i))hits.push(i)
       }
       if(!hits.length)continue
-      const blast=powers?resolve(next,hits,swap(powers,i,j),[j,i]).blast:hits
-      const cleared=zone?window.riverTrail.value(zone,blast):0
+      const {blast,axes}=powers?resolve(next,hits,swap(powers,i,j),[j,i]):{blast:hits}
+      const cleared=zone?window.riverTrail.value(zone,blast,axes):0
       const score=blast.length+10*blast.filter(x=>wanted.includes(next[x])).length+cleared
       if(!best || best.score<score) best={i,j,score}
     }
@@ -99,6 +99,9 @@
       for(let k=0;k<5-edge&&grid[pos+k*d]===grid[pos];k++)line.push(pos+k*d)
       if(line.length>=3)lines.push({line,d})
     }
+    // 沿真正的连线、花炮射线标记横竖，两个相邻但不相交的三连不会误计十字。
+    const axes=Array(25).fill(0)
+    for(const {line,d} of lines)for(const p of line)axes[p]|=d===1?1:2
     const linked=new Set()
     for(const a of lines)for(const b of lines){
       if(a.d!==1||b.d!==5)continue
@@ -115,11 +118,11 @@
       const type=powers[pos]
       if(!type)continue
       for(let k=0;k<5;k++){
-        if(type!=='col')marked.add(pos-pos%5+k)
-        if(type!=='row')marked.add(pos%5+5*k)
+        if(type!=='col'){const p=pos-pos%5+k;marked.add(p);axes[p]|=1}
+        if(type!=='row'){const p=pos%5+5*k;marked.add(p);axes[p]|=2}
       }
     }
-    return {born,blast:[...marked]}
+    return {born,blast:[...marked],axes}
   }
   function turn(board,i,j,wanted,old){
     let grid=swap(board,i,j),hits=runs(grid),powers=swap(old,i,j)
@@ -127,7 +130,7 @@
     if(!hits.length)return null
     const counts={},waves=[],bag=keys.concat(wanted)
     while(hits.length&&waves.length<12){
-      const {born,blast}=resolve(grid,hits,powers,waves.length?[]:[j,i])
+      const {born,blast,axes}=resolve(grid,hits,powers,waves.length?[]:[j,i])
       const fired=blast.some(pos=>powers[pos])
       for(const pos of blast)counts[grid[pos]]=(counts[grid[pos]]||0)+1
       const fall=collapse(grid,blast,bag)
@@ -137,7 +140,7 @@
         const dst=powers[x]?fall.origin.findIndex((src,k)=>src<0&&!powers[k]):Number(x)
         if(dst>=0)powers[dst]=born[x]
       }
-      waves.push({hits:blast,...fall,powers,fired,created:Object.values(born)[0]})
+      waves.push({hits:blast,axes,...fall,powers,fired,created:Object.values(born)[0]})
       grid=fall.next;hits=runs(grid)
     }
     const reset=hits.length>0||!bestMove(grid,wanted)
@@ -314,7 +317,7 @@
       let zone=api.obstacles()
       if(pending&&zone.mission)for(const wave of pending.waves){
         wave.from=zone.mission
-        zone=wave.zone=window.riverTrail.advance(zone,wave.hits,wave===pending.waves.at(-1))
+        zone=wave.zone=window.riverTrail.advance(zone,wave.hits,wave===pending.waves.at(-1),wave.axes)
       }
       try{
         if(!pending) api.sfx('fail')
