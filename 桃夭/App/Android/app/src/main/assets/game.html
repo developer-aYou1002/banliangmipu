@@ -1969,7 +1969,7 @@ h1[data-rank="2"]{background:linear-gradient(#c85c52,#791931)}
    function headSpace(){
     c.save();c.translate(340,210-rise-dy);c.rotate(lean);c.scale(1.06,1.06)
    }
-   const momentum=lean*1.4+(rise+dy)*.005+.05*Math.sin(phase*1.6)
+   const momentum=(shared?.wind||0)*1.65+lean*1.4+(rise+dy)*.005+.05*Math.sin(phase*1.6)
    const drift=skirt(momentum,dt),swing=jewel(momentum,dt),trail=pendant(swing,dt)
    const bones=ears.map(o=>{
     const side=o.side
@@ -2001,7 +2001,7 @@ h1[data-rank="2"]{background:linear-gradient(#c85c52,#791931)}
    if(shared&&!host.cuff){
     const a=canvas.width/680
     const rgb=c.getImageData(414*a,486*a,1,1).data
-    host.cuff=rgb[3]>130?'rgb('+Array.from(rgb.slice(0,3)).join(',')+')':'#faaf99'
+    host.cuff={img:body,color:rgb[3]>130?'rgb('+Array.from(rgb.slice(0,3)).join(',')+')':'#faaf99'}
    }
    headSpace();c.save();c.translate(-327,-205);c.clip(face)
    c.drawImage(head,66,57)
@@ -2129,6 +2129,21 @@ const heads=[
  'M83 873L69 675L293 628H462L464 745Q566 800 510 892Q395 981 165 924L103 886Z',
  'M737 865L757 628H1110L1100 781Q1182 825 1139 928Q1110 977 947 973L799 961Q736 948 737 865Z'
 ].map(d=>new Path2D(d))
+// 原图坐标。按衣襟裁开双爪原本抱着的器物，留下腰带、绣花和鞋履。
+let originalCut
+const clothes=[
+ [340,565,.51,'M70 365L200 365L218 412L302 421L435 415L493 433L544 460V587H70Z'],
+ [332,602,.49,'M54 353L191 363L242 445L310 448L318 396L465 397L487 444L543 451V610H54Z'],
+ [932,604,.47,'M676 317L843 307L853 402L981 432L963 475L1011 507L1084 492L1103 602L977 621L676 589Z'],
+ [272,1229,.44,'M25 964L135 975L156 927L225 952L302 959L369 984L448 927L439 1054L476 1149L464 1236H25Z'],
+ [953,1230,.41,'M656 853L756 853L816 955L938 988L874 1087L890 1237H656ZM1040 976L1149 880L1234 869V1232H1025L1056 1097L1012 1066Z']
+].map(([x,y,s,d])=>({x,y,s,mask:new Path2D(d)}))
+// 铰点位于珠链上端，流苏的延迟大于衣摆。
+const jewels=[[],[[154,186,'M108 181L168 188L178 254L104 244Z']],
+ [],[[157,822,'M92 866L143 820L183 822L188 890L124 894Z']],
+ [[955,752,'M945 747H968L980 789H947Z'],[775,811,'M737 854L771 806L784 815L764 868Z']]
+].map(list=>list.map(([x,y,d])=>[x,y,new Path2D(d)]))
+const specials=['捏饭团','分桂糕','展家书','点鱼灯','拉年糕']
 function draw(c){
  function path(d,fill,edge='#904624',w=3){
   const p=new Path2D(d)
@@ -2148,12 +2163,38 @@ function draw(c){
   oval(x,y,r*.6,r*.6,'#f29c3b')
  }
  function arm(ax,ay,x,y,color,up=0){
+  const fabric=typeof color==='object'?color:null
+  if(fabric)color=fabric.color
   const l=Math.hypot(x-ax,y-ay),r=Math.atan2(y-ay,x-ax)
   at(ax,ay,r,()=>{
    const end=Math.max(6,l-14)
+   if(fabric&&l<12)return
+   c.scale(1,fabric ? .77 : .82)
+   if(fabric)c.globalAlpha=clamp((l-12)/15)
    path('M-14 -26 Q'+l*.38+' -16 '+end+' -30L'+end+' 29 Q'+l*.35+' 46 -18 24 Q-39 -2 -14 -26Z',gradient(-29,62,color,'#fff1ce'))
+   if(fabric){
+    c.save()
+    const img=fabric.img
+    c.clip(new Path2D('M-14 -26 Q'+l*.38+' -16 '+end+' -30L'+end+' 29 Q'+l*.35+' 46 -18 24 Q-39 -2 -14 -26Z'))
+    c.drawImage(img,img.width*.785,img.height*.31,img.width*.11,img.height*.27,-26,-32,end+28,72)
+    c.restore()
+   }
    path('M-11 19 Q'+l*.5+' 38 '+end+' 19',null,'#ffe999',4)
    oval(end,0,12,30,'#ffecbd','#a35630')
+   if(!fabric){
+    const id=roles.findIndex(r=>r[3]===color)
+    const swatch=[[242,447,54,45],[332,500,73,42],[847,432,54,31],[255,1091,71,58],[767,1063,56,67]][id]
+    if(swatch){
+     c.save()
+     c.clip(new Path2D('M-13 -25 Q'+l*.38+' -15 '+end+' -28L'+end+' 27 Q'+l*.35+' 44 -17 23 Q-37 -2 -13 -25Z'))
+     c.globalAlpha=.8
+     c.drawImage(atlas(id),...swatch,-25,-30,end+26,72)
+     c.restore()
+    }
+    const trim=color==='#4c907d'?'#623d2b':'#f8c45d'
+    path('M'+(end-9)+' -23q-8 20 0 46',null,trim,4)
+    if(l>40)path('M'+(end-16)+' -22q-7 20 0 45',null,'#fff8dc',2)
+   }
    if(l>46){
     path('M'+(end-12)+' -24q-8 21 0 49',null,'#bb7945',3)
     flower(end-27,1,6)
@@ -2165,34 +2206,64 @@ function draw(c){
    })
   })
  }
- function hamster(id,x,y,lean,eyes,bob){
+ function hamster(id,x,y,lean,eyes,bob,cloth,dangle){
   const [cx,cy,scale,color,coords]=roles[id],img=atlas(id)
   at(x,y,0,()=>{
-   for(const n of [-1,1])oval(36*n,-10+n*bob,23,11,'#ffdeb8','#a45b35')
-   path('M-62 -120 Q-74 -66 -89 -33 Q-35 -3 0 -20 Q41 -6 88 -33 L58 -118Z',gradient(-120,115,'#ffdb8f',color))
-   path('M-80 -40 Q0 -11 80 -40M-70 -83Q0 -61 70 -83',null,'#ffecae',6)
-   path('M-43 -110L33 -49M42 -110L-32 -49',null,'#fff3d0',10)
-   flower(0,-57,9)
-   for(let n of [-1,1])flower(n*46,-42,5)
+   const {x:u,y:v,s,mask}=clothes[id]
+   // 保持脚底固定，弹跳和急停时腰部与下摆反向回弹。
+   at(0,0,0,()=>{
+    c.transform(1,0,cloth,1-bob*.003,0,0)
+    c.scale(-s,s);c.translate(-u,-v)
+    c.save();c.clip(mask)
+    if(!id)c.clip(originalCut ||= new Path2D(document.querySelector('#mdShape path').getAttribute('d')))
+    c.drawImage(img,0,0)
+    c.restore()
+    if(id===4){
+     // 捣米官起身后，用两侧原画的星纹布补齐原本被石臼遮挡的下摆。
+     path('M839 1082L960 952L1067 1098L1027 1207Q938 1232 883 1206Z',gradient(978,220,'#ba9cd7','#795796'),'#935684',5)
+     path('M870 1173Q951 1218 1053 1172M875 1188Q951 1232 1035 1191',null,'#ffe6ac',7)
+     flower(955,1138,19)
+    }
+   })
+   // 衣领藏在头的后面，抬手时仍能露出交领和扣子。
+   at(-cloth*80,-91,cloth,()=>{
+    path('M-55 -43L52 -41L58 9Q0 21 -58 9Z',gradient(-38,55,color,['#f2a32d','#dc6846','#345d51','#bc3431','#9565ad'][id]))
+    path('M-37 -28L9 7L44 -29',null,'#ffe5a3',6)
+    flower(5,4,5)
+   })
    at(0,-116,lean,()=>{
     // 用同款原画的头部，遮住原来的工具，给下颌补上暖色绒毛。
     c.scale(-.565*scale,.565*scale);c.translate(-cx,-cy-301/scale)
+    oval(cx,cy+236/scale,212/scale,87/scale,'#ffebd7','#ac5c37')
     c.save();c.clip(heads[id])
     // 让脸颊和下巴沿同一条弧线收口，裁掉衣领、卷轴与茶盘的边缘。
     const jaw=cy+284/scale
     c.beginPath();c.moveTo(cx-256,cy-4);c.lineTo(cx+256,cy-4)
     c.lineTo(cx+247,cy+220);c.bezierCurveTo(cx+214,jaw+81,cx-182,jaw+85,cx-244,cy+217);c.closePath();c.clip()
-    if(img.naturalWidth)c.drawImage(img,0,0)
+    for(const [, ,part] of jewels[id]){
+     const region=new Path2D();region.rect(0,0,1254,1254);region.addPath(part)
+     c.clip(region,'evenodd')
+    }
+    c.drawImage(img,0,0)
     c.restore()
-    const top=[244,228,255,859,877][id],base=cy+284/scale
+    c.save()
+    for(const [px,py,part] of jewels[id]){
+     oval(px,py+11,8,15,'#ffdeb1')
+     at(px,py,dangle,()=>{c.translate(-px,-py);c.clip(part);c.drawImage(img,0,0)})
+    }
+    c.restore()
+    const top=[239,222,251,855,873][id],base=cy+284/scale
     const left=cx-194/scale,right=cx+194/scale
-    const g=gradient(top-12,base-top+54,'#ffeedd00','#ffe2c7')
-    g.addColorStop(.19,'#ffebd8');g.addColorStop(.72,'#ffe6cd')
-    const line='M'+left+' '+base+' C'+(left+34)+' '+(base+53)+' '+(right-34)+' '+(base+53)+' '+right+' '+base
-    path(line+' Q'+(cx+115)+' '+(base-39)+' '+(cx+91)+' '+top+' L'+(cx-73)+' '+top+'Z',g,null)
+    const g=gradient(top-4,base-top+44,'#ffecdb00','#ffd3ae')
+    g.addColorStop(.23,'#ffecd9');g.addColorStop(.75,'#ffe8d2')
+    const line='M'+left+' '+base+' C'+(left+44)+' '+(base+54)+' '+(right-44)+' '+(base+54)+' '+right+' '+base
+    path(line+' Q'+(right+13)+' '+(base-22)+' '+(right-16)+' '+top+' H'+(left+23)+' Q'+(left-9)+' '+(base-25)+' '+left+' '+base,g,null)
     path(line,null,'#ad623b',4)
     if(id===2||id===4){
-     path('M'+(cx-163)+' '+(base-5)+'Q'+cx+' '+(base+55)+' '+(cx+157)+' '+(base-7)+'L'+(cx+137)+' '+(base+18)+'Q'+cx+' '+(base+91)+' '+(cx-157)+' '+(base+15)+'Z',color,'#7c5034',4)
+     at(cx,base+30,0,()=>{
+      path('M-118 -11 Q0 24 118 -11 Q110 34 0 35 Q-104 34 -118 -11Z',color,'#85482d',4)
+      path('M-98 3Q0 36 98 3',null,'#ffdc96',5)
+     })
     }
     if(eyes>0)for(const [a,b] of coords){
      at(a,b,-.14,()=>{
@@ -2230,9 +2301,62 @@ function draw(c){
   }
   c.restore()
  }
- return {arm,hamster,cup,spark,oval}
+  // 两爪的世界坐标也是道具的支点，拉伸和展开时不脱手。
+ function gift(id,x,y,gap,u,t,suit){
+  at(x,y,0,()=>{
+   if(id===0){
+    c.scale(1+.14*u,1-.15*u)
+    path('M-56 18Q-55 -8 -21 -43Q0 -65 22 -43Q60 -4 56 20Q56 44 0 42Q-55 45 -56 18Z',gradient(-44,88,'#fffefa','#ffdfb5'))
+    path('M-21 41V9Q0 3 21 9V41Z','#39594a')
+    flower(1,-16,10)
+   }else if(id===1){
+    for(const side of [-1,1])at(side*(gap-17),-12*u,side*.26*u,()=>{
+     c.scale(side,1)
+     path('M-23 -29Q30 -33 25 -6L25 21Q13 34 -23 30L-18 12L-24 4L-18 -9Z',gradient(-31,64,'#fff9b7','#ed962b'))
+     path('M-21 -10Q5 2 25 -9',null,'#d88332')
+     flower(0,-18,10)
+    })
+   }else if(id===2){
+    c.fillStyle=gradient(-38,76,'#ffe19d','#fff8dc');c.fillRect(-gap,-38,gap*2,76)
+    c.strokeStyle='#b76634';c.strokeRect(-gap,-38,gap*2,76)
+    for(const side of [-1,1])at(side*gap,0,0,()=>path('M-8 -46H8V46H-8Z','#ad5132'))
+    c.fillStyle='#973c2d';c.font='bold 34px serif';c.textAlign='center'
+    c.fillText('平安',0,13,gap*1.45)
+   }else if(id===3){
+    path('M'+(-gap)+' 0L0 -10L'+gap+' 0',null,'#8c4b24',6)
+    at(0,-10,.24*Math.sin(5*t),()=>{
+     if(u){
+      const g=c.createRadialGradient(0,62,6,0,62,103)
+      g.addColorStop(0,'#fff382');g.addColorStop(1,'#ffad1700')
+      c.save();c.globalAlpha=u;oval(0,62,103,103,g);c.restore()
+     }
+     c.save();c.scale(.6,.6);c.translate(-546,-900)
+     c.clip(new Path2D('M534 906H558V946Q615 944 615 1021Q678 1014 629 1131L566 1111L549 1184H477L502 1067Q464 1044 470 980L509 947L533 947Z'))
+     c.drawImage(atlas(3),0,0);c.restore()
+    })
+   }else{
+    const h=32-23*u
+    path('M'+(-gap)+' -19Q0 '+(27-h)+' '+gap+' -19v40Q0 '+(41+h)+' '+(-gap)+' 21Z',gradient(-20,74,'#fffef6','#ffdfa8'))
+    oval(0,17,11,8,'#ffa4a0')
+    for(const n of [-1,1])oval(n*15,10,3,4,'#773b32')
+   }
+  })
+  // 衣橱里的月、花、水、火纹样回应米兜，成对的主题额外点亮一圈。
+  const matched=[[12,21,24],[0,1,26],[2,5,14,25],[3,15,23,29],[4,17,27,28]][id].includes(suit)
+  for(let i=0;i<(matched?10:5);i++){
+   const a=i*2.4+t*.56,r=gap+30+u*27
+   at(x+Math.cos(a)*r,y+Math.sin(a)*r*.6-18,a,()=>{
+    c.globalAlpha=u
+    if([4,17,27].includes(suit))path('M-2 -12A12 12 0 1 0 12 1Q-4 6 -2 -12Z','#ffe072','#fff9df',2)
+    else if([2,13,15,18,22,25,28].includes(suit))oval(0,0,8,8,'#8adce4','#fffceb')
+    else if([3,16,23,29].includes(suit))path('M0 -15Q17 9 0 10Q-10 10 0 -15Z','#ff8f43','#ffe592',2)
+    else flower(0,0,6)
+   })
+  }
+ }
+ return {arm,hamster,cup,spark,oval,gift}
 }
-const titles={tea:'米兜奉茶',pat:'摸摸米兜',five:'击掌庆祝'}
+const titles={special:'衣装小剧场',tea:'米兜奉茶',pat:'摸摸米兜',five:'击掌庆祝'}
 function stage(key,suit){
  return '<button class="friends" data-act="'+key+'" aria-label="'+titles[key]+'，点击重播"><span class="friendBunny"><img alt="" src="'+ART['suit'+suit]+'"></span><canvas width="800" height="440" aria-hidden="true"></canvas><small></small></button>'
 }
@@ -2242,12 +2366,12 @@ function play(root,suit,wear){
  const canvas=root.querySelector('canvas'),c=canvas.getContext('2d'),pen=draw(c)
  c.lineCap=c.lineJoin='round'
  let key,origin,frame=0,last=0,loadId=0
- const durations={tea:5.4,pat:4.1,five:2.8}
+ const durations={special:4.5,tea:5.4,pat:4.1,five:2.8}
  function pose(t){
   const ease=(a,b)=>{const k=clamp((t-a)/(b-a));return k*k*(3-2*k)}
   const hold=(a,b,d,e)=>ease(a,b)*(1-ease(d,e))
-  const tea=key==='tea',pat=key==='pat'
-  const near=tea?hold(.15,1.18,4.18,5.2):pat?hold(.06,.94,3.18,4):hold(.05,.66,1.8,2.68)
+  const special=key==='special',tea=key==='tea',pat=key==='pat'
+  const near=special?hold(.1,.96,3.58,4.46):tea?hold(.15,1.18,4.18,5.2):pat?hold(.06,.94,3.18,4):hold(.05,.66,1.8,2.68)
   const sip=tea?hold(1.47,2.29,3.12,3.85):0
   const rub=pat?hold(.97,1.22,2.75,3.08):0
   const clap=key==='five'?hold(.35,.76,1.02,1.54):0
@@ -2258,16 +2382,35 @@ function play(root,suit,wear){
   const rx=211+near*(pat?87:48),ry=14-27*bounce+8*sip+4*stroke
   const mx=588-near*(pat?133:tea?104:87),my=409+hop+8*rub+5*stroke-33*bounce
   const reach=tea?hold(.45,1.42,3.93,4.91):0
-  const delighted=tea?hold(2.16,2.43,3.1,3.55):pat?rub:clap
+  const delighted=special?hold(1.76,1.95,2.76,2.99):tea?hold(2.16,2.43,3.1,3.55):pat?rub:clap
   bunny.style.transform='translate('+((rx-210)/420*100)+'%,'+(ry/420*100)+'%)'
-  host.partner={lean:.12*near+.035*stroke,smile:delighted,lift:clap}
+  const swing=dt=>{
+   const u=Math.max(0,t-dt)
+   const wave=(a,b)=>Math.sin(Math.PI*clamp((u-a)/b))
+   return (wave(.06,.89)-wave(special?3.58:tea?4.18:pat?3.18:1.8,.79))*.14+
+    (special ? .095*Math.sin(u*5)*near:pat ? .075*rub*Math.sin((u-1)*8.4):tea ? .09*(wave(1.43,.8)-wave(3.1,.8)):.17*(wave(.42,.55)-wave(.97,.56)))
+  }
+  host.partner={wind:swing(.09),lean:.12*near+.035*stroke,smile:delighted,lift:clap}
   c.clearRect(0,0,800,440)
   pen.oval(mx,409,92,12,'#8a432137')
-  pen.hamster(wear,mx,my,-near*.105+stroke*.075+clap*.08,Math.max(rub,clap,sip*.97),hop)
+  pen.hamster(wear,mx,my,-near*.105+stroke*.075+clap*.08,Math.max(rub,clap,sip*.97,delighted),hop,swing(.13),swing(.21)*2.15)
   const color=roles[wear][3],sleeve=host.cuff||'#f3a58e'
-  const ax=rx+45,ay=ry+254,bx=mx-54,by=my-99
+  const ax=rx+29,ay=ry+257,bx=mx-54,by=my-99
   pen.arm(mx+49,by,mx+32,my-73,color)
-  if(tea){
+  if(special){
+   const open=hold(.28,1.08,3.55,4.36)
+   const pulse=hold(1,1.54,1.62,2.18)+hold(2.18,2.72,2.84,3.4)
+   const long=hold(1.06,2,2.78,3.51)
+   const u=[pulse,long,long,long,pulse][wear]
+   const gap=[63-15*u,40+41*u,24+52*u,54,34+56*u][wear]
+   const cx=mix(mx-63,379,open)
+   const cy=my-88-open*([19+14*u,24+10*u,32,52+51*u,24+15*u][wear])
+   c.save();c.globalAlpha=clamp((open-.22)*2)
+   pen.gift(wear,cx,cy,gap,u,t,suit)
+   c.restore()
+   pen.arm(bx,by,mix(bx+8,cx+gap,open),mix(by+20,cy+6,open),color)
+   pen.arm(ax,ay,mix(ax,cx-gap,open),mix(ay,cy+6,open),sleeve)
+  }else if(tea){
    // 杯子先随米兜走，再落在两爪之间，交接后只跟桃夭走。
    const cx=mix(mix(mx-84,368,reach),rx+2,sip),cy=mix(my-126-47*reach,ry+174,sip)
    const take=hold(.73,1.45,4,4.59)
@@ -2286,12 +2429,12 @@ function play(root,suit,wear){
    pen.arm(bx,by,mix(bx+5,404,clap),mix(by+14,y,clap),color,clap>.25)
    pen.spark(385,184,(t-.74)/.8,false)
   }
-  const line=tea?(t<1.55?'掌柜的，喝口热茶吧。':t<3.6?'唔，好香呀！':'给米兜也留一杯。'):pat?(t<1?'今天辛苦啦。':'嘿嘿，再摸一下嘛！'):(t<.8?'来，击个掌！':'好搭档！')
+  const line=special?(t>3.6?'再玩一次吧！':t<1.6?['一起捏个饭团！','桂花糕，掰一半？','来信啦，快打开！','一起点亮它吧！','一人拉一边哦！'][wear]:['捏得和米兜一样圆！','大的那块给你。','家里一切都好。','小鱼游起来啦！','哇，还能拉好长！'][wear]):tea?(t<1.55?'掌柜的，喝口热茶吧。':t<3.6?'唔，好香呀！':'给米兜也留一杯。'):pat?(t<1?'今天辛苦啦。':'嘿嘿，再摸一下嘛！'):(t<.8?'来，击个掌！':'好搭档！')
   if(label.textContent!==line)label.textContent=line
  }
  function tick(now){
   if(!root.isConnected||!root.closest('dialog[open]'))return
-  if(reduced.matches){pose({tea:2.6,pat:1.8,five:.91}[key]);return}
+  if(reduced.matches){pose({special:2.68,tea:2.6,pat:1.8,five:.91}[key]);return}
   if(!origin)origin=now
   const t=(now-origin)/1000
   if(now-last>=32){last=now;pose(Math.min(t,durations[key]))}
@@ -2328,7 +2471,7 @@ function visit(room,suit,wear){
  }
  setTimeout(show,6500)
 }
-window.shopFriends={play,stage,visit}
+window.shopFriends={specials,play,stage,visit}
 })()
 
 // 小掌柜 · 五行五列的食材盘。每手先算出稳定局面，再按各轮的来源格播放掉落。
@@ -5967,7 +6110,7 @@ window.midoShop=api=>{
  }
  function moments(){
   panel(heading('掌柜和小伙计')+shopFriends.stage('tea',s.suit)+
-   '<div class="mdJobs"><button data-play="tea">递杯茶</button><button data-play="pat">摸摸头</button><button data-play="five">击个掌</button></div><small>轻点画面可以重播</small>'+buttons(main('mdHome','回铺务')))
+   '<div class="mdJobs"><button data-play="tea">递杯茶</button><button data-play="pat">摸摸头</button><button data-play="five">击个掌</button><button data-play="special">'+shopFriends.specials[m.wear]+'</button></div><small>'+suits[m.wear][1]+'专属 · 换装试试不同的互动</small>'+buttons(main('mdHome','回铺务')))
   shopFriends.play($('.friends'),s.suit,m.wear)
   bind('mdHome',()=>shop())
  }

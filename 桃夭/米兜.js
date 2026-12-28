@@ -221,7 +221,7 @@ window.midoShop=api=>{
  }
  function moments(){
   panel(heading('掌柜和小伙计')+shopFriends.stage('tea',s.suit)+
-   '<div class="mdJobs"><button data-play="tea">递杯茶</button><button data-play="pat">摸摸头</button><button data-play="five">击个掌</button></div><small>轻点画面可以重播</small>'+buttons(main('mdHome','回铺务')))
+   '<div class="mdJobs"><button data-play="tea">递杯茶</button><button data-play="pat">摸摸头</button><button data-play="five">击个掌</button><button data-play="special">'+shopFriends.specials[m.wear]+'</button></div><small>'+suits[m.wear][1]+'专属 · 换装试试不同的互动</small>'+buttons(main('mdHome','回铺务')))
   shopFriends.play($('.friends'),s.suit,m.wear)
   bind('mdHome',()=>shop())
  }

@@ -174,7 +174,7 @@
    function headSpace(){
     c.save();c.translate(340,210-rise-dy);c.rotate(lean);c.scale(1.06,1.06)
    }
-   const momentum=lean*1.4+(rise+dy)*.005+.05*Math.sin(phase*1.6)
+   const momentum=(shared?.wind||0)*1.65+lean*1.4+(rise+dy)*.005+.05*Math.sin(phase*1.6)
    const drift=skirt(momentum,dt),swing=jewel(momentum,dt),trail=pendant(swing,dt)
    const bones=ears.map(o=>{
     const side=o.side
@@ -206,7 +206,7 @@
    if(shared&&!host.cuff){
     const a=canvas.width/680
     const rgb=c.getImageData(414*a,486*a,1,1).data
-    host.cuff=rgb[3]>130?'rgb('+Array.from(rgb.slice(0,3)).join(',')+')':'#faaf99'
+    host.cuff={img:body,color:rgb[3]>130?'rgb('+Array.from(rgb.slice(0,3)).join(',')+')':'#faaf99'}
    }
    headSpace();c.save();c.translate(-327,-205);c.clip(face)
    c.drawImage(head,66,57)
