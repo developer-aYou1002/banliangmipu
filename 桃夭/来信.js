@@ -13,7 +13,7 @@ window.mountLetters=ctx=>{
  const {s,popup,hide,heading,save,art,shot,sfx}=ctx
  const data=s.letters=window.readLetters(s.letters)
  const ready=()=>s.dining?.served>0
- const avatar=i=>'<img draggable="false" class="alActor alWho'+i+'" src="'+(i<2?art.riverFriends:art.midou)+'" alt="'+['浮浮','芋圆','冰啵','铃枝'][i]+'">'
+ const avatar=i=>i>=2?'<span class="alActor alWho'+i+'"><img draggable="false" src="'+art.midou+'" alt="'+(i===2?'冰啵':'铃枝')+'"></span>':'<img draggable="false" class="alActor alWho'+i+'" src="'+(i<2?art.riverFriends:art.midou)+'" alt="'+['浮浮','芋圆','冰啵','铃枝'][i]+'">'
  const face=i=>'<span class="alFace">'+window.portraits[i]+'</span>'
  const poster=(inside,stage=1)=>'<div class="alScene" style="--street:url(&quot;'+art['dining'+stage]+'&quot;)">'+inside+'</div>'
  const plate=()=>'<span class="alPlate">'+window.diningPlate(1)+'</span>'

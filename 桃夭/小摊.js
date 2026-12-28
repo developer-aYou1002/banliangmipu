@@ -2,7 +2,9 @@
 ;(()=>{
 const games=[
  {title:'一笼春天',who:1,name:'芋圆',job:'菜园',run:'steamGame',demo:121,
-  mail:'我头顶这片叶子也能给点心添香！来帮栗栗摆一笼点心吧。谁要桂花、谁爱原味，看准客签再开蒸。',gifts:['桂花笼盖','荷叶食签','双香食盒'],line:'一笼三味，大家都吃到喜欢的了！'}
+  mail:'我头顶这片叶子也能给点心添香！来帮栗栗摆一笼点心吧。谁要桂花、谁爱原味，看准客签再开蒸。',gifts:['桂花笼盖','荷叶食签','双香食盒'],line:'一笼三味，大家都吃到喜欢的了！'},
+ {title:'刨一碗雪',who:2,name:'冰啵',job:'冰案',run:'iceGame',demo:141,
+  mail:'想学刨冰吗？长按刨冰，提前松手，还有一勺余雪。也能逐勺点按，多了就刮平。前三杯学会的配方都能回店加菜。',gifts:['初雪银匙','双色琉璃杯','三层雪山旗'],line:'栗栗在冰顶放了一颗小红果！'}
 ]
 const num=(x,max)=>Number.isInteger(x)&&x>=0&&x<=max?x:0
 const $=q=>document.querySelector(q)
@@ -69,7 +71,7 @@ window.mountStalls=(ctx,book)=>{
    active=false
    if(!replay){r.n=level;r.lv=0;r.seed=null;save()}
    sfx('win')
-   popup(shell('第 '+level+' 题完成',banner(i,g.line)+
+   popup(shell('第 '+level+' 题完成',banner(i,i===1&&level<=3?'学会了'+window.shaveIce.names[level-1]+'！':g.line)+
     '<p class="alPaper">'+(replay?'这一题的回礼已经记好啦。':level%4===0?'收下'+g.name+'送的「'+g.gifts[level/4-1]+'」。已放进小摊题册。':g.job&&level===1?g.name+'想去'+g.job+'帮忙。可以现在邀请，也可以从伙计分工再请。':'还差 '+(4-level%4)+' 题就有一份回礼。')+'</p>'+
     '<div class="buttons">'+btn('acList','题册')+btn('acContinue',level===12?'回去':'下一题','primary')+'</div><div id="acMore"></div>'))
    bind('acList',()=>intro(i));bind('acContinue',level===12?back:()=>play(i,level+1))
@@ -81,8 +83,16 @@ window.mountStalls=(ctx,book)=>{
   const g=games[i],r=rows[i]
   if(!r.n){back=home;return intro(i)}
   if(!r.joined){
-   popup(shell('邀请'+g.name,banner(i,'去'+g.job+'帮忙')+'<p>我会在你收菜后，把选好的种子补种一次。你还要亲自来收哦！</p><div class="buttons">'+btn('acWait','下次再说')+btn('acJoin','欢迎加入','primary')+'</div>'))
+   popup(shell('邀请'+g.name,banner(i,'去'+g.job+'帮忙')+'<p>'+(i===1?'掌柜挑好菜篮里的食材，我帮你刨冰。客人点的主菜还得你来拿主意。':'我会在你收菜后，把选好的种子补种一次。你还要亲自来收哦！')+'</p><div class="buttons">'+btn('acWait','下次再说')+btn('acJoin','欢迎加入','primary')+'</div>'))
    bind('acWait',home);bind('acJoin',()=>{r.joined=true;r.rest=false;save();sfx('win');work(i,home)})
+   return
+  }
+  if(i===1){
+   popup(shell('冰啵的冰案',banner(1,r.rest?'歇一会儿':'点加菜时可以找我')+
+    '<p>选菜篮食材后，点「请冰啵刨」就能代做。每杯用一份，替代原来小碟，同样加 4 文。</p><div class="acPicks">'+window.shaveIce.names.map((n,k)=>'<div>'+window.shaveIce.cup(keys[k])+'<b>'+n+'</b><small>'+(r.n>k?'已学会':'第 '+(k+1)+' 题')+'</small></div>').join('')+'</div>'+
+    '<div class="buttons">'+btn('acOff',r.rest?'继续当班':'让他休息')+btn('acExit','返回','primary')+'</div>'))
+   bind('acOff',()=>{r.rest=!r.rest;save();work(1,home)})
+   bind('acExit',home)
    return
   }
   let plot=data.plot||1,crop=data.crop

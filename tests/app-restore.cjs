@@ -46,6 +46,8 @@ async function run(){
  Object.assign(base,{decor:{sign:2,cloth:1,light:3,active:2,counts:[3,1,0],claimed:1},creel:{carp:2,blue:1,pink:1,shrimp:0},market:{day:20261228,best:7,run:{seed:123,next:2,served:2,streak:2,score:4,index:1,spent:500,elapsed:3000}}})
  Object.assign(base.letters,{done:3,seen:true,sign:false})
  Object.assign(base.stalls.rows[0],{n:6,lv:7,joined:true,seed:{pos:[0,1,3,7,8]}})
+ Object.assign(base.stalls.rows[1],{n:5,lv:6,joined:true,seed:{height:3,index:0}})
+ Object.assign(base.dining.seats[0],{fresh:'rice',ice:true,step:2})
  base.stalls.plot=1;base.stalls.crop=2
  await android.load(Buffer.from(JSON.stringify({game:'miban-shop',version:1,data:base})))
  const one=await ios.load(await android.dump())

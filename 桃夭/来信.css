@@ -45,3 +45,6 @@
 @keyframes alDrip{60%{opacity:0}70%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translate(-5cqw,9cqw)}}
 @keyframes alDry{62%,80%{transform:rotate(-8deg)}72%,90%{transform:rotate(8deg)}}
 @media(prefers-reduced-motion:reduce){.alArrive .alFace,.alArrive .alFace:after{animation:none}}
+.alActor.alWho2,.alActor.alWho3{display:inline-block;position:relative;overflow:hidden}
+#app .alActor:is(.alWho2,.alWho3) img{width:200%;height:200%;max-width:none;position:absolute;top:auto;bottom:0;left:0;right:auto;object-fit:fill}
+#app .alActor.alWho3 img{left:-100%}

@@ -23,6 +23,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  function ticket(guest,recipe,src={}){
   return {guest:nat(guest)%4,recipe:nat(recipe)%menu.length,step:Math.min(4,nat(src.step)),
    picked:nat(src.picked)%3,miss:Math.min(2,nat(src.miss)),wrong:nat(src.wrong)&255,
+   ...(src.ice&&src.step>=2&&['rice','leaf','yam'].includes(src.fresh)?{ice:true}:{}),
    fresh:src.step>=2&&freshKitchen.valid(src.fresh)?src.fresh:'',
    signature:src.step>=2&&src.signature===true&&specials.likes(guest,recipe)}
  }

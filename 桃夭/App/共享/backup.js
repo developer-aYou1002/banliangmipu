@@ -122,7 +122,7 @@
       check(['','rice','leaf','yam','carp','blue','shrimp','pink'].includes(fresh)&&(!fresh||seat.step>=2))
       return {guest:integer(seat.guest,3), recipe:integer(seat.recipe,8), step:integer(seat.step,4),
         picked:integer(seat.picked,2), miss:integer(seat.miss,2), wrong:integer(seat.wrong,255),
-        fresh, signature:seat.signature===undefined?false:flag(seat.signature)}
+        ...(seat.ice===true&&['rice','leaf','yam'].includes(fresh)?{ice:true}:{}),fresh, signature:seat.signature===undefined?false:flag(seat.signature)}
     })
     return {...totals, active:integer(d.active,seats.length-1), next:integer(d.next), seats,
       perfect:integer(d.perfect), claimed:flag(d.claimed)}

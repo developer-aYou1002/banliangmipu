@@ -4,6 +4,7 @@
  function install(chapter,budgets){
   function add(name,...rows){
    chapter(name,...rows.map(([dish,recipe,turns,flowers,boost,task,ice,wood])=>{
+    if(task.rails)ice=[...new Set(task.rails.flat())].filter(i=>!wood?.includes(i))
     budgets.push(turns)
     stages.push(task)
     return [dish,recipe,flowers,boost,ice,wood]
@@ -59,6 +60,34 @@
    ['糯香果盏','43004',13,[7,11,13,17],null,{scents:[0,4,20,24]},[6,18],[8,16]],
    ['小满桂圆','05404',13,[6,12,18],'row',{scents:[1,3,21,23]},[5,9,15,19],[7,17]],
    ['两笼一家亲','50503',14,[-6,12,-18],'cross',{scents:[11,13]},[7,17,21,23],[0,4,20,24]])
+  // 冰道里的木箱先截住滑行，拆开后留下通道。
+  const row=i=>[0,1,2,3,4].map(k=>i*5+k)
+  const col=i=>[0,1,2,3,4].map(k=>i+k*5)
+  add('冰啵初雪',
+   ['第一碗雪','05003',11,[7,17],null,{rails:[row(3)]}],
+   ['冻米团','50004',12,[6,12,18],null,{rails:[col(2)]}],
+   ['青梅雪饮','04500',12,[5,12,19],null,{rails:[row(1),row(3)]}],
+   ['冰上双舞','05400',11,[6,-12,18],'row',{rails:[col(1),col(3)]}])
+  add('映月冰桥',
+   ['紫玉碎冰','40050',12,[2,12,22],null,{rails:[[0,1,2],[22,23,24]]}],
+   ['双鲜雪片','04005',12,[7,11,13],null,{rails:[[0,5,10],[14,19,24]]}],
+   ['桂香冰盏','30303',12,[6,-12,18],null,{rails:[row(2),col(2)]}],
+   ['月下冰铃','34004',12,[8,12,16],'col',{rails:[col(0),row(2),col(4)]}])
+  add('雪花飞廊',
+   ['红豆凉粉','00055',12,[7,11,17],'row',{rails:[col(0),col(2),col(4)]}],
+   ['云顶果酪','04304',12,[6,8,16,18],'col',{rails:[row(0),row(2),row(4)]}],
+   ['冰糖叶糕','50500',12,[7,12,17],'cross',{rails:[row(0),row(4),col(0),col(4)]}],
+   ['满天星雪','53004',12,[-6,12,-18],'cross',{rails:[row(1),row(3),col(1),col(3)]}])
+  add('河岸冰洞',
+   ['米香霜花','50005',12,[7,17],'row',{rails:[row(2)]},[],[12]],
+   ['紫薯云朵','05050',12,[2,16,18],null,{rails:[col(1),col(3)]},[],[11,13]],
+   ['桃花雪塔','44003',13,[11,12,13],null,{rails:[row(0),row(4)]},[],[2,22]],
+   ['穿林打雪','04503',13,[7,12,17],'col',{rails:[row(1),row(3),col(2)]},[],[7,17]])
+  add('冰湖开道',
+   ['冰糖甜露','30503',12,[6,12,18],'row',{rails:[col(0),col(4)]},[],[10,14]],
+   ['寒梅小筑','05044',13,[1,3,21,23],'col',{rails:[row(1),row(3)]},[],[6,8,16,18]],
+   ['四喜雪团','50404',14,[6,-12,18],null,{rails:[row(0),row(4),col(2)]},[],[2,11,13,22]],
+   ['冰啵的雪山','40604',13,[-6,8,16,-18],'cross',{rails:[row(2),col(2),row(0),row(4)]},[],[12,5,9,15,19]])
   // 新章接在这里。
  }
  const task=i=>stages[i-100]
@@ -80,6 +109,7 @@
   let rules=[]
   if(t.bags)rules.push('消除米袋同列下方的食材，送到底行船舱。木箱挡路要先拆箱。')
   if(t.scents)rules.push('桂花碟的上下左右能添香。在有蒸汽的格子消除，点香所有笼屉。')
+  if(t.rails)rules.push('消除带箭头的冰格，冰啵沿直线滑到底。先拆木箱，才能滑过。')
   return rules.join('')
  }
  function label(m){
@@ -93,6 +123,23 @@
  function advance(zone,hits){
   const m=zone.mission
   const broken=window.breakTiles(zone,hits)
+  const slides=[]
+  // 只沿直接命中的冰格所在冰道滑行，同轮拆开的箱子从下一次消除起放行。
+  for(const lane of task(m?.stage)?.rails||[]){
+   const starts=lane.filter(p=>hits.includes(p)&&zone.ice.includes(p))
+   for(const p of starts){
+    const k=lane.indexOf(p)
+    let start=k,end=k
+    while(start>0&&!zone.wood.includes(lane[start-1]))start--
+    while(end+1<lane.length&&!zone.wood.includes(lane[end+1]))end++
+    const track=lane.slice(start,end+1).filter(i=>zone.ice.includes(i))
+    const extra=track.filter(i=>!broken.includes(i))
+    if(track.length>1&&!slides.some(([a,b])=>a===track[0]&&b===track.at(-1))){
+     broken.push(...extra)
+     slides.push([track[0],track.at(-1)])
+    }
+   }
+  }
   const ice=zone.ice.filter(p=>!broken.includes(p)),wood=zone.wood.filter(p=>!broken.includes(p))
   if(!m)return {ice,wood,mission:null}
   const next={...m,bags:m.bags.map(p=>{
@@ -102,6 +149,7 @@
    return to>=20?-1:to
   })}
   next.scents=m.scents.filter(p=>!hits.some(i=>adjacent(p,i)))
+  if(slides.length)Object.defineProperty(next,'slides',{value:slides})
   return {ice,wood,mission:next}
  }
  function value(zone,hits){
@@ -126,6 +174,18 @@
    el.innerHTML=html;cells[i].appendChild(el)
    return el
   }
+  const rails=task(m.stage).rails
+  if(rails){
+   cells.forEach((el,i)=>{
+    const lanes=rails.filter(l=>l.includes(i))
+    if(lanes.length)pin(i,'riverRail','冰道，直线滑冰',lanes.length===2?'✚':lanes[0][1]-lanes[0][0]===5?'↕':'↔')
+   })
+   if(old&&!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const [from,to] of m.slides||[]){
+    const pic=pin(to,'riverSkater','冰啵在滑冰','')
+    pic.style.backgroundImage='url("'+ART.midou+'")'
+    pic.animate?.([{transform:'translate('+(cells[from].offsetLeft-cells[to].offsetLeft)+'px,'+(cells[from].offsetTop-cells[to].offsetTop)+'px) rotate(-8deg)'},{transform:'none'}],{duration:230,easing:'ease-out'})
+   }
+  }
   if(m.scents.length){
    for(const p of m.scents)pin(p,'riverScent','桂花碟，在上下左右消除','桂')
    cells.forEach((_,i)=>{
@@ -148,7 +208,7 @@
  // 练习只借用棋盘引擎，真实的订单、米兜蓄力、菜篮与花炮均不接入。
  function practice({idx,demo,onBack,popup,hide,sfx,route,entries,art,shot,save,budgets,barriers,petals,layers,boosts,decorateBoard}){
   const [dish,goal]=entries[idx]
-  const lesson=idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
+  const lesson=idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
   const $=id=>document.getElementById(id)
   const max=demo?6:budgets[idx]
   let game,run,zone,state,progress,finished,exited
@@ -219,6 +279,7 @@
   if(!after)return ''
   const before=zone.mission,next=after.mission
   const delivered=before.bags.filter(p=>p>=0).length-next.bags.filter(p=>p>=0).length
+  if(before.stage>=140&&zone.ice.length-after.ice.length>=2)return '冰啵滑行 ×'+(zone.ice.length-after.ice.length)
   if(delivered)return '米袋上船 ×'+delivered
   if(before.scents.length>next.scents.length)return '蒸笼添香 ×'+(before.scents.length-next.scents.length)
   return ''
@@ -226,6 +287,7 @@
  function request(i,alley,dish){
   const id=[2,1,0,3][i%4]
   const guest={...alley.order(id)}
+  if(i===140)return {...alley.order(3),wish:'给我留点碎冰好不好？给冰啵的第一碗雪当个小山尖。',reply:'小山尖还没融化呢，我送到啦！'}
   if(i===120)return {...alley.order(1),wish:'芋圆说有新蒸笼，能替我试试花铺的桂花吗？',reply:'闻一闻，像是整个春天都住进来了。'}
   if(i===100)return {...guest,wish:'我去捎最后一船客人，还能给我留一笼青团吗？',reply:'是热的！掰一半给在岸边等我的浮浮。'}
   return {...guest,wish:['绣坊的姑娘们想尝','替花铺的客人捎一份','今晚靠岸，我来领','送完信想吃'][id]+dish+'。',reply:['把空盒留下，下次给你带绣样。','明早我把花送到窗前。','浮浮已经把空盘子洗好啦！','这次我把信送到船上了！'][id]}

@@ -1,0 +1,20 @@
+.iceSnow{margin:auto;max-width:314px;text-align:center;color:#285c5a;line-height:1.28;font-size:13px;font-weight:700;user-select:none}
+.iceOrder,.iceTools{display:flex;gap:4px;justify-content:center;align-items:stretch}
+.iceOrder>div{background:#fff8df;border:1px solid #cdb999;flex:1;padding:7px 0;font-size:12px;border-radius:13px;color:#79583d}
+.iceOrder>.iceNow{background:var(--milk);color:var(--jam);border-color:var(--jam);box-shadow:0 2px var(--jam)}
+.iceArt{position:relative;overflow:hidden;max-width:268px;margin:9px auto 4px;border:1px solid #8fc9af;border-radius:28px;background:radial-gradient(ellipse at 40% 30%,#fffbea,#cbf1eb 65%,#a5ddda)}
+.iceArt svg{display:block;width:100%;height:auto;aspect-ratio:265/205}
+.iceMsg{min-height:34px;padding:3px 0;display:grid;place-items:center;color:#733c21}
+.iceTools button,.iceNext{display:flex;align-items:center;justify-content:center;min-height:41px;border:1px solid #b17a40;box-shadow:0 2px #b17a40,inset 0 2px #fff9;background:linear-gradient(#fffbdd,#ffda8e);color:#794118;border-radius:20px;font-size:13px;font-weight:bold}
+.iceTools button{flex:1}
+.iceTools button:disabled{opacity:.56}
+.iceTools .iceShave{flex:1.42;background:linear-gradient(#6bbfab,#37817c);border-color:#32736f;color:#fff;touch-action:none;-webkit-touch-callout:none;user-select:none;box-shadow:0 2px #285e58,inset 0 2px #fff6}
+.iceTools button:active{transform:translateY(2px);box-shadow:inset 0 2px 4px #4a260943}
+.iceNext{margin:9px auto 4px;width:72%;min-height:37px}
+.iceNext.iceReady{color:#fff;background:linear-gradient(#f49851,#db6030);border-color:#a63a20}
+@media(prefers-reduced-motion:no-preference){
+ .iceFalling .iceArt:after{content:"";position:absolute;inset:0 25%;background:radial-gradient(circle,#fff 2px,transparent 3px) 0 0/26px 39px,radial-gradient(circle,#fff 3px,transparent 4px) 7px 12px/45px 39px;animation:iceDown .34s infinite linear;mask-image:linear-gradient(black,#0008 40%,transparent 72%)}
+ @keyframes iceDown{to{background-position:0 39px,7px 51px}}
+ .iceServed .iceArt svg{animation:iceLift .55s ease}
+ @keyframes iceLift{50%{transform:translateY(-5px) scale(1.03) rotate(3deg)}}
+}
