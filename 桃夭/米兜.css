@@ -125,3 +125,61 @@ h1[data-rank="2"]{background:linear-gradient(#c85c52,#791931)}
 @keyframes moonSpark{0%,100%{transform:scale(.15);opacity:0}50%{transform:scale(1.1);opacity:1}}
 /* 月宫装坐在石臼旁，保持石臼落地。 */
 .shRoom .shStaff:has(.md4),.shRoom .shStaff .md4{animation:none}
+/* 关节的局部原点由 SVG 父组提供，前后景分开计算，不移动石臼。 */
+.mdArt .bone{transform-origin:0 0}
+.grain,.puff{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .proud{animation:mdPride 3.2s ease-in-out infinite}
+ .offer{animation:mdOffer 3.2s ease-in-out infinite}
+ .grain{animation:mdGrain 3.2s infinite}
+ .g1{animation-delay:65ms}.g2{animation-delay:120ms}
+ .bow{animation:mdBowing 3.6s ease-in-out infinite}
+ .serve{animation:mdServe 3.6s ease-in-out infinite}
+ .stride{animation:mdStride .52s ease-in-out infinite}
+ .backBoot{animation:mdBoot 1.04s ease-in-out infinite}
+ .foreBoot{animation:mdFrontBoot 1.04s ease-in-out infinite}
+ .silkTrail{animation:mdTrail 1.04s -.22s ease-in-out infinite}
+ .parcel{animation:mdParcel .52s -.06s ease-in-out infinite}
+ .dance{animation:mdDance 3s ease-in-out infinite}
+ .raiseLamp{animation:mdLantern 3s ease-in-out infinite}
+ .fishLamp{animation:mdPendulum 3s .14s ease-in-out infinite}
+ .fringe{animation:mdTassel 3s .29s ease-in-out infinite}
+ .heave{animation:mdHeave 1.95s ease-in-out infinite}
+ .pound{animation:mdPound 1.95s infinite}
+ .mochi{animation:mdMortar 1.95s infinite}
+ .puff{animation:mdPuff 1.95s infinite;--arc:-56px}
+ .p1{--arc:-29px;animation-delay:.04s}.p2{--arc:35px}.p3{--arc:66px;animation-delay:.06s}
+ .shRoom.help .mdArt,.counter .mdArt,#mdBuddy[data-duty=counter] .mdArt{animation:none}
+ .shRoom.rest .bone,.shRoom.rest .grain,.shRoom.rest .puff,#mdBuddy[data-duty=rest] .bone,#mdBuddy[data-duty=rest] .grain,#mdBuddy[data-duty=rest] .puff{animation:none}
+}
+@keyframes mdPride{0%,70%,100%{transform:none}16%{transform:translateY(7px)}31%,50%{transform:rotate(-3deg) translateY(-9px)}}
+@keyframes mdOffer{0%,15%,78%,100%{transform:none}29%{transform:translateY(-30px) rotate(-2deg)}38%,53%{transform:translateY(-29px) rotate(2deg)}65%{transform:translateY(-6px)}}
+@keyframes mdGrain{0%,25%,44%,100%{opacity:0;transform:none}30%{opacity:1;transform:translateY(-24px) rotate(0)}37%{opacity:1;transform:translateY(-12px)}}
+@keyframes mdBowing{0%,20%,78%,100%{transform:none}42%,56%{transform:rotate(4deg) translateY(11px)}}
+@keyframes mdServe{0%,12%,84%,100%{transform:none}27%{transform:translateY(-18px)}43%,56%{transform:translate(15px,-19px) rotate(-4deg)}69%{transform:translate(6px,-13px)}}
+@keyframes mdStride{0%,100%{transform:translateY(14px)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+@keyframes mdBoot{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-34deg)}}
+@keyframes mdFrontBoot{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(33deg)}}
+@keyframes mdTrail{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-7deg)}}
+@keyframes mdParcel{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(2deg) translateY(-3px)}}
+@keyframes mdDance{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(3deg) translateY(-6px)}}
+@keyframes mdLantern{0%,100%{transform:rotate(3deg)}43%,59%{transform:rotate(-13deg)}}
+@keyframes mdPendulum{0%,100%{transform:rotate(2deg)}34%{transform:rotate(27deg)}62%{transform:rotate(3deg)}86%{transform:rotate(-13deg)}}
+@keyframes mdTassel{0%,100%{transform:rotate(4deg)}35%{transform:rotate(18deg)}78%{transform:rotate(-17deg)}}
+@keyframes mdHeave{0%,100%,75%{transform:none}35%{transform:rotate(2deg) translateY(-9px)}57%{transform:rotate(-2deg) translateY(11px)}}
+@keyframes mdPound{0%,100%{transform:none;animation-timing-function:ease-in-out}35%{transform:translate(-2px,-13px) rotate(-5deg);animation-timing-function:ease-in}56%{transform:translate(-81px,-46px) rotate(75deg);animation-timing-function:ease-out}64%{transform:translate(-68px,-61px) rotate(63deg)}70%{transform:translate(-72px,-57px) rotate(68deg);animation-timing-function:ease-in-out}}
+@keyframes mdMortar{0%,52%,72%,100%{transform:none}56%{transform:scale(1.01,.985)}62%{transform:scale(.99,1.025)}}
+@keyframes mdPuff{0%,54%,80%,100%{transform:none;opacity:0}57%{opacity:1}68%{transform:translate(var(--arc),-64px);opacity:1}79%{transform:translate(var(--arc),-10px);opacity:0}}
+.mdStill{display:none}
+.mdList .mdStill,.mdStaff .mdStill{display:inline}
+.mdList .mdLive,.mdStaff .mdLive{display:none}
+@media(prefers-reduced-motion:reduce){
+ .mdStill{display:inline}
+ .mdLive{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .nearSleeve{animation:mdNear 1.95s infinite}
+ .farSleeve{animation:mdFar 1.95s infinite}
+}
+@keyframes mdNear{0%,100%{transform:none}35%{transform:rotate(-16deg);animation-timing-function:ease-in}56%{transform:rotate(-93deg)}65%{transform:rotate(-84deg)}}
+@keyframes mdFar{0%,100%{transform:none}35%{transform:rotate(-25deg);animation-timing-function:ease-in}56%{transform:rotate(15deg) scaleX(2.4)}65%{transform:rotate(5deg) scaleX(2)}}

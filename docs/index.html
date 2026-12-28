@@ -1339,6 +1339,64 @@ h1[data-rank="2"]{background:linear-gradient(#c85c52,#791931)}
 @keyframes moonSpark{0%,100%{transform:scale(.15);opacity:0}50%{transform:scale(1.1);opacity:1}}
 /* 月宫装坐在石臼旁，保持石臼落地。 */
 .shRoom .shStaff:has(.md4),.shRoom .shStaff .md4{animation:none}
+/* 关节的局部原点由 SVG 父组提供，前后景分开计算，不移动石臼。 */
+.mdArt .bone{transform-origin:0 0}
+.grain,.puff{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .proud{animation:mdPride 3.2s ease-in-out infinite}
+ .offer{animation:mdOffer 3.2s ease-in-out infinite}
+ .grain{animation:mdGrain 3.2s infinite}
+ .g1{animation-delay:65ms}.g2{animation-delay:120ms}
+ .bow{animation:mdBowing 3.6s ease-in-out infinite}
+ .serve{animation:mdServe 3.6s ease-in-out infinite}
+ .stride{animation:mdStride .52s ease-in-out infinite}
+ .backBoot{animation:mdBoot 1.04s ease-in-out infinite}
+ .foreBoot{animation:mdFrontBoot 1.04s ease-in-out infinite}
+ .silkTrail{animation:mdTrail 1.04s -.22s ease-in-out infinite}
+ .parcel{animation:mdParcel .52s -.06s ease-in-out infinite}
+ .dance{animation:mdDance 3s ease-in-out infinite}
+ .raiseLamp{animation:mdLantern 3s ease-in-out infinite}
+ .fishLamp{animation:mdPendulum 3s .14s ease-in-out infinite}
+ .fringe{animation:mdTassel 3s .29s ease-in-out infinite}
+ .heave{animation:mdHeave 1.95s ease-in-out infinite}
+ .pound{animation:mdPound 1.95s infinite}
+ .mochi{animation:mdMortar 1.95s infinite}
+ .puff{animation:mdPuff 1.95s infinite;--arc:-56px}
+ .p1{--arc:-29px;animation-delay:.04s}.p2{--arc:35px}.p3{--arc:66px;animation-delay:.06s}
+ .shRoom.help .mdArt,.counter .mdArt,#mdBuddy[data-duty=counter] .mdArt{animation:none}
+ .shRoom.rest .bone,.shRoom.rest .grain,.shRoom.rest .puff,#mdBuddy[data-duty=rest] .bone,#mdBuddy[data-duty=rest] .grain,#mdBuddy[data-duty=rest] .puff{animation:none}
+}
+@keyframes mdPride{0%,70%,100%{transform:none}16%{transform:translateY(7px)}31%,50%{transform:rotate(-3deg) translateY(-9px)}}
+@keyframes mdOffer{0%,15%,78%,100%{transform:none}29%{transform:translateY(-30px) rotate(-2deg)}38%,53%{transform:translateY(-29px) rotate(2deg)}65%{transform:translateY(-6px)}}
+@keyframes mdGrain{0%,25%,44%,100%{opacity:0;transform:none}30%{opacity:1;transform:translateY(-24px) rotate(0)}37%{opacity:1;transform:translateY(-12px)}}
+@keyframes mdBowing{0%,20%,78%,100%{transform:none}42%,56%{transform:rotate(4deg) translateY(11px)}}
+@keyframes mdServe{0%,12%,84%,100%{transform:none}27%{transform:translateY(-18px)}43%,56%{transform:translate(15px,-19px) rotate(-4deg)}69%{transform:translate(6px,-13px)}}
+@keyframes mdStride{0%,100%{transform:translateY(14px)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+@keyframes mdBoot{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-34deg)}}
+@keyframes mdFrontBoot{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(33deg)}}
+@keyframes mdTrail{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-7deg)}}
+@keyframes mdParcel{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(2deg) translateY(-3px)}}
+@keyframes mdDance{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(3deg) translateY(-6px)}}
+@keyframes mdLantern{0%,100%{transform:rotate(3deg)}43%,59%{transform:rotate(-13deg)}}
+@keyframes mdPendulum{0%,100%{transform:rotate(2deg)}34%{transform:rotate(27deg)}62%{transform:rotate(3deg)}86%{transform:rotate(-13deg)}}
+@keyframes mdTassel{0%,100%{transform:rotate(4deg)}35%{transform:rotate(18deg)}78%{transform:rotate(-17deg)}}
+@keyframes mdHeave{0%,100%,75%{transform:none}35%{transform:rotate(2deg) translateY(-9px)}57%{transform:rotate(-2deg) translateY(11px)}}
+@keyframes mdPound{0%,100%{transform:none;animation-timing-function:ease-in-out}35%{transform:translate(-2px,-13px) rotate(-5deg);animation-timing-function:ease-in}56%{transform:translate(-81px,-46px) rotate(75deg);animation-timing-function:ease-out}64%{transform:translate(-68px,-61px) rotate(63deg)}70%{transform:translate(-72px,-57px) rotate(68deg);animation-timing-function:ease-in-out}}
+@keyframes mdMortar{0%,52%,72%,100%{transform:none}56%{transform:scale(1.01,.985)}62%{transform:scale(.99,1.025)}}
+@keyframes mdPuff{0%,54%,80%,100%{transform:none;opacity:0}57%{opacity:1}68%{transform:translate(var(--arc),-64px);opacity:1}79%{transform:translate(var(--arc),-10px);opacity:0}}
+.mdStill{display:none}
+.mdList .mdStill,.mdStaff .mdStill{display:inline}
+.mdList .mdLive,.mdStaff .mdLive{display:none}
+@media(prefers-reduced-motion:reduce){
+ .mdStill{display:inline}
+ .mdLive{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .nearSleeve{animation:mdNear 1.95s infinite}
+ .farSleeve{animation:mdFar 1.95s infinite}
+}
+@keyframes mdNear{0%,100%{transform:none}35%{transform:rotate(-16deg);animation-timing-function:ease-in}56%{transform:rotate(-93deg)}65%{transform:rotate(-84deg)}}
+@keyframes mdFar{0%,100%{transform:none}35%{transform:rotate(-25deg);animation-timing-function:ease-in}56%{transform:rotate(15deg) scaleX(2.4)}65%{transform:rotate(5deg) scaleX(2)}}
 </style>
 </head>
 <body>
@@ -5098,11 +5156,11 @@ window.alley=(()=>{
 
 ;(()=>{
 const suits=[
- ['R','稻香伙计',0,0,'#318778','#13534d','#ffcc60','拍爪'],
- ['SR','桂花跑堂',3,0,'#f19738','#a74626','#fff3aa','撒桂花'],
- ['SR','竹林镖师',8,0,'#447aa1','#243d69','#b6f2da','竹叶飞旋'],
- ['SSR','灯市锦衣',12,120,'#d74448','#862038','#ffdf76','点花灯'],
- ['典藏','月宫捣米官',20,260,'#8069bc','#44347c','#ffdd89','落星光']
+ ['R','稻香伙计',0,0,'#318778','#13534d','#ffcc60','捧米献礼'],
+ ['SR','桂花跑堂',3,0,'#f19738','#a74626','#fff3aa','奉茶'],
+ ['SR','竹林镖师',8,0,'#447aa1','#243d69','#b6f2da','踏竹送货'],
+ ['SSR','灯市锦衣',12,120,'#d74448','#862038','#ffdf76','提灯迎客'],
+ ['典藏','月宫捣米官',20,260,'#8069bc','#44347c','#ffdd89','月下捣米']
 ]
 // 原画按 1254 方形图集坐标取左上角，四套新衣使用另一张独立图集。
 const ns='http://www.w3.org/2000/svg'
@@ -5120,11 +5178,11 @@ sheet.querySelector('#mdCostumes').setAttribute('href',ART.midouCostumes)
 document.body.append(sheet)
 // 每套原画各自取景，右下格与鱼灯尾部之间只留了几像素的透明边。
 const frames=[
- ['77 29 518 552',[[286,209],[425,176]]],
- ['15 0 604 636',[[282,193],[421,170]]],
- ['622 0 604 636',[[955,193],[1077,174]]],
- ['31 620 614 646',[[277,812]]],
- ['642 620 594 626',[]]
+ ['58 12 555 590',[[286,209],[425,176]]],
+ ['5 -14 637 670',[[282,193],[421,170]]],
+ ['595 0 660 696',[[955,193],[1077,174]]],
+ ['-8 602 738 778',[[277,812]]],
+ ['622 590 642 676',[]]
 ]
 function eyelids(eyes){
  return '<g class="mdLids">'+eyes.map(([x,y])=>'<g transform="translate('+x+' '+y+') rotate(-10)"><ellipse rx="43" ry="47" fill="url(#mdCream)"/><path d="M-20 2Q0 -16 20 2" fill="none" stroke="#803820" stroke-linecap="round" stroke-width="9"/></g>').join('')+'</g>'
@@ -5136,10 +5194,82 @@ const accents=[
  '<ellipse class="mdGlow" cx="543" cy="1005" rx="102" ry="98" fill="url(#mdLight)"/>',
  '<g fill="#fff6ab" stroke="#cf932f" stroke-width="2">'+[[854,1036],[1089,1001],[1023,884]].map(([x,y])=>'<path class="mdTwinkle" d="M'+x+' '+y+'q13 -1 16 -22q2 21 16 22q-14 3 -16 22q-3 -19 -16 -22Z"/>').join('')+'</g>'
 ]
+// 在原画坐标中定义关节和遮挡关系。所有实例共用同一组裁切路径。
+const shapes={
+ rice:'M204 390Q215 335 284 349L283 313L293 309Q329 244 427 305L461 311L461 329Q536 356 522 419L497 450Q470 440 440 408L319 410Q303 456 226 426Z',
+ tea:'M214 386Q222 321 280 336C255 310 274 250 319 271L342 254Q359 220 380 253L405 268Q454 253 442 288L426 301Q498 278 499 320L533 331L556 426L505 450L466 418L457 399L343 399L314 426Q300 462 233 435Z',
+ rear:'M727 574L731 479L790 473L809 464Q866 516 916 511L920 506L910 548Z',
+ front:'M919 507L932 502L957 501L979 497Q1016 526 1035 483L1067 481L1095 508L1135 532L1110 620H958L925 529Z',
+ scarf:'M624 127H787L797 204Q777 220 774 241Q814 286 880 292L806 336L764 313L637 324Z',
+ roll:'M860 341Q926 286 977 336L995 368L1017 379L1084 286Q1123 282 1141 323L1125 352Q1162 382 1123 418L1093 429L1149 466L1114 495L1063 437L1025 501Q989 521 962 478L991 430L923 416Q842 420 860 341Z',
+ lantern:'M534 898H571L572 936L632 957L644 1015V1193H479L479 1118L505 1082L459 1052L465 980L509 944L537 929Z',
+ tassel:'M517 1083L542 1083L556 1190H479L479 1143L512 1112Z',
+ rod:'M444 947L452 923L470 890L505 869L573 872L570 904L539 908L524 901L501 917L484 952L456 960Z',
+ hammer:'M895 1055Q914 997 942 1014L987 950Q950 922 1008 874Q1039 849 1095 931Q1106 952 1058 989L1023 972L1006 992Q1026 991 1024 1043Q987 1047 974 1029L941 1076L919 1077L923 1065Z',
+ mortar:'M865 1091Q867 1071 934 1071Q967 1044 998 1072Q1055 1076 1057 1099L1034 1190L1034 1240L890 1240L885 1183Z'
+}
+const defs=sheet.querySelector('defs')
+const boxes=['M80 30H594V581H80Z','M43 9H582V614H43Z','M629 10H1216V613H629Z','M30 635H642V1237H30Z','M644 634H1230V1240H644Z']
+function cut(id,d){
+ if(!defs.querySelector('#mc'+id))defs.insertAdjacentHTML('beforeend','<clipPath id="mc'+id+'"><path clip-rule="evenodd" d="'+d+'"/></clipPath>')
+}
+for(const [k,path] of Object.entries(shapes))cut(k,path)
+defs.insertAdjacentHTML('beforeend','<linearGradient id="mcFur" x2="0" y2="1"><stop stop-color="#fff4e6"/><stop offset="1" stop-color="#f9d4b6"/></linearGradient><linearGradient id="mcRobe"><stop stop-color="#8071b5"/><stop offset=".5" stop-color="#caa3d8"/><stop offset="1" stop-color="#735794"/></linearGradient>')
+function joint(name,x,y,children){
+ return '<g transform="translate('+x+' '+y+')"><g class="bone '+name+'"><g transform="translate('+(-x)+' '+(-y)+')">'+children+'</g></g></g>'
+}
+const cropped=(id,art)=>'<g clip-path="url(#mc'+id+')">'+art+'</g>'
+function motion(i,art,eyes){
+ const piece=k=>cropped(k,art)
+ function rest(...keys){
+  // 每个活动部件从底图扣除，移开后露出的脸颊、袖口、腰封由下面的底色补齐。
+  let result=cropped('cell'+i,art)
+  for(const k of keys){
+   cut('no'+k,'M0 0H1254V1254H0Z'+shapes[k])
+   result=cropped('no'+k,result)
+  }
+  return result+eyes
+ }
+ cut('cell'+i,boxes[i])
+ if(i<2){
+  const k=i?'tea':'rice'
+  const cloth=i?'#e58963':'#fcd17e'
+  const bib='<g stroke="#aa572d" stroke-width="3"><path fill="'+cloth+'" d="M242 350Q212 400 272 438Q358 450 465 425L459 345Z"/><path d="M291 398L442 388M280 431Q354 446 458 425" fill="none" stroke="#fff0bc" stroke-width="6"/>'+
+    '<ellipse cx="262" cy="388" rx="52" ry="44" fill="url(#mcFur)"/><ellipse cx="'+(i?485:469)+'" cy="387" rx="36" ry="39" fill="url(#mcFur)"/></g>'
+  const under='<ellipse cx="357" cy="312" rx="156" ry="77" fill="url(#mcFur)"/>'+bib
+  const seam='<path fill="none" stroke="#a95125" stroke-width="3" d="M312 407Q381 415 448 400"/><path d="M326 412Q388 420 433 407" stroke="#fff4b4" stroke-width="4" stroke-dasharray="6 5" fill="none"/>'
+  const gift=i?piece(k)+accents[i]:piece(k)+[0,1,2].map((v)=>'<ellipse class="grain g'+v+'" cx="'+(337+v*25)+'" cy="291" rx="6" ry="11" fill="#fffaf0" stroke="#eab982" stroke-width="1.8"/>').join('')
+  return joint(i?'bow':'proud',342,554,under+rest(k)+seam+joint(i?'serve':'offer',361,379,gift))
+ }
+ if(i===2){
+  const under='<path fill="#494155" stroke="#44303a" stroke-width="4" d="M811 447Q830 558 936 518Q1050 565 1055 465Z"/><path fill="#69867a" d="M736 248L877 261L1066 320L1040 448L861 409L840 326Z"/><ellipse cx="1020" cy="303" rx="111" ry="47" fill="url(#mcFur)"/>'
+  return joint('stride',920,470,under+joint('backBoot',874,478,'<ellipse cx="859" cy="492" rx="59" ry="42" fill="#514857"/>'+piece('rear'))+joint('foreBoot',985,477,'<ellipse cx="987" cy="508" rx="66" ry="45" fill="#514857"/>'+piece('front'))+
+   rest('rear','front','scarf','roll')+joint('silkTrail',820,289,piece('scarf'))+joint('parcel',998,401,piece('roll')))+accents[i]
+ }
+ if(i===3){
+  cut('noFringe','M0 0H1254V1254H0Z'+shapes.tassel)
+  const fish=cropped('noFringe',piece('lantern'))+joint('fringe',530,1090,cropped('lantern',piece('tassel')))+accents[i]
+  const arm='<path stroke="#924528" stroke-width="7" d="M545 886L546 919"/><path d="M459 930Q474 912 492 932L455 963Z" fill="#ffddb2"/>'+piece('rod')+joint('fishLamp',546,903,fish)
+  return joint('dance',288,1190,'<path d="M439 936Q490 890 494 918Q498 953 437 983Z" fill="#ffc47e"/>'+rest('rod','lantern')+joint('raiseLamp',441,960,arm))
+ }
+ // 挥杵时补上原先被遮住的脸颊、衣领与袖筒，手掌始终扣在杵柄上。
+ const chest='<ellipse cx="974" cy="1028" rx="103" ry="85" fill="url(#mcRobe)"/><path fill="url(#mcFur)" d="M925 854H1104L1108 956Q1054 986 1019 981L972 965Z"/>'
+ const patch='<path fill="url(#mcRobe)" stroke="#825581" stroke-width="3" d="M918 1025Q948 940 1038 963L1071 1044L1012 1091Z"/><path fill="none" stroke="#ffdfa2" stroke-width="10" d="M940 962L1031 1065M1041 970L940 1065"/>'+
+  '<path fill="url(#mcFur)" d="M968 922Q980 896 1010 867Q1071 863 1099 945Q1082 972 1040 974L955 970Z"/>'+
+  '<path d="M947 970Q1013 979 1074 969" fill="none" stroke="#b37d60" stroke-width="3"/>'
+ cut('puffCheek','M960 942Q970 898 1012 868Q1060 862 1099 946Q1080 971 1040 974L942 969Z')
+ const fur=cropped('puffCheek','<g transform="translate(1030 924) scale(3.8) translate(-919 -906)">'+art+'</g>')
+ const grip='<g fill="url(#mcFur)" stroke="#99552f" stroke-width="3"><ellipse cx="924" cy="1039" rx="30" ry="27"/><ellipse cx="1000" cy="1017" rx="27" ry="27"/></g>'
+ const sleeve='<path d="M-13 -27Q11 -35 64 -22L65 21Q6 40 -13 25Q-34 1 -13 -27Z" fill="url(#mcRobe)" stroke="#8a5471" stroke-width="3"/><path d="M37 -23Q27 0 37 25M46 -21Q36 0 46 24" fill="none" stroke="#fff0ab" stroke-width="4"/><path d="M-12 0Q0 -1 3 -16Q6 -1 18 0Q6 1 3 16Q0 1 -12 0Z" fill="#fff6b8" stroke="#dc9f43" stroke-width="1.5"/>'
+ const arms='<g transform="translate(859 1044)"><g class="bone nearSleeve">'+sleeve+'</g></g><g transform="translate(1055 1022) scale(-1 1)"><g class="bone farSleeve">'+sleeve+'</g></g>'
+ const tool=arms+joint('pound',940,1035,piece('hammer')+grip)
+ const grains=[0,1,2,3].map(v=>'<ellipse class="puff p'+v+'" cx="'+(932+16*v)+'" cy="1076" rx="7" ry="10" fill="#fff9df" stroke="#deaf76" stroke-width="2"/>').join('')
+ return joint('heave',946,1180,chest+rest('mortar','hammer')+patch+fur)+tool+joint('mochi',963,1216,piece('mortar'))+grains+accents[4]
+}
 function mouse(i){
  const [view,eyes]=frames[i]
  const art=i?'<use href="#mdCostumes"/>':'<g clip-path="url(#mdShape)"><use href="#mdOriginal"/></g>'
- return '<svg class="mdArt md'+i+'" viewBox="'+view+'" aria-hidden="true">'+art+eyelids(eyes)+accents[i]+'</svg>'
+ return '<svg class="mdArt md'+i+'" viewBox="'+view+'" aria-hidden="true"><g class="mdStill">'+cropped('cell'+i,art)+'</g><g class="mdLive">'+motion(i,art,eyelids(eyes))+'</g></svg>'
 }
 window.midoShop=api=>{
  const {current,s,nat,save,head,popup,heading,main,tool,hide,react,sfx,note,obstacles,targets,names,left,collectOrder,route,challenge,refresh,shot}=api
