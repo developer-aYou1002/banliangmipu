@@ -1721,6 +1721,86 @@ header h1 span{cursor:pointer}
  @keyframes crRun{55%{margin-left:var(--crX);margin-top:var(--crY)}}
 }
 #dnPrep span.crFruit:not(.liUsed){background:#ffecad;color:#794319;border:.4cqw dashed #b76f31;box-shadow:none}
+
+#dialog.nmDialog{width:94cqw;border-color:#532c29;background:#59302a;box-shadow:0 1cqw #442629,0 2cqw 9cqw #170d21b0,inset 0 0 0 .8cqw #f5b864}
+#dialog.nmDialog::backdrop{background:#171b37ab}
+.nmDialog .close{display:none}
+.nmDialog #page{max-height:min(calc(var(--live) - 8cqw),184cqw);margin:1.5cqw;padding:0;scrollbar-width:thin}
+#nmMarket{position:relative;isolation:isolate;overflow:hidden;border-radius:4cqw;background:#813f25;color:#fff2c4;font-size:3.9cqw}
+.nmSky{height:66cqw;position:relative;background:linear-gradient(transparent 68%,#6934143d),var(--nmNight) center top / 100% auto}
+#page .nmSky h2{position:relative;top:4cqw;margin:auto;width:max-content;color:#ffeeb4;font:900 6.2cqw/1.2 var(--kai);letter-spacing:.3cqw;text-shadow:0 .4cqw #430f18;border:.65cqw solid #ffbf69;border-radius:2.6cqw;background:linear-gradient(#b05e29,#762d19);box-shadow:0 0 0 .55cqw #723d20,0 1.2cqw 1.3cqw #27112496;padding:1.2cqw 3.4cqw}
+.nmSky h2:after,.nmSky h2:before{content:"";position:absolute;bottom:100%;height:6cqw;width:.9cqw;background:#edb15a;box-shadow:0 0 0 .35cqw #672b16}
+.nmSky h2:before{left:11%}.nmSky h2:after{right:11%}
+.nmFire{position:absolute;left:17%;top:41%;width:1.2cqw;height:1.2cqw;border-radius:50%;background:#fff9ae;box-shadow:0 0 2cqw .5cqw #ffb330;animation:nmDrift 3.2s ease-in-out infinite alternate}
+.nmFire:nth-child(2){top:66%;left:84%;animation-delay:-1.5s}
+.nmFire:nth-child(3){top:35%;left:68%;animation-delay:-3s}
+@keyframes nmDrift{to{transform:translate(3cqw,-6cqw);opacity:.1}}
+.nmCrowd,#nmLine{position:absolute;inset:auto 0 0;display:flex;justify-content:center;align-items:end}
+.nmCrowd>*{width:24cqw;height:30cqw;filter:drop-shadow(0 .8cqw .5cqw #68231577);animation:nmHop 2s ease-in-out infinite}
+.nmCrowd img{height:47cqw;width:38cqw;margin:0 -1cqw;object-position:center bottom;animation-delay:-1s}
+@keyframes nmHop{50%{transform:translateY(-1.3cqw) rotate(-2deg)}}
+.nmCard,.nmSlip{color:#592e1c;background:radial-gradient(ellipse at top,#fffef1,#ffe4ab);border-top:.8cqw solid #ffbd61;box-shadow:0 -1cqw #753018;position:relative}
+.nmCard{padding:4cqw 4cqw 1.5cqw}
+.nmCard strong{display:block;color:#942d20;font:900 5.3cqw/1.25 var(--kai)}
+.nmTally,.nmPrize{font-size:4cqw;color:#225d56;background:#efda9f66;padding:1.6cqw 2cqw;border-radius:2cqw;margin:2.6cqw 0}
+.nmRules{line-height:1.58;text-align:left;font-weight:600}
+.nmRules b{color:#a13424}
+.nmCard small{display:block;font-size:3.65cqw;margin:2.4cqw 0;color:#815333}
+.nmCard .primary{font-size:4.8cqw;margin:3.6cqw auto 1cqw;min-width:48cqw;min-height:12cqw}
+.nmFooter,.nmPrize{display:flex;align-items:center;justify-content:center;gap:2cqw}
+.nmFooter button{min-height:12cqw;text-decoration:underline;text-underline-offset:.9cqw;padding:1cqw 4cqw}
+.nmPrize{background:none;font-size:5.1cqw;color:#9e3e18;margin:5cqw 0}
+#nmTime,#nmPause{position:absolute;top:4.4cqw;width:18cqw;min-height:10.5cqw;border-radius:8cqw;display:grid;place-items:center;background:#232945d9;box-shadow:0 .6cqw #492831;border:.5cqw solid #f3c27f}
+#nmTime{left:3cqw;font-size:4.1cqw;font-variant-numeric:tabular-nums}
+#nmPause{right:3cqw;background:#fff0c8;color:#743a1b}
+#nmMarket[data-mode=active] .nmSky{height:52cqw}
+#nmLine{justify-content:start;padding:0 4cqw;gap:3.5cqw}
+#nmLine>div{width:19cqw;position:relative;animation:nmArrive .27s ease-out}
+#nmLine .nmFront{width:29cqw;margin-right:4cqw}
+#nmLine svg{width:100%;height:auto;display:block;filter:drop-shadow(0 .7cqw .4cqw #44281199)}
+#nmLine b{position:absolute;bottom:1cqw;left:0;right:0;font-size:3.3cqw;background:#392139e8;border-radius:10cqw;padding:.55cqw 0}
+@keyframes nmArrive{from{transform:translateX(5cqw);opacity:.3}}
+.nmSlip{padding:2cqw 2.8cqw 1cqw}
+.nmSlip:before{content:"";position:absolute;bottom:100%;left:16cqw;border:2.4cqw solid transparent;border-bottom-color:#fff7dd}
+#nmWho{color:#80331c;font-size:4cqw}
+#nmOrder{display:flex;align-items:center;justify-content:center;margin:1cqw auto;gap:1.2cqw}
+#nmOrder i{font:800 5cqw/1 serif;color:#996441}
+#nmOrder span{position:relative;min-width:22cqw;display:flex;flex-direction:column;align-items:center;padding:.3cqw .5cqw;border:.6cqw solid #d9b16f;border-radius:2.5cqw;background:#fff8e5;font-size:3.6cqw}
+#nmOrder .dnPlate{width:12cqw;height:11cqw}
+#nmOrder .wanted{border-color:#b74627;color:#952d13;background:#ffdfa0;box-shadow:0 0 0 .55cqw #ffb742}
+#nmOrder .packed:after{content:"✓";position:absolute;inset:0;border-radius:1.8cqw;font-size:12cqw;background:#ceeacbbf;color:#165949}
+#nmWait{display:flex;align-items:center;gap:1.8cqw;color:#245d4e;font-size:3.65cqw}
+#nmWait i{flex:1;height:3cqw;background:#ad785555;overflow:hidden;border-radius:4cqw}
+#nmWait b{transform-origin:left center;display:block;height:100%;background:linear-gradient(#5aa977,#187159);border-radius:3cqw}
+#nmWait.urgent{color:#9d2c18}
+#nmWait.urgent b{background:linear-gradient(#ff9a4a,#bd3629)}
+#nmWait span:last-child{min-width:11cqw;font-variant-numeric:tabular-nums}
+#nmNote,#nmCount{display:flex;align-items:center;justify-content:center;min-height:9.5cqw;font-size:3.85cqw;background:#64351f}
+#nmMenu{padding:2.4cqw 2.6cqw 3.4cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5cqw 2cqw;background:repeating-linear-gradient(3deg,#5f190920 0 .3cqw,transparent .5cqw 1.2cqw),linear-gradient(#c57238,#9e492a)}
+#nmMenu button{border:.5cqw solid #7d3c23;line-height:1.15;gap:0;padding:.5cqw 0 1.2cqw;position:relative;flex-direction:column;border-radius:3cqw;color:#703215;font-size:4cqw;background:linear-gradient(#fffceb,#ffe7a7);box-shadow:0 1cqw #6e2b16,inset 0 0 0 .6cqw #fff6d5}
+#nmMenu button:active{transform:translateY(.8cqw);box-shadow:none}
+#nmMenu .dnPlate{width:18cqw;height:17cqw}
+#nmMenu .nmWrong{animation:nmWrong .27s ease-out;background:#ffb39b}
+@keyframes nmWrong{25%{transform:translateX(1.2cqw)}75%{transform:translateX(-1.2cqw)}}
+#nmCount{justify-content:space-evenly}
+#nmCount span{display:flex;align-items:center;gap:.6cqw}
+@media(prefers-reduced-motion:reduce){#nmMarket *{animation:none!important}}
+.nmTip{position:absolute;z-index:1;left:31%;top:22%;color:#fff1ad;background:#9a3e12;border:.5cqw solid #ffd46e;font-size:4cqw;border-radius:5cqw;padding:.65cqw 2cqw;pointer-events:none;animation:nmTip .68s ease-out forwards}
+@keyframes nmTip{0%{transform:scale(.6)}30%{transform:scale(1.08)}100%{transform:translateY(-8cqw);opacity:0}}
+/* 匾额保留原有轮廓，整个牌面都能打开活动。 */
+.dnTop #dnEvents{display:flex;align-items:center;justify-content:center;gap:.7cqw;width:29cqw;min-height:11cqw;margin:-2.11cqw -3.3cqw;border:0;border-radius:2cqw;background:none;color:inherit;font:inherit;letter-spacing:.15cqw;box-shadow:none}
+#dnEvents:after{content:"";border:1cqw solid transparent;border-top:1.35cqw solid #ffdc80;margin-top:1.3cqw}
+#dnMenu #dnMarket{position:relative;display:flex;flex-direction:column;align-items:start;justify-content:center;text-align:left;min-height:25cqw;width:100%;padding:4cqw;color:#fff5c4;border:.6cqw solid #a45225;box-shadow:inset 0 0 0 .55cqw #fdc779,0 .8cqw #7e371b;border-radius:4cqw;background:linear-gradient(90deg,#26244ded,#46367698),var(--nmPoster) center 42%/cover}
+#dnMarket span{font:bold 5.8cqw/1.45 var(--kai);letter-spacing:.5cqw}
+#dnMarket small{color:#fff4dd;font-size:3.3cqw;font-weight:500}
+#dnMarket b{position:absolute;right:3cqw;top:3cqw;padding:.55cqw 2.6cqw;border-radius:5cqw;background:#fecc7c;color:#753214;font-size:3.6cqw}
+.dnTop #dnNight{position:absolute;left:70.5%;width:13cqw;height:10cqw;font-size:3.6cqw;padding:0;color:#ffecbf;background:linear-gradient(#695088,#393057);border-color:#ffca72;box-shadow:inset 0 0 0 .42cqw #462a4b,0 .7cqw #744330;border-radius:4cqw}
+#dnNight.nmSaved{background:linear-gradient(#388876,#184f44);box-shadow:inset 0 0 0 .42cqw #205344,0 .7cqw #744330}
+#dnNight.nmSaved:after{position:absolute;content:"";top:-1.1cqw;right:-.6cqw;width:2.5cqw;height:2.5cqw;border-radius:50%;border:.38cqw solid #fff1b5;background:#fc6045}
+.nmResume{color:#713b20;font-size:3.65cqw}
+.nmResume>div{display:flex;align-items:center;justify-content:center;gap:1.8cqw;padding:1.2cqw 0}
+.nmResume span{display:grid;justify-items:center;min-width:17cqw}
+.nmResume .dnPlate{width:10cqw;height:10cqw}
 </style>
 </head>
 <body>
@@ -7033,6 +7113,233 @@ window.diningPlate=(()=>{
  return {init,land,stock,total,bonus,title,valid,place,undo,mount}
 })()
 
+// 晚市单独计时、结账。只在收摊时补发当日的差额，不更改常规堂食的任何单据。
+;window.nightMarket=(()=>{
+ const duration=30000
+ const patience=[7000,6000,5500,5000,4500,4000,3500,3000]
+ const portions=[1,1,2,2,2,3,3,3]
+ const worth=n=>2+(n>=3?1:0)+(n>=5?1:0)
+ const maxScore=n=>Array.from({length:n},(_,k)=>worth(k+1)).reduce((a,b)=>a+b,0)
+ const cap=maxScore(portions.length)
+ const dateId=()=>{
+  const now=new Date()
+  return 10000*now.getFullYear()+100*(now.getMonth()+1)+now.getDate()
+ }
+ // 同一张夜市单据只存随机种子、已送份数和计时。读档不会重排剩下的菜。
+ function line(seed){
+  const random=n=>Math.floor((seed=seed*16807%2147483647)/2147483647*n)
+  const first=random(4),dir=random(2)?1:3
+  let last=-1
+  return portions.map((count,i)=>{
+   const dishes=[]
+   for(let j=0;j<count;j++){
+    const choices=[0,1,2,3,4,5].filter(k=>!dishes.includes(k)&&k!==last)
+    last=choices[random(choices.length)]
+    dishes.push(last)
+   }
+   return {guest:(first+i*dir)%4,dishes}
+  })
+ }
+ function read(value,level){
+  function check(ok){if(!ok)throw Error('无效的水巷晚市存档')}
+  const integer=(n,max,min=0)=>{check(Number.isInteger(n)&&n>=min&&n<=max);return n}
+  check(value&&typeof value==='object'&&!Array.isArray(value))
+  const m={day:integer(value.day,99991231),best:integer(value.best,cap),run:null}
+  if(value.run!==null){
+   const r=value.run
+   check(level&&r&&typeof r==='object')
+   const next=integer(r.next,portions.length-1),served=integer(r.served,next)
+   m.run={seed:integer(r.seed,2147483646,1),next,served,streak:integer(r.streak,served),
+    score:integer(r.score,maxScore(served),2*served),index:integer(r.index,portions[next]-1),
+    spent:integer(r.spent,patience[next]-1),elapsed:integer(r.elapsed,duration-1)}
+   check(r.spent<=r.elapsed)
+  }
+  return m
+ }
+ function init(s){
+  try{if(s.market)s.market=read(s.market,s.mido?.level)}
+  catch{s.market=null}
+  if(!s.market)s.market={day:0,best:0,run:null}
+ }
+ function open({s,art,icon,shot,popup,heading,hide,save,sfx,pay,draw}){
+  if(s.mido.level<1){
+   popup(heading('水巷晚市')+'<p>扩建到水巷食堂后，就能来这里摆摊了。</p><button class="primary" id="nmBack">回米铺</button>')
+   document.querySelector('#nmBack').onclick=hide
+   return
+  }
+  const m=s.market
+  const $=q=>document.querySelector(q),dialog=$('#dialog'),plate=window.diningPlate
+  const name=i=>alley.neighbors[i][0],dish=k=>specials.menu[k][0]
+  const today=()=>{if(m.day<dateId()){m.day=dateId();m.best=0}}
+  const slow=s.slow ? .75 : 1
+  let running=false,closed=false,queue,at,timer,lastSave,field
+  function stop(){running=false;clearInterval(timer)}
+  function close(){
+   if(running)tick()
+   stop();closed=true
+   window.removeEventListener('mipupause',suspend)
+   window.removeEventListener('blur',suspend)
+   window.removeEventListener('pagehide',suspend)
+   document.removeEventListener('visibilitychange',visibility)
+   dialog.classList.remove('nmDialog')
+   save();draw()
+  }
+  today()
+  popup('<section id="nmMarket"></section>',close)
+  dialog.classList.add('nmDialog')
+  field=$('#nmMarket')
+  field.style.setProperty('--nmNight','url("'+art.dining2+'")')
+  window.addEventListener('mipupause',suspend)
+  window.addEventListener('blur',suspend)
+  window.addEventListener('pagehide',suspend)
+  document.addEventListener('visibilitychange',visibility)
+  function visibility(){if(document.hidden)suspend()}
+  function suspend(){
+   if(!running||closed)return
+   tick()
+   if(!running)return
+   stop();save();rest()
+  }
+  const sparks='<i class="nmFire"></i><i class="nmFire"></i><i class="nmFire"></i>'
+  const top='<div class="nmSky">'+sparks+heading('水巷晚市')
+  const feature=top+'<div class="nmCrowd">'+visitorSprites[1]+shot('suit'+s.suit,'桃夭')+visitorSprites[2]+'</div></div>'
+  const rules='<div class="nmRules">照菜签<b>从左到右</b>点菜。点错断连，耐心用完换下一位，堂食客人会等你。<br>每客 2 文，连上第 3 位起每位多 1 文，第 5 位起多 2 文。</div>'
+  function rest(){
+   const r=m.run
+   today()
+   const ticket=r&&line(r.seed)[r.next]
+   const next=r?'<div class="nmResume"><b>第 '+(r.next+1)+' 位 · '+name(ticket.guest)+'　还要 '+(ticket.dishes.length-r.index)+' 份</b><div>'+
+     ticket.dishes.slice(r.index).map(k=>'<span>'+plate(k)+dish(k)+'</span>').join('<i>›</i>')+'</div></div>':rules
+   field.dataset.mode=r?'pause':'intro'
+   field.innerHTML=feature+'<div class="nmCard">'+
+    '<strong>'+(r?'已暂停 · 还剩 '+Math.ceil((duration-r.elapsed)/1000)+' 秒':'赶一趟灯船，招呼八位街坊')+'</strong>'+
+    '<div class="nmTally">'+(r?'已招待 '+r.served+' 位　连上 '+r.streak+' 位　本局 '+r.score+' 文':'30 秒一场　·　今日已收 '+m.best+' / '+cap+' 文')+'</div>'+
+    next+'<small>'+(s.slow?'慢速已开 · ':'')+(r?'接着上菜，离开会自动暂停。':'重玩只补差额，离开自动暂停。')+'</small>'+
+    '<button id="nmPlay" class="primary">'+(r?'继续上菜':'点灯开市')+'</button>'+
+    '<div class="nmFooter"><button id="nmBack">'+(r?'保存回铺':'回米铺')+'</button>'+(r?'<button id="nmEnd">提前收摊</button>':'')+'</div></div>'
+   $('#nmPlay').onclick=play
+   $('#nmBack').onclick=hide
+   if(r)$('#nmEnd').onclick=()=>{
+    if(m.run!==r||running||closed)return
+    today()
+    const gain=Math.max(0,r.score-m.best)
+    field.querySelector('.nmFooter').innerHTML='<button id="nmCancel">再想想</button><button id="nmConfirm">确认收摊 · '+(gain?'可得 '+gain+' 文':'无差额')+'</button>'
+    $('#nmCancel').onclick=rest
+    $('#nmConfirm').onclick=()=>finish(r,'提前收摊')
+   }
+  }
+  function play(){
+   if(running||closed||document.hidden)return
+   if(!m.run)m.run={seed:1+Math.floor(Math.random()*2147483646),next:0,served:0,score:0,index:0,elapsed:0,spent:0,streak:0}
+   const r=m.run
+   // 防止开市时的连点误中下方菜盘，或已送出的菜被误判成下一位点错。
+   const tapStart=performance.now()+230
+   let lastBtn,lastTap
+   queue=line(r.seed)
+   save()
+   field.dataset.mode='active'
+   field.innerHTML=top+'<span id="nmTime"></span><button id="nmPause">暂停</button><div id="nmLine"></div></div>'+
+    '<div class="nmSlip"><div id="nmWho"></div><div id="nmOrder"></div>'+
+    '<div id="nmWait"><span>耐心</span><i><b></b></i><span></span></div></div>'+
+    '<div id="nmNote" role="status"></div><div id="nmMenu">'+specials.menu.slice(0,6).map(([label],i)=>'<button data-nm-dish="'+i+'">'+plate(i)+label+'</button>').join('')+
+    '</div><div id="nmCount"></div>'
+   $('#nmPause').onclick=suspend
+   for(const btn of field.querySelectorAll('[data-nm-dish]'))btn.onclick=()=>{
+    if(!running||!btn.isConnected||performance.now()<tapStart)return
+    if(btn===lastBtn&&performance.now()-lastTap<240)return
+    const old=r.next
+    tick()
+    if(!running||r.next!==old)return
+    lastBtn=btn;lastTap=performance.now()
+    take(btn,r)
+   }
+   customer(r,'从左到右，先点 '+dish(queue[r.next].dishes[r.index]))
+   at=tapStart;lastSave=r.elapsed
+   running=true;timer=setInterval(tick,80)
+  }
+  function customer(r,note){
+   const {guest}=queue[r.next]
+   $('#nmLine').innerHTML='<div class="nmFront">'+visitorSprites[guest]+'</div>'+
+    queue.slice(r.next+1,r.next+3).map(({guest},i)=>'<div>'+visitorSprites[guest]+'<b>'+(i?'候位':'下一位')+'</b></div>').join('')
+   $('#nmWho').textContent='第 '+(r.next+1)+' / 8 位　·　'+name(guest)
+   update(r,note)
+   clock(r)
+  }
+  function update(r,note){
+   $('#nmOrder').innerHTML=queue[r.next].dishes.map((k,i)=>'<span class="'+(i<r.index?'packed':i===r.index?'wanted':'')+'">'+plate(k)+dish(k)+'</span>').join('<i>›</i>')
+   $('#nmNote').textContent=note
+   $('#nmCount').innerHTML='<span>已上 '+r.served+' 位</span><span>连上 '+r.streak+' 位</span><span>'+icon('coin')+'本局 '+r.score+' 文</span>'
+  }
+  function clock(r){
+   const seconds=Math.ceil((duration-r.elapsed)/1000)+' 秒'
+   if($('#nmTime').textContent!==seconds)$('#nmTime').textContent=seconds
+   const left=patience[r.next]-r.spent,wait=$('#nmWait')
+   wait.classList.toggle('urgent',left<1500)
+   wait.querySelector('b').style.transform='scaleX('+left/patience[r.next]+')'
+   wait.lastElementChild.textContent=(Math.ceil(left/100)/10).toFixed(1)+' 秒'
+  }
+  function tick(){
+   if(!running)return
+   const r=m.run,now=performance.now()
+   const ms=Math.max(0,Math.floor((now-at)*slow))
+   at+=ms/slow
+   r.elapsed+=ms;r.spent+=ms
+   if(r.elapsed>=duration)return finish(r,'灯船到岸')
+   const prev=r.next
+   while(r.spent>=patience[r.next]){
+    r.spent-=patience[r.next];r.next++;r.index=r.streak=0
+    if(r.next===queue.length)return finish(r,'灯船到岸')
+   }
+   if(prev!==r.next)customer(r,'上一位赶船去啦，请招呼 '+name(queue[r.next].guest))
+   else clock(r)
+   if(prev!==r.next||r.elapsed-lastSave>=1000){save();lastSave=r.elapsed}
+  }
+  function take(btn,r){
+   const order=queue[r.next].dishes
+   if(+btn.dataset.nmDish!==order[r.index]){
+    r.streak=0;sfx('tap')
+    btn.classList.add('nmWrong')
+    setTimeout(()=>btn.classList.remove('nmWrong'),300)
+    update(r,'点错啦，先上 '+dish(order[r.index]))
+   }else{
+    sfx('pop');r.index++
+    if(r.index<order.length)update(r,'下一道，点 '+dish(order[r.index]))
+    else{
+     const amount=worth(++r.streak)
+     r.served++;r.score+=amount;r.next++;r.index=r.spent=0
+     if(r.next===queue.length)return finish(r,'八位都到过啦')
+     customer(r,(r.streak>=3?'连上 '+r.streak+' 位！':'上菜成功！')+' +'+amount+' 文')
+     const tip=document.createElement('span')
+     tip.className='nmTip';tip.textContent='+'+amount+' 文'
+     $('#nmLine').append(tip)
+     setTimeout(()=>tip.remove(),680)
+    }
+   }
+   save()
+  }
+  function finish(r,title){
+   if(!r||m.run!==r||closed)return
+   stop();today()
+   const amount=Math.max(0,r.score-m.best)
+   // 撤去单据和入账在同一次保存内完成，刷新和重复点击都不会补发。
+   m.best+=amount;m.run=null
+   if(amount){pay(amount);sfx('win');draw()}else save()
+   field.dataset.mode='result'
+   field.innerHTML=feature+'<div class="nmCard"><strong>'+title+'</strong>'+
+    '<div class="nmTally">招待 '+r.served+' / 8 位　·　本局 '+r.score+' 文</div>'+
+    '<div class="nmPrize">'+icon('coin')+(amount?'已入账 +'+amount+' 文':'本局未超今日纪录')+'</div>'+
+    '<small>今日已收 '+m.best+' / '+cap+' 文，重玩只补最高分差额。</small>'+
+    '<button id="nmBack" class="primary">回米铺</button><div class="nmFooter"><button id="nmAgain">再逛一场</button></div></div>'
+   // 最后一份菜的连续点击不能关掉账单。
+   const ready=performance.now()+240
+   $('#nmBack').onclick=()=>{if(performance.now()>=ready)hide()}
+   $('#nmAgain').onclick=()=>{if(performance.now()>=ready)rest()}
+  }
+  rest()
+ }
+ return {open,read,init}
+})()
+
 // 堂食每桌单独存单据。动画只占用当前桌，上菜时才需要共用桃夭。
 window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hide,alley,nat})=>{
  const root=document.createElement('section')
@@ -7092,6 +7399,18 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  const charge=t=>12+m.level*2+(3-t.miss)*2+freshKitchen.bonus(t)
  const readyGift=()=>!d.claimed&&d.perfect>=3
  let key='',tipTimer
+ const openMarket=()=>nightMarket.open({s,art,icon,shot,popup,heading,hide,save,sfx,pay,draw})
+ function events(){
+  const caption=m.level?(s.market.run?'已暂停，接着做第 '+(s.market.run.next+1)+' 单':'八位街坊 · 连续上菜有加赏'):'扩建到水巷食堂后开市'
+  popup(heading('我的米铺')+
+   '<section id="dnMenu"><button id="dnMarket"><span>水巷晚市</span><small>'+caption+'</small><b>'+(m.level?(s.market.run?'续摊':'看看'):'扩建')+' ›</b></button>'+
+   '<div class="buttons"><button class="soft" id="dnLogLink">今日堂食</button><button class="primary" id="dnMenuBack">回去招待</button></div></section>')
+  const bind=(id,fn)=>{document.getElementById(id).onclick=fn}
+  document.getElementById('dnMarket').style.setProperty('--nmPoster','url("'+art.dining2+'")')
+  bind('dnMenuBack',hide)
+  bind('dnLogLink',ledger)
+  bind('dnMarket',m.level?openMarket:()=>mido.shop())
+ }
  function ledger(){
   hud()
   const next=offer(waiting()),n=m.level,complete=d.claimed
@@ -7114,7 +7433,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  function layout(){
   key=sceneKey()
   root.dataset.stage=m.level
-  root.innerHTML='<div class="dnRoom"><div class="dnTop"><button id="dnLedger" aria-label="查看今日堂食账本">'+icon('coin')+'<span></span></button><strong>'+stages[m.level]+'</strong><button id="dnSettings" aria-label="设置">'+icon('gear')+'</button></div>'+
+  root.innerHTML='<div class="dnRoom"><div class="dnTop"><button id="dnLedger" aria-label="查看今日堂食账本">'+icon('coin')+'<span></span></button><strong><button id="dnEvents" aria-label="我的米铺 · 水巷晚市" aria-haspopup="dialog">'+stages[m.level]+'</button></strong>'+(m.level?'<button id="dnNight"></button>':'')+'<button id="dnSettings" aria-label="设置">'+icon('gear')+'</button></div>'+
    '<button id="dnStars"></button><button id="dnSignature"></button><div id="dnSeats"></div>'+window.mipuFrame('shop')+
    '<div id="dnHost">'+shot('suit'+s.suit,'桃夭')+'</div>'+
    (m.joined&&m.job!=='rest'?'<div id="dnHelper">'+mido.mouse(m.wear)+'</div>'+(m.job==='counter'?'<button id="dnCollect" hidden></button>':m.job==='runner'?'<button id="dnRun" hidden></button>':''):'')+
@@ -7123,6 +7442,8 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   const room=find('.dnRoom')
   room.style.backgroundImage=find('.dnTables').style.backgroundImage='url("'+art['dining'+m.level]+'")'
   window.lopPose(find('#dnHost img'),s.suit,'suit',true)
+  find('#dnEvents').onclick=events
+  if(m.level)find('#dnNight').onclick=openMarket
   find('#dnShop').onclick=()=>mido.shop()
   find('#dnHome').onclick=()=>go(7)
   find('#dnSuit').onclick=()=>go(3)
@@ -7179,6 +7500,12 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  function hud(){
   today()
   find('#dnLedger span').textContent=s.coins
+  const quick=find('#dnNight')
+  if(quick){
+   quick.textContent=s.market.run?'续摊':'晚市'
+   quick.classList.toggle('nmSaved',!!s.market.run)
+   quick.setAttribute('aria-label',s.market.run?'继续水巷晚市':'水巷晚市')
+  }
   const badge=find('#dnSignature'),k=s.regulars.special
   badge.classList.toggle('spNews',regular.unread.size>0)
   if(badge.dataset.recipe!==String(k)){
@@ -7435,6 +7762,7 @@ s.dispatch={
 specials.init(s)
 farmstead.init(s)
 freshKitchen.init(s)
+nightMarket.init(s)
 const nat=v=>Number.isSafeInteger(v)&&v>=0?v:0
 const prior=s.challenge||{}
 const challenge=s.challenge={used:nat(prior.used),stamps:nat(prior.stamps),

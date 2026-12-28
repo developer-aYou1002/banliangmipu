@@ -1,5 +1,11 @@
 # 半两米铺
 
+## 1.28.0 水巷晚市
+
+水巷食堂开张后，点店名旁的「晚市」自愿摆摊。30 秒内按菜签从左到右点菜，招待八位街坊。每客 2 文，连续上到第 3 位起每位多 1 文，第 5 位起每位多 2 文。点错会断连，客人耐心用完就换下一位。每天最多 26 文，重玩补发比当天最好成绩多出的部分。
+
+切到后台自动暂停，也可点暂停保存回铺，之后从「续摊」看剩下的菜签再继续。提前收摊会先告知这局能拿到的钱。原来的堂食不计时，点过的食材、菜园库存和星星都会保留。
+
 ## 1.27.0 伙计分工
 
 进入「铺务」里的「伙计分工」，选好后确认排班。小刺猬栗栗从早铺就能上班。选备菜，在料盘点「帮拣」取第一份常备食材。选验菜，每桌第一次点错食材时，栗栗会拦下来，保住一颗星。
@@ -144,9 +150,9 @@
 
 | 版本 | 文件 | 使用方法 |
 | --- | --- | --- |
-| Android 1.27.0 | [下载 APK](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-1.27.0.apk) | 安卓 10 及以上，使用新版系统 WebView。安装后可离线游玩。 |
-| iPhone 1.27.0 | [下载 Xcode 工程](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-iPhone%E5%B7%A5%E7%A8%8B-1.27.0.zip) | iOS 16.4 及以上。解压后在 Mac 上用 Xcode 选择自己的团队和设备运行。[签名步骤](桃夭/App/iOS/README.md) |
-| 网页 1.27.0 | [下载离线单文件](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA.html) | 下载后用浏览器打开。原版文档和二维码中的私人试玩页需要访问权限。 |
+| Android 1.28.0 | [下载 APK](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-1.28.0.apk) | 安卓 10 及以上，使用新版系统 WebView。安装后可离线游玩。 |
+| iPhone 1.28.0 | [下载 Xcode 工程](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-iPhone%E5%B7%A5%E7%A8%8B-1.28.0.zip) | iOS 16.4 及以上。解压后在 Mac 上用 Xcode 选择自己的团队和设备运行。[签名步骤](桃夭/App/iOS/README.md) |
+| 网页 1.28.0 | [下载离线单文件](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA.html) | 下载后用浏览器打开。原版文档和二维码中的私人试玩页需要访问权限。 |
 | 仓鼠原版 1.0 | [米半两](米半两/游戏/说明.md) | 保留初版角色、玩法、源码和美术。 |
 
 安卓包已在断网的 Android 16 模拟器上从 1.4.1 覆盖升级，盘面和铜钱均保留。iPhone 工程尚待签名与真机验证，仓库不提供签名 IPA。可用 [SHA-256 校验清单](桃夭/App/SHA256.txt) 核对四个 App 交付文件。

@@ -1,0 +1,79 @@
+#dialog.nmDialog{width:94cqw;border-color:#532c29;background:#59302a;box-shadow:0 1cqw #442629,0 2cqw 9cqw #170d21b0,inset 0 0 0 .8cqw #f5b864}
+#dialog.nmDialog::backdrop{background:#171b37ab}
+.nmDialog .close{display:none}
+.nmDialog #page{max-height:min(calc(var(--live) - 8cqw),184cqw);margin:1.5cqw;padding:0;scrollbar-width:thin}
+#nmMarket{position:relative;isolation:isolate;overflow:hidden;border-radius:4cqw;background:#813f25;color:#fff2c4;font-size:3.9cqw}
+.nmSky{height:66cqw;position:relative;background:linear-gradient(transparent 68%,#6934143d),var(--nmNight) center top / 100% auto}
+#page .nmSky h2{position:relative;top:4cqw;margin:auto;width:max-content;color:#ffeeb4;font:900 6.2cqw/1.2 var(--kai);letter-spacing:.3cqw;text-shadow:0 .4cqw #430f18;border:.65cqw solid #ffbf69;border-radius:2.6cqw;background:linear-gradient(#b05e29,#762d19);box-shadow:0 0 0 .55cqw #723d20,0 1.2cqw 1.3cqw #27112496;padding:1.2cqw 3.4cqw}
+.nmSky h2:after,.nmSky h2:before{content:"";position:absolute;bottom:100%;height:6cqw;width:.9cqw;background:#edb15a;box-shadow:0 0 0 .35cqw #672b16}
+.nmSky h2:before{left:11%}.nmSky h2:after{right:11%}
+.nmFire{position:absolute;left:17%;top:41%;width:1.2cqw;height:1.2cqw;border-radius:50%;background:#fff9ae;box-shadow:0 0 2cqw .5cqw #ffb330;animation:nmDrift 3.2s ease-in-out infinite alternate}
+.nmFire:nth-child(2){top:66%;left:84%;animation-delay:-1.5s}
+.nmFire:nth-child(3){top:35%;left:68%;animation-delay:-3s}
+@keyframes nmDrift{to{transform:translate(3cqw,-6cqw);opacity:.1}}
+.nmCrowd,#nmLine{position:absolute;inset:auto 0 0;display:flex;justify-content:center;align-items:end}
+.nmCrowd>*{width:24cqw;height:30cqw;filter:drop-shadow(0 .8cqw .5cqw #68231577);animation:nmHop 2s ease-in-out infinite}
+.nmCrowd img{height:47cqw;width:38cqw;margin:0 -1cqw;object-position:center bottom;animation-delay:-1s}
+@keyframes nmHop{50%{transform:translateY(-1.3cqw) rotate(-2deg)}}
+.nmCard,.nmSlip{color:#592e1c;background:radial-gradient(ellipse at top,#fffef1,#ffe4ab);border-top:.8cqw solid #ffbd61;box-shadow:0 -1cqw #753018;position:relative}
+.nmCard{padding:4cqw 4cqw 1.5cqw}
+.nmCard strong{display:block;color:#942d20;font:900 5.3cqw/1.25 var(--kai)}
+.nmTally,.nmPrize{font-size:4cqw;color:#225d56;background:#efda9f66;padding:1.6cqw 2cqw;border-radius:2cqw;margin:2.6cqw 0}
+.nmRules{line-height:1.58;text-align:left;font-weight:600}
+.nmRules b{color:#a13424}
+.nmCard small{display:block;font-size:3.65cqw;margin:2.4cqw 0;color:#815333}
+.nmCard .primary{font-size:4.8cqw;margin:3.6cqw auto 1cqw;min-width:48cqw;min-height:12cqw}
+.nmFooter,.nmPrize{display:flex;align-items:center;justify-content:center;gap:2cqw}
+.nmFooter button{min-height:12cqw;text-decoration:underline;text-underline-offset:.9cqw;padding:1cqw 4cqw}
+.nmPrize{background:none;font-size:5.1cqw;color:#9e3e18;margin:5cqw 0}
+#nmTime,#nmPause{position:absolute;top:4.4cqw;width:18cqw;min-height:10.5cqw;border-radius:8cqw;display:grid;place-items:center;background:#232945d9;box-shadow:0 .6cqw #492831;border:.5cqw solid #f3c27f}
+#nmTime{left:3cqw;font-size:4.1cqw;font-variant-numeric:tabular-nums}
+#nmPause{right:3cqw;background:#fff0c8;color:#743a1b}
+#nmMarket[data-mode=active] .nmSky{height:52cqw}
+#nmLine{justify-content:start;padding:0 4cqw;gap:3.5cqw}
+#nmLine>div{width:19cqw;position:relative;animation:nmArrive .27s ease-out}
+#nmLine .nmFront{width:29cqw;margin-right:4cqw}
+#nmLine svg{width:100%;height:auto;display:block;filter:drop-shadow(0 .7cqw .4cqw #44281199)}
+#nmLine b{position:absolute;bottom:1cqw;left:0;right:0;font-size:3.3cqw;background:#392139e8;border-radius:10cqw;padding:.55cqw 0}
+@keyframes nmArrive{from{transform:translateX(5cqw);opacity:.3}}
+.nmSlip{padding:2cqw 2.8cqw 1cqw}
+.nmSlip:before{content:"";position:absolute;bottom:100%;left:16cqw;border:2.4cqw solid transparent;border-bottom-color:#fff7dd}
+#nmWho{color:#80331c;font-size:4cqw}
+#nmOrder{display:flex;align-items:center;justify-content:center;margin:1cqw auto;gap:1.2cqw}
+#nmOrder i{font:800 5cqw/1 serif;color:#996441}
+#nmOrder span{position:relative;min-width:22cqw;display:flex;flex-direction:column;align-items:center;padding:.3cqw .5cqw;border:.6cqw solid #d9b16f;border-radius:2.5cqw;background:#fff8e5;font-size:3.6cqw}
+#nmOrder .dnPlate{width:12cqw;height:11cqw}
+#nmOrder .wanted{border-color:#b74627;color:#952d13;background:#ffdfa0;box-shadow:0 0 0 .55cqw #ffb742}
+#nmOrder .packed:after{content:"✓";position:absolute;inset:0;border-radius:1.8cqw;font-size:12cqw;background:#ceeacbbf;color:#165949}
+#nmWait{display:flex;align-items:center;gap:1.8cqw;color:#245d4e;font-size:3.65cqw}
+#nmWait i{flex:1;height:3cqw;background:#ad785555;overflow:hidden;border-radius:4cqw}
+#nmWait b{transform-origin:left center;display:block;height:100%;background:linear-gradient(#5aa977,#187159);border-radius:3cqw}
+#nmWait.urgent{color:#9d2c18}
+#nmWait.urgent b{background:linear-gradient(#ff9a4a,#bd3629)}
+#nmWait span:last-child{min-width:11cqw;font-variant-numeric:tabular-nums}
+#nmNote,#nmCount{display:flex;align-items:center;justify-content:center;min-height:9.5cqw;font-size:3.85cqw;background:#64351f}
+#nmMenu{padding:2.4cqw 2.6cqw 3.4cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5cqw 2cqw;background:repeating-linear-gradient(3deg,#5f190920 0 .3cqw,transparent .5cqw 1.2cqw),linear-gradient(#c57238,#9e492a)}
+#nmMenu button{border:.5cqw solid #7d3c23;line-height:1.15;gap:0;padding:.5cqw 0 1.2cqw;position:relative;flex-direction:column;border-radius:3cqw;color:#703215;font-size:4cqw;background:linear-gradient(#fffceb,#ffe7a7);box-shadow:0 1cqw #6e2b16,inset 0 0 0 .6cqw #fff6d5}
+#nmMenu button:active{transform:translateY(.8cqw);box-shadow:none}
+#nmMenu .dnPlate{width:18cqw;height:17cqw}
+#nmMenu .nmWrong{animation:nmWrong .27s ease-out;background:#ffb39b}
+@keyframes nmWrong{25%{transform:translateX(1.2cqw)}75%{transform:translateX(-1.2cqw)}}
+#nmCount{justify-content:space-evenly}
+#nmCount span{display:flex;align-items:center;gap:.6cqw}
+@media(prefers-reduced-motion:reduce){#nmMarket *{animation:none!important}}
+.nmTip{position:absolute;z-index:1;left:31%;top:22%;color:#fff1ad;background:#9a3e12;border:.5cqw solid #ffd46e;font-size:4cqw;border-radius:5cqw;padding:.65cqw 2cqw;pointer-events:none;animation:nmTip .68s ease-out forwards}
+@keyframes nmTip{0%{transform:scale(.6)}30%{transform:scale(1.08)}100%{transform:translateY(-8cqw);opacity:0}}
+/* 匾额保留原有轮廓，整个牌面都能打开活动。 */
+.dnTop #dnEvents{display:flex;align-items:center;justify-content:center;gap:.7cqw;width:29cqw;min-height:11cqw;margin:-2.11cqw -3.3cqw;border:0;border-radius:2cqw;background:none;color:inherit;font:inherit;letter-spacing:.15cqw;box-shadow:none}
+#dnEvents:after{content:"";border:1cqw solid transparent;border-top:1.35cqw solid #ffdc80;margin-top:1.3cqw}
+#dnMenu #dnMarket{position:relative;display:flex;flex-direction:column;align-items:start;justify-content:center;text-align:left;min-height:25cqw;width:100%;padding:4cqw;color:#fff5c4;border:.6cqw solid #a45225;box-shadow:inset 0 0 0 .55cqw #fdc779,0 .8cqw #7e371b;border-radius:4cqw;background:linear-gradient(90deg,#26244ded,#46367698),var(--nmPoster) center 42%/cover}
+#dnMarket span{font:bold 5.8cqw/1.45 var(--kai);letter-spacing:.5cqw}
+#dnMarket small{color:#fff4dd;font-size:3.3cqw;font-weight:500}
+#dnMarket b{position:absolute;right:3cqw;top:3cqw;padding:.55cqw 2.6cqw;border-radius:5cqw;background:#fecc7c;color:#753214;font-size:3.6cqw}
+.dnTop #dnNight{position:absolute;left:70.5%;width:13cqw;height:10cqw;font-size:3.6cqw;padding:0;color:#ffecbf;background:linear-gradient(#695088,#393057);border-color:#ffca72;box-shadow:inset 0 0 0 .42cqw #462a4b,0 .7cqw #744330;border-radius:4cqw}
+#dnNight.nmSaved{background:linear-gradient(#388876,#184f44);box-shadow:inset 0 0 0 .42cqw #205344,0 .7cqw #744330}
+#dnNight.nmSaved:after{position:absolute;content:"";top:-1.1cqw;right:-.6cqw;width:2.5cqw;height:2.5cqw;border-radius:50%;border:.38cqw solid #fff1b5;background:#fc6045}
+.nmResume{color:#713b20;font-size:3.65cqw}
+.nmResume>div{display:flex;align-items:center;justify-content:center;gap:1.8cqw;padding:1.2cqw 0}
+.nmResume span{display:grid;justify-items:center;min-width:17cqw}
+.nmResume .dnPlate{width:10cqw;height:10cqw}

@@ -53,6 +53,7 @@ s.dispatch={
 specials.init(s)
 farmstead.init(s)
 freshKitchen.init(s)
+nightMarket.init(s)
 const nat=v=>Number.isSafeInteger(v)&&v>=0?v:0
 const prior=s.challenge||{}
 const challenge=s.challenge={used:nat(prior.used),stamps:nat(prior.stamps),

@@ -57,6 +57,18 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  const charge=t=>12+m.level*2+(3-t.miss)*2+freshKitchen.bonus(t)
  const readyGift=()=>!d.claimed&&d.perfect>=3
  let key='',tipTimer
+ const openMarket=()=>nightMarket.open({s,art,icon,shot,popup,heading,hide,save,sfx,pay,draw})
+ function events(){
+  const caption=m.level?(s.market.run?'已暂停，接着做第 '+(s.market.run.next+1)+' 单':'八位街坊 · 连续上菜有加赏'):'扩建到水巷食堂后开市'
+  popup(heading('我的米铺')+
+   '<section id="dnMenu"><button id="dnMarket"><span>水巷晚市</span><small>'+caption+'</small><b>'+(m.level?(s.market.run?'续摊':'看看'):'扩建')+' ›</b></button>'+
+   '<div class="buttons"><button class="soft" id="dnLogLink">今日堂食</button><button class="primary" id="dnMenuBack">回去招待</button></div></section>')
+  const bind=(id,fn)=>{document.getElementById(id).onclick=fn}
+  document.getElementById('dnMarket').style.setProperty('--nmPoster','url("'+art.dining2+'")')
+  bind('dnMenuBack',hide)
+  bind('dnLogLink',ledger)
+  bind('dnMarket',m.level?openMarket:()=>mido.shop())
+ }
  function ledger(){
   hud()
   const next=offer(waiting()),n=m.level,complete=d.claimed
@@ -79,7 +91,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  function layout(){
   key=sceneKey()
   root.dataset.stage=m.level
-  root.innerHTML='<div class="dnRoom"><div class="dnTop"><button id="dnLedger" aria-label="查看今日堂食账本">'+icon('coin')+'<span></span></button><strong>'+stages[m.level]+'</strong><button id="dnSettings" aria-label="设置">'+icon('gear')+'</button></div>'+
+  root.innerHTML='<div class="dnRoom"><div class="dnTop"><button id="dnLedger" aria-label="查看今日堂食账本">'+icon('coin')+'<span></span></button><strong><button id="dnEvents" aria-label="我的米铺 · 水巷晚市" aria-haspopup="dialog">'+stages[m.level]+'</button></strong>'+(m.level?'<button id="dnNight"></button>':'')+'<button id="dnSettings" aria-label="设置">'+icon('gear')+'</button></div>'+
    '<button id="dnStars"></button><button id="dnSignature"></button><div id="dnSeats"></div>'+window.mipuFrame('shop')+
    '<div id="dnHost">'+shot('suit'+s.suit,'桃夭')+'</div>'+
    (m.joined&&m.job!=='rest'?'<div id="dnHelper">'+mido.mouse(m.wear)+'</div>'+(m.job==='counter'?'<button id="dnCollect" hidden></button>':m.job==='runner'?'<button id="dnRun" hidden></button>':''):'')+
@@ -88,6 +100,8 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   const room=find('.dnRoom')
   room.style.backgroundImage=find('.dnTables').style.backgroundImage='url("'+art['dining'+m.level]+'")'
   window.lopPose(find('#dnHost img'),s.suit,'suit',true)
+  find('#dnEvents').onclick=events
+  if(m.level)find('#dnNight').onclick=openMarket
   find('#dnShop').onclick=()=>mido.shop()
   find('#dnHome').onclick=()=>go(7)
   find('#dnSuit').onclick=()=>go(3)
@@ -144,6 +158,12 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  function hud(){
   today()
   find('#dnLedger span').textContent=s.coins
+  const quick=find('#dnNight')
+  if(quick){
+   quick.textContent=s.market.run?'续摊':'晚市'
+   quick.classList.toggle('nmSaved',!!s.market.run)
+   quick.setAttribute('aria-label',s.market.run?'继续水巷晚市':'水巷晚市')
+  }
   const badge=find('#dnSignature'),k=s.regulars.special
   badge.classList.toggle('spNews',regular.unread.size>0)
   if(badge.dataset.recipe!==String(k)){
