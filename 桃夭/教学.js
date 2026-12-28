@@ -103,7 +103,7 @@
         if(selected>=0){
           say(s.match.board[b],'再点 ② '+names[s.match.board[b]]+'，交换位置','横着或竖着连成三个相同的就能消除')
         }else if(Object.keys(s.progress).length){
-          say(wants[0],'还差'+(wants.length===3?'三样食材':' '+remaining),'照着 ① ② 再消一组，凑齐就交单')
+          say(wants[0],'还差'+(wants.length===3?'三样食材':' '+remaining),'凑齐就过关，清完粉花格多得一星')
         }else{
           say('basket','先点 ①，再点 ② 交换位置','横竖连成三个，凑齐右上角的订单')
         }

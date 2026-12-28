@@ -287,7 +287,7 @@
       pending=null
       state.board=result.board
       challenge.used++;challenge.powers=result.powers
-      api.collect(result.counts,result.waves.length)
+      api.collect(result.counts,result.waves.length,result.waves.flatMap(w=>w.hits))
       api.save()
     }
     async function attempt(i,j){
