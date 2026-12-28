@@ -31,3 +31,10 @@
 .riverMark.thread{inset:0;z-index:2;width:100%;height:100%;overflow:visible;pointer-events:none}
 @keyframes threadDraw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:no-preference){.thread .newLine{animation:threadDraw .28s cubic-bezier(.24,.6,.45,1)}}
+#page .rNav{display:flex;align-items:center;justify-content:center;gap:1.7cqw;margin:1.4cqw 0 2.5cqw}
+#page .rNav button,#page .rNav select{min-height:9.75cqw;padding:0 1.8cqw;min-width:0;font-size:3.45cqw;font-weight:800;white-space:nowrap}
+#page .rNav select{flex:1;border-radius:3cqw;background:#fffcee;color:#205e55;border:.46cqw solid #589580;max-width:49cqw}
+#page .rNav .rMissing{background:#e9f7e1;border:.4cqw solid #789f75;color:#205b46;border-radius:4cqw}
+#page .rNav~.stops div{padding:.7cqw 1.5cqw;gap:1.6cqw;font-size:3.7cqw}
+#page:has(.rNav) .routeArt{height:21cqw;object-position:center 49%}
+#page .rNav~.zoneRule{font-size:3.3cqw;line-height:1.35}

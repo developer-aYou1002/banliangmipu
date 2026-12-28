@@ -183,6 +183,24 @@
       owned, suit:v.suit, claimed:ids(v.claimed,legacy ? 9 : 12),
       sound:flag(v.sound), silk:silkData(v.silk), home:homeData(v.home), farm:farmData(v.farm)}
     if(v.creel!==undefined)result.creel=counts(v.creel,['carp','blue','shrimp','pink'])
+    if(v.ferry!==undefined){
+      const d=record(v.ferry)
+      const found=list(d.found,4).map(n=>integer(n))
+      const tank=list(d.tank,4).map((n,i)=>integer(n,found[i]))
+      const box=flag(d.box),armed=flag(d.armed),sailing=flag(d.sailing)
+      const sent=integer(d.sent),released=integer(d.released,sent),nonce=integer(d.nonce)
+      const order=d.order,cargo=d.cargo
+      check(['','cake','fish','pair'].includes(order))
+      check(['','carp','pink','pollen','reed','starfin','moon'].includes(cargo))
+      check(!armed||!box&&(order==='cake'||order==='pair'))
+      const fishIndex=['pollen','reed','starfin','moon'].indexOf(cargo)
+      check(fishIndex<0||tank[fishIndex]<found[fishIndex])
+      check(nonce>=sent)
+      check(sailing?nonce>sent&&order&&(order==='fish'||box)&&((order!=='cake')===!!cargo):!cargo)
+      const path=d.path===undefined?[]:d.path
+      check(Array.isArray(path)&&path.length<=32&&(sailing||!path.length))
+      result.ferry={spot:integer(d.spot,2),path:path.map(n=>integer(n,8)),found,tank,box,armed,order,cargo,nonce,sailing,sent,released}
+    }
     if(v.dispatch!==undefined){
       const d=record(v.dispatch),sent=list(d.sent,4).map(n=>integer(n))
       check(sent.reduce((a,b)=>a+b,0)===result.orders)

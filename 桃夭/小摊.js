@@ -6,7 +6,9 @@ const games=[
  {title:'刨一碗雪',who:2,name:'冰啵',job:'冰案',run:'iceGame',demo:141,
   mail:'想学刨冰吗？长按刨冰，提前松手，还有一勺余雪。也能逐勺点按，多了就刮平。前三杯学会的配方都能回店加菜。',gifts:['初雪银匙','双色琉璃杯','三层雪山旗'],line:'栗栗在冰顶放了一颗小红果！'},
  {title:'铃枝的一笔绣',who:3,name:'铃枝',run:'stitchGame',demo:161,
-  mail:'我把耳铃包好啦，免得吵醒阿婆。小满送来了夹在书里的桃花，阿婆说，绣完它就教我们绣长耳兔。',gifts:['叶脉','桃花','长耳兔'],line:'叮！收好最后一针，耳铃也醒了。'}
+  mail:'我把耳铃包好啦，免得吵醒阿婆。小满送来了夹在书里的桃花，阿婆说，绣完它就教我们绣长耳兔。',gifts:['叶脉','桃花','长耳兔'],line:'叮！收好最后一针，耳铃也醒了。'},
+ {title:'水巷送食盒',who:0,name:'浮浮',run:'riverGame',
+  mail:'船票拿反了，路可不会认反！点码头画出航线。题册用样品，想赚铜钱就去码头接委托。',gifts:['柳堤早船','荷塘放鱼','月下归帆'],line:'松开缆绳，最后一趟也赶上啦。'}
 ]
 const num=(x,max)=>Number.isInteger(x)&&x>=0&&x<=max?x:0
 const $=q=>document.querySelector(q)
@@ -53,12 +55,27 @@ window.mountStalls=(ctx,book)=>{
   bind('acStart',()=>play(i,lv));bind('acBack',back)
   if(g.job&&r.n)quick('acWork',(r.joined?'安排':'邀请')+g.name,()=>work(i,()=>intro(i)))
   if(i===2)quick('acSew','试穿绣样 ›',()=>window.needle.show(()=>intro(i)))
+  if(i===3)port(r)
   if(g.demo)quick('acPreview','学新关 ›',()=>window.previewRoute(()=>intro(i),g.demo))
  }
  function quick(id,name,fn){
   $('#acMore').insertAdjacentHTML('beforeend',btn(id,name,'alText'));bind(id,fn)
  }
- function play(i,level){
+ // 试航和正式委托的货物、进度、回礼相互隔离。
+ function port(r){
+  quick('acDock',s.ferry.order?'继续外送 ›':'接外送委托 ›',()=>window.delivery.open(()=>intro(3)))
+  if(r.n>=4)quick('acCards','明信片 ›',()=>post(Math.floor(r.n/4)-1))
+ }
+ function post(k){
+  const n=Math.floor(rows[3].n/4)
+  if(k<0||k>=n)return
+  const captions=['浮浮把船票翻了个面。柳梢刚碰到水，阿笼已经把第一笼点心放到了船头。','荷叶下的小鱼绕了一圈，又游回来，轻轻碰碰浮浮的桨尖。','收了最后一根缆绳，浮浮推开米铺的窗。阿笼在桌上摊开手，两张船票，字都朝上。']
+  popup(shell(games[3].gifts[k],'<div class="acWater">'+window.waterPost(k)+'</div><p class="alPaper">'+captions[k]+'</p><div class="acPier">'+games[3].gifts.map((name,j)=>'<button data-card="'+j+'" aria-pressed="'+(j===k)+'" '+(j<n?'':'disabled')+'>'+(j<n?name:((j+1)*4)+' 题')+'</button>').join('')+'</div>'+btn('acCardBack','回到题册','primary')))
+  bind('acCardBack',()=>intro(3))
+  for(const c of document.querySelectorAll('[data-card]'))c.onclick=()=>post(+c.dataset.card)
+ }
+ function play(i,level,token){
+  if(i===3&&token)return window.delivery.play(level,token)
   const g=games[i],r=rows[i]
   if(!Number.isInteger(level)||level<1||level>Math.min(12,r.n+1))return
   const replay=level<=r.n
@@ -78,6 +95,7 @@ window.mountStalls=(ctx,book)=>{
     '<p class="alPaper">'+(replay?'这一题的回礼已经记好啦。':level%4===0?'收下'+g.name+'送的「'+g.gifts[level/4-1]+'」。已放进小摊题册。':g.job&&level===1?g.name+'想去'+g.job+'帮忙。可以现在邀请，也可以从伙计分工再请。':'还差 '+(4-level%4)+' 题就有一份回礼。')+'</p>'+
     '<div class="buttons">'+btn('acList','题册')+btn('acContinue',level===12?'回去':'下一题','primary')+'</div><div id="acMore"></div>'))
    bind('acList',()=>intro(i));bind('acContinue',level===12?back:()=>play(i,level+1))
+   if(i===3)port(r)
    if(i===2&&r.n>=4)quick('acSew','去绣坊 ›',()=>window.needle.show(()=>intro(i)))
    if(g.job)quick('acWork',(r.joined?'安排':'邀请')+g.name+' ›',()=>work(i,()=>intro(i)))
   }
@@ -133,6 +151,11 @@ window.mountStalls=(ctx,book)=>{
    root.querySelector('.buttons').before(b)
   })
  }
- return {play,links,street,workEntry,sow}
+ function voyage(home){
+  const prev=back
+  back=()=>{back=prev;home()}
+  intro(3)
+ }
+ return {play,links,street,workEntry,sow,voyage}
 }
 })()

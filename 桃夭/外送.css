@@ -1,0 +1,64 @@
+/* 浮浮的码头：沿用米铺木牌、暖釉和青瓷蓝。 */
+#order button#dyDockButton{color:#1c644d;border:.35cqw solid #75a684;background:#e4f6c9;white-space:nowrap;min-height:7.3cqw;flex:none}
+#order #dyPoint{max-width:100%;padding-inline:2.1cqw}
+.mb-lake .dyLake{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mb-lake[data-pier="1"] .ml-bg{filter:hue-rotate(-20deg) saturate(.9)}
+.mb-lake[data-pier="2"] .ml-bg{filter:brightness(.65) hue-rotate(50deg) saturate(1.4)}
+.mb-lake[data-pier="2"] .ml-water>g:first-child{fill:#addcff;opacity:.65}
+.album.fish-list.dyAlbum{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+.dyAlbum #dyGuide img{height:17.3cqw;max-height:17.3cqw;width:8.3cqw;object-fit:cover;object-position:left center}
+.dyAlbum #dyGuide{color:#854723;background:linear-gradient(#fffddd,#ffe091);border-color:#b68045}
+.dyAlbum img{max-height:16.5cqw;width:80%;height:70%}
+.dyAlbum .empty[data-flow] img,.dyHidden img{filter:brightness(0) saturate(100%) invert(.32) sepia(.26) hue-rotate(96deg);opacity:.68}
+.dyDock{--lake:#276450;--brown:#85501f;font-size:clamp(13px,3.8cqw,18px)}
+.dyDock:not(.dyTrip) b,.dyDock:not(.dyTrip) small{display:block;text-align:left}
+.dyDock:not(.dyTrip) small{font-weight:600;font-size:clamp(12px,3.3cqw,15px);margin-top:.7cqw;line-height:1.4}
+.dyDock #dtitle{margin:1cqw 0 3cqw}
+.dyDock .dyDuck{width:100%;display:flex;align-items:center;gap:1.5cqw;margin:0 auto 2.7cqw;border-radius:4cqw;background:linear-gradient(to right,#fcf5d8,#eef0cc);padding:1.8cqw 2.1cqw}
+.dyDuck img{width:8.5cqw;height:17.7cqw;object-fit:cover;object-position:left center;flex:none}
+.dyDuck b{color:var(--lake)}
+.dyDuck small,.dyPoint small,.dyPick small,.dyCargo small{color:var(--brown)}
+.dyPoint,.dyPick,.dyCargo,.dySpare{width:100%;display:flex;align-items:center;gap:1.3cqw;margin:0 auto 2.5cqw;min-height:17.2cqw;padding:2.3cqw 2.5cqw;border:.4cqw solid #be8a50;border-radius:3.5cqw;background:linear-gradient(#fffef4,#ffedce);box-shadow:0 .7cqw #c48b55,inset 0 .7cqw #fff}
+.dyPick span,.dyPoint>span{flex:1}
+.dyPick strong,.dyPoint strong{color:#9e441c}
+.dyPoint{background:linear-gradient(#fffdf0,#dff2d7);border-color:#78a383;box-shadow:0 .7cqw #69895a,inset 0 .7cqw #fff}
+.dyPoint div,.dyPick div{display:flex;align-items:center}
+.dyPoint img{width:10.2cqw;height:10.4cqw}
+.dyPoint[data-point="2"]{background:linear-gradient(#f7f7ff,#dbdef4);border-color:#7b7da5;box-shadow:0 .7cqw #757790,inset 0 .7cqw #fff}
+.dyPoint strong{font:900 6.8cqw/1 sans-serif}
+.dyPick div{width:16cqw;justify-content:center}
+.dyPick img,.dySpare img{width:12cqw;height:12cqw}
+.dyPick img+img{margin-left:-8cqw;transform:translateY(2cqw)}
+.dyPick img:has(+img){transform:translateY(-2cqw)}
+.dySpare{background:#e8f3d7;border-color:#72af86;color:var(--lake);box-shadow:none;padding-block:1cqw;min-height:11cqw}
+.dySpare button{margin-left:auto;min-height:10cqw;padding:0 2.2cqw;background:#fff9e3;border-radius:4cqw}
+.dyDetail,.dyFare{margin:3cqw 0 2cqw;color:var(--lake)}
+.dyFare{background:#f5e0bc;border-radius:5cqw;padding:1.5cqw}
+.dyCargo{flex-direction:column;text-align:left;gap:1.6cqw}
+.dyCargo>div{display:flex;gap:1.8cqw;align-items:center;width:100%}
+.dyCargo .dyChoices{justify-content:center}
+.dyCargo>div img{width:13cqw;height:12cqw}
+.dyCargo button{flex:1;letter-spacing:0}
+.dyDock .dyLabel{font-size:clamp(12px,3.5cqw,16px);color:#1a6147}
+.dyShoal{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1cqw;width:100%}
+.dyShoal button{min-height:10cqw;border:.4cqw solid #d9ac65;border-radius:2.8cqw;background:#fffbe7;font-size:clamp(11px,3.2cqw,16px)}
+.dyShoal button[aria-pressed=true]{color:#1b6149;background:#d1f3d9;border-color:#397955;box-shadow:inset 0 0 0 .3cqw #397955}
+.dyShoal img{width:8cqw;height:8cqw}
+.dyDock .buttons{padding-top:1.8cqw}
+.dyDock .buttons button{min-width:0;padding-inline:1.7cqw}
+
+.dyDock .dyCargoLabel{font-size:max(12px,3.45cqw);color:#226957;margin:-.4cqw auto 2cqw}
+.dyDock #dyPause,.dyDock #dyRecallBox{color:#276450;margin:1.7cqw auto 0;padding:1.5cqw 2cqw;min-height:9cqw}
+.dyDock .dyReceipt{display:flex;align-items:flex-end;justify-content:center;gap:2cqw;background:linear-gradient(#fff7cd,#ffe7b0);padding:3.5cqw;margin:1.6cqw 0 3cqw;border-radius:3.5cqw}
+.dyReceipt .alActor.alWho0{width:13.5cqw;height:28.2cqw}
+.dyReceipt .dyBoxArt,.dyReceipt>img:not(.alActor){width:30cqw;height:26cqw;overflow:visible}
+.dyReceipt>span svg{width:18cqw;height:18cqw}
+.dyBoxArt .dyLid{transform-origin:15% 45%;transform:translate(-8px,-12px) rotate(-24deg)}
+#dyRecallBox .dyBoxArt{width:11cqw;height:9.5cqw}
+.dyReceipt .dyLid{animation:dyOpen .72s .18s ease-out both}
+.dyReceipt .dySticks{transform-origin:49% 51%;animation:dyShare .52s .49s ease-out both}
+@keyframes dyOpen{0%{transform:none}65%{transform:translate(-9px,-15px) rotate(-26deg)}}
+@keyframes dyShare{0%{transform:scale(0)}78%{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.dyReceipt *{animation:none!important}}
+
+#dyTrial{display:block;margin:0 auto 1.2cqw;padding:1.8cqw 3cqw;min-height:10cqw;color:#235d59;background:#ddedc9;border:1px solid #87aa85;border-radius:4cqw;font-size:3.7cqw}

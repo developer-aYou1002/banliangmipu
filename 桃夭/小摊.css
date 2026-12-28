@@ -33,3 +33,7 @@
 #acOff,#acExit{margin-inline:2cqw}
 .acPicks:has(:nth-child(2):last-child){grid-template-columns:1fr 1fr}
 @media(prefers-reduced-motion:reduce){.alSheet:has(#acWorkNotice) .alWho1{animation:none}}
+.acWater svg{width:100%;height:auto;display:block}
+.acPier{display:flex;gap:1.5cqw;margin:3cqw auto}
+.acPier button{flex:1;background:#edce8f;color:#753e22;border-radius:3cqw;min-height:11cqw;font-size:3.7cqw}
+.acPier button[aria-pressed=true]{background:#276f66;color:#fff}

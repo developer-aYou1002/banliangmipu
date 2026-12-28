@@ -1,0 +1,25 @@
+.rvDeck{font-size:13px;line-height:1.3;font-weight:700;color:#315d52;max-width:305px;margin:auto;text-align:center;user-select:none}
+.rvTop,.rvUnits,.rvBar{display:flex;align-items:center;justify-content:center;gap:5px}
+.rvTop span{padding:6px 1px;flex:1;line-height:1.45;background:#fff9d8;border-radius:12px;border:1px solid #ddac6e;color:#914521;font-size:12px}
+.rvTop b{font-size:11px;font-weight:bold;color:#fff;background:#a7642c;border-radius:9px;padding:2px 4px;white-space:nowrap}
+.rvTop .rvJob1 b{background:#347788}.rvTop .rvJob2 b{background:#327342}.rvTop .rvJob2{background:#e4f6ce;border-color:#a4bc69}
+.rvMap{position:relative;width:100%;aspect-ratio:300/230;overflow:hidden;border-radius:23px;margin:7px auto 5px;background:#f7e5af;box-shadow:0 2px #bf9659}
+.rvMap:before{position:absolute;content:"";z-index:2;inset:0;border:1.5px solid #947042;border-radius:inherit;pointer-events:none}
+.rvArt{position:absolute;display:block;width:100%;height:100%;inset:0}
+.rvMap button{position:absolute;transform:translate(-50%,-50%);width:22%;height:25%;font-size:12px;line-height:1.2;isolation:isolate;color:#714622;letter-spacing:1px;font-weight:bold}
+.rvMap button:before{content:"";position:absolute;z-index:-1;border-radius:12px;background:linear-gradient(#fffbdf,#ffebc7);border:1px solid #b68d4d;box-shadow:0 2px #a47b43;inset:20% 7%}
+.rvMap .rvPick,.rvMap .rvDrop{color:white}
+.rvMap .rvPick:before{background:linear-gradient(#eb8947,#bf512b);border-color:#a24822}
+.rvMap .rvDrop:before{background:linear-gradient(#5dac84,#247658);border-color:#20614e}
+.rvMap .rvReach:before{outline:2px solid #216f70;outline-offset:2px}
+.rvMap .rvHere:before{outline:2px solid #c16a18;outline-offset:1px}
+.rvMap .rvGuide:before{outline:3px dashed #c73930;outline-offset:3px}
+.rvBoat{position:absolute;transform:translate(-50%,-148%);pointer-events:none;line-height:0;width:13%;transition-property:top,left;transition-duration:.18s;filter:drop-shadow(0 1px 1px #65301244)}
+.rvBoat svg{width:100%;display:block;height:auto;aspect-ratio:54/32}
+.rvUnits{justify-content:space-between;padding:1px 3px;font-size:12px;gap:3px}.rvUnits b{color:#ac421f;font-size:16px}
+.rvNote{display:grid;place-items:center;min-height:38px;font-size:13px;color:#783819;text-wrap:balance}
+.rvBar button{min-height:39px;flex:1;border:1px solid #c09150;box-shadow:0 2px #b07b3c,inset 0 2px #fff6;border-radius:20px;color:#733b1e;background:linear-gradient(#fffbdf,#ffde9d)}
+.rvBar button:disabled{opacity:.55}.rvBar button.rvGo{flex:1.35;background:#e9bc68}
+.rvBar button.rvReady{background:linear-gradient(#57ae79,#2f835e);border-color:#357d59;box-shadow:0 2px #2a6048,inset 0 2px #fff6;color:white}
+@media(prefers-reduced-motion:no-preference){.rvPlan path{animation:rvWaves 1.1s infinite linear}@keyframes rvWaves{to{stroke-dashoffset:-12px}}}
+@media(prefers-reduced-motion:reduce){.rvBoat{transition:none}}

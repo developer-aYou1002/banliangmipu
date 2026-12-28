@@ -12,15 +12,23 @@ const {first,bestMove,rearrange,turn,playable,keys}=window.test
 const trail=window.riverTrail,stages=[],limits=[]
 trail.install((chapter,...rows)=>stages.push(...rows),limits)
 const total=stages.length+100
+// 同时读取 1～100 关原始关表，避免维护两份步数与障碍。
+const main=load('米铺')
+const source=main.slice(main.indexOf('const entries='),main.indexOf('const tasks='))+
+ main.slice(main.indexOf('const petals='),main.indexOf('trail.install(chapter,budgets)'))
+const original=new Function('window',source+';return {entries,budgets,barriers,boosts}')(window)
+assert.equal(original.entries.length,100)
 function solve(i,n){
- const [dish,recipe,flowers,boost,ice=[],wood=[]]=stages[i]
+ const id=i+100
+ const [dish,recipe,flowers,boost,ice=[],wood=[]]=i<0?[...original.entries[id],null,original.boosts[id],original.barriers[id]?.ice,original.barriers[id]?.wood]:stages[i]
+ const limit=i<0?original.budgets[id]:limits[i]
  let zone={ice,wood,mission:trail.restore(i+100)}
  let board=n?rearrange(first,[]):first
  assert.ok(playable(board))
  let powers=Array(25).fill('')
  if(boost)powers[12]=boost
- const need=recipe.split('').map(n=>+n*3)
- for(let k=1;k<=limits[i];k++){
+ const need=i<0?keys.map(k=>recipe[k]||0):recipe.split('').map(n=>+n*3)
+ for(let k=1;k<=limit;k++){
   const wants=keys.filter((_,j)=>need[j]>0)
   const step=bestMove(board,wants,-1,zone,powers)
   assert.ok(step,'棋盘停滞 '+dish)
@@ -45,13 +53,13 @@ function simulation(){
  assert.deepEqual(trail.advance(test,[11]).ice,[13,14])
  assert.deepEqual(trail.advance(trail.advance(test,[7]),[10]).ice,[])
  const rates=[]
- for(let i=0;i<stages.length;i++){
+ for(let i=-100;i<stages.length;i++){
   let successes=0
   for(let n=0;n<36;n++){seed(171*(i+1)+n);if(solve(i,n))successes++}
   assert(successes,'第 '+(101+i)+' 关未找到通路')
   rates.push(successes)
  }
- console.log('101～'+total+' 关各测 36 盘，按提示且不用库存的过关数',rates.join(' '))
+ console.log('1～'+total+' 关各测 36 盘，按提示且不用库存的过关数',rates.join(' '))
 }
 simulation()
 
@@ -68,7 +76,7 @@ async function ui(){
  const read=()=>page.evaluate(()=>JSON.parse(localStorage['miban-shop.v1']))
  const tap=q=>page.tap(q)
  const shot=async name=>{if(EVIDENCE){fs.mkdirSync(EVIDENCE,{recursive:true});await page.screenshot({path:path.join(EVIDENCE,BROWSER+'-'+name+'.png')})}}
- const restore=async s=>{await page.evaluate(s=>{localStorage['miban-shop.v1']=JSON.stringify(s);localStorage.removeItem('miban-school.v1')},s);await page.reload();await tap('#dnPlay')}
+ const restore=async s=>{await page.evaluate(s=>{localStorage['miban-shop.v1']=JSON.stringify(s);localStorage['miban-school.v1']=JSON.stringify({match:true,taken:true,explained:true})},s);await page.reload();await tap('#dnPlay')}
  const old=(n,span=100)=>({...base,orders:n,route:{edition:3,span,start:0,stars:Array(n).fill(1)}})
  const complete=async (field='#square',max=25)=>{
   for(let n=0;n<max;n++){
@@ -103,7 +111,10 @@ async function ui(){
  assert.equal((await read()).route.frontier,100)
  await tap('#more');await shot('新关接单')
  const live=await read()
- await tap('#route');await tap('#rFirst');await tap('[data-replay="0"]')
+ await tap('#route');await page.selectOption('#rJump','18')
+ assert.match(await page.innerText('#dtitle'),/19 章/);await shot('快速找关')
+ await tap('#rMissing');assert.match(await page.innerText('#dtitle'),/77 关/);await tap('#rBack')
+ await tap('#rFirst');await tap('[data-replay="0"]')
  await complete('#rBoard')
  assert.match(await page.innerText('.rResult'),/最高/)
  await tap('#rBack');await tap('#resumeRoute')
@@ -121,7 +132,7 @@ async function ui(){
  }
  const start=Number(process.env.START||Math.max(100,total-20))
  for(let i=start;i<total;i++){
-  if(![0,3].includes(i%4))continue
+  if(![0,3].includes(i%4)&&!(process.env.FULL==='1'||[105,106,109,117,118].includes(i)))continue
   await restore(old(i,total))
   const prior=await read()
   assert.equal(prior.route.cursor,i)

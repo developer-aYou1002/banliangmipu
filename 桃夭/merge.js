@@ -128,8 +128,11 @@
       if(src<0) state.pocket=null
       else state.board[src]=null
       state.board[dst]=result==='cake'?null:result
-      commit()
-      api.discover(result);api.save()
+      // 成品留笼和售出由 collect 与本次棋盘变更一并落盘。
+      selected=-1
+      paint()
+      api.discover(result)
+      if(result!=='cake')api.save()
       live.textContent='合成了'+names[result]
       if(result==='cake'){
         flight('cake',cells[dst],cells[dst],true)

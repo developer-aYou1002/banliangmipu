@@ -1,8 +1,6 @@
 // 半两米铺 · 湖心钓台。根节点与外侧操作键共享 cast()。
 ;(() => {
   'use strict'
-  const fishNames = {carp:'金锦鲤', blue:'青鱼', shrimp:'大虾', pink:'粉兰寿'}
-  const keys = Object.keys(fishNames)
   const CATCH_TIME = 5200
   const GOLD_START = .34, GOLD_END = .66
   const splash = [
@@ -140,7 +138,7 @@
     function launch() {
       elapsed=0
       wait=stats.total===0 ? 1800 : 1600+Math.random()*1000
-      fish=keys[stats.total] || keys[Math.floor(Math.random()*keys.length)]
+      fish=api.pick()
       if(api.art[fish]) $('.ml-prize img').src=api.art[fish]
       perfect=false
       lake.style.setProperty('--approach',wait+'ms')
@@ -198,7 +196,7 @@
       } else if(phase==='reel') {
         if(elapsed>=450) {
           rig(190,195,0,0)
-          render('caught','再一竿',(perfect?'完美提竿 · ':'钓到了 · ')+fishNames[fish])
+          render('caught','再一竿',(perfect?'完美提竿 · ':'钓到了 · ')+api.names[fish])
           return
         }
         if(!mql.matches) {
@@ -241,6 +239,11 @@
     document.addEventListener('visibilitychange',visibility)
     rig(190,195,0,0)
     render('idle','抛竿','轻点湖面抛竿')
-    return {cast,destroy,refreshLesson}
+    function changeSpot(){
+      if(phase!=='caught'&&phase!=='miss')return
+      rig(190,195,0,0)
+      render('idle','抛竿','轻点湖面抛竿')
+    }
+    return {cast,destroy,refreshLesson,changeSpot}
   }
 })()
