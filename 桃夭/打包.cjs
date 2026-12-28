@@ -22,7 +22,8 @@ art.route='data:image/jpeg;base64,'+fs.readFileSync(file('美术/街坊合影.jp
 const pack=JSON.stringify(art)
 const safeRole=JSON.stringify(role).replaceAll('<','\\u003c')
 
-const parts=['match','merge','fish','花签','锦衣阁','pairs','bamboo','catch','garden','街坊','家具','农趣图','小家','田园','教学','米铺']
+if(rolePath)delete art.part0
+const parts=['兔兔动作','match','merge','fish','花签','锦衣阁','pairs','bamboo','catch','garden','街坊','家具','农趣图','小家','田园','教学','米铺']
 const block=s=>(s==='js'?parts:['match','merge','fish','米铺','锦衣阁','pairs','bamboo','catch','garden','教学','街坊','小家','田园']).map(n=>get(n+'.'+s)).join('\n')
 const js='const ROLE='+safeRole+';\n'+block('js')
 new Function(js)

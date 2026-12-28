@@ -36,6 +36,13 @@ function parts(name,cols,rows){
   const art={},canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
   const sheet=document.createElement('canvas'),s=sheet.getContext('2d')
   sheet.width=1200;sheet.height=1200;s.fillStyle='#fff1da';s.fillRect(0,0,1200,1200)
+  // 动画层按需解码，与静态收藏图共用同一套原稿。
+  for(const [i,img] of images.entries()){
+   if(i>0&&i<4)continue
+   canvas.width=img.width;canvas.height=img.height
+   ctx.drawImage(img,0,0)
+   art['part'+i]=canvas.toDataURL('image/webp',.92)
+  }
   for(let m=0;m<4;m++)for(let i=0;i<30;i++){
    const head=images[m],body=images[4+i]
    canvas.width=canvas.height=m?384:560

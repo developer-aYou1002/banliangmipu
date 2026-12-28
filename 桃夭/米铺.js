@@ -250,17 +250,18 @@ document.addEventListener('pointerdown',unlock,{passive:true})
 // 耳朵随情绪切换独立手绘姿态，衣装编号始终取当前试穿或已穿戴项。
 let mood='suit',moodTimer,idleTimer
 const expressions={suit:'日常',happy:'欢呼',shy:'害羞',sleep:'瞌睡'}
-function portrait(){
+function portrait(trigger=false){
  const id=mode===3?selected:s.suit
  const el=mode===7?$('#yardBunny img'):pet
  if(!el)return
  const key=art[mood+id]?mood+id:'suit'+id
  if(el.dataset.pose!==key){el.dataset.pose=key;el.src=art[key]}
+ window.lopPose(el,id,mood,trigger)
  el.alt=ROLE.name+' · '+looks[id]+' · '+expressions[mood]
 }
 function react(pose){
  clearTimeout(moodTimer)
- mood=pose;portrait()
+ mood=pose;portrait(true)
  if(pose==='happy'||pose==='shy')moodTimer=setTimeout(()=>react('suit'),1900)
 }
 function wake(){
@@ -544,7 +545,7 @@ function go(index){
   })
   showMoney()
  }else if(mode===7){
-  engine=alley.mount({s,react,names,current,readOrder,tray,tools,shot,icon,tool,main,heading,popup,hide,save,lesson,pay,sfx,note,go,spark})
+  engine=alley.mount({s,react,portrait,names,current,readOrder,tray,tools,shot,icon,tool,main,heading,popup,hide,save,lesson,pay,sfx,note,go,spark})
  }else ledger()
 }
 ham.onclick=()=>{
@@ -648,6 +649,7 @@ function closet(focus=false){
      c.getContext('2d').drawImage(mirror,0,0,640,640);link.href=c.toDataURL()
     }
    }
+   window.lopPose(mirror,selected,key,true)
    mirror.src=art[key+selected]||art['suit'+selected]
   }
   for(const b of $$('.earChoices button'))b.onclick=()=>preview(b.dataset.ear)
