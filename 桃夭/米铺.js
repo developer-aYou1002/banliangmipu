@@ -52,11 +52,12 @@ const petals=[[16],[7,17],[6,18],[10,12,14],[11,13],[6,8],[7,12,17],[6,12,18],[8
 // 每章四单。配方依次为稻、桃、叶、薯、樱的份数，每份三枚。
 // 负数花格需命中两次，末项是开局赠送的花炮。
 const chapters=['米铺初开','荷塘集市','桥头夜宴']
-const boosts=[],layers=[]
+const boosts=[],layers=[],barriers=[]
 function chapter(title,...list){
  chapters.push(title)
- for(const [name,recipe,cells,power] of list){
+ for(const [name,recipe,cells,power,ice=[],wood=[]] of list){
   const i=entries.length
+  barriers[i]={ice,wood}
   boosts[i]=power
   layers[i]=cells.filter(x=>x<0).map(Math.abs)
   petals.push(cells.map(Math.abs))
@@ -87,10 +88,90 @@ chapter('岁末邮局',
  ['青叶信封','50600',[0,6,12,8,4]],['红印桃糕','35003',[-7,-11,-13,17],'row'],['紫薯方糖','60060',[6,-7,8,16,-17,18]],['归乡礼盒','40404',[-6,-8,-16,-18],'cross'])
 chapter('团圆灯市',
  ['灯笼果','06006',[2,6,8,16,18,22],'col'],['如意米糕','50430',[-6,7,-8,12,-17]],['花火甜酿','50007',[5,-7,9,15,-17,19],'row'],['桃夭团圆宴','55004',[-7,-11,-12,-13,-17],'cross'])
+// 花格与障碍分开布置。每行依次为品名、配方、桃花、赠炮、冰格和木箱。
+chapter('初雪茶棚',
+ ['雪花米酪','50004',[7,17],'row',[12]],
+ ['冰桃露','05004',[6,18],null,[11,13]],
+ ['翠玉雪团','40500',[2,22],'col',[7,17]],
+ ['霜花甜盏','34003',[10,14,-12],null,[6,8,17]])
+chapter('冰灯小径',
+ ['冰心薯泥','05050',[8,16],null,[6,12,18]],
+ ['荷叶凉糕','50500',[-7,17],'row',[10,12,14]],
+ ['水晶果串','06005',[7,11,13,17],null,[2,12,22]],
+ ['琉璃糕塔','40430',[-11,13],'cross',[6,8,16,18]])
+chapter('木匠小铺',
+ ['栗色米饼','50050',[7,17],null,[],[6,18]],
+ ['青香桃卷','05500',[10,12,14],null,[],[2,16,18]],
+ ['双层薯糕','60050',[-12,17],'col',[],[5,9,15,19]],
+ ['方格饭盒','40403',[6,8,-12,16,18],null,[],[1,3,21,23]])
+chapter('货栈开张',
+ ['樱桃方糕','50006',[2,12,22],null,[],[0,4,20,24]],
+ ['绿叶包酥','30540',[-7,-17],'row',[],[6,8,12,16,18]],
+ ['桃香米砖','66000',[1,7,13,19],null,[],[0,10,20,4,14,24]],
+ ['五福点心','44004',[-11,-13,17],'cross',[],[0,2,4,20,22,24]])
+chapter('雪港早船',
+ ['碧玉米羹','60500',[7,17],null,[12],[10,14]],
+ ['冻樱桃','06005',[11,-13],null,[7,17],[6,18]],
+ ['霜叶紫团','30440',[6,8,16,18],'row',[11,13],[2,22]],
+ ['早船饭包','40503',[-12,17],null,[1,3,21],[5,9,19]])
+chapter('河湾冰窖',
+ ['窖藏桃酿','65000',[6,-12,18],null,[8,16],[0,24]],
+ ['冰沙双拼','00066',[11,13],'col',[2,7,17,22],[10,14]],
+ ['薄荷樱露','00606',[8,-12,16],null,[6,18,7],[1,23,15]],
+ ['月白冷糕','50430',[-6,-18],'row',[5,10,14,19],[0,4,20,24]])
+chapter('松林驿站',
+ ['松针青饼','60600',[2,7,17,22],null,[11,13],[1,3,21,23]],
+ ['紫霞糯卷','60060',[-7,-17],'cross',[6,8,16,18],[0,4,20,24]],
+ ['暖炉茶果','03504',[6,12,18],null,[3,11,17],[5,9,20,24]],
+ ['驿站行囊','54004',[8,-12,16],null,[1,7,13,19],[0,10,14,24]])
+chapter('年货长街',
+ ['红玉酥','70005',[7,11,13,17],'row',[10,12,14],[0,4,20,24]],
+ ['桃花年糕','76000',[-6,12,-18],null,[8,16,22],[1,3,15,19]],
+ ['三色巷茶','04405',[11,-12,13],'col',[2,6,8,22],[0,4,16,18]],
+ ['八宝礼篮','50404',[-7,17],null,[5,9,15,19],[1,3,12,21,23]])
+chapter('雪夜灯楼',
+ ['暖玉甜羹','70006',[1,7,17,23],null,[6,12,18],[4,9,15,20]],
+ ['紫云灯糕','70060',[-8,12,-16],'row',[10,11,13,14],[0,2,4,20,22,24]],
+ ['星河茶冻','05503',[2,-12,22],null,[3,6,18,21],[0,4,20,24]],
+ ['流光彩团','55004',[-6,-18,12],'cross',[2,7,11,13,17,22],[0,4,20,24]])
+chapter('百味春宴',
+ ['迎春叶饼','70600',[6,8,16,18],null,[1,3,17,12],[5,9,20,24]],
+ ['报喜桃羹','77000',[-11,-13],'col',[2,7,12,17,22],[0,4,10,14,20,24]],
+ ['满堂红','50045',[7,-12,17],null,[1,9,15,23],[0,4,11,13,20,24]],
+ ['百味春宴','55500',[-7,-11,-13,-17],'cross',[2,6,8,16,18,22],[0,4,10,14,20,24]])
 const total=entries.length
+const emptyZone={ice:[],wood:[]}
+function remaining(zone,cleared){
+ return {ice:zone.ice.filter(i=>!cleared.includes(i)),wood:zone.wood.filter(i=>!cleared.includes(i))}
+}
+// 首轮每四项为一章。后续轮次按追加食材补步。
+const budgets=[
+ 10,7,8,8,  8,8,8,9,  9,10,11,11,  10,10,10,10,  10,11,11,10,
+ 11,11,11,10,  11,11,11,9,  11,11,11,10,  10,12,12,11,  11,12,12,10,
+ 12,12,13,11,  13,13,13,11,  13,13,13,11,  13,13,14,11,  14,14,14,13,
+ 12,11,11,11,  13,12,14,11,  13,12,13,12,  14,13,14,11,  14,13,12,13,
+ 14,13,14,12,  15,13,14,14,  14,15,14,14,  16,14,15,13,  16,15,16,12
+]
+function stepBudget(i,need){
+ const base=Object.values(entries[i][1]).reduce((a,b)=>a+b,0)
+ return budgets[i]+Math.ceil((need-base)*.3)
+}
 // 旧版已开局的循环单沿用原配方直到交付。
 const legacy=s.orders>=12 && (s.route?.legacy??(!s.route?.edition&&(challenge.used>0||Object.keys(s.progress).length>0)))
-const stage=()=>s.orders%(route.legacy?12:total)
+const continuing=challenge.used>0||Object.keys(s.progress).length>0
+const oldRound=s.route?.span===60||(s.route?.edition===2&&s.orders>=60&&continuing)
+const span=legacy?12:oldRound?60:total
+const stage=()=>s.orders%route.span
+const obstacles=()=>remaining(barriers[stage()]||emptyZone,route.cleared)
+function obstacleText(){
+ const {ice,wood}=obstacles()
+ return [ice.length?'冰 '+ice.length:'',wood.length?'箱 '+wood.length:''].filter(Boolean).join(' · ')
+}
+function rules(i){
+ const z=barriers[i]
+ if(!z||!z.ice.length&&!z.wood.length)return ''
+ return '<p class="zoneRule">交单前清完障碍。'+(z.ice.length?'消除冰格内的食材破冰。':'')+(z.wood.length?'消除木箱格内或上下左右的食材拆箱。':'')+'花炮也有效。</p>'
+}
 const flowers=()=>petals[stage()]
 const double=i=>layers[stage()]?.includes(i)
 function supplyPower(){
@@ -99,12 +180,22 @@ function supplyPower(){
  const pos=[12,11,13,7,17,...challenge.powers.keys()].find(i=>!challenge.powers[i])
  if(pos!==undefined)challenge.powers[pos]=type
 }
-const route=s.route={edition:2,legacy,touched:Array.isArray(s.route?.touched)?s.route.touched:[],start:Math.min(s.orders,nat(s.route?.start??s.orders)),stars:Array.isArray(s.route?.stars)?s.route.stars.filter(n=>[1,2,3].includes(n)).slice(0,s.orders):[],
- picked:petals[s.orders%(legacy?12:total)].filter(i=>s.route?.picked?.includes?.(i))}
+const route=s.route={edition:3,legacy,span,keepBudget:s.route?.keepBudget??(s.route?.edition===2&&continuing&&s.orders>=12),cleared:Array.isArray(s.route?.cleared)?s.route.cleared:[],help:Math.min(2,nat(s.route?.help)),touched:Array.isArray(s.route?.touched)?s.route.touched:[],start:Math.min(s.orders,nat(s.route?.start??s.orders)),stars:Array.isArray(s.route?.stars)?s.route.stars.filter(n=>[1,2,3].includes(n)).slice(0,s.orders):[],
+ picked:petals[s.orders%span].filter(i=>s.route?.picked?.includes?.(i))}
 if(!legacy&&!challenge.used&&!route.picked.length&&!challenge.powers.some(Boolean))supplyPower()
 const flowerText=()=> '✿ '+route.picked.length+'/'+flowers().length
 function markFlowers(){
+ const {ice,wood}=obstacles()
  document.querySelectorAll('.mb-tile').forEach((el,i)=>{
+  const kind=ice.includes(i)?'ice':wood.includes(i)?'wood':''
+  if((el.dataset.barrier||'')!==kind){
+   el.querySelector('.barrier')?.remove()
+   el.dataset.barrier=kind
+   if(kind)el.insertAdjacentHTML('beforeend','<span aria-hidden="true" class="barrier '+kind+'">'+(kind==='ice'?'❄':'')+'</span>')
+   const label=kind==='ice'?'冰块，消除本格食材':kind?'木箱，消除本格或相邻食材':''
+   if(label)el.setAttribute('aria-description',label)
+   else el.removeAttribute('aria-description')
+  }
   const need=flowers().includes(i)&&!route.picked.includes(i)
   if(need&&!el.querySelector('.bud'))el.insertAdjacentHTML('beforeend','<span class="bud">✿</span>')
   if(need)el.querySelector('.bud').textContent=double(i)&&!route.touched.includes(i)?'✿²':'✿'
@@ -121,8 +212,8 @@ function showRoute(page=Math.floor(s.orders/4)){
  }).join('')
  popup(heading('第 '+(page+1)+' 章 · '+chapters[page%chapters.length])+shot('route','桃夭和街坊')+
   '<section class="stops">'+stops+'</section><p class="routeGift">'+(page<last?'本章已完成':page>last?'完成前一章解锁':'过第 '+(base+4)+' 关额外得 20 文')+'</p>'+
-  '<p>共 '+total+' 关 · 第 '+(Math.floor(page/chapters.length)+1)+' 轮　✿² 要消两次</p><p>交单得一星，本关剩 '+par()+' 步再得一星。采齐桃花加一星和 5 文。</p>'+
-  '<div class="buttons">'+(page?tool('prevPage','上一章'):'')+main('resumeRoute','回第 '+(s.orders+1)+' 关')+(page<Math.max(last,chapters.length-1)?tool('nextPage','下一章'):'')+'</div>')
+  rules(base%total)+'<p>共 '+total+' 关 · 第 '+(Math.floor(page/chapters.length)+1)+' 轮　✿² 要消两次</p><p>交单得一星，本关剩 '+par()+' 步再得一星。采齐桃花加一星和 5 文。</p>'+
+  '<div class="buttons">'+(page?tool('prevPage','上一章'):'')+main('resumeRoute','回第 '+(s.orders+1)+' 关')+(page<(Math.floor(last/chapters.length)+1)*chapters.length-1?tool('nextPage','下一章'):'')+'</div>')
  $('#page img[alt="桃夭和街坊"]').className='routeArt'
  $('#resumeRoute').onclick=()=>{hide();if(!left())out()}
  if(page)$('#prevPage').onclick=()=>showRoute(page-1)
@@ -130,18 +221,21 @@ function showRoute(page=Math.floor(s.orders/4)){
 }
 function limit(){
  const need=Object.values(current().goal).reduce((a,b)=>a+b,0)
- if(!route.legacy&&s.orders>=12)return Math.ceil(need*.34)+2+(layers[stage()]?.length?1:0)
- return s.orders===0?10:Math.max(6,Math.ceil(need*.29)+Math.max(0,3-Math.floor(s.orders/4)))
+ if(route.span!==total||route.keepBudget){
+  const old=route.legacy?Math.max(6,Math.ceil(need*.29)):Math.ceil(need*.34)+2+(layers[stage()]?.length?1:0)
+  return Math.max(old,stepBudget(stage(),need))+route.help
+ }
+ return stepBudget(stage(),need)+route.help
 }
 const left=()=>Math.max(0,limit()-challenge.used)
 const par=()=>Math.ceil(limit()/3)
 function out(){
  if(mode!==0||left())return
  lesson.clear()
- popup(heading('这单用完步数啦')+'<p>免费重试会清空本单食材和花炮，已用的收成不返还。也可以先去菜园补齐缺口。</p><div class="buttons">'+tool('rescue','看订单')+main('retryOrder','重新挑战')+'</div>')
+ popup(heading('这单用完步数啦')+(obstacleText()?'<p>还剩 '+obstacleText()+'，先重试清障吧。</p>':'')+'<p>重试加步 · 本关累计 +'+Math.min(2,route.help+1)+' 步</p>'+'<p>免费重试会清空本单食材和花炮，已用的收成不返还。菜园能补食材，不能清障。</p><div class="buttons">'+tool('rescue','看订单')+main('retryOrder','重新挑战')+'</div>')
  $('#rescue').onclick=readOrder
  $('#retryOrder').onclick=()=>{
-  hide();route.picked=[];route.touched=[];challenge.used=0;challenge.powers.fill('');supplyPower();s.progress={}
+  hide();route.help=Math.min(2,route.help+1);route.cleared=[];route.picked=[];route.touched=[];challenge.used=0;challenge.powers.fill('');supplyPower();s.progress={}
   head();engine.retry()
  }
 }
@@ -197,7 +291,7 @@ const ribbon=t=>'<span class="ribbon">'+t+'</span>'
 const feature=t=>'<div class="feature">'+t+'</div>'
 const prize=t=>'<div class="prize">'+t+'</div>'
 function current(){
- const [name,recipe]=entries[stage()],batch=Math.floor(s.orders/(route.legacy?12:total)),goal={}
+ const [name,recipe]=entries[stage()],batch=Math.floor(s.orders/route.span),goal={}
  for(const [k,n] of Object.entries(recipe))goal[k]=n+Math.min(batch,3)*3
  return {name,goal,fee:24+Math.min(24,Math.floor(s.orders/2)*3)}
 }
@@ -227,11 +321,11 @@ function head(){
  }
  if(mode===0)markFlowers()
  row('#order',html);showMoney()
- if(mode===0&&$('#learn'))$('#learn').textContent='花炮规则 ›'
+ if(mode===0&&$('#learn'))$('#learn').textContent=(obstacleText()||'花炮规则')+' ›'
  if(mode===0)$('#moveMeter').onclick=()=>{
   if($('.mb-grid[aria-busy=true]'))return
   if(!left())return out()
-  popup(heading('步数与花炮')+'<p>成功交换或手动重排消耗 1 步。无效交换和连消不扣额外步数。</p><p class="quote">横四连 ↔ 清一行　竖四连 ↕ 清一列<br>五连、L 形或 T 形 ✚ 清十字</p><p>把带箭头的食材和邻格交换，或消掉它，就能引爆。扫到别的花炮会接着炸。</p><p class="muted">交单得 1 花印，剩至少 '+par()+' 步再得 1 枚。现有 '+challenge.stamps+' 枚。</p>'+main('resumeMoves','继续挑战'))
+  popup(heading('步数与花炮')+rules(stage())+'<p>成功交换或手动重排消耗 1 步。无效交换和连消不扣额外步数。</p><p class="quote">横四连 ↔ 清一行　竖四连 ↕ 清一列<br>五连、L 形或 T 形 ✚ 清十字</p><p>把带箭头的食材和邻格交换，或消掉它，就能引爆。扫到别的花炮会接着炸。</p><p class="muted">交单得 1 花印，剩至少 '+par()+' 步再得 1 枚。现有 '+challenge.stamps+' 枚。</p>'+main('resumeMoves','继续挑战'))
   $('#resumeMoves').onclick=hide
  }
  if(mode===0||mode===1)$('#whoOrdered').onclick=readOrder
@@ -280,6 +374,9 @@ dialog.querySelector('form').onsubmit=e=>{e.preventDefault();hide()}
 dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))hide()})
 const heading=t=>'<h2 id="dtitle">'+t+'</h2>'
 function collectOrder(counts,combo,hits=[]){
+ const zone=obstacles()
+ const broken=window.breakTiles(zone,hits)
+ route.cleared.push(...broken)
  for(const i of hits){
   if(!flowers().includes(i)||route.picked.includes(i))continue
   if(double(i)&&!route.touched.includes(i))route.touched.push(i)
@@ -295,9 +392,11 @@ function collectOrder(counts,combo,hits=[]){
    goods.push(names[k]+' +'+(s.progress[k]-before))
   }
  }
- if(targets().length){
+ if(targets().length||obstacleText()){
   head();save()
-  if(goods.length){note((combo>1?combo+' 连消！':'')+goods.join('　'));animate(ham,'nod')}
+  if(!targets().length)note('食材已齐，还需清障 · '+obstacleText())
+  else if(broken.length)note('清障 ×'+broken.length+'　'+goods.join(' '))
+  else if(goods.length){note((combo>1?combo+' 连消！':'')+goods.join('　'));animate(ham,'nod')}
   else note('消掉订单里的食材就能交单啦')
   return
  }
@@ -306,7 +405,7 @@ function collectOrder(counts,combo,hits=[]){
  const stars=stamps+Number(bloom),chest=(s.orders+1)%4===0
  const bonus=(bloom?5:0)+(chest?20:0)
  const result='<div class="stars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div><small>'+(bloom?'采齐桃花 +5 文':'桃花 '+route.picked.length+'/'+flowers().length)+(chest?' · 章末礼 +20 文':'')+'</small>'
- route.stars.push(stars);route.picked=[];route.touched=[];route.legacy=false
+ route.stars.push(stars);route.picked=[];route.touched=[];route.legacy=false;route.span=total;route.cleared=[];route.help=0;route.keepBudget=false
  challenge.stamps+=stamps;challenge.used=0
  s.orders++;supplyPower();s.progress={};s.bonus+=2
  const extra=Math.min(combo-1,5)*2
@@ -315,8 +414,8 @@ function collectOrder(counts,combo,hits=[]){
  if(leaving){return}
  sfx('win')
  if(s.orders===12){ending(fee+extra+bonus,guest,stamps,result);return}
- const title=s.orders%total===0?'团圆宴 · 全程通关':s.orders%4===0&&s.orders<=12?tales[s.orders/4][0]:'第 '+s.orders+' 关通过'
- const story=s.orders%4===0&&s.orders<=12?'<p>'+tales[s.orders/4][1]+'</p>':''
+ const title=s.orders%total===0?'百味春宴 · 全程通关':s.orders%4===0&&s.orders<=12?tales[s.orders/4][0]:'第 '+s.orders+' 关通过'
+ const story=([60,68,76].includes(stage())?rules(stage()):'')+(s.orders%4===0&&s.orders<=12?'<p>'+tales[s.orders/4][1]+'</p>':'')
  const lead=(!s.home.level&&s.orders===1)?'<div class="houseLead">'+alley.houseIcon+' 攒够 20 文啦，点左上「小家」能盖房。</div>':''
  popup(alley.face(guest)+heading(title)+result+'<br><b>'+name+'送到了'+guest.name+'手上</b><p class="quote">「'+guest.reply+'」</p><div class="g-line">花印 +'+stamps+' · 好感 +1　'+farmstead.friendship(s,guest.id)+'</div><div class="reward">'+icon('coin')+' +'+(fee+extra+bonus)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+lead+main('more',(s.orders%total===0?'新一轮':'下一关')+' · '+current().name))
  $('#more').onclick=hide
@@ -403,8 +502,8 @@ function go(index){
  if(mode===0){
   tools.innerHTML='<button class="tip" id="route"></button>'+'<button class="tip" id="learn">花炮规则 ›</button>'+tool('hint','提示','bulb')+tool('swap','重排 −1','shuffle')
   $('#learn').onclick=()=>$('#moveMeter').click()
-  engine=window.mountMatch(tray,{...base,head,left,out,collect:collectOrder})
-  markFlowers();$('#route').onclick=()=>showRoute()
+  engine=window.mountMatch(tray,{...base,head,left,out,obstacles,collect:collectOrder})
+  markFlowers();$('#learn').textContent=(obstacleText()||'花炮规则')+' ›';$('#route').onclick=()=>showRoute()
   $('#hint').onclick=()=>engine.hint();$('#swap').onclick=()=>engine.shuffle()
  }else if(mode===1){
   mergeTools()
@@ -570,7 +669,7 @@ function guide(){
   ['Fair','lantern','游园'],['Draw','box','抽卡'],['Dress','dress','换装']
  ].map(([id,pic,label])=>tool('learn'+id,shot(pic)+'学'+label)).join('')+tool('learnHome',alley.houseIcon+'学建房与布置')+'</div></section>'
  popup(heading('米铺小记')+school+'<div class="options">'+tool('audio',s.sound?'音效 · 开':'音效 · 关')+tool('log','开店故事')+'</div><button class="pace" id="pace" aria-pressed="'+s.slow+'"><b>慢速模式</b><small>接桃子、提竿、翻牌更从容</small><i>'+(s.slow?'开':'关')+'</i></button><div class="help">'+[
-  ['basket','消消乐','点街坊头像看订单留言。交换相邻食材，横竖连成三个就能收下。凑齐自动交单。点剩余步数看花炮规则。提示免费，重排扣一步。'],
+  ['basket','消消乐','点街坊头像看订单留言。交换相邻食材，横竖连成三个就能收下。凑齐并清完冰块和木箱后自动交单。点剩余步数看花炮规则。提示免费，重排扣一步。'],
   ['suit0','小家','点左上角小屋，花 20 文盖房，另加 88 文扩建。试摆免费，确认购买才会扣钱。打开街坊簿，可邀请收到过点心的客人。'],
   ['rice','菜园','点「小家」里的菜园，收菜后点空地播种，点幼苗浇水。点消消乐的街坊头像，确认用收成补单。'],
   ['yam','宠物','选橘饼或芝麻作伴。用收成喂它，菜会长得更快。喂到 3 心，作伴时每块地多收一份。'],

@@ -25,14 +25,25 @@
     return [...hits]
   }
 
-  function bestMove(board,wanted,selected=-1){
+  // 按固定格判定。只认四邻，不允许跨行或斜角拆箱。
+  window.breakTiles=({ice,wood},hits)=>[
+    ...ice.filter(i=>hits.includes(i)),
+    ...wood.filter(i=>hits.some(j=>i===j||near(i,j)))
+  ]
+  function bestMove(board,wanted,selected=-1,zone=null,powers=null){
     let best=null
     for(let i=0;i<25;i++) for(const j of [i+1,i+5]){
       if(selected>=0 && selected!==i && selected!==j) continue
-      if(!near(i,j) || board[i]===board[j]) continue
+      if(!near(i,j))continue
       const next=swap(board,i,j), hits=runs(next)
-      if(!hits.length) continue
-      const score=hits.length+10*hits.filter(x=>wanted.includes(next[x])).length
+      if(powers){
+        if(powers[i]&&!hits.includes(j))hits.push(j)
+        if(powers[j]&&!hits.includes(i))hits.push(i)
+      }
+      if(!hits.length)continue
+      const blast=powers?resolve(next,hits,swap(powers,i,j),[j,i]).blast:hits
+      const cleared=zone?window.breakTiles(zone,blast).length:0
+      const score=blast.length+10*blast.filter(x=>wanted.includes(next[x])).length+32*cleared
       if(!best || best.score<score) best={i,j,score}
     }
     return best
@@ -188,7 +199,7 @@
     function hint(auto=false){
       if(busy || disposed || pointer) return
       clearHint()
-      const best=bestMove(state.board,api.targets())
+      const best=bestMove(state.board,api.targets(),-1,api.obstacles(),challenge.powers)
       if(!best) return shuffle()
       select(-1)
       if(teach()) return
