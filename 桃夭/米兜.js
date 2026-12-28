@@ -311,7 +311,7 @@ window.midoShop=api=>{
   buddy.querySelector('b').textContent=status
   buddy.setAttribute('aria-label',status+'，打开米兜互动')
  }
- function commit(){save();paint()}
+ function commit(){save();paint();if(api.mode()===8)head()}
  function panel(html){
   popup('<section class="mdShop">'+html+'</section>')
  }
@@ -357,8 +357,9 @@ window.midoShop=api=>{
  function shop(msg=''){
   if(busy())return note('等这一手消完再安排吧')
 
+  const delivered=s.orders+(s.dining?.served||0)
   const cost=[90,200][m.level],need=[5,15][m.level]
-  panel(heading(['街边小摊','半两米铺','桃花食坊'][m.level])+
+  panel(heading(['临街早铺','水巷食堂','月下庭院'][m.level])+
    '<small>掌柜 · 桃夭　｜　账上 '+s.coins+' 文</small>'+
    shopView()+(m.memories.length?'<button class="toWall" data-open-wall="shop">布置米铺照片墙 · 已挂 '+count('shop')+' 张 ›</button>':'')+(m.joined?'<div class="duoLinks"><button id="mdMoments">和米兜玩一会儿 ›</button>'+albumButton()+'</div>':'')+'<button id="mdOrders"><span>'+current().guest.name+' · '+current().name+'</span><b>'+(locked()||!s.orders?'本单详情':'自选订单')+' ›</b></button>'+
    (msg?'<p class="quote">'+msg+'</p>':'')+
@@ -368,14 +369,14 @@ window.midoShop=api=>{
    '<p>随行帮忙清障或补货，守柜每单多收 '+due()+' 文。休息时暂停积累好感。</p>':s.orders>=5?'<p>'+main('mdRecruit','米缸里有动静 · 认识米兜')+'</p>':'<p class="quote">米缸旁有几枚小脚印……<br>通过第 5 关，看看是谁来了。</p>')+
    '<b>本单加赏 · '+(5+m.level*2)+' 文</b><div class="mdJobs">'+['flower','fast'].map((k,i)=>'<button data-plan="'+k+'" aria-pressed="'+(m.plan===k)+'">'+(i?'取得步数星':'采齐桃花')+'</button>').join('')+'</div>'+
    '<small>'+(locked()?'本单已开工，下一单可重新安排':'开工前可改排班和加赏目标')+'</small>'+
-   (cost?'<p>'+tool('mdExpand','扩建至'+['半两米铺','桃花食坊'][m.level]+' · '+cost+' 文')+'</p><small>交满 '+need+' 单可扩建，守柜 +3 文，加赏 +2 文</small>':'<p>食坊已开张，街坊都来捧场啦！</p>')+
+   (cost?'<p>'+tool('mdExpand','扩建至'+['水巷食堂','月下庭院'][m.level]+' · '+cost+' 文')+'</p><small>堂食与闯关 '+delivered+'/'+need+' 单可扩建，守柜 +3 文，加赏 +2 文</small>':'<p>食坊已开张，街坊都来捧场啦！</p>')+
    buttons(main('mdBack','继续经营')))
   if(m.joined&&m.job!=='rest')shopFriends.visit($('.shRoom'),s.suit,m.wear)
-  bind('mdAlbum',album);bind('mdMoments',moments);bind('mdRecruit',meet);bind('mdOrders',choose)
+  bind('mdAlbum',album);bind('mdMoments',moments);bind('mdRecruit',meet);bind('mdOrders',()=>{if(api.mode()===8){hide();api.go(0)}choose()})
   bind('mdFrame',()=>{m.photo=false;commit();shop('收好合照啦，可以在桂花跑堂衣装页重新挂上。')})
   bind('mdBack',hide);bind('mdCloset',()=>closet())
   bind('mdExpand',()=>{
-   if(s.orders<need||s.coins<cost)return shop(s.orders<need?'还要交 '+(need-s.orders)+' 单':'还差 '+(cost-s.coins)+' 文')
+   if(delivered<need||s.coins<cost)return shop(delivered<need?'还要交 '+(need-delivered)+' 单':'还差 '+(cost-s.coins)+' 文')
    s.coins-=cost;m.level++;commit();head();shop('新铺开张，守柜和加赏收入提高了。')
   })
   for(const b of document.querySelectorAll('.mdJobs button'))b.onclick=()=>{
@@ -466,7 +467,7 @@ window.midoShop=api=>{
   return {coins,html:(s.orders===4?'<p>'+tool('mdMeet','米缸里有动静！去看看')+'</p>':'')+(m.joined&&m.job!=='rest'?shopFriends.stage('five',s.suit)+(pair()?'<small>'+duets[m.wear][1]+' · 默契搭档</small>':''):'')+(text?'<p class="quote">'+text+'</p>':'')}
  }
  button.onclick=()=>api.mode()===3?closet():shop();buddy.onclick=assist
- return {choose,paint,turn,finish,reset,remember,after(){
+ return {shop,mouse,choose,paint,turn,finish,reset,remember,after(){
   bind('mdMeet',meet)
   const scene=$('.friends')
   if(!scene)return

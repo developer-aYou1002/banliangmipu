@@ -345,7 +345,7 @@ function current(choice=s.dispatch.pick){
 const targets=()=>Object.entries(current().goal).filter(([k,n])=>(s.progress[k]||0)<n).map(([k])=>k)
 function head(){
  mido.paint()
- if(mode===7){engine?.redraw();showMoney();return}
+ if(mode===7||mode===8){engine?.redraw();showMoney();return}
  portrait()
  ham.setAttribute('aria-label',mode===1?'小掌柜袖袋，点击存取食材':'和'+ROLE.name+'说话，看看害羞的耳朵')
  let html=''
@@ -546,11 +546,12 @@ function go(index){
  tray.replaceChildren();tools.replaceChildren()
  $('#cheek').hidden=true;$('#toast').classList.remove('show');$('#spark').innerHTML=''
  mode=index;$('#counter').dataset.mode=index
- $('header h1 span').textContent=index===7?ROLE.name+'小家':'半两米铺'
+ $('header h1 span').textContent=index===7?ROLE.name+'小家':'‹ 回米铺'
  $('#homeTab b').textContent=index===7?'回铺':'小家'
  $('#homeTab').setAttribute('aria-label',index===7?'回到米铺':ROLE.name+'的小家')
  lesson.enter(index)
  $$('#tabs button').forEach((b,i)=>b.setAttribute('aria-current',String(index===Number(b.dataset.game))))
+ if(mode===8){engine=window.mountDining({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hide,alley,nat});return}
  if(mode===3){category='全';selected=s.suit}
  head()
  if(mode===0){
@@ -781,14 +782,18 @@ $$('#tabs button').forEach(b=>b.onclick=()=>{
  sfx('tap');go(i)
 })
 $('#settings').insertAdjacentHTML('afterend','<button id="homeTab" class="round">'+alley.houseIcon+'<b>小家</b></button>')
-$('#homeTab').onclick=()=>{sfx('tap');go(mode===7?0:7)}
+$('#homeTab').onclick=()=>{sfx('tap');go(mode===7?8:7)}
+const returnSign=$('header h1 span')
+returnSign.setAttribute('role','button');returnSign.tabIndex=0
+returnSign.onclick=()=>go(8)
+returnSign.onkeydown=e=>{if(['Enter',' '].includes(e.key))go(8)}
 $('#settings').onclick=guide
-const mido=window.midoShop({
+const mido=window.midoShop({go,
  refreshLook(){if(mode===3){category='全';selected=s.suit;closet(true)}else head()},
  findLook(id){hide();if(mode!==3)go(3);category='全';selected=id;closet(true)},
  icon,s,nat,save,head,popup,heading,main,tool,hide,react,sfx,note,obstacles,current,targets,names,left,collectOrder,route,challenge,shot,out,mode:()=>mode,refresh:()=>engine.refreshLesson()})
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
-go(s.fair.resume>=0||location.hash==='#garden'?6:0)
+go(s.fair.resume>=0||location.hash==='#garden'?6:8)
 window.addEventListener('hashchange',()=>{
  if(location.hash==='#garden'){hide();if(mode!==6)go(6)}
 })

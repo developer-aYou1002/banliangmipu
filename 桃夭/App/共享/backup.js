@@ -164,6 +164,11 @@
       check(sent.reduce((a,b)=>a+b,0)===result.orders)
       result.dispatch={sent,pick:integer(d.pick,2)}
     }
+    if(v.dining!==undefined){
+      const d=record(v.dining)
+      result.dining={served:integer(d.served),stars:integer(d.stars),day:integer(d.day),today:integer(d.today),income:integer(d.income),
+        recipe:integer(d.recipe,8),step:integer(d.step,4),picked:integer(d.picked,3),miss:integer(d.miss,2)}
+    }
     if(v.mido!==undefined){
       const m=record(v.mido)
       check(['help','counter','rest'].includes(m.job)&&['flower','fast'].includes(m.plan))

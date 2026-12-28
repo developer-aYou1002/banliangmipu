@@ -12,7 +12,7 @@ if (!process.argv[2] && !fs.existsSync(path.join(repo,'.git'))) throw Error('请
 const origin = 'https://developer-ayou1002.github.io/banliangmipu/'
 const read = name => fs.readFileSync(path.join(src,name))
 const title = '半两米铺 · 和桃夭一起开店'
-const intro = '来江南小铺做米糕、钓锦鲤，逛花朝游园会。收集 24 套古装，给白兔桃夭换上新衣。'
+const intro = '和桃夭一起招待街坊，接单、上菜、收钱，把临街早铺扩建成水巷食堂和月下庭院。'
 let html = read('index.html').toString()
 if (!html.includes('<title>半两米铺 · 桃夭</title>') || !html.includes('navigator.serviceWorker.register("./sw.js")')) throw Error('游戏入口不完整')
 html = html.replace('<title>半两米铺 · 桃夭</title>', () => `<title>${title}</title>

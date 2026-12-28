@@ -5,7 +5,7 @@ const path = require('node:path')
 const read = p => fs.readFileSync(path.resolve(__dirname,p),'utf8')
 let html = read('../半两米铺.html')
 // 教学会调用各玩法的组件。核对打包后的页面和本地模块，避免只更新了提示文字。
-const modules = ['教学','米铺','match','merge','fish','garden','pairs','catch','bamboo','锦衣阁','街坊','小家','田园','米兜']
+const modules = ['教学','米铺','match','merge','fish','garden','pairs','catch','bamboo','锦衣阁','街坊','小家','田园','米兜','经营']
   .flatMap(name=>[name+'.js',name+'.css']).concat('兔兔动作.js','同伴.js','照片墙.js','花签.js','家具.js','农趣图.js')
 for (const name of modules) {
   const source = read('../'+name).trim()
@@ -30,7 +30,7 @@ window.addEventListener('mipusaveerror',()=>note('文件还没准备好，请稍
 window.mipuBack=()=>{
  if(dialog.open){hide();return true}
  if(mode===6&&!$('.fg-map')){engine.map();return true}
- if(mode>0){go(0);return true}
+ if(mode!==8){go(8);return true}
  return false
 }`)
 edit('浏览器限制存档，本次可继续游玩','本机存档受限，请及时导出备份')

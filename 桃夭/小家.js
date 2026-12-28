@@ -271,7 +271,7 @@ window.alley=(()=>{
    tools.innerHTML=tool('friends','街坊簿')+main('build',action)+tool('restoreYard',preview?'取消预览':'回铺')
    $('#friends').onclick=meet
    $('#build').onclick=act
-   $('#restoreYard').onclick=()=>{if(preview){pick=-1;draw()}else go(0)}
+   $('#restoreYard').onclick=()=>{if(preview){pick=-1;draw()}else go(8)}
    const learning=lesson.home(title,detail,$(focus))
    info.hidden=learning
    if(!learning)showLine(title,detail)
