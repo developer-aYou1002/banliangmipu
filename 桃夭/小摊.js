@@ -4,7 +4,9 @@ const games=[
  {title:'一笼春天',who:1,name:'芋圆',job:'菜园',run:'steamGame',demo:121,
   mail:'我头顶这片叶子也能给点心添香！来帮栗栗摆一笼点心吧。谁要桂花、谁爱原味，看准客签再开蒸。',gifts:['桂花笼盖','荷叶食签','双香食盒'],line:'一笼三味，大家都吃到喜欢的了！'},
  {title:'刨一碗雪',who:2,name:'冰啵',job:'冰案',run:'iceGame',demo:141,
-  mail:'想学刨冰吗？长按刨冰，提前松手，还有一勺余雪。也能逐勺点按，多了就刮平。前三杯学会的配方都能回店加菜。',gifts:['初雪银匙','双色琉璃杯','三层雪山旗'],line:'栗栗在冰顶放了一颗小红果！'}
+  mail:'想学刨冰吗？长按刨冰，提前松手，还有一勺余雪。也能逐勺点按，多了就刮平。前三杯学会的配方都能回店加菜。',gifts:['初雪银匙','双色琉璃杯','三层雪山旗'],line:'栗栗在冰顶放了一颗小红果！'},
+ {title:'铃枝的一笔绣',who:3,name:'铃枝',run:'stitchGame',demo:161,
+  mail:'我把耳铃包好啦，免得吵醒阿婆。小满送来了夹在书里的桃花，阿婆说，绣完它就教我们绣长耳兔。',gifts:['叶脉','桃花','长耳兔'],line:'叮！收好最后一针，耳铃也醒了。'}
 ]
 const num=(x,max)=>Number.isInteger(x)&&x>=0&&x<=max?x:0
 const $=q=>document.querySelector(q)
@@ -33,7 +35,7 @@ window.mountStalls=(ctx,book)=>{
   for(let i=0;i<games.length;i++){
    const line=document.createElement('button')
    line.className='acLink';line.id='acLetter'+i
-   line.innerHTML=banner(i,sub(i))+'<strong>›</strong>'
+   line.innerHTML=root.id==='acRows'?banner(i,sub(i)):'<div class="acBanner">'+avatar(games[i].who)+'<span>'+games[i].name+'<small>'+sub(i)+'</small></span></div>'+'<strong>›</strong>'
    line.onclick=()=>{back=home;intro(i)}
    root.append(line)
   }
@@ -50,6 +52,7 @@ window.mountStalls=(ctx,book)=>{
   document.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>play(i,+b.dataset.ac))
   bind('acStart',()=>play(i,lv));bind('acBack',back)
   if(g.job&&r.n)quick('acWork',(r.joined?'安排':'邀请')+g.name,()=>work(i,()=>intro(i)))
+  if(i===2)quick('acSew','试穿绣样 ›',()=>window.needle.show(()=>intro(i)))
   if(g.demo)quick('acPreview','学新关 ›',()=>window.previewRoute(()=>intro(i),g.demo))
  }
  function quick(id,name,fn){
@@ -75,6 +78,7 @@ window.mountStalls=(ctx,book)=>{
     '<p class="alPaper">'+(replay?'这一题的回礼已经记好啦。':level%4===0?'收下'+g.name+'送的「'+g.gifts[level/4-1]+'」。已放进小摊题册。':g.job&&level===1?g.name+'想去'+g.job+'帮忙。可以现在邀请，也可以从伙计分工再请。':'还差 '+(4-level%4)+' 题就有一份回礼。')+'</p>'+
     '<div class="buttons">'+btn('acList','题册')+btn('acContinue',level===12?'回去':'下一题','primary')+'</div><div id="acMore"></div>'))
    bind('acList',()=>intro(i));bind('acContinue',level===12?back:()=>play(i,level+1))
+   if(i===2&&r.n>=4)quick('acSew','去绣坊 ›',()=>window.needle.show(()=>intro(i)))
    if(g.job)quick('acWork',(r.joined?'安排':'邀请')+g.name+' ›',()=>work(i,()=>intro(i)))
   }
   window[g.run]({root,level,slow:!!s.slow,onWin,save:store,state:r.lv===level?r.seed:null,art,icon})

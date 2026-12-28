@@ -1,29 +1,57 @@
 // 存档只记录照片编号、格位与相框。两处场景共用原图，各自布置。
-window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool,main,prize,treasure,album,shop,head,save,hide,sfx})=>{
+window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,buttons,tool,main,prize,treasure,album,shop,head,save,hide,sfx})=>{
  const places={shop:'米铺',home:'小家'}
  const styles=[['榉木','#8d4829','#ffd58a'],['青瓷','#24716e','#bcf4da'],['桃花','#ae4356','#ffd0ca'],['星月','#323963','#ffd068']]
+ // 新照片用 5～8 四个独立编号。原双人奇遇册仍然只有五张，奖品条件不变。
+ const titles=['绣坊茶会','长桌饭','百家灯火','全员福照']
+ const owned=id=>remembered(id)||gatherings().includes(id)
+ const last=()=>gatherings().at(-1)??m.memories.at(-1)
  const walls=m.walls={}
  for(const k of Object.keys(places)){
   const prior=old.frames?.[k],items=old.walls?.[k]
   const cells=walls[k]=Array(6).fill(null)
   if(Array.isArray(items)){
    items.slice(0,6).forEach((v,j)=>{
-    if(v&&remembered(v.id)&&!cells.some(x=>x?.id===v.id))
+    if(v&&owned(v.id)&&!cells.some(x=>x?.id===v.id))
      cells[j]={id:v.id,style:Number.isInteger(v.style)&&styles[v.style]?v.style:0}
    })
   }else if(remembered(prior))cells[1]={id:prior,style:0}
  }
  const count=k=>walls[k].filter(Boolean).length
- const label=id=>duets[id][1]
+ const label=id=>id<5?duets[id][1]:window.rememberPic?.names?.[id-5]||titles[id-5]
+ // 首屏先挂上留影位置。异步生成后同时填充墙、底片和大图，存档只保留元数据。
+ const pending=new Map()
+ function ready(id){
+  if(id<5)return Promise.resolve(ART['photo'+id])
+  if(!pending.has(id)){
+   const job=Promise.resolve().then(()=>window.rememberPic.source(id)||window.rememberPic.ready(id)).then(src=>{
+    if(!src)throw Error('照片尚未生成')
+    document.querySelectorAll('[data-gathering="'+id+'"]').forEach(img=>{if(img.getAttribute('src')!==src)img.src=src})
+    return src
+   }).finally(()=>pending.delete(id))
+   pending.set(id,job)
+  }
+  return pending.get(id)
+ }
+ function picture(id){
+  if(id<5)return shot('photo'+id,label(id))
+  const src=window.rememberPic?.source?.(id)
+  if(!src)ready(id).catch(()=>{})
+  return '<img draggable="false" data-gathering="'+id+'" alt="'+label(id)+'" style="aspect-ratio:20/11;object-fit:contain"'+(src?' src="'+src+'"':'')+'>'
+ }
  const $=q=>document.querySelector(q)
- const framed=v=>'<span class="mount wood'+v.style+'">'+shot('photo'+v.id,label(v.id))+'</span>'
+ const framed=v=>'<span class="mount wood'+v.style+'">'+picture(v.id)+window.needle.frame()+'</span>'
  function frame(k){
-  if(!count(k))return k==='home'&&m.memories.length?'<button class="wallPic blankWall" data-open-wall="home">＋ 照片墙</button>':''
+  if(!count(k))return k==='home'&&last()!=null?'<button class="wallPic blankWall" data-open-wall="home">＋ 照片墙</button>':''
   return '<button class="wallPic" data-wall="'+k+'" aria-label="'+places[k]+'照片墙 · '+count(k)+' 张">'+walls[k].map(v=>v?framed(v):'<span></span>').join('')+'</button>'
  }
  function negatives(id){
-  return '<div class="negatives">'+duets.map(([,title],n)=>remembered(n)?
-   '<button data-print="'+n+'" aria-label="'+title+'" aria-pressed="'+(id===n)+'">'+shot('photo'+n)+'</button>':'<span>未收录</span>').join('')+'</div>'
+  const extra=gatherings()
+  const old=duets.map((_,i)=>i)
+  const ids=extra.length?old.filter(remembered).concat(extra):old
+  const grid=extra.length?' style="display:grid;grid-template-columns:repeat('+(ids.length>8?5:4)+',minmax(0,1fr));grid-auto-rows:minmax(32px,auto)"':''
+  return '<div class="negatives"'+grid+'>'+ids.map(n=>owned(n)?
+   '<button data-print="'+n+'" aria-label="'+label(n)+'" aria-pressed="'+(id===n)+'">'+picture(n)+'</button>':'<span>未收录</span>').join('')+'</div>'
  }
  const exports=what=>'<div class="picOps"><button id="savePic">保存'+what+'</button><button id="sendPic">分享'+what+'</button></div><small id="picStatus" role="status"></small>'
  // 预先解码，分享按钮点击时同步生成文件，保留浏览器的用户手势。
@@ -31,14 +59,24 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
  function prepare(ids,render,name){
   const root=$('#picStatus'),a=$('#savePic'),b=$('#sendPic')
   a.disabled=b.disabled=true
-  Promise.all(ids.map(id=>{
-   if(!images.has(id)){const img=new Image();img.src=ART['photo'+id];images.set(id,img)}
+  // 和预览使用同一枚相框绣扣。只在整墙导出时装饰相框，单张保留拍照原貌。
+  const emblem=$('.wallBoard .ndFlower svg')
+  const badge=emblem?new Image():null
+  if(badge)badge.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(emblem.outerHTML)
+  const loading=ids.map(async id=>{
+   const src=await ready(id)
+   if(images.get(id)?.getAttribute('src')!==src){const img=new Image();img.src=src;images.set(id,img)}
    return images.get(id).decode()
-  })).then(()=>{a.disabled=b.disabled=false}).catch(()=>root.textContent='图片加载失败，请重新打开。')
+  })
+  if(badge)loading.push(badge.decode())
+  Promise.all(loading).then(()=>{a.disabled=b.disabled=false}).catch(()=>root.textContent='图片加载失败，请重新打开。')
+  // 同一张预览只绘制一次。换位、换框或重拍会重新创建预览。
+  let png
   const send=async share=>{
    try{
     root.textContent=''
-    const png=render().toDataURL('image/png'),fileName='半两米铺-'+name+'.png'
+    if(!png)png=render(badge).toDataURL('image/png')
+    const fileName='半两米铺-'+name+'.png'
     if(window.mipuPicture){
      if(!window.mipuPicture(fileName,png,share))root.textContent='导出失败，请重试。'
      return
@@ -63,7 +101,7 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
  function canvas(w,h){
   const c=document.createElement('canvas');c.width=w;c.height=h;return c.getContext('2d')
  }
- function print(k){
+ function print(k,badge){
   const c=canvas(1536,860)
   const g=c.createLinearGradient(0,0,0,860)
   g.addColorStop(0,k==='shop'?'#fff0cc':'#e4f5dc');g.addColorStop(1,k==='shop'?'#e9b675':'#90c9b8')
@@ -76,22 +114,26 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
    if(!v){c.fillStyle='#ffffff80';c.font='64px serif';c.fillText('✿',x+236,y+156);return}
    const [,edge,trim]=styles[v.style]
    rect(0,9,472,310,'#68361c42');rect(0,0,472,310,edge);rect(8,8,456,294,trim);rect(13,13,446,284,'#fff6df')
-   c.drawImage(images.get(v.id),x+20,y+20,432,238)
+   const img=images.get(v.id),scale=Math.min(432/img.naturalWidth,238/img.naturalHeight)
+   const w=img.naturalWidth*scale,h=img.naturalHeight*scale
+   c.drawImage(img,x+236-w/2,y+139-h/2,w,h)
    c.fillStyle=edge;c.font='bold 26px serif';c.fillText(label(v.id),x+236,y+289)
    c.font='23px serif'
-   for(const side of [70,402])c.fillText(['◆','❖','✿','✦'][v.style],x+side,y+289)
+   for(const side of badge?[70]:[70,402])c.fillText(['◆','❖','✿','✦'][v.style],x+side,y+289)
+   if(badge)c.drawImage(badge,x+375,y+216,100,100)
   })
   return c.canvas
  }
  function photos(id,wall=false){
-  if(!remembered(id))return
-  panel(heading('奇遇留影')+'<div class="print">'+shot('photo'+id,label(id))+'<b>'+label(id)+'</b></div>'+negatives(id)+exports('合照')+
+  if(!owned(id))return
+  panel(heading(id<5?'奇遇留影':'街坊留影')+'<div class="print">'+picture(id)+'<b>'+label(id)+'</b></div>'+negatives(id)+exports('合照')+
    '<div class="hang">'+Object.keys(places).map(k=>'<button data-hang="'+k+'">'+places[k]+'照片墙 ›<small>'+count(k)+' 张 · 去布置</small></button>').join('')+'</div>'+
-   prize()+buttons(tool('toAlbum','回奇遇册')+main('picDone',wall?'完成':'回铺务')))
-  prepare([id],()=>{const c=canvas(800,440);c.drawImage(images.get(id),0,0);return c.canvas},label(id))
+   (id<5?prize():'')+buttons((id<5?tool('toAlbum','回奇遇册'):'')+main('picDone',wall?'完成':'回铺务')))
+  prepare([id],()=>{const img=images.get(id),c=canvas(img.naturalWidth,img.naturalHeight);c.drawImage(img,0,0);return c.canvas},label(id))
   for(const b of document.querySelectorAll('[data-print]'))b.onclick=()=>photos(+b.dataset.print,wall)
   for(const b of document.querySelectorAll('[data-hang]'))b.onclick=()=>edit(b.dataset.hang,id,wall)
-  bind('starPrize',treasure);bind('toAlbum',album);bind('picDone',()=>wall?hide():shop())
+  if(id<5){bind('starPrize',treasure);bind('toAlbum',album)}
+  bind('picDone',()=>wall?hide():shop())
  }
  function edit(k,id,wall=false,style,notice=''){
   const cells=walls[k],from=cells.findIndex(v=>v?.id===id)
@@ -149,17 +191,18 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
   bind('unpin',()=>{if(from>=0){cells[from]=null;update(id,'已取下，合照仍在相册')}})
   bind('onePrint',()=>photos(id,wall))
   bind('wallDone',()=>wall?hide():shop())
-  if(count(k))prepare(cells.filter(Boolean).map(v=>v.id),()=>print(k),title)
+  if(count(k))prepare(cells.filter(Boolean).map(v=>v.id),badge=>print(k,badge),title)
  }
  document.addEventListener('click',e=>{
   const entry=e.target.closest?.('[data-open-wall]')
-  if(entry?.isConnected&&m.memories.length){
+  if(entry?.isConnected&&last()!=null){
    const k=entry.dataset.openWall
-   return edit(k,walls[k].find(Boolean)?.id??m.memories.at(-1),k==='home')
+   return edit(k,walls[k].find(Boolean)?.id??last(),k==='home')
   }
   const b=e.target.closest?.('[data-wall]'),k=b?.dataset.wall
   if(b?.isConnected&&walls[k]?.some(Boolean))edit(k,walls[k].find(Boolean).id,!b.closest('.shRoom'))
  })
+ window.showGathering=id=>{if(gatherings().includes(id))photos(id,true)}
  window.mipuFrame=frame
  return {photos,frame,count}
 }

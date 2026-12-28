@@ -35,6 +35,10 @@ function solve(i,n){
  return 0
 }
 function simulation(){
+ const pin={ice:[],wood:[],mission:trail.restore(160)}
+ assert.equal(trail.advance(pin,[18]).mission.sewn,0)
+ assert.equal(trail.advance(pin,[16,18]).mission.sewn,2)
+ assert.equal(trail.restore(160,trail.advance(pin,[16]).mission).sewn,1)
  // 153 关，木箱截断冰道。左段滑行后右段仍在，先拆箱再滑会一次清完。
  const test={ice:[10,11,13,14],wood:[12],mission:trail.restore(152)}
  assert.deepEqual(trail.advance(test,[10]).ice,[13,14])

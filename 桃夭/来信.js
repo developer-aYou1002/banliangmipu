@@ -23,7 +23,7 @@ window.mountLetters=ctx=>{
  function hud(){
   if(!mail?.isConnected)return
   mail.hidden=!ready()
-  const label=data.reply?'回信':data.choice?'续信':data.done?'巷口':'来信'
+  const label=data.reply?'回信':data.choice?'续信':data.done?'信匣':'来信'
   mail.lastElementChild.textContent=label
   mail.classList.toggle('news',!data.seen||!!data.reply)
   sign.hidden=!(data.done&&data.sign)

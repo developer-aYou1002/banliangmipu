@@ -226,6 +226,7 @@
     '<p class="quote">'+story(i)+'</p><p class="g-sub">'+(justMet?'两位街坊对你的好感各 +1':n>=6?'他们已经是知己啦':'再喝 '+((n>=3?6:3)-n)+' 次茶，听下一段故事')+'</p>'+
     '<div class="buttons">'+tool('teaDone','送客')+main('teaStay','一起坐坐')+'</div>')
    readStories(i)
+   window.needle.meeting(a,b)
    $('#teaStay').onclick=hide
    $('#teaDone').onclick=()=>{f.guests=[];save();hide();draw('茶会散啦','下回再请他们来讲故事吧')}
   }
@@ -240,7 +241,7 @@
    }
    if(pair>=0){
     scene.classList.add('g-party')
-    scene.insertAdjacentHTML('beforeend',f.guests.map(i=>'<button data-visitor="'+i+'" aria-label="听'+name(i)+'的故事">'+window.visitorSprites[i]+'</button>').join(''))
+    scene.insertAdjacentHTML('beforeend',f.guests.map(i=>'<button data-visitor="'+i+'" aria-label="听'+name(i)+'的故事">'+window.visitorSprites[i]+window.needle.worn(i)+'</button>').join(''))
     scene.querySelectorAll('[data-visitor]').forEach(b=>b.onclick=()=>chat(pair,false))
    }
    $('#myGarden').onclick=()=>garden()

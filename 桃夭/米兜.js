@@ -319,7 +319,9 @@ window.midoShop=api=>{
  }
  function bind(id,fn){const el=$('#'+id);if(el)el.onclick=()=>{if(el.isConnected)fn()}}
  const buttons=html=>'<div class="buttons">'+html+'</div>'
- const {photos,frame,count}=window.photoStudio({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool,main,prize,treasure,album,shop,head,save,hide,sfx})
+ // 首屏读档时留影绘制器可能尚未挂载，先根据四个留影槽保留墙上的照片。
+ const gatherings=()=>[5,6,7,8].filter(id=>window.rememberPic?.ids?window.rememberPic.ids().includes(id):!!s.keepsakes?.[id-5])
+ const {photos,frame,count}=window.photoStudio({m,old,duets,remembered,gatherings,shot,panel,heading,bind,buttons,tool,main,prize,treasure,album,shop,head,save,hide,sfx})
  const effects=()=>['✦','✿','❧','🏮','★','✧'][m.wear]
  const duo=()=>'<div class="mdDuo">'+shot('suit0','桃夭')+mouse(1)+'<b>桃花与桂香</b></div>'
  function meet(){
@@ -363,7 +365,7 @@ window.midoShop=api=>{
   const cost=[90,200][m.level],need=[5,15][m.level]
   panel(heading(['临街早铺','水巷食堂','月下庭院'][m.level])+
    '<small>掌柜 · 桃夭　｜　账上 '+s.coins+' 文</small>'+
-   shopView()+shopCrew.entry(m)+(m.memories.length?'<button class="toWall" data-open-wall="shop">布置米铺照片墙 · 已挂 '+count('shop')+' 张 ›</button>':'')+(m.joined?'<div class="duoLinks"><button id="mdMoments">和米兜玩一会儿 ›</button>'+albumButton()+'</div>':'')+'<button id="mdOrders"><span>'+current().guest.name+' · '+current().name+'</span><b>'+(locked()||!s.orders?'本单详情':'自选订单')+' ›</b></button>'+
+   shopView()+shopCrew.entry(m)+(m.memories.length||gatherings().length?'<button class="toWall" data-open-wall="shop">布置米铺照片墙 · 已挂 '+count('shop')+' 张 ›</button>':'')+(m.joined?'<div class="duoLinks"><button id="mdMoments">和米兜玩一会儿 ›</button>'+albumButton()+'</div>':'')+'<button id="mdOrders"><span>'+current().guest.name+' · '+current().name+'</span><b>'+(locked()||!s.orders?'本单详情':'自选订单')+' ›</b></button>'+
    (msg?'<p class="quote">'+msg+'</p>':'')+
    (m.photo?'<button id="mdFrame" aria-label="取下合照">'+duo()+'</button>':'')+
    (m.joined?'<div class="mdStaff">'+mouse(m.wear)+'<div><b>米兜 · '+jobNames[m.job]+'　♥ '+m.bond+'</b><br>'+suits[m.wear][1]+' · '+m.owned.length+'/'+(complete()?6:5)+' 套<br>'+tool('mdCloset','伙计衣橱 ›')+'</div></div>':s.orders>=5?'<p>'+main('mdRecruit','米缸里有动静 · 认识米兜')+'</p>':'<p class="quote">米缸旁有几枚小脚印……<br>通过第 5 关，看看是谁来了。</p>')+

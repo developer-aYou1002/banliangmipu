@@ -178,7 +178,7 @@
       fish.perfectCount = integer(v.fish.perfectCount,fish.total)
     }
     const result = {coins:integer(v.coins), orders:integer(v.orders),
-      progress:counts(v.progress,ingredients,30), match, merge, fish,
+      progress:counts(v.progress,ingredients,36), match, merge, fish,
       cakes:integer(v.cakes), bonus:integer(v.bonus), found:counts(v.found,collection),
       owned, suit:v.suit, claimed:ids(v.claimed,legacy ? 9 : 12),
       sound:flag(v.sound), silk:silkData(v.silk), home:homeData(v.home), farm:farmData(v.farm)}
@@ -199,6 +199,7 @@
     }
     if (v.dining !== undefined) result.dining = diningData(v.dining, result.mido?.level)
     if(v.market!==undefined)result.market=nightMarket.read(v.market,result.mido?.level)
+    if(window.readNeedle)Object.assign(result,window.readNeedle(v))
     if(v.stalls!==undefined&&window.readStalls)result.stalls=window.readStalls(v.stalls)
     if(v.letters!==undefined&&window.readLetters)result.letters=window.readLetters(v.letters)
     if(v.decor!==undefined)result.decor=shopIdentity.read(v.decor,result.dining?.stars||0)
@@ -228,8 +229,10 @@
         const seen=new Set()
         result.mido.walls[key]=list(walls[key],6).map(item=>{
           if(item===null)return null
-          const id=integer(record(item).id,4)
-          check(result.mido.memories.includes(id)&&!seen.has(id))
+          const id=integer(record(item).id,8)
+          if(id<5)check(result.mido.memories.includes(id))
+          else record(list(result.keepsakes??v.keepsakes,4)[id-5])
+          check(!seen.has(id))
           seen.add(id)
           return {id,style:integer(item.style,3)}
         })
@@ -252,9 +255,12 @@
           const m=record(r.mission)
           path.mission={stage:integer(m.stage,199),bags:seq(m.bags,19,5)}
           if(m.scents!==undefined)path.mission.scents=seq(m.scents,24,5)
+          if(m.sewn!==undefined)path.mission.sewn=integer(m.sewn,25)
         }
       }
     }
+    // 旧版带米兜的备份未导出路线。按当时的百关循环续单，避免半单落回最早十二关的配方。
+    if(v.route===undefined&&(v.mido||v.dining))result.route={edition:3,span:100}
     if(v.challenge!==undefined){
       const c=record(v.challenge)
       const powers=list(c.powers,25).map(k=>{check(['','row','col','cross'].includes(k));return k})

@@ -1,0 +1,27 @@
+.threadGame{display:block;margin:auto;max-width:310px;color:#773e26;text-align:center;font-size:13px;font-weight:bold;line-height:1.35}
+.threadTop{display:flex;align-items:center;justify-content:space-between;color:var(--stDark);padding:2px 7px;font-size:15px}
+.threadTop span{background:var(--stSoft);padding:3px 10px;border-radius:19px;font-size:13px}
+.threadHoop{width:min(100%,269px);aspect-ratio:1;position:relative;display:block;margin:4px auto 0;background:linear-gradient(100deg,#e9a75d,#fff1bb 38%,#e6a861 56%,#bc6a39);border:2px solid #89491c;border-radius:50%;box-shadow:0 4px #a9632c,inset 0 0 0 3px #ffdea1,inset 0 0 0 4px #9e5d2b}
+.threadHoop:before{position:absolute;content:"";inset:3.1%;box-shadow:inset 0 2px 7px #85431855,0 0 0 1px #a36138;border-radius:50%;background:repeating-linear-gradient(0deg,#fcf1e1aa 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,#fce2bfaa 0 1px,transparent 1px 4px),#fffbec}
+.threadHoop:after{position:absolute;content:"";inset:5.8%;border:1px dashed #c67a3388;border-radius:50%;pointer-events:none}
+.threadHoop>svg{width:100%;height:100%;display:block;position:absolute;inset:0;stroke-width:4;stroke-linecap:round}
+.threadHoop .stOpen{stroke:#ac865c;stroke-dasharray:2 7}
+.threadHoop .stSewn{stroke:var(--stColor);stroke-width:5;filter:drop-shadow(0 1px #ffdb7a)}
+.threadHoop button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:14%;height:14%;display:grid;place-items:center;isolation:isolate;color:transparent;font-size:12px;font-weight:bold}
+.threadHoop button:before{content:"";position:absolute;inset:31%;background:#fffbdd;box-shadow:inset 0 0 0 2px #ae8056,0 0 0 2px #fff3ce;border-radius:50%;z-index:-1}
+.threadHoop .stNear:before{inset:19%;box-shadow:inset 0 0 0 2px var(--stColor),0 0 0 2px #fff3ce;background:var(--stSoft)}
+.threadHoop .stHere,.threadHoop .stGuide{color:white;z-index:1}
+.threadHoop .stHere:before{inset:10%;box-shadow:0 0 0 2px #fff3ce,0 0 0 3px var(--stColor);background:var(--stColor)}
+.threadHoop .stPast:before{background:var(--stColor);inset:36%;box-shadow:0 0 0 2px var(--stSoft)}
+.threadHoop .stGuide:before{inset:12%;box-shadow:0 0 0 2px #fff3ce,0 0 0 3px #bd5e1e;background:#cc670f}
+.threadNote{padding:6px 0 3px;min-height:39px;display:grid;place-items:center;text-wrap:balance}
+.threadActions{display:flex;align-items:center;gap:6px;margin:0 auto 5px}
+.threadActions button{flex:1;min-height:39px;background:linear-gradient(#fff9dc,#ffdf9a);border:1px solid #c68d52;border-radius:20px;box-shadow:0 2px #b87d40}
+.threadActions button:nth-child(2){background:var(--stColor);color:#fffdf1;border-color:var(--stDark);box-shadow:0 2px var(--stDark)}
+.threadActions button:disabled{opacity:.58}
+@media(prefers-reduced-motion:no-preference){
+ .threadHoop .stHere{animation:thNeedle .3s ease-out}
+ @keyframes thNeedle{0%{transform:translate(-50%,-50%) scale(1.25)}}
+ .threadHoop.stWon{animation:thKnot .6s ease-in-out}
+ @keyframes thKnot{60%{transform:rotate(-4deg) scale(1.03)}}
+}

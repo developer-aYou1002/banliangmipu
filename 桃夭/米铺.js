@@ -830,6 +830,7 @@ const returnSign=$('header h1 span')
 returnSign.setAttribute('role','button');returnSign.tabIndex=0
 returnSign.onkeydown=e=>{if(['Enter',' '].includes(e.key))returnSign.click()}
 $('#settings').onclick=guide
+window.needle=window.mountNeedle({s,art,popup,save,heading,shot,sfx,head,hide})
 const mido=window.midoShop({go,
  refreshLook(){if(mode===3){category='全';selected=s.suit;closet(true)}else head()},
  findLook(id){hide();if(mode!==3)go(3);category='全';selected=id;closet(true)},

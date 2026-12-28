@@ -104,6 +104,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   window.alleyBook.mount(room)
   room.style.backgroundImage=find('.dnTables').style.backgroundImage='url("'+art['dining'+m.level]+'")'
   shopDecor.paint(room,s.decor)
+  window.needle.paint()
   window.lopPose(find('#dnHost img'),s.suit,'suit',true)
   find('#dnEvents').onclick=events
   if(m.level)find('#dnNight').onclick=openMarket

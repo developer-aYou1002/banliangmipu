@@ -37,6 +37,12 @@
 .riverSkater{inset:12%;background-size:200%;background-position:left bottom;border-radius:50%;box-shadow:0 0 .4cqw .55cqw #83dfef;z-index:6}
 .rBoard .mb-grid .mb-tile[data-move]::before{z-index:5;box-shadow:inset 0 0 0 .85cqw #147668,inset 0 0 0 1.3cqw #fffeac}
 .mb-tile:has(.bud) .barrier.ice{text-indent:-40cqw;overflow:hidden}
+.riverStitch{left:2%;bottom:2%;width:40%;aspect-ratio:1;border-radius:50%;background:#fbedea;color:#894054;border:.52cqw solid #ad6167;box-shadow:0 .4cqw 0 #6d303c;font:900 3.6cqw/1 system-ui}
+.riverStitch.active{background:#b92d51;color:#fff7bf;border-color:#ffdf7a;box-shadow:0 0 0 .36cqw #893024,0 .43cqw .8cqw #83282277;z-index:4}
+.riverStitch.sewn{background:#32736c;color:white;border-color:#e2fff8;box-shadow:none;width:29%;font-size:2.7cqw}
+.riverMark.thread{inset:0;z-index:2;width:100%;height:100%;overflow:visible;pointer-events:none}
+@keyframes threadDraw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference){.thread .newLine{animation:threadDraw .28s cubic-bezier(.24,.6,.45,1)}}
 
 #alMail,#alSign{position:absolute;z-index:4;left:3%;top:18.4%;background:#fff4ca;border:.55cqw solid #95502b;color:#78351a;border-radius:3cqw;padding:.6cqw 1.4cqw;box-shadow:0 .75cqw #69270988;font-size:3.35cqw}
 #alMail{flex-direction:column;gap:0;line-height:1.2;min-height:12cqw;min-width:13cqw}
@@ -88,6 +94,67 @@
 .alActor.alWho2,.alActor.alWho3{display:inline-block;position:relative;overflow:hidden}
 #app .alActor:is(.alWho2,.alWho3) img{width:200%;height:200%;max-width:none;position:absolute;top:auto;bottom:0;left:0;right:auto;object-fit:fill}
 #app .alActor.alWho3 img{left:-100%}
+
+#alFirstStalls,#alExtras{display:grid;grid-template-columns:1fr 1fr;gap:1.5cqw;margin-block:2cqw}
+:is(#alFirstStalls,#alExtras) .acLink{margin:0;padding:1cqw;font-size:4cqw}
+:is(#alFirstStalls,#alExtras) .acLink small{font-size:3.4cqw}
+:is(#alFirstStalls,#alExtras) .alActor{width:10.6cqw;height:10.6cqw}
+:is(#alFirstStalls,#alExtras) .alWho1{width:6cqw;height:11cqw;margin-inline:2cqw}
+.ndStage{position:relative;overflow:hidden;border:.6cqw solid #b87140;border-radius:4cqw;height:49cqw;background-size:cover;background-position:center}
+.ndStage>span:first-child,.ndStage>span:nth-child(2){position:absolute;width:44%;height:89%;bottom:12%;left:8%}
+.ndStage>span:first-child>img{height:100%;width:100%;object-fit:contain}
+.ndStage>span:nth-child(2){border:1.25cqw double #995128;background:#ffebba;left:61%;bottom:28%;width:30%;height:auto;aspect-ratio:1;border-radius:10%;padding:.6cqw}
+.ndStage>span:nth-child(2)>svg{display:block}
+.ndRow{display:flex;gap:1.3cqw;margin:2cqw 0}
+.ndRow button,#ndTea{flex:1;padding:1.4cqw 0;font-size:4cqw;border:.5cqw solid #e4ab6a;border-radius:3cqw;color:#754032;background:#ffedcc;min-height:11cqw}
+.ndRow button[aria-pressed=true],#ndTea{border-color:#348175;background:#d6f1d3;color:#265350}
+.ndRow small{display:block;font-size:3.6cqw}
+.ndRow svg{width:10cqw;height:10cqw}
+.ndApron,.ndCloth,.ndFlower{position:absolute;pointer-events:none;display:flex;align-items:center;justify-content:space-around;z-index:2}
+.ndApron{width:26%;left:37%;bottom:11%;background:#ffe9b9;border:1px solid #b15535;border-radius:23% 23% 43% 43%;aspect-ratio:1;box-shadow:0 1px 2px #64222352}
+.ndApron .sewn,.ndFlower .sewn{width:100%;height:auto;display:block}
+.ndCloth{left:0;width:100%;bottom:0;height:18%;background:repeating-linear-gradient(90deg,#db8c6e 0 4%,#dc9774 4% 8%);border-block:.8cqw double #ffdf92;border-radius:5% 5% 20% 20%}
+.ndCloth svg{height:105%;width:auto;aspect-ratio:1}
+#ndRunner{position:absolute;left:30%;top:74%;width:40%;height:10%;pointer-events:none;z-index:1}
+#ndRunner .ndCloth{height:100%}
+.ndFlower{width:36%;right:-4%;bottom:-3%}
+.mount,.g-pair .neighbor-face{position:relative}
+#ndTea{padding:1.6cqw 5cqw;margin-bottom:1cqw}
+.ndStage>span:nth-child(2)>svg{width:100%;height:100%}
+.ndStage>span:first-child .ndApron{bottom:20%;left:39%;width:22%}
+.ndRow button[data-pattern]{display:flex;flex-direction:column;gap:1cqw;align-items:center;justify-content:center}
+#ndRunner{left:19%;top:76%;width:62%;height:3.7%;z-index:1}
+[data-stage="0"] #ndRunner{left:36%;top:65%;width:40%;height:4%}
+#ndRunner .ndCloth{border-width:2px;box-shadow:0 .6cqw #9e573c55}
+#ndRunner svg.sewn{width:auto;height:95%;flex:0 1 auto;max-width:26%}
+
+.threadGame{display:block;margin:auto;max-width:310px;color:#773e26;text-align:center;font-size:13px;font-weight:bold;line-height:1.35}
+.threadTop{display:flex;align-items:center;justify-content:space-between;color:var(--stDark);padding:2px 7px;font-size:15px}
+.threadTop span{background:var(--stSoft);padding:3px 10px;border-radius:19px;font-size:13px}
+.threadHoop{width:min(100%,269px);aspect-ratio:1;position:relative;display:block;margin:4px auto 0;background:linear-gradient(100deg,#e9a75d,#fff1bb 38%,#e6a861 56%,#bc6a39);border:2px solid #89491c;border-radius:50%;box-shadow:0 4px #a9632c,inset 0 0 0 3px #ffdea1,inset 0 0 0 4px #9e5d2b}
+.threadHoop:before{position:absolute;content:"";inset:3.1%;box-shadow:inset 0 2px 7px #85431855,0 0 0 1px #a36138;border-radius:50%;background:repeating-linear-gradient(0deg,#fcf1e1aa 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,#fce2bfaa 0 1px,transparent 1px 4px),#fffbec}
+.threadHoop:after{position:absolute;content:"";inset:5.8%;border:1px dashed #c67a3388;border-radius:50%;pointer-events:none}
+.threadHoop>svg{width:100%;height:100%;display:block;position:absolute;inset:0;stroke-width:4;stroke-linecap:round}
+.threadHoop .stOpen{stroke:#ac865c;stroke-dasharray:2 7}
+.threadHoop .stSewn{stroke:var(--stColor);stroke-width:5;filter:drop-shadow(0 1px #ffdb7a)}
+.threadHoop button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:14%;height:14%;display:grid;place-items:center;isolation:isolate;color:transparent;font-size:12px;font-weight:bold}
+.threadHoop button:before{content:"";position:absolute;inset:31%;background:#fffbdd;box-shadow:inset 0 0 0 2px #ae8056,0 0 0 2px #fff3ce;border-radius:50%;z-index:-1}
+.threadHoop .stNear:before{inset:19%;box-shadow:inset 0 0 0 2px var(--stColor),0 0 0 2px #fff3ce;background:var(--stSoft)}
+.threadHoop .stHere,.threadHoop .stGuide{color:white;z-index:1}
+.threadHoop .stHere:before{inset:10%;box-shadow:0 0 0 2px #fff3ce,0 0 0 3px var(--stColor);background:var(--stColor)}
+.threadHoop .stPast:before{background:var(--stColor);inset:36%;box-shadow:0 0 0 2px var(--stSoft)}
+.threadHoop .stGuide:before{inset:12%;box-shadow:0 0 0 2px #fff3ce,0 0 0 3px #bd5e1e;background:#cc670f}
+.threadNote{padding:6px 0 3px;min-height:39px;display:grid;place-items:center;text-wrap:balance}
+.threadActions{display:flex;align-items:center;gap:6px;margin:0 auto 5px}
+.threadActions button{flex:1;min-height:39px;background:linear-gradient(#fff9dc,#ffdf9a);border:1px solid #c68d52;border-radius:20px;box-shadow:0 2px #b87d40}
+.threadActions button:nth-child(2){background:var(--stColor);color:#fffdf1;border-color:var(--stDark);box-shadow:0 2px var(--stDark)}
+.threadActions button:disabled{opacity:.58}
+@media(prefers-reduced-motion:no-preference){
+ .threadHoop .stHere{animation:thNeedle .3s ease-out}
+ @keyframes thNeedle{0%{transform:translate(-50%,-50%) scale(1.25)}}
+ .threadHoop.stWon{animation:thKnot .6s ease-in-out}
+ @keyframes thKnot{60%{transform:rotate(-4deg) scale(1.03)}}
+}
 
 .iceSnow{margin:auto;max-width:314px;text-align:center;color:#285c5a;line-height:1.28;font-size:13px;font-weight:700;user-select:none}
 .iceOrder,.iceTools{display:flex;gap:4px;justify-content:center;align-items:stretch}
@@ -2892,31 +2959,59 @@ window.shopFriends={duets,paired,specials,play,stage,visit}
 })()
 
 // 存档只记录照片编号、格位与相框。两处场景共用原图，各自布置。
-window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool,main,prize,treasure,album,shop,head,save,hide,sfx})=>{
+window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,buttons,tool,main,prize,treasure,album,shop,head,save,hide,sfx})=>{
  const places={shop:'米铺',home:'小家'}
  const styles=[['榉木','#8d4829','#ffd58a'],['青瓷','#24716e','#bcf4da'],['桃花','#ae4356','#ffd0ca'],['星月','#323963','#ffd068']]
+ // 新照片用 5～8 四个独立编号。原双人奇遇册仍然只有五张，奖品条件不变。
+ const titles=['绣坊茶会','长桌饭','百家灯火','全员福照']
+ const owned=id=>remembered(id)||gatherings().includes(id)
+ const last=()=>gatherings().at(-1)??m.memories.at(-1)
  const walls=m.walls={}
  for(const k of Object.keys(places)){
   const prior=old.frames?.[k],items=old.walls?.[k]
   const cells=walls[k]=Array(6).fill(null)
   if(Array.isArray(items)){
    items.slice(0,6).forEach((v,j)=>{
-    if(v&&remembered(v.id)&&!cells.some(x=>x?.id===v.id))
+    if(v&&owned(v.id)&&!cells.some(x=>x?.id===v.id))
      cells[j]={id:v.id,style:Number.isInteger(v.style)&&styles[v.style]?v.style:0}
    })
   }else if(remembered(prior))cells[1]={id:prior,style:0}
  }
  const count=k=>walls[k].filter(Boolean).length
- const label=id=>duets[id][1]
+ const label=id=>id<5?duets[id][1]:window.rememberPic?.names?.[id-5]||titles[id-5]
+ // 首屏先挂上留影位置。异步生成后同时填充墙、底片和大图，存档只保留元数据。
+ const pending=new Map()
+ function ready(id){
+  if(id<5)return Promise.resolve(ART['photo'+id])
+  if(!pending.has(id)){
+   const job=Promise.resolve().then(()=>window.rememberPic.source(id)||window.rememberPic.ready(id)).then(src=>{
+    if(!src)throw Error('照片尚未生成')
+    document.querySelectorAll('[data-gathering="'+id+'"]').forEach(img=>{if(img.getAttribute('src')!==src)img.src=src})
+    return src
+   }).finally(()=>pending.delete(id))
+   pending.set(id,job)
+  }
+  return pending.get(id)
+ }
+ function picture(id){
+  if(id<5)return shot('photo'+id,label(id))
+  const src=window.rememberPic?.source?.(id)
+  if(!src)ready(id).catch(()=>{})
+  return '<img draggable="false" data-gathering="'+id+'" alt="'+label(id)+'" style="aspect-ratio:20/11;object-fit:contain"'+(src?' src="'+src+'"':'')+'>'
+ }
  const $=q=>document.querySelector(q)
- const framed=v=>'<span class="mount wood'+v.style+'">'+shot('photo'+v.id,label(v.id))+'</span>'
+ const framed=v=>'<span class="mount wood'+v.style+'">'+picture(v.id)+window.needle.frame()+'</span>'
  function frame(k){
-  if(!count(k))return k==='home'&&m.memories.length?'<button class="wallPic blankWall" data-open-wall="home">＋ 照片墙</button>':''
+  if(!count(k))return k==='home'&&last()!=null?'<button class="wallPic blankWall" data-open-wall="home">＋ 照片墙</button>':''
   return '<button class="wallPic" data-wall="'+k+'" aria-label="'+places[k]+'照片墙 · '+count(k)+' 张">'+walls[k].map(v=>v?framed(v):'<span></span>').join('')+'</button>'
  }
  function negatives(id){
-  return '<div class="negatives">'+duets.map(([,title],n)=>remembered(n)?
-   '<button data-print="'+n+'" aria-label="'+title+'" aria-pressed="'+(id===n)+'">'+shot('photo'+n)+'</button>':'<span>未收录</span>').join('')+'</div>'
+  const extra=gatherings()
+  const old=duets.map((_,i)=>i)
+  const ids=extra.length?old.filter(remembered).concat(extra):old
+  const grid=extra.length?' style="display:grid;grid-template-columns:repeat('+(ids.length>8?5:4)+',minmax(0,1fr));grid-auto-rows:minmax(32px,auto)"':''
+  return '<div class="negatives"'+grid+'>'+ids.map(n=>owned(n)?
+   '<button data-print="'+n+'" aria-label="'+label(n)+'" aria-pressed="'+(id===n)+'">'+picture(n)+'</button>':'<span>未收录</span>').join('')+'</div>'
  }
  const exports=what=>'<div class="picOps"><button id="savePic">保存'+what+'</button><button id="sendPic">分享'+what+'</button></div><small id="picStatus" role="status"></small>'
  // 预先解码，分享按钮点击时同步生成文件，保留浏览器的用户手势。
@@ -2924,14 +3019,24 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
  function prepare(ids,render,name){
   const root=$('#picStatus'),a=$('#savePic'),b=$('#sendPic')
   a.disabled=b.disabled=true
-  Promise.all(ids.map(id=>{
-   if(!images.has(id)){const img=new Image();img.src=ART['photo'+id];images.set(id,img)}
+  // 和预览使用同一枚相框绣扣。只在整墙导出时装饰相框，单张保留拍照原貌。
+  const emblem=$('.wallBoard .ndFlower svg')
+  const badge=emblem?new Image():null
+  if(badge)badge.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(emblem.outerHTML)
+  const loading=ids.map(async id=>{
+   const src=await ready(id)
+   if(images.get(id)?.getAttribute('src')!==src){const img=new Image();img.src=src;images.set(id,img)}
    return images.get(id).decode()
-  })).then(()=>{a.disabled=b.disabled=false}).catch(()=>root.textContent='图片加载失败，请重新打开。')
+  })
+  if(badge)loading.push(badge.decode())
+  Promise.all(loading).then(()=>{a.disabled=b.disabled=false}).catch(()=>root.textContent='图片加载失败，请重新打开。')
+  // 同一张预览只绘制一次。换位、换框或重拍会重新创建预览。
+  let png
   const send=async share=>{
    try{
     root.textContent=''
-    const png=render().toDataURL('image/png'),fileName='半两米铺-'+name+'.png'
+    if(!png)png=render(badge).toDataURL('image/png')
+    const fileName='半两米铺-'+name+'.png'
     if(window.mipuPicture){
      if(!window.mipuPicture(fileName,png,share))root.textContent='导出失败，请重试。'
      return
@@ -2956,7 +3061,7 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
  function canvas(w,h){
   const c=document.createElement('canvas');c.width=w;c.height=h;return c.getContext('2d')
  }
- function print(k){
+ function print(k,badge){
   const c=canvas(1536,860)
   const g=c.createLinearGradient(0,0,0,860)
   g.addColorStop(0,k==='shop'?'#fff0cc':'#e4f5dc');g.addColorStop(1,k==='shop'?'#e9b675':'#90c9b8')
@@ -2969,22 +3074,26 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
    if(!v){c.fillStyle='#ffffff80';c.font='64px serif';c.fillText('✿',x+236,y+156);return}
    const [,edge,trim]=styles[v.style]
    rect(0,9,472,310,'#68361c42');rect(0,0,472,310,edge);rect(8,8,456,294,trim);rect(13,13,446,284,'#fff6df')
-   c.drawImage(images.get(v.id),x+20,y+20,432,238)
+   const img=images.get(v.id),scale=Math.min(432/img.naturalWidth,238/img.naturalHeight)
+   const w=img.naturalWidth*scale,h=img.naturalHeight*scale
+   c.drawImage(img,x+236-w/2,y+139-h/2,w,h)
    c.fillStyle=edge;c.font='bold 26px serif';c.fillText(label(v.id),x+236,y+289)
    c.font='23px serif'
-   for(const side of [70,402])c.fillText(['◆','❖','✿','✦'][v.style],x+side,y+289)
+   for(const side of badge?[70]:[70,402])c.fillText(['◆','❖','✿','✦'][v.style],x+side,y+289)
+   if(badge)c.drawImage(badge,x+375,y+216,100,100)
   })
   return c.canvas
  }
  function photos(id,wall=false){
-  if(!remembered(id))return
-  panel(heading('奇遇留影')+'<div class="print">'+shot('photo'+id,label(id))+'<b>'+label(id)+'</b></div>'+negatives(id)+exports('合照')+
+  if(!owned(id))return
+  panel(heading(id<5?'奇遇留影':'街坊留影')+'<div class="print">'+picture(id)+'<b>'+label(id)+'</b></div>'+negatives(id)+exports('合照')+
    '<div class="hang">'+Object.keys(places).map(k=>'<button data-hang="'+k+'">'+places[k]+'照片墙 ›<small>'+count(k)+' 张 · 去布置</small></button>').join('')+'</div>'+
-   prize()+buttons(tool('toAlbum','回奇遇册')+main('picDone',wall?'完成':'回铺务')))
-  prepare([id],()=>{const c=canvas(800,440);c.drawImage(images.get(id),0,0);return c.canvas},label(id))
+   (id<5?prize():'')+buttons((id<5?tool('toAlbum','回奇遇册'):'')+main('picDone',wall?'完成':'回铺务')))
+  prepare([id],()=>{const img=images.get(id),c=canvas(img.naturalWidth,img.naturalHeight);c.drawImage(img,0,0);return c.canvas},label(id))
   for(const b of document.querySelectorAll('[data-print]'))b.onclick=()=>photos(+b.dataset.print,wall)
   for(const b of document.querySelectorAll('[data-hang]'))b.onclick=()=>edit(b.dataset.hang,id,wall)
-  bind('starPrize',treasure);bind('toAlbum',album);bind('picDone',()=>wall?hide():shop())
+  if(id<5){bind('starPrize',treasure);bind('toAlbum',album)}
+  bind('picDone',()=>wall?hide():shop())
  }
  function edit(k,id,wall=false,style,notice=''){
   const cells=walls[k],from=cells.findIndex(v=>v?.id===id)
@@ -3042,17 +3151,18 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
   bind('unpin',()=>{if(from>=0){cells[from]=null;update(id,'已取下，合照仍在相册')}})
   bind('onePrint',()=>photos(id,wall))
   bind('wallDone',()=>wall?hide():shop())
-  if(count(k))prepare(cells.filter(Boolean).map(v=>v.id),()=>print(k),title)
+  if(count(k))prepare(cells.filter(Boolean).map(v=>v.id),badge=>print(k,badge),title)
  }
  document.addEventListener('click',e=>{
   const entry=e.target.closest?.('[data-open-wall]')
-  if(entry?.isConnected&&m.memories.length){
+  if(entry?.isConnected&&last()!=null){
    const k=entry.dataset.openWall
-   return edit(k,walls[k].find(Boolean)?.id??m.memories.at(-1),k==='home')
+   return edit(k,walls[k].find(Boolean)?.id??last(),k==='home')
   }
   const b=e.target.closest?.('[data-wall]'),k=b?.dataset.wall
   if(b?.isConnected&&walls[k]?.some(Boolean))edit(k,walls[k].find(Boolean).id,!b.closest('.shRoom'))
  })
+ window.showGathering=id=>{if(gatherings().includes(id))photos(id,true)}
  window.mipuFrame=frame
  return {photos,frame,count}
 }
@@ -3147,6 +3257,31 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
    ['寒梅小筑','05044',13,[1,3,21,23],'col',{rails:[row(1),row(3)]},[],[6,8,16,18]],
    ['四喜雪团','50404',14,[6,-12,18],null,{rails:[row(0),row(4),col(2)]},[],[2,11,13,22]],
    ['冰啵的雪山','40604',13,[-6,8,16,-18],'cross',{rails:[row(2),col(2),row(0),row(4)]},[],[12,5,9,15,19]])
+  add('绣坊起针',
+   ['阿婆的绣样','40400',12,[10,14],'row',{needle:[16,18]}],
+   ['绿芽小点','30600',13,[7,17],null,{needle:[11,13]}],
+   ['平针桃酥','44000',13,[6,18],null,{needle:[7,12,17]}],
+   ['双叶绣花饼','00405',12,[5,12,19],'cross',{needle:[6,8,18]}])
+  add('春线绕窗',
+   ['小满的花结','05004',13,[11,13],'row',{needle:[7,17,22]}],
+   ['柳丝米线','50500',14,[7,17],null,{needle:[5,12,19]}],
+   ['花信甜糕','05050',14,[6,12,18],'col',{needle:[2,8,14]}],
+   ['窗花四角','40403',15,[7,-12,17],'row',{needle:[6,8,18,16]}])
+  add('金针一束',
+   ['银线香茶','05400',13,[6,18],'col',{needle:[2,12,22]}],
+   ['穿梭甜酪','40403',14,[11,13,-17],'row',{needle:[10,12,14,9]}],
+   ['铃枝豆沙包','00406',15,[8,12,16],'cross',{needle:[6,7,8,18]}],
+   ['针脚桂圆糕','04404',15,[7,12,17],'cross',{needle:[5,11,13,19]}])
+  add('云锦织坊',
+   ['绣带双拼','60004',13,[12,17],'row',{needle:[6,8,13]},[],[11,18]],
+   ['荷叶酥卷','40500',14,[7,12,17],'col',{needle:[11,13,18]},[1,3,22]],
+   ['雪色锦缎','04006',15,[10,14,17],'row',{needle:[7,11,13,8]},[16,18],[12]],
+   ['针线五彩盏','30404',14,[6,-12,18],'cross',{needle:[7,13,17,11]},[5,19],[8,16]])
+  add('桃花绣屏',
+   ['锦心薯糖','00055',14,[8,12,17],'row',{needle:[5,7,9]},[16,18],[2,22]],
+   ['花边紫酪','40053',15,[7,12,17],'col',{needle:[11,6,8,13]},[1,3,21,23],[10,14]],
+   ['绣楼千层糕','05503',16,[6,12,18],'row',{needle:[7,11,17,13]},[5,9,15,19],[8,16]],
+   ['桃夭绣春饼','50603',15,[2,-12,22],'cross',{needle:[6,16,17,18,8]},[1,3,21,23],[5,9,15,19]])
   // 新章接在这里。
  }
  const task=i=>stages[i-100]
@@ -3160,7 +3295,8 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
    return n===-1||Number.isInteger(n)&&n>=p&&n<20&&n%5===p%5?n:p
   })
   const scents=(def.scents||[]).filter(p=>!Array.isArray(prior.scents)||prior.scents.includes(p))
-  return {stage:i,bags,scents}
+  const sewn=Number.isInteger(prior.sewn)&&prior.sewn>=0&&prior.sewn<=def.needle?.length?prior.sewn:0
+  return {stage:i,bags,scents,sewn}
  }
  function describe(i){
   const t=task(i)
@@ -3169,6 +3305,7 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
   if(t.bags)rules.push('消除米袋同列下方的食材，送到底行船舱。木箱挡路要先拆箱。')
   if(t.scents)rules.push('桂花碟的上下左右能添香。在有蒸汽的格子消除，点香所有笼屉。')
   if(t.rails)rules.push('消除带箭头的冰格，冰啵沿直线滑到底。先拆木箱，才能滑过。')
+  if(t.needle)rules.push('从红色针脚开始，按数字顺序消除针脚上的食材。提前碰到后面的针脚不会扣分。')
   return rules.join('')
  }
  function label(m){
@@ -3176,6 +3313,8 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
   const n=m.bags.filter(i=>i>=0).length
   let todo=n?['送米'+n]:[]
   if(m.scents.length)todo.push('桂'+m.scents.length)
+  const nPins=task(m.stage).needle?.length
+  if(m.sewn<nPins)todo.push('针'+(m.sewn+1)+'/'+nPins)
   return todo.join(' · ')
  }
  // 一次消除与每一轮连消都各自推进。木箱被拆后，从这一轮起就可通过。
@@ -3209,6 +3348,9 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
   })}
   next.scents=m.scents.filter(p=>!hits.some(i=>adjacent(p,i)))
   if(slides.length)Object.defineProperty(next,'slides',{value:slides})
+  // 同一轮花炮可一次穿过数个连续针脚，提早碰到的离散针脚仍需重新命中。
+  const pins=task(m.stage).needle
+  while(next.sewn<pins?.length&&hits.includes(pins[next.sewn]))next.sewn++
   return {ice,wood,mission:next}
  }
  function value(zone,hits){
@@ -3219,6 +3361,7 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
    if(p>=0)score+=26*((next.mission.bags[k]<0?20+p%5:next.mission.bags[k])-p)/5
   })
   score+=36*(zone.mission.scents.length-next.mission.scents.length)
+  score+=64*(next.mission.sewn-zone.mission.sewn)
   return score
  }
  function paint(root,m,old){
@@ -3232,6 +3375,26 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
    el.setAttribute('aria-label',name)
    el.innerHTML=html;cells[i].appendChild(el)
    return el
+  }
+  const pins=task(m.stage).needle
+  if(pins){
+   if(m.sewn>=2){
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+    svg.setAttribute('class','riverMark thread');svg.setAttribute('viewBox','0 0 100 100')
+    svg.setAttribute('aria-hidden','true')
+    const point=i=>[20.2*(i%5)+3.2,20.2*Math.floor(i/5)+16.15]
+    for(let k=1;k<m.sewn;k++){
+     const [x,y]=point(pins[k-1]),[a,b]=point(pins[k])
+     const seg=document.createElementNS(svg.namespaceURI,'path')
+     seg.setAttribute('d','M'+x+' '+y+' L'+a+' '+b)
+     seg.setAttribute('stroke','#ca4362');seg.setAttribute('stroke-width','1.15')
+     seg.setAttribute('stroke-dasharray',old&&k>=old.sewn?'60':'1.7 .75')
+     if(old&&k>=old.sewn)seg.setAttribute('class','newLine')
+     svg.append(seg)
+    }
+    cells[0].parentElement.append(svg)
+   }
+   pins.forEach((i,k)=>pin(i,'riverStitch '+(k<m.sewn?'sewn':k===m.sewn?'active':''),'第 '+(k+1)+' 针'+(k<m.sewn?'已完成':k===m.sewn?'，在此消除':''),k<m.sewn?'✓':String(k+1)))
   }
   const rails=task(m.stage).rails
   if(rails){
@@ -3267,7 +3430,7 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
  // 练习只借用棋盘引擎，真实的订单、米兜蓄力、菜篮与花炮均不接入。
  function practice({idx,demo,onBack,popup,hide,sfx,route,entries,art,shot,save,budgets,barriers,petals,layers,boosts,decorateBoard}){
   const [dish,goal]=entries[idx]
-  const lesson=idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
+  const lesson=idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
   const $=id=>document.getElementById(id)
   const max=demo?6:budgets[idx]
   let game,run,zone,state,progress,finished,exited
@@ -3339,6 +3502,7 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
   const before=zone.mission,next=after.mission
   const delivered=before.bags.filter(p=>p>=0).length-next.bags.filter(p=>p>=0).length
   if(before.stage>=140&&zone.ice.length-after.ice.length>=2)return '冰啵滑行 ×'+(zone.ice.length-after.ice.length)
+  if(next.sewn>before.sewn)return '绣好 '+next.sewn+' 针'
   if(delivered)return '米袋上船 ×'+delivered
   if(before.scents.length>next.scents.length)return '蒸笼添香 ×'+(before.scents.length-next.scents.length)
   return ''
@@ -3346,6 +3510,7 @@ window.photoStudio=({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool
  function request(i,alley,dish){
   const id=[2,1,0,3][i%4]
   const guest={...alley.order(id)}
+  if(i===160)return {...alley.order(0),wish:'你来给我送一份茶点，顺道学绣只小兔好不好？',reply:'耳朵歪一点儿，像你！铃枝说这下可以拆掉铃铛上的布了。'}
   if(i===140)return {...alley.order(3),wish:'给我留点碎冰好不好？给冰啵的第一碗雪当个小山尖。',reply:'小山尖还没融化呢，我送到啦！'}
   if(i===120)return {...alley.order(1),wish:'芋圆说有新蒸笼，能替我试试花铺的桂花吗？',reply:'闻一闻，像是整个春天都住进来了。'}
   if(i===100)return {...guest,wish:'我去捎最后一船客人，还能给我留一笼青团吗？',reply:'是热的！掰一半给在岸边等我的浮浮。'}
@@ -3379,7 +3544,7 @@ window.mountLetters=ctx=>{
  function hud(){
   if(!mail?.isConnected)return
   mail.hidden=!ready()
-  const label=data.reply?'回信':data.choice?'续信':data.done?'巷口':'来信'
+  const label=data.reply?'回信':data.choice?'续信':data.done?'信匣':'来信'
   mail.lastElementChild.textContent=label
   mail.classList.toggle('news',!data.seen||!!data.reply)
   sign.hidden=!(data.done&&data.sign)
@@ -3461,6 +3626,224 @@ window.mountLetters=ctx=>{
  return {open,hub,hud,mount,inBook,avatar,poster,btn,bind,face,shell}
 }
 })()
+
+// 保存绣样和拍照时的装束编号。合照在本机还原，备份里不存图片。
+;(()=>{
+ const $=s=>document.querySelector(s)
+ const names=['素面','叶脉','桃花','长耳兔'],people=['阿婆','小满','阿笼','阿翎']
+ const slots=['cloth','apron','frame'],titles=['桌布','围裙','相框']
+ const clean=(n,m)=>Number.isInteger(n)&&n>=0&&n<=m?n:0
+ const read=(r,limit=3)=>({
+  cloth:clean(r?.cloth,limit),apron:clean(r?.apron,limit),frame:clean(r?.frame,limit),
+  gift:clean(r?.gift,limit),to:clean(r?.to,3)
+ })
+ function load(v){
+  const thread=read(v.thread,Math.min(3,Math.floor((v.stalls?.rows?.[2]?.n||0)/4)))
+  const keepsakes=Array.from({length:4},(_,k)=>{
+   const t=v.keepsakes?.[k]
+   if(!t||typeof t!=='object'||!Array.isArray(t.guests)||t.guests.length!==2)return null
+   return {...read(t),suit:clean(t.suit,30),stage:clean(t.stage,2),guests:t.guests.map(n=>clean(n,3))}
+  })
+  return {thread,keepsakes}
+ }
+ const emblem=n=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" class="sewn"><circle cx="32" cy="32" r="30" fill="#fff3cc" stroke="#b36638" stroke-width="2"/><circle cx="32" cy="32" r="26" stroke="#ce9665" stroke-width="2" stroke-dasharray="3 3" fill="none"/>'+[
+  '', '<path d="M16 47Q8 13 50 12Q52 51 16 47Z" fill="#9bb760" stroke="#42785b" stroke-width="3"/><path d="M12 51L43 20M21 40l-1-10M28 34l12 1M30 31V21" fill="none" stroke="#fdf7c9" stroke-linecap="round" stroke-width="3"/>',
+  Array.from({length:5},(_,i)=>'<path transform="rotate('+72*i+' 32 32)" d="M32 35Q14 17 28 10L32 14L36 10Q50 17 32 35" fill="#ffadac" stroke="#bf4763" stroke-width="2"/>').join('')+'<circle cx="32" cy="32" r="6" fill="#ffd451" stroke="#b65639" stroke-width="2"/>',
+  '<path d="M20 28Q6 8 19 9Q26 8 30 26H34Q39 4 49 12Q55 17 44 28Q65 52 32 53Q0 52 20 28Z" fill="#fffaf6" stroke="#a85437" stroke-width="3"/><path d="M25 36v4M39 36v4" stroke="#7b422e" stroke-width="4" stroke-linecap="round"/><path d="M29 41h6l-3 4Z" fill="#e46c60"/>'
+ ][n]+'</svg>'
+ const apron=n=>n?'<span class="ndApron">'+emblem(n)+'</span>':''
+ const cloth=n=>n?'<span class="ndCloth">'+emblem(n)+emblem(n)+emblem(n)+'</span>':''
+ const frame=n=>n?'<span class="ndFlower">'+emblem(n)+'</span>':''
+ const svgSrc=str=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(str.replace('width="100%" height="100%"','width="300" height="300"'))
+ async function loadImg(src){const img=new Image();img.src=src;await img.decode();return img}
+ async function tea(t,art){
+  const out=document.createElement('canvas');out.width=1080;out.height=595
+  const c=out.getContext('2d')
+  const [room,rabbit,left,right,...badges]=await Promise.all([art['dining'+t.stage],art['suit'+t.suit],...t.guests.map(i=>svgSrc(window.portraits[i])),...[0,1,2,3].map(n=>svgSrc(emblem(n)))].map(loadImg))
+  c.drawImage(room,0,0,room.width,room.height*.8,0,0,1080,595)
+  c.fillStyle='#ffe9be5a';c.fillRect(0,0,1080,595)
+  const put=(im,x,y,w,h=w)=>c.drawImage(im,x-w/2,y,w,h)
+  put(rabbit,540,42,448,455)
+  if(t.apron)put(badges[t.apron],540,374,79)
+  ;[left,right].forEach((im,k)=>{
+   const x=k?860:220
+   c.fillStyle='#ffe1a3';c.beginPath();c.arc(x,307,166,0,Math.PI*2);c.fill()
+   put(im,x,148,319)
+   if(t.gift&&t.guests[k]===t.to)put(badges[t.gift],x+85,357,86)
+  })
+  c.fillStyle='#885038';c.fillRect(0,480,1080,115)
+  c.fillStyle='#ffdfaf';c.fillRect(0,489,1080,96)
+  c.textAlign='center';c.font='bold 40px serif';c.fillStyle='#83422b'
+  c.fillText(people[t.guests[0]]+'  ·  春日茶会  ·  '+people[t.guests[1]],540,550)
+  if(t.cloth)for(const x of [115,215,865,965])put(badges[t.cloth],x,498,74)
+  return out.toDataURL('image/jpeg',.94)
+ }
+ window.readNeedle=load
+ window.mountNeedle=({s,art,popup,save,heading,shot,sfx,head,hide})=>{
+  Object.assign(s,load(s))
+  const r=s.thread,cache=new Map()
+  const ids=()=>s.keepsakes.flatMap((t,i)=>t?[i+5]:[])
+  function ready(id){
+   if(!s.keepsakes[id-5])return Promise.resolve('')
+   if(!cache.has(id)){
+    const t=s.keepsakes[id-5]
+    cache.set(id,(id===5?tea(t,art):window.farewellPrint(t,id)).then(url=>art['photo'+id]=url).catch(e=>{cache.delete(id);throw e}))
+   }
+   return cache.get(id)
+  }
+  window.rememberPic={ids,names:['绣坊茶会','长桌饭','百家灯火','全员福照'],ready,source:id=>art['photo'+id]||''}
+  function capture(id,guests,properties={}){
+   if(!s.keepsakes[id-5]){
+    s.keepsakes[id-5]={...r,guests:[...guests],suit:s.suit,stage:s.mido.level,...properties}
+    save()
+   }
+   return ready(id)
+  }
+  function show(back){
+   const count=Math.floor(s.stalls.rows[2].n/4),draft={...r}
+   let pos=1,choice=draft.apron||Math.min(count,3),to=1
+   const chip=(n,label,tag,on)=>'<button data-'+tag+'="'+n+'" aria-pressed="'+on+'">'+label+'</button>'
+   function draw(give=false,msg=''){
+    const live={...draft,[slots[pos]]:choice}
+    popup('<section class="alSheet nd">'+heading(give?'给谁送绣扣？':'铃枝的小绣坊')+
+     '<div class="ndStage" style="background-image:url('+art['dining'+s.mido.level]+')"><span>'+shot('suit'+s.suit)+apron(live.apron)+'</span><span>'+window.portraits[give?to:1]+frame(give?choice:live.frame)+'</span>'+cloth(live.cloth)+'</div>'+
+     (give?'<p>第一枚'+names[choice]+'扣送出后就留给这位街坊。请到小家喝茶时，记得一起拍照。</p><div class="ndRow">'+people.map((x,i)=>chip(i,x,'recipient',i===to)).join('')+'</div><div class="buttons"><button id="ndCancel">想一想</button><button id="ndSend" class="primary">送给'+people[to]+'</button></div>':
+     '<div class="ndRow">'+titles.map((x,i)=>chip(i,x,'place',i===pos)).join('')+'</div><div class="ndRow">'+names.map((x,i)=>chip(i,emblem(i)+'<small>'+x+'</small>','pattern',choice===i)).join('')+'</div>'+
+     '<p role="status">'+(msg||(choice>count?'预览中 · 绣完第 '+choice*4+' 题可用':r.gift?people[r.to]+'一直戴着你送的'+names[r.gift]+'扣。':'第 4、8、12 题各赠一幅绣样。'))+'</p>'+
+     '<div class="buttons"><button id="ndBack">返回</button><button class="primary" id="ndSave" '+(choice>count?'disabled':'')+'>用在'+titles[pos]+'</button></div>'+
+     (r.gift?(s.keepsakes[0]?'<button class="alText" id="ndPhoto">回看茶会合照</button>':'<small>在小家请'+people[r.to]+'喝茶，一起拍合照。</small>'):choice&&choice<=count?'<button class="alText" id="ndGive">送一枚'+names[choice]+'扣 ›</button>':''))+'</section>')
+    const clicks=(tag,fn)=>document.querySelectorAll('.nd [data-'+tag+']').forEach(b=>b.onclick=()=>fn(+b.dataset[tag]))
+    if(give){
+     clicks('recipient',i=>{to=i;draw(true)})
+     $('#ndCancel').onclick=()=>draw()
+     $('#ndSend').onclick=()=>{r.gift=choice;r.to=to;save();sfx('win');draw(false,'送给了'+people[to]+'！茶会上会戴来。')}
+     return
+    }
+    clicks('place',i=>{pos=i;choice=draft[slots[pos]];draw()})
+    clicks('pattern',i=>{choice=i;draw()})
+    $('#ndBack').onclick=back
+    $('#ndSave').onclick=()=>{r[slots[pos]]=draft[slots[pos]]=choice;save();sfx('tap');paint();draw(false,titles[pos]+'已换成'+names[choice]+'。')}
+    if($('#ndGive'))$('#ndGive').onclick=()=>draw(true)
+    if($('#ndPhoto'))$('#ndPhoto').onclick=()=>window.showGathering(5)
+   }
+   draw()
+  }
+  function paint(){
+   document.querySelectorAll('#dnHost .ndApron,#yardBunny .ndApron,.dnTables .ndCloth,.mount .ndFlower,#ndRunner').forEach(e=>e.remove())
+   for(const host of document.querySelectorAll('#dnHost,#yardBunny'))host.insertAdjacentHTML('beforeend',apron(r.apron))
+   if(r.cloth)$('.dnRoom')?.insertAdjacentHTML('beforeend','<div id="ndRunner">'+cloth(r.cloth)+'</div>')
+   if(r.frame)document.querySelectorAll('.mount').forEach(e=>e.insertAdjacentHTML('beforeend',frame(r.frame)))
+  }
+  const worn=i=>r.gift&&r.to===i?frame(r.gift):''
+  function meeting(a,b){
+   if(!r.gift||![a,b].includes(r.to))return
+   const host=$('#page .g-pair')
+   host?.children[a===r.to?0:1]?.insertAdjacentHTML('beforeend',worn(r.to))
+   const button=document.createElement('button')
+   button.id='ndTea';button.textContent=s.keepsakes[0]?'回看第一张茶会合照':'拍下'+people[r.to]+'的'+names[r.gift]+'扣'
+   button.onclick=async()=>{button.disabled=true;await capture(5,[a,b]);if(button.isConnected)window.showGathering(5)}
+   $('#teaStay').parentElement.before(button)
+  }
+  return {show,paint,worn,meeting,capture,frame:()=>frame(r.frame),emblem}
+ }
+})()
+
+// 每道绣样用连续的绣线定义，实际解题只约束连接关系，允许反向、换序及重访针孔。
+;window.stitchGame=function({root,level,save,state,onWin}){
+ const titles=['第一片叶','新芽含露','嫩枝对叶','叶脉初成','三瓣春','四叶风','桃花开','桃花络','歪耳朵','兔儿灯','红领巾','花簪兔']
+ const ix=level-1,palette=ix<4?['#377d58','#d9e8ad','#24634b']:ix<8?['#c04560','#ffcdc0','#9e314f']:['#aa573f','#ffddc2','#8f3e21']
+ // 坐标在 280 × 280 的绷子上，正负弧度为贝塞尔控制点相对线段中点的偏移。
+ function design(){
+  if(level===1)return [[[98,220],[70,123],[182,56],[210,155]],'012302',[40,23,44,27,-6]]
+  if(level===2)return [[[190,213],[95,187],[60,120],[105,55],[189,89],[225,160],[148,136]],'012345063',[17,19,20,14,20,27,0,5]]
+  if(level===3)return [[[140,236],[140,174],[86,173],[42,114],[107,118],[165,110],[216,79],[229,149],[185,176],[140,64]],'012341567819',[2,-18,-10,16,-10,-14,-8,15,11,7,0]]
+  if(level===4)return [[[140,237],[140,178],[140,115],[140,40],[71,91],[69,162],[208,91],[211,162]],'05436701426123',[17,18,12,14,16,18,0,10,-4,-4,10,0,0]]
+  if(level<=8){
+   const count=[3,4,5,5][level-5],points=[[140,140]],route=[0],curves=[],tips=[]
+   const point=(angle,r)=>[140+Math.sin(angle)*r,140-Math.cos(angle)*r]
+   for(let i=0;i<count;i++){
+    const a=i*2*Math.PI/count+(level===6?Math.PI/4:0),j=points.length
+    points.push(point(a-.46,63),point(a,97))
+    route.push(j,j+1);curves.push(11,20)
+    if(count<5){points.push(point(a+.46,63));route.push(j+2);curves.push(20,11)}
+    else curves.push(45)
+    route.push(0);tips.push(j+1)
+   }
+   if(level===8){
+    // 在桃花的五个瓣尖之间绣一圈花边，弧线外绕以免和针路混淆。
+    route.splice(3,0,...tips.slice(1),tips[0]);curves.splice(2,0,...tips.map(()=>59))
+   }
+   return [points,route,curves]
+  }
+  if(level===9)return [[[140,213],[55,174],[95,118],[53,87],[128,100],[157,42],[187,107],[226,176]],'012345670',[33,26,19,55,29,40,27,34]]
+  if(level===10)return [[[140,198],[55,174],[80,115],[77,52],[140,106],[187,48],[201,113],[226,176],[140,238]],'0123456708',[30,20,37,43,29,40,20,29,0]]
+  if(level===11)return [[[140,185],[57,157],[91,110],[72,63],[140,96],[183,45],[192,106],[222,157],[88,208],[191,208],[135,236]],'0123456708A90',[18,12,34,39,34,37,14,19,16,10,14,-8,0]]
+  return [[[140,190],[55,166],[82,114],[87,48],[139,106],[177,57],[184,113],[226,164],[231,119],[219,77],[95,215],[140,235],[185,215]],'012345689670ABC0',[25,18,36,42,36,14,-13,-12,-15,21,26,16,15,15,16]]
+ }
+ const [points,trail,offsets]=design()
+ const path=typeof trail==='string'?Array.from(trail,c=>parseInt(c,16)):trail
+ const edges=path.slice(1).map((q,i)=>{
+  const p=path[i],[x,y]=points[p],[a,b]=points[q],k=(offsets[i]||0)/Math.hypot(a-x,b-y)
+  return {p,q,d:'M'+x+' '+y+'Q'+((x+a)/2+(b-y)*k)+' '+((y+b)/2-(a-x)*k)+' '+a+' '+b}
+ })
+ const starts=path[0],link=(a,b)=>edges.findIndex(e=>(e.p===a&&e.q===b)||(e.p===b&&e.q===a))
+ let line=[starts],won=false,hint=-1
+ const now=()=>line[line.length-1]
+ const used=()=>line.slice(1).map((n,j)=>link(line[j],n))
+ const valid=i=>Number.isInteger(i)&&i>=0&&i<points.length&&link(now(),i)!==-1&&!used().includes(link(now(),i))
+ if(Array.isArray(state?.line)&&state.line[0]===starts&&state.line.length<=edges.length){
+  for(const i of state.line.slice(1)){if(!valid(i))break;line.push(i)}
+ }
+ root.innerHTML='<section class="threadGame" style="--stColor:'+palette[0]+';--stSoft:'+palette[1]+';--stDark:'+palette[2]+'"><div class="threadTop">'+titles[ix]+'<span></span></div><div class="threadHoop"><svg viewBox="0 0 280 280" aria-hidden="true"></svg>'+points.map(([x,y],i)=>'<button type="button" data-hole="'+i+'" aria-label="针孔 '+(i+1)+'" style="left:'+x/2.8+'%;top:'+y/2.8+'%"></button>').join('')+'</div><div role="status" class="threadNote"></div><div class="threadActions"><button type="button">退一针</button><button type="button">提示</button><button type="button">重绣</button></div></section>'
+ const box=root.firstElementChild,board=box.querySelector('.threadHoop'),holes=Array.from(board.querySelectorAll('button')),note=box.querySelector('.threadNote'),art=board.querySelector('svg')
+ const [undo,coach,reset]=box.querySelectorAll('.threadActions button')
+ // 已用边恰好构成从起点出发的一条线。余边可由当前位置走完，当且仅当都还与当前位置连通。
+ function canFinish(seq){
+  const taken=seq.slice(1).map((n,i)=>link(seq[i],n))
+  const todo=edges.filter((e,i)=>!taken.includes(i)),seen=new Set([seq[seq.length-1]])
+  for(const v of seen)for(const {p,q} of todo)if(p===v||q===v)seen.add(p===v?q:p)
+  return todo.every(({p})=>seen.has(p))
+ }
+ function draw(message=''){
+  const thread=used(),end=now(),next=holes.map((h,i)=>i).filter(valid)
+  art.innerHTML=edges.map(({d},i)=>'<path fill="none" class="'+(thread.includes(i)?'stSewn':'stOpen')+'" d="'+d+'"/>').join('')+
+    (ix>=8?'<g stroke="#78452e" stroke-linecap="round" stroke-width="4" fill="none"><path d="M95 142v2m86-2v2m-52 7q5 8 11 0 5 8 11 0"/></g>':'')
+  holes.forEach((h,i)=>{
+   const active=i===end
+   h.className=active?'stHere':i===hint?'stGuide':next.includes(i)?'stNear':line.includes(i)?'stPast':''
+   h.textContent=active?(won?'✓':line.length===1?'起':'针'):i===hint?'点':''
+   h.setAttribute('aria-label','针孔 '+(i+1)+(active?'，当前':next.includes(i)?'，可连接':''))
+   h.setAttribute('aria-pressed',String(active))
+  })
+  board.classList.toggle('stWon',won)
+  box.querySelector('.threadTop span').textContent=thread.length+' / '+edges.length+' 针'
+  undo.disabled=reset.disabled=won||line.length===1;coach.disabled=won
+  note.textContent=message||(won?'收针，绣好了！':!canFinish(line)?'有一段线被隔开了，试试退一针。':line.length===1?'从「起」出发，点相邻亮孔。每线一次。':'沿虚线继续，走过的孔可以再经过。')
+ }
+ function step(i){
+  if(won)return
+  if(now()===i){note.textContent='针在这里，沿虚线点下一个亮孔。';return}
+  if(!valid(i)){note.textContent=link(now(),i)<0?'先点有虚线相连的亮孔。':'这段绣过了，试试另一条虚线。';return}
+  hint=-1;line.push(i)
+  won=line.length===edges.length+1
+  draw()
+  if(won)setTimeout(()=>{if(box.isConnected)onWin()},matchMedia('(prefers-reduced-motion:reduce)').matches?150:670)
+  else save({line:line.slice()})
+ }
+ holes.forEach((h,i)=>h.onclick=()=>step(i))
+ function back(all){
+  if(won)return
+  line=all?[starts]:line.slice(0,Math.max(1,line.length-1));hint=-1
+  save({line:line.slice()});draw()
+ }
+ undo.onclick=()=>back(false);reset.onclick=()=>back(true)
+ coach.onclick=()=>{
+  if(won)return
+  hint=holes.findIndex((_,i)=>valid(i)&&canFinish([...line,i]))
+  draw(hint<0?'余线不通，先退一针。':'金色的孔可以接着绣。')
+ }
+ draw()
+}
 
 // 份量以勺为单位。轻点刨冰添一勺，长按连刨，松开还落一勺余雪。
 ;window.iceGame=function({root,level,slow,onWin,save,state}){
@@ -3603,7 +3986,9 @@ const games=[
  {title:'一笼春天',who:1,name:'芋圆',job:'菜园',run:'steamGame',demo:121,
   mail:'我头顶这片叶子也能给点心添香！来帮栗栗摆一笼点心吧。谁要桂花、谁爱原味，看准客签再开蒸。',gifts:['桂花笼盖','荷叶食签','双香食盒'],line:'一笼三味，大家都吃到喜欢的了！'},
  {title:'刨一碗雪',who:2,name:'冰啵',job:'冰案',run:'iceGame',demo:141,
-  mail:'想学刨冰吗？长按刨冰，提前松手，还有一勺余雪。也能逐勺点按，多了就刮平。前三杯学会的配方都能回店加菜。',gifts:['初雪银匙','双色琉璃杯','三层雪山旗'],line:'栗栗在冰顶放了一颗小红果！'}
+  mail:'想学刨冰吗？长按刨冰，提前松手，还有一勺余雪。也能逐勺点按，多了就刮平。前三杯学会的配方都能回店加菜。',gifts:['初雪银匙','双色琉璃杯','三层雪山旗'],line:'栗栗在冰顶放了一颗小红果！'},
+ {title:'铃枝的一笔绣',who:3,name:'铃枝',run:'stitchGame',demo:161,
+  mail:'我把耳铃包好啦，免得吵醒阿婆。小满送来了夹在书里的桃花，阿婆说，绣完它就教我们绣长耳兔。',gifts:['叶脉','桃花','长耳兔'],line:'叮！收好最后一针，耳铃也醒了。'}
 ]
 const num=(x,max)=>Number.isInteger(x)&&x>=0&&x<=max?x:0
 const $=q=>document.querySelector(q)
@@ -3632,7 +4017,7 @@ window.mountStalls=(ctx,book)=>{
   for(let i=0;i<games.length;i++){
    const line=document.createElement('button')
    line.className='acLink';line.id='acLetter'+i
-   line.innerHTML=banner(i,sub(i))+'<strong>›</strong>'
+   line.innerHTML=root.id==='acRows'?banner(i,sub(i)):'<div class="acBanner">'+avatar(games[i].who)+'<span>'+games[i].name+'<small>'+sub(i)+'</small></span></div>'+'<strong>›</strong>'
    line.onclick=()=>{back=home;intro(i)}
    root.append(line)
   }
@@ -3649,6 +4034,7 @@ window.mountStalls=(ctx,book)=>{
   document.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>play(i,+b.dataset.ac))
   bind('acStart',()=>play(i,lv));bind('acBack',back)
   if(g.job&&r.n)quick('acWork',(r.joined?'安排':'邀请')+g.name,()=>work(i,()=>intro(i)))
+  if(i===2)quick('acSew','试穿绣样 ›',()=>window.needle.show(()=>intro(i)))
   if(g.demo)quick('acPreview','学新关 ›',()=>window.previewRoute(()=>intro(i),g.demo))
  }
  function quick(id,name,fn){
@@ -3674,6 +4060,7 @@ window.mountStalls=(ctx,book)=>{
     '<p class="alPaper">'+(replay?'这一题的回礼已经记好啦。':level%4===0?'收下'+g.name+'送的「'+g.gifts[level/4-1]+'」。已放进小摊题册。':g.job&&level===1?g.name+'想去'+g.job+'帮忙。可以现在邀请，也可以从伙计分工再请。':'还差 '+(4-level%4)+' 题就有一份回礼。')+'</p>'+
     '<div class="buttons">'+btn('acList','题册')+btn('acContinue',level===12?'回去':'下一题','primary')+'</div><div id="acMore"></div>'))
    bind('acList',()=>intro(i));bind('acContinue',level===12?back:()=>play(i,level+1))
+   if(i===2&&r.n>=4)quick('acSew','去绣坊 ›',()=>window.needle.show(()=>intro(i)))
    if(g.job)quick('acWork',(r.joined?'安排':'邀请')+g.name+' ›',()=>work(i,()=>intro(i)))
   }
   window[g.run]({root,level,slow:!!s.slow,onWin,save:store,state:r.lv===level?r.seed:null,art,icon})
@@ -6663,7 +7050,7 @@ window.alley=(()=>{
      '<button id="yardBunny" class="'+(hasFriend?'with-guest':'')+'" aria-label="和'+ROLE.name+'说话">'+shot('suit'+s.suit)+'</button>'+
      (hasFriend?'<button id="yardGuest" aria-label="和'+neighbors[guest][0]+'说话">'+window.visitorSprites[guest]+'</button>':'')+
      place.map((id,i)=>id<0?'':'<button data-spot="'+i+'" aria-label="'+items[id].name+'">'+items[id].art+'</button>').join('')+'</div>'
-   farm.stage(stage);api.portrait()
+   farm.stage(stage);api.portrait();window.needle.paint()
    const showLine=(name,words)=>{if($('#lesson').hidden){info.innerHTML='<b>'+name+'</b><small>'+words+'</small>'}else note(words)}
    $('#yardBunny').onclick=()=>{api.react('shy');sfx('tap');showLine(ROLE.name,!h.level?'想在桥边盖一间能闻到花香的小屋。':hasFriend?'茶还热着，今天晚一点关铺吧。':'在自己的小院里，穿哪件衣裳都自在。')}
    if(hasFriend)$('#yardGuest').onclick=()=>{sfx('tap');showLine(neighbors[guest][0],farmstead.closeWords(s,guest)||(h.placed[1]>=0?'这桌点心真香！下次换我带点心来。':neighbors[guest][3]))}
@@ -6943,6 +7330,7 @@ window.alley=(()=>{
     '<p class="quote">'+story(i)+'</p><p class="g-sub">'+(justMet?'两位街坊对你的好感各 +1':n>=6?'他们已经是知己啦':'再喝 '+((n>=3?6:3)-n)+' 次茶，听下一段故事')+'</p>'+
     '<div class="buttons">'+tool('teaDone','送客')+main('teaStay','一起坐坐')+'</div>')
    readStories(i)
+   window.needle.meeting(a,b)
    $('#teaStay').onclick=hide
    $('#teaDone').onclick=()=>{f.guests=[];save();hide();draw('茶会散啦','下回再请他们来讲故事吧')}
   }
@@ -6957,7 +7345,7 @@ window.alley=(()=>{
    }
    if(pair>=0){
     scene.classList.add('g-party')
-    scene.insertAdjacentHTML('beforeend',f.guests.map(i=>'<button data-visitor="'+i+'" aria-label="听'+name(i)+'的故事">'+window.visitorSprites[i]+'</button>').join(''))
+    scene.insertAdjacentHTML('beforeend',f.guests.map(i=>'<button data-visitor="'+i+'" aria-label="听'+name(i)+'的故事">'+window.visitorSprites[i]+window.needle.worn(i)+'</button>').join(''))
     scene.querySelectorAll('[data-visitor]').forEach(b=>b.onclick=()=>chat(pair,false))
    }
    $('#myGarden').onclick=()=>garden()
@@ -7706,7 +8094,9 @@ window.midoShop=api=>{
  }
  function bind(id,fn){const el=$('#'+id);if(el)el.onclick=()=>{if(el.isConnected)fn()}}
  const buttons=html=>'<div class="buttons">'+html+'</div>'
- const {photos,frame,count}=window.photoStudio({m,old,duets,remembered,shot,panel,heading,bind,buttons,tool,main,prize,treasure,album,shop,head,save,hide,sfx})
+ // 首屏读档时留影绘制器可能尚未挂载，先根据四个留影槽保留墙上的照片。
+ const gatherings=()=>[5,6,7,8].filter(id=>window.rememberPic?.ids?window.rememberPic.ids().includes(id):!!s.keepsakes?.[id-5])
+ const {photos,frame,count}=window.photoStudio({m,old,duets,remembered,gatherings,shot,panel,heading,bind,buttons,tool,main,prize,treasure,album,shop,head,save,hide,sfx})
  const effects=()=>['✦','✿','❧','🏮','★','✧'][m.wear]
  const duo=()=>'<div class="mdDuo">'+shot('suit0','桃夭')+mouse(1)+'<b>桃花与桂香</b></div>'
  function meet(){
@@ -7750,7 +8140,7 @@ window.midoShop=api=>{
   const cost=[90,200][m.level],need=[5,15][m.level]
   panel(heading(['临街早铺','水巷食堂','月下庭院'][m.level])+
    '<small>掌柜 · 桃夭　｜　账上 '+s.coins+' 文</small>'+
-   shopView()+shopCrew.entry(m)+(m.memories.length?'<button class="toWall" data-open-wall="shop">布置米铺照片墙 · 已挂 '+count('shop')+' 张 ›</button>':'')+(m.joined?'<div class="duoLinks"><button id="mdMoments">和米兜玩一会儿 ›</button>'+albumButton()+'</div>':'')+'<button id="mdOrders"><span>'+current().guest.name+' · '+current().name+'</span><b>'+(locked()||!s.orders?'本单详情':'自选订单')+' ›</b></button>'+
+   shopView()+shopCrew.entry(m)+(m.memories.length||gatherings().length?'<button class="toWall" data-open-wall="shop">布置米铺照片墙 · 已挂 '+count('shop')+' 张 ›</button>':'')+(m.joined?'<div class="duoLinks"><button id="mdMoments">和米兜玩一会儿 ›</button>'+albumButton()+'</div>':'')+'<button id="mdOrders"><span>'+current().guest.name+' · '+current().name+'</span><b>'+(locked()||!s.orders?'本单详情':'自选订单')+' ›</b></button>'+
    (msg?'<p class="quote">'+msg+'</p>':'')+
    (m.photo?'<button id="mdFrame" aria-label="取下合照">'+duo()+'</button>':'')+
    (m.joined?'<div class="mdStaff">'+mouse(m.wear)+'<div><b>米兜 · '+jobNames[m.job]+'　♥ '+m.bond+'</b><br>'+suits[m.wear][1]+' · '+m.owned.length+'/'+(complete()?6:5)+' 套<br>'+tool('mdCloset','伙计衣橱 ›')+'</div></div>':s.orders>=5?'<p>'+main('mdRecruit','米缸里有动静 · 认识米兜')+'</p>':'<p class="quote">米缸旁有几枚小脚印……<br>通过第 5 关，看看是谁来了。</p>')+
@@ -8852,6 +9242,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   window.alleyBook.mount(room)
   room.style.backgroundImage=find('.dnTables').style.backgroundImage='url("'+art['dining'+m.level]+'")'
   shopDecor.paint(room,s.decor)
+  window.needle.paint()
   window.lopPose(find('#dnHost img'),s.suit,'suit',true)
   find('#dnEvents').onclick=events
   if(m.level)find('#dnNight').onclick=openMarket
@@ -9959,6 +10350,7 @@ const returnSign=$('header h1 span')
 returnSign.setAttribute('role','button');returnSign.tabIndex=0
 returnSign.onkeydown=e=>{if(['Enter',' '].includes(e.key))returnSign.click()}
 $('#settings').onclick=guide
+window.needle=window.mountNeedle({s,art,popup,save,heading,shot,sfx,head,hide})
 const mido=window.midoShop({go,
  refreshLook(){if(mode===3){category='全';selected=s.suit;closet(true)}else head()},
  findLook(id){hide();if(mode!==3)go(3);category='全';selected=id;closet(true)},
