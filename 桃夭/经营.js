@@ -1,4 +1,4 @@
-// 只存稳定步骤。离店时已结账，切页或重载不会重复领钱。
+// 堂食每桌单独存单据。动画只占用当前桌，上菜时才需要共用桃夭。
 window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hide,alley,nat})=>{
  const root=document.createElement('section')
  root.id='dining'
@@ -7,135 +7,281 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  const stages=['临街早铺','水巷食堂','月下庭院']
  const pantry={rice:'香米',peach:'蜜桃',leaf:'茶叶',yam:'紫薯',berry:'红果',flour:'米粉',shrimp:'鲜虾',carp:'鲤鱼'}
  const menu=[
-  ['桃花糕','cake','peach','flour'],['青团','mochi','rice','leaf'],['紫薯糕','cake','yam','flour'],
-  ['鲜虾粥','rice','rice','shrimp'],['红果团','mochi','berry','flour'],['茶香鱼','carp','carp','leaf'],
-  ['桃花酿丸','mochi','peach','rice'],['双鲜煲','steam','shrimp','carp'],['红果薯泥','yam','berry','yam']]
+  ['桃花糕','peach','flour'],['青团','rice','leaf'],['紫薯糕','yam','flour'],
+  ['鲜虾粥','rice','shrimp'],['红果团','berry','flour'],['茶香鱼','carp','leaf'],
+  ['桃花酿丸','peach','rice'],['双鲜煲','shrimp','carp'],['红果薯泥','berry','yam']]
+ const plate=window.diningPlate
+ const phases=['enter','order','prep','ready','bill']
+ const labels={enter:'迎客',order:'接单',prep:'备料',cook:'烹饪中',ready:'上菜',serve:'送餐中',eat:'用餐中',bill:'收钱',leave:'送客'}
  const old=s.dining||{},m=s.mido
- const d=s.dining={}
- for(const k of ['served','stars','day','today','income','step','picked','miss'])d[k]=nat(old[k])
- d.recipe=Math.min(8,nat(old.recipe))
- if(d.step>4)d.step=0
- if(d.picked>=3)d.picked=0
- d.miss=Math.min(2,d.miss)
- function today(){
-  const now=new Date(),day=now.getFullYear()*10000+now.getMonth()*100+now.getDate()+101
-  if(day!==d.day){d.day=day;d.today=d.income=0}
+ const capacity=()=>m.level?2:1
+ const d=s.dining={seats:[],claimed:old.claimed===true}
+ for(const k of ['served','stars','day','today','income','perfect','next','active'])d[k]=nat(old[k])
+ function ticket(guest,recipe,src={}){
+  return {guest:nat(guest)%4,recipe:nat(recipe)%menu.length,step:Math.min(4,nat(src.step)),
+   picked:nat(src.picked)%3,miss:Math.min(2,nat(src.miss)),wrong:nat(src.wrong)&255}
  }
- let timer,phase='',key='',dish,guest,price,paid
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ if(Array.isArray(old.seats)){
+  for(const item of old.seats.slice(0,capacity()))if(item)d.seats.push(ticket(item.guest,item.recipe,item))
+ }else{
+  // 1.23 的结账离场期 step=0，原订单已经付过钱。
+  d.next=d.served
+  if(old.step){d.seats.push(ticket((d.served+1)%4,old.recipe,old));d.next++}
+ }
+ if(d.active>=d.seats.length)d.active=0
+ function waiting(){
+  // 哪一桌先空出来，就把这份候位单交给它。避开在座的街坊和菜品。
+  let guest=(d.next+1)%4,recipe=(d.next+3*m.level)%(3+3*m.level)
+  while(d.seats.some(t=>t.guest===guest))guest=(guest+1)%4
+  while(d.seats.some(t=>t.recipe===recipe))recipe=(recipe+1)%(3+3*m.level)
+  return ticket(guest,recipe)
+ }
+ // 每桌的 v.t 只在送客期间保留刚结账的菜品，d.seats 始终指向可续玩的新订单。
+ const views=[]
+ const addSeat=t=>views.push({t,phase:phases[t.step]})
+ d.seats.forEach(addSeat)
+ function today(){
+  const now=new Date(),day=now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate()
+  if(day!==d.day){d.day=day;d.today=d.income=d.perfect=0;d.claimed=false;save()}
+ }
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const sceneKey=()=>[m.level,m.wear,m.joined,m.job,s.suit,JSON.stringify(m.walls.shop)].join('/')
+ const guestName=t=>alley.neighbors[t.guest][0]
+ const seatName=i=>i?'右桌':'左桌'
+ const charge=t=>12+m.level*2+(3-t.miss)*2
+ const readyGift=()=>!d.claimed&&d.perfect>=3
+ let key='',tipTimer
+ function ledger(){
+  hud()
+  const next=waiting(),n=m.level,complete=d.claimed
+  const reward=complete?'已领 12 文':readyGift()?'领 12 文':'奖励 12 文'
+  popup(heading('今日堂食')+
+   '<section class="dnLog"><div class="dnFigures"><span>招待<b>'+d.today+' 位</b></span><span>餐费<b>'+d.income+' 文</b></span><span>累计口碑<b>★ '+d.stars+'</b></span></div>'+
+   '<div class="dnDaily"><div>今日三星单　'+Math.min(3,d.perfect)+' / 3<small>每日刷新，奖励另计</small></div><button id="dnBonus" '+(readyGift()?'':'disabled')+'>'+icon('coin')+reward+'</button></div>'+
+   '<div class="dnWaiting">'+window.portraits[next.guest]+'<div>下一位 · '+guestName(next)+'<small>想吃'+menu[next.recipe][0]+' · 候位中</small></div>'+plate(next.recipe)+'</div>'+
+   '<p>'+(n?'点桌牌切换，趁一桌烹饪时招呼另一桌。':'扩建到水巷食堂，就能同时招待两桌。')+'<br>按提示各选一份食材。每错一次少一星，保底一星，每星多得 2 文。客人会等你回来。</p>'+
+   '<div class="dnProgress">累计堂食 '+d.served+' 单 · 闯关 '+s.orders+' 单<br>'+(n===2?'月下庭院已开张，九道菜全解锁':('合计满 '+[5,15][n]+' 单，花 '+[90,200][n]+' 文开'+stages[n+1]))+'</div>'+
+   '<div class="buttons"><button class="soft" id="dnReturn">回去招待</button><button id="dnManage" class="primary">'+(n===2?'安排铺务':'去铺务扩建')+'</button></div></section>')
+  document.querySelector('#dnReturn').onclick=hide
+  document.querySelector('#dnManage').onclick=()=>{hide();mido.shop()}
+  document.querySelector('#dnBonus').onclick=()=>{
+   today()
+   if(readyGift()){d.claimed=true;pay(12);sfx('pop')}
+   ledger()
+  }
+ }
  function layout(){
   key=sceneKey()
   root.dataset.stage=m.level
-  root.innerHTML='<div class="dnRoom"><div class="dnTop"><button id="dnLedger">'+icon('coin')+'<span></span></button><strong>'+stages[m.level]+'</strong><button id="dnSettings" aria-label="设置">'+icon('gear')+'</button></div>'+
-   '<button id="dnStars"></button>'+window.mipuFrame('shop')+
+  root.innerHTML='<div class="dnRoom"><div class="dnTop"><button id="dnLedger" aria-label="查看今日堂食账本">'+icon('coin')+'<span></span></button><strong>'+stages[m.level]+'</strong><button id="dnSettings" aria-label="设置">'+icon('gear')+'</button></div>'+
+   '<button id="dnStars"></button><div id="dnSeats"></div>'+window.mipuFrame('shop')+
    '<div id="dnHost">'+shot('suit'+s.suit,'桃夭')+'</div>'+
-   (m.joined&&m.job!=='rest'?'<div id="dnHelper">'+mido.mouse(m.wear)+'</div>':'')+
-   '<div class="dnTables"></div><div id="dnGuest"></div><div id="dnDish"></div><button id="dnTalk"></button><div id="dnCoins"></div><div id="dnPrep"></div><div id="dnHint" aria-live="polite"></div></div>'+
+   (m.joined&&m.job!=='rest'?'<div id="dnHelper">'+mido.mouse(m.wear)+'</div>'+(m.job==='counter'?'<button id="dnCollect" hidden></button>':''):'')+
+   '<div class="dnTables"></div><div id="dnPrep"></div><div id="dnHint" aria-live="polite"></div></div>'+
    '<div class="dnDock"><button id="dnHome">'+alley.houseIcon+'小家</button><button id="dnSuit">'+shot('dress')+'衣橱</button><button id="dnAct"></button><button id="dnPlay">'+shot('basket')+'闯关</button><button id="dnShop">'+shot('book')+'铺务</button></div>'
-  find('.dnRoom').style.backgroundImage='url("'+art['dining'+m.level]+'")'
-  find('.dnTables').style.backgroundImage=find('.dnRoom').style.backgroundImage
+  const room=find('.dnRoom')
+  room.style.backgroundImage=find('.dnTables').style.backgroundImage='url("'+art['dining'+m.level]+'")'
   window.lopPose(find('#dnHost img'),s.suit,'suit',true)
   find('#dnShop').onclick=()=>mido.shop()
   find('#dnHome').onclick=()=>go(7)
   find('#dnSuit').onclick=()=>go(3)
   find('#dnPlay').onclick=()=>go(0)
   find('#dnSettings').onclick=guide
-  find('#dnLedger').onclick=find('#dnStars').onclick=()=>{
-   today()
-   const n=m.level
-   popup(heading('今日堂食')+'<p>招待 '+d.today+' 位街坊　收入 '+d.income+' 文</p><p>累计 '+d.served+' 单　口碑 ★ '+d.stars+'</p><p class="quote">照食谱挑两样食材，选对得三星。<br>每次拿错少一星，保底一星。<br>每星多得 2 文，不限时。</p><p>'+(n===2?'月下庭院已开张':('堂食与闯关共 '+(s.orders+d.served)+' / '+[5,15][n]+' 单<br>扩建至'+stages[n+1]+'需 '+[90,200][n]+' 文'))+'</p><div class="buttons"><button id="dnManage" class="main">去铺务扩建</button></div>')
-   document.querySelector('#dnManage').onclick=()=>{hide();mido.shop()}
+  find('#dnLedger').onclick=find('#dnStars').onclick=ledger
+  find('#dnAct').onclick=()=>act(d.active)
+  const collect=find('#dnCollect')
+  if(collect)collect.onclick=()=>{
+   if(collect.hidden||!collect.isConnected)return
+   const total=cashOut(views.filter(v=>v.phase==='bill'))
+   if(!total)return
+   const helper=find('#dnHelper')
+   helper.classList.add('dnPaid')
+   helper.dataset.paid='代收 +'+total+' 文'
+   clearTimeout(tipTimer)
+   tipTimer=setTimeout(()=>helper.classList.remove('dnPaid'),1350)
   }
-  find('#dnAct').onclick=find('#dnTalk').onclick=act
+  views.forEach((v,i)=>{
+   const node=v.node=document.createElement('div')
+   node.className='dnSeat side'+i
+   node.innerHTML='<div class="dnGuest"></div><div class="dnDish"></div><button class="dnTalk"></button><div class="dnCoins"></div>'
+   room.append(node)
+   v.talk=node.querySelector('.dnTalk')
+   v.talk.onclick=()=>i===d.active?act(i):select(i)
+   node.querySelector('.dnGuest').onclick=()=>select(i)
+   if(views.length===2){
+    const tab=v.tab=document.createElement('button')
+    tab.dataset.seat=i
+    tab.onclick=()=>select(i)
+    find('#dnSeats').append(tab)
+   }
+   fill(v)
+  })
  }
- function setGuest(){
-  guest=(d.served+1)%4
-  // 扩建时已接的订单保持原食谱
-  if(!d.step&&phase!=='leave')d.recipe=(d.served+3*m.level)%(3+3*m.level)
-  dish=menu[d.recipe]
-  root.classList.toggle('dnRight',!!(d.served%2))
-  find('#dnGuest').innerHTML=window.visitorSprites[guest]
+ function fill(v){
+  v.node.querySelector('.dnGuest').innerHTML=window.visitorSprites[v.t.guest]
+  v.node.querySelector('.dnDish').innerHTML=plate(v.t.recipe)+'<i></i><i></i>'
+  v.node.querySelector('.dnCoins').replaceChildren()
  }
- function draw(){
-  const stars=3-d.miss
-  price=12+m.level*2+stars*2
-  const [name,pic,a,b]=dish
-  const t=find('#dnTalk'),actButton=find('#dnAct'),prep=find('#dnPrep')
-  root.dataset.phase=phase
+ function select(i){
+  if(i===d.active)return
+  d.active=i;sfx('tap');save();draw()
+ }
+ function hud(){
+  today()
   find('#dnLedger span').textContent=s.coins
-  find('#dnStars').textContent='★ 口碑 '+d.stars+' ›'
+  const stars=find('#dnStars')
+  stars.classList.toggle('bonus',readyGift())
+  stars.textContent='★ 口碑 '+d.stars+'　│　'+(d.claimed?'今日账本':readyGift()?'领 12 文':'三星单 '+d.perfect+'/3')+' ›'
+  const collect=find('#dnCollect')
+  if(collect){
+   const total=views.reduce((n,v)=>v.phase==='bill'?n+charge(v.t):n,0)
+   collect.hidden=!total
+   collect.textContent='代收 '+total+' 文'
+   collect.setAttribute('aria-label','米兜代收全部待结餐费 '+total+' 文')
+  }
   find('#dnShop').classList.toggle('up',s.orders+d.served>=[5,15][m.level]&&s.coins>=[90,200][m.level])
-  const lines={
-   enter:['迎客','来客啦，准备接单'],
-   order:['接单',alley.neighbors[guest][0]+'想吃'+name+' · 最高 '+(18+m.level*2)+' 文'],
-   prep:['备料','点选 '+pantry[a]+' 和 '+pantry[b]+' · '+'★'.repeat(stars)],
-   cook:['烹饪中',name+'快好啦…'],ready:['上菜','热腾腾的'+name+'，趁热送去吧'],
-   serve:['送餐中','小心烫，慢慢吃～'],eat:['用餐中','咬一口，尝尝味道…'],
-   bill:['收钱','★'.repeat(stars)+'　收取 '+price+' 文'],leave:['送客','已收 '+paid+' 文 · 欢迎再来！']}
-  const [label,hint]=lines[phase]
-  actButton.disabled=!['order','ready','bill'].includes(phase)
-  actButton.innerHTML=(phase==='bill'||phase==='leave'?icon('coin'):shot(phase==='ready'?pic:'steam'))+label
-  find('#dnHint').textContent=hint
-  t.hidden=actButton.disabled
-  t.innerHTML=phase==='bill'?icon('coin')+'结账啦！':phase==='ready'?'这边～':shot(pic)+'来份'+name
-  find('#dnDish').innerHTML=shot(pic)+shot([a,b].find(k=>!['flour','rice',pic].includes(k))||a)+'<i></i><i></i>'
-  prep.replaceChildren()
-  if(phase==='prep'){
-   const other=Object.keys(pantry).filter(k=>k!==a&&k!==b)
-   const i=d.served%other.length,items=[a,other[i],b,other[(i+2)%other.length]]
-   items.unshift(...items.splice((d.served*3+1)%4))
+ }
+ function updateSeat(v,i){
+  const {node,phase,t,talk,tab}=v,active=i===d.active
+  node.dataset.phase=phase
+  node.classList.toggle('current',active)
+  talk.id=active?'dnTalk':''
+  const name=menu[t.recipe][0]
+  const label=phase==='bill'?charge(t)+' 文':phase==='ready'?'这边～':name
+  talk.disabled=false
+  talk.hidden=!['order','ready','bill'].includes(phase)
+  talk.setAttribute('aria-label',(active?labels[phase]:'切换到'+seatName(i))+' · '+guestName(t)+' · '+label)
+  if(talk.dataset.label!==label){
+   talk.dataset.label=label
+   talk.innerHTML=(phase==='bill'?icon('coin'):phase==='ready'?'':plate(t.recipe))+label
+  }
+  if(tab){
+   tab.dataset.phase=phase
+   tab.setAttribute('aria-pressed',String(active))
+   const progress=phase==='prep'&&t.picked?'已选 1/2':labels[phase]
+   const title=seatName(i)+' · '+name+'<small>'+guestName(t)+'　'+progress+'</small>'
+   if(tab.dataset.title!==title){
+    tab.dataset.title=title
+    tab.innerHTML=plate(t.recipe)+'<span>'+title+'</span>'
+   }
+  }
+ }
+ function ingredients(v){
+  const prep=find('#dnPrep')
+  if(v.phase!=='prep'){prep.replaceChildren();delete prep.dataset.ticket;return}
+  const t=v.t,[,a,b]=menu[t.recipe]
+  // 另一桌动画结束时保留手指下的食材，不重新洗牌或播放入场。
+  const key=d.active+'-'+t.recipe
+  if(prep.dataset.ticket!==key){
+   prep.dataset.ticket=key
+   prep.replaceChildren()
+   const kinds=Object.keys(pantry)
+   const other=kinds.filter(k=>k!==a&&k!==b),idx=(t.recipe+t.guest)%other.length
+   const items=[a,other[idx],other[(idx+2)%other.length],b]
+   items.unshift(...items.splice((t.recipe*3+t.guest)%4))
    for(const k of items){
-    const btn=document.createElement('button'),bit=k===a?1:k===b?2:0
+    const btn=document.createElement('button'),bit=k===a?1:k===b?2:0,flag=1<<kinds.indexOf(k)
     btn.innerHTML=shot(k)+pantry[k]
-    btn.disabled=!!(bit&d.picked)
+    btn.disabled=!!((bit&t.picked)||(flag&t.wrong))
+    btn.classList.toggle('wrong',!!(flag&t.wrong))
     btn.onclick=()=>{
-     if(!btn.isConnected||phase!=='prep')return
+     if(btn.disabled||!btn.isConnected||v.phase!=='prep'||v!==views[d.active])return
+     btn.disabled=true
      if(!bit){
-      d.miss=Math.min(2,d.miss+1);sfx('tap');save()
-      find('#dnHint').textContent='再找找 '+pantry[a]+' 和 '+pantry[b]+' · '+'★'.repeat(3-d.miss)
-      btn.classList.add('wrong');btn.disabled=true;return
+      t.wrong|=flag;t.miss=Math.min(2,t.miss+1);sfx('tap')
+      btn.classList.add('wrong')
+     }else{
+      t.picked|=bit;sfx('pop')
+      if(t.picked===3){t.picked=0;t.step=3;save();return run(v,'cook',1650,()=>settle(v,3))}
      }
-     d.picked|=bit;btn.disabled=true;sfx('pop')
-     if(d.picked===3){d.picked=0;run('cook',1450,()=>settle(3))}
-     save()
+     save();draw()
     }
     prep.append(btn)
    }
   }
  }
- function run(next,ms,done){
-  phase=next;draw()
-  timer=setTimeout(done,reduced?250:ms)
- }
- function settle(step){
-  d.step=step;phase=['enter','order','prep','ready','bill'][step];save();draw()
- }
- function arrive(){
-  phase='enter';setGuest();find('#dnCoins').replaceChildren()
-  run('enter',1650,()=>settle(1))
- }
- function act(){
-  if(phase==='order'){sfx('tap');settle(2)}
-  else if(phase==='ready'){
-   sfx('pop')
-   run('serve',1550,()=>run('eat',1700,()=>{sfx('pop');settle(4)}))
-  }else if(phase==='bill'){
-   today()
-   d.served++;d.today++;d.income+=price;d.stars+=3-d.miss;d.step=0;d.miss=0
-   paid=price
-   pay(price);sfx('pop')
-   window.lopPose(find('#dnHost img'),s.suit,'happy',true)
-   find('#dnCoins').innerHTML=reduced?'':icon('coin').repeat(4)
-   run('leave',1900,arrive)
+ function draw(){
+  hud()
+  views.forEach(updateSeat)
+  const v=views[d.active],{phase,t}=v,[name,a,b]=menu[t.recipe],button=find('#dnAct')
+  const serving=views.findIndex(w=>w.phase==='serve')
+  const busy=phase==='ready'&&serving>=0
+  v.talk.disabled=busy
+  root.dataset.phase=phase
+  root.dataset.serving=serving
+  const prefix=views.length>1?seatName(d.active)+' · ':''
+  const other=views[1-d.active]
+  const prompt=other&&['order','ready','bill','prep'].includes(other.phase)?'，可切到'+seatName(1-d.active):'…'
+  const hint={
+   enter:'来客啦，准备接单',order:guestName(t)+'想吃'+name+' · 最高 '+(18+m.level*2)+' 文',
+   prep:(t.picked?'还差 '+pantry[t.picked===1?b:a]:(t.miss?'再找找 ':'点选 ')+pantry[a]+' 和 '+pantry[b])+' · '+'★'.repeat(3-t.miss),
+   cook:name+'在锅里'+prompt,ready:busy?'桃夭正在送菜，稍等一下':name+'出锅啦，趁热送去吧',
+   serve:'小心烫，慢慢吃～',eat:'客人用餐中'+prompt,bill:'★'.repeat(3-t.miss)+'　收取 '+charge(t)+' 文',
+   leave:'已收 '+v.paid+' 文 · 下一位 '+guestName(d.seats[d.active])
   }
+  button.disabled=busy||!['order','ready','bill'].includes(phase)
+  const buttonKey=phase+'-'+t.recipe
+  if(button.dataset.key!==buttonKey){
+   button.dataset.key=buttonKey
+   button.innerHTML=(phase==='bill'||phase==='leave'?icon('coin'):['order','ready'].includes(phase)?plate(t.recipe):shot('steam'))+labels[phase]
+  }
+  const line=prefix+hint[phase]
+  if(find('#dnHint').textContent!==line)find('#dnHint').textContent=line
+  ingredients(v)
  }
- function redraw(){
-  if(key!==sceneKey()){layout();if(phase==='leave')find('#dnGuest').innerHTML=window.visitorSprites[guest];else setGuest()}
+ function run(v,phase,ms,done){
+  v.phase=phase
+  v.timer=setTimeout(done,reduced.matches?240:ms)
   draw()
  }
- today();layout()
- if(d.step){setGuest();settle(d.step)}
- else{d.miss=0;arrive()}
- return {redraw,destroy(){clearTimeout(timer);root.remove()}}
+ function settle(v,step){
+  v.t.step=step;v.phase=phases[step];save();draw()
+ }
+ function arrive(v){
+  if(!views.some(other=>other!==v&&other.phase==='leave'))window.lopPose(find('#dnHost img'),s.suit,'suit')
+  v.t=d.seats[views.indexOf(v)];fill(v)
+  run(v,'enter',1500,()=>settle(v,1))
+ }
+ function act(i){
+  const v=views[i],t=v.t
+  if(v.phase==='order'){sfx('tap');settle(v,2)}
+  else if(v.phase==='ready'&&!views.some(w=>w.phase==='serve')){
+   // 离开页面时已出锅或已上菜的单子无需重做。
+   t.step=4;save();sfx('pop')
+   run(v,'serve',1400,()=>run(v,'eat',1600,()=>{sfx('pop');settle(v,4)}))
+  }else if(v.phase==='bill')cashOut([v])
+ }
+ function cashOut(bills){
+  if(!bills.length)return 0
+  today()
+  let total=0
+  for(const v of bills){
+   const t=v.t,i=views.indexOf(v)
+   v.paid=charge(t)
+   d.served++;d.today++;d.income+=v.paid;d.stars+=3-t.miss
+   if(!t.miss)d.perfect++
+   // 收款和换单在同一次存档完成，离店动画仅展示上一位客人。
+   d.seats[i]=waiting();d.next++
+   total+=v.paid
+   v.phase='leave'
+   v.timer=setTimeout(()=>arrive(v),reduced.matches?240:1700)
+   if(!reduced.matches)v.node.querySelector('.dnCoins').innerHTML=icon('coin').repeat(4)
+  }
+  pay(total);sfx('pop');draw()
+  window.lopPose(find('#dnHost img'),s.suit,'happy',true)
+  return total
+ }
+ function redraw(){
+  if(key!==sceneKey()){
+   while(views.length<capacity()){
+    const seat=waiting()
+    d.next++;d.seats.push(seat);addSeat(seat)
+   }
+   layout();save()
+   for(const v of views)if(v.phase==='enter'&&!v.timer)arrive(v)
+  }
+  draw()
+ }
+ redraw()
+ return {redraw,destroy(){clearTimeout(tipTimer);for(const v of views)clearTimeout(v.timer);root.remove()}}
 }

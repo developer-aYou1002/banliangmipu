@@ -1487,44 +1487,45 @@ button.wallPic{gap:.28cqw;background:#ebc98a}
 
 #counter[data-mode="8"]>:not(#dining):not(#toast){display:none}
 header h1 span{cursor:pointer}
-#dining{position:absolute;inset:var(--top) 0 var(--foot);display:grid;grid-template-rows:1fr 22cqw;--gx:32%;--gy:88%;--hx:47%;--hy:60%;--dx:39%;--dy:64%;--walk:-40cqw;--rise:6cqw;--reach:-8cqw;--drop:0cqw}
-#dining[data-stage="1"]{--gx:24%;--gy:73%;--hx:53%;--hy:53%;--dx:24%;--dy:76%;--walk:86cqw;--reach:-14cqw;--drop:12cqw}
-#dining[data-stage="2"]{--gx:77%;--gy:76%;--hx:44%;--hy:55%;--dx:65%;--dy:79%;--walk:-11cqw;--rise:-79cqw;--reach:10cqw;--drop:13cqw}
+#dining{position:absolute;inset:var(--top) 0 var(--foot);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 22cqw;--gx:32%;--gy:88%;--hx:47%;--hy:60%;--dx:39%;--dy:64%;--walk:-40cqw;--rise:6cqw;--reach:-8cqw;--drop:0cqw}
+#dining[data-stage="1"]{--gx:24%;--gy:73%;--hx:50%;--hy:50%;--dx:24%;--dy:76%;--walk:-48cqw;--reach:-14cqw;--drop:12cqw}
+#dining[data-stage="2"]{--gx:22%;--gy:76%;--hx:50%;--hy:51%;--dx:33%;--dy:79%;--walk:46cqw;--rise:-79cqw;--reach:-10cqw;--drop:13cqw}
 .dnRoom{position:relative;background-size:100% 100%;overflow:hidden;isolation:isolate}
 .dnTop,.dnDock{display:flex;justify-content:space-between;align-items:center}
 .dnTop{position:absolute;top:2.2%;width:100%;padding:0 3cqw;z-index:5}
 .dnTop strong,#dnHint,#dnStars{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;border:.55cqw solid #f5c179;border-radius:6cqw;background:#68371ee8;color:#fff3c7;padding:1.1cqw 3.3cqw;box-shadow:0 .65cqw 0 #62280980}
 .dnTop strong{font:bold 5.2cqw/1.3 var(--kai);letter-spacing:.35cqw;border-radius:2cqw;outline:.6cqw solid #6d3219;background:linear-gradient(#a0592b,#733719)}
-.dnTop button,#dnTalk,#dnPrep{background:linear-gradient(#fffef0,#ffe4af);border:.6cqw solid #a45828;box-shadow:inset 0 0 0 .5cqw #fff8d5,0 .8cqw .2cqw #6f2f1799;border-radius:6cqw;padding:1cqw 2cqw}
+.dnTop button,.dnTalk,#dnPrep{background:linear-gradient(#fffef0,#ffe4af);border:.6cqw solid #a45828;box-shadow:inset 0 0 0 .5cqw #fff8d5,0 .8cqw .2cqw #6f2f1799;border-radius:6cqw;padding:1cqw 2cqw}
 #dnSettings{width:10cqw;height:10cqw}
-#dnStars{top:10.5%;font-size:3.3cqw;z-index:4}
-#dnHint{bottom:3.3%;font-size:3.8cqw;z-index:5;background:#542b1de8;padding:1.7cqw 4cqw}
+#dnStars{top:10.5%;width:max-content;max-width:96%;font-size:3.3cqw;z-index:4}
+#dnHint{bottom:3.3%;width:max-content;max-width:96%;font-size:3.6cqw;text-align:center;white-space:normal;z-index:5;background:#542b1de8;padding:1.7cqw 4cqw}
 .dnRoom .wallPic{top:16%;left:76%;z-index:3}
-#dnHost,#dnHelper,#dnGuest,#dnDish,#dnTalk,#dnCoins{position:absolute;left:var(--gx);top:var(--gy);transform:translate(-50%,-100%);width:30cqw;filter:drop-shadow(0 1cqw .6cqw #63332145)}
+#dnHost,#dnHelper,.dnGuest,.dnDish,.dnTalk,.dnCoins{position:absolute;left:var(--gx);top:var(--gy);transform:translate(-50%,-100%);width:30cqw;filter:drop-shadow(0 1cqw .6cqw #63332145)}
 #dnHost{width:38cqw;height:43cqw;left:var(--hx);top:var(--hy);transition:margin .8s ease-in-out}
-#dnHost img,#dnHost canvas,#dnHelper>* ,#dnGuest svg,#dnDish img{inset:0;width:100%;height:100%;object-position:center bottom}
+#dnHost img,#dnHost canvas,#dnHelper>* ,.dnGuest svg,.dnDish .dnPlate{inset:0;width:100%;height:100%;object-position:center bottom}
 #dnHelper{width:21cqw;height:24cqw;left:72%;top:56%;animation:dnWork 4s infinite ease-in-out}
-#dnGuest{height:36cqw}
-#dnGuest svg{transform-origin:50% 100%;animation:dnBob 2s infinite ease-in-out}
-#dnTalk{width:auto;white-space:nowrap;top:calc(var(--gy) - 37cqw);font-size:3.7cqw;padding:1.2cqw 3cqw;animation:dnPop .4s both;z-index:3}
-#dnTalk:after{content:"";position:absolute;top:98%;left:46%;border:2cqw solid transparent;border-top-color:#ffe4af}
-#dnTalk img{width:8cqw;height:8cqw}
-#dnDish{display:none;left:var(--dx);top:var(--dy);width:16cqw;height:16cqw;border-radius:50%;background:radial-gradient(ellipse 50% 15% at 50% 84%,#ffefd7 76%,#87b4b1 80%,#fdf6d8 90%,#a5754c 98%,transparent)}
-#dnDish i{position:absolute;bottom:80%;left:40%;width:1.5cqw;height:7cqw;background:#fff;filter:blur(.8cqw);animation:dnSteam 1.4s infinite}
-#dnDish i+i{left:65%;animation-delay:-.6s}
-:is([data-phase=cook],[data-phase=ready],[data-phase=serve],[data-phase=eat]) #dnDish{display:block}
-:is([data-phase=cook],[data-phase=ready]) #dnDish{left:var(--hx);top:var(--hy)}
-[data-phase=cook] #dnDish{animation:dnCook .45s infinite alternate}
-[data-phase=serve] #dnHost{margin-left:var(--reach);margin-top:var(--drop)}
-[data-phase=serve] #dnDish{animation:dnServe 1.5s ease-in-out both}
-[data-phase=eat] #dnDish{animation:dnEat 1.65s both}
-[data-phase=eat] #dnGuest svg{animation:dnNibble .55s 3}
-[data-phase=enter] #dnGuest{animation:dnEnter 1.6s ease-out both}
-[data-phase=leave] #dnGuest{animation:dnEnter 1.25s .5s ease-in reverse both}
-:is([data-phase=enter],[data-phase=leave]) #dnGuest svg,[data-phase=serve] #dnHost img,[data-phase=serve] #dnHost canvas{animation:dnStep .32s infinite}
-#dnCoins{inset:0;width:100%;height:100%;transform:none;z-index:6;pointer-events:none}
-#dnCoins svg{position:absolute;left:calc(var(--gx) - 4cqw);top:calc(var(--gy) - 25cqw);width:9cqw;height:9cqw;animation:dnCash 1s both}
-#dnCoins svg:nth-child(2){animation-delay:.12s}#dnCoins svg:nth-child(3){animation-delay:.24s}#dnCoins svg:nth-child(4){animation-delay:.36s}
+.dnGuest{height:36cqw}
+.dnGuest svg{transform-origin:50% 100%;animation:dnBob 2s infinite ease-in-out}
+.dnTalk{width:auto;white-space:nowrap;top:calc(var(--gy) - 37cqw);font-size:3.7cqw;min-height:10.5cqw;padding:1.2cqw 3cqw;animation:dnPop .4s both;z-index:3}
+.dnTalk:after{content:"";position:absolute;top:98%;left:46%;border:2cqw solid transparent;border-top-color:#ffe4af}
+.dnTalk .dnPlate{width:8cqw;height:8cqw}
+.dnDish{display:none;left:var(--dx);top:var(--dy);width:16cqw;height:16cqw;pointer-events:none}
+.dnDish i{position:absolute;bottom:80%;left:40%;width:1.5cqw;height:7cqw;background:#fff;filter:blur(.8cqw);animation:dnSteam 1.4s infinite}
+.dnDish i+i{left:65%;animation-delay:-.6s}
+:is(.dnSeat[data-phase=cook],.dnSeat[data-phase=ready],.dnSeat[data-phase=serve],.dnSeat[data-phase=eat]) .dnDish{display:block}
+:is(.dnSeat[data-phase=cook],.dnSeat[data-phase=ready]) .dnDish{left:var(--kx,var(--hx));top:var(--ky,var(--hy))}
+.dnSeat[data-phase=cook] .dnDish{animation:dnCook .45s infinite alternate}
+#dining[data-serving="0"] #dnHost{margin-left:var(--reach);margin-top:var(--drop)}
+#dining[data-serving="1"] #dnHost{margin-left:calc(-1 * var(--reach));margin-top:var(--drop)}
+.dnSeat[data-phase=serve] .dnDish{animation:dnServe 1.4s ease-in-out both}
+.dnSeat[data-phase=eat] .dnDish{animation:dnEat 1.65s both}
+.dnSeat[data-phase=eat] .dnGuest svg{animation:dnNibble .55s 3}
+.dnSeat[data-phase=enter] .dnGuest{animation:dnEnter 1.5s ease-out both}
+.dnSeat[data-phase=leave] .dnGuest{animation:dnEnter 1.25s .4s ease-in reverse both}
+:is(.dnSeat[data-phase=enter],.dnSeat[data-phase=leave]) .dnGuest svg,#dining:not([data-serving="-1"]) #dnHost>*{animation:dnStep .32s infinite}
+.dnCoins{inset:0;width:100%;height:100%;transform:none;z-index:6;pointer-events:none}
+.dnCoins svg{position:absolute;left:calc(var(--gx) - 4cqw);top:calc(var(--gy) - 25cqw);width:9cqw;height:9cqw;animation:dnCash 1s both}
+.dnCoins svg:nth-child(2){animation-delay:.12s}.dnCoins svg:nth-child(3){animation-delay:.24s}.dnCoins svg:nth-child(4){animation-delay:.36s}
 #dnPrep:empty{display:none}
 #dnPrep{position:absolute;bottom:11%;width:88%;left:6%;display:flex;justify-content:space-around;padding:2cqw;animation:dnUp .3s}
 #dnPrep button,.dnDock button{flex-direction:column;gap:.2cqw;font-size:3.45cqw;width:19cqw}
@@ -1533,9 +1534,9 @@ header h1 span{cursor:pointer}
 #dnPrep button:disabled:after{content:"✓";position:absolute;font-size:9cqw}
 #dnPrep button.wrong:after{content:"×";color:#ba3021}
 .dnDock{position:relative;z-index:6;background:linear-gradient(#ffe9ac,#ffc779 7%,#a24f23 9%,#87401e 12%,#ad622e 90%,#7b391a);padding:0 1cqw;box-shadow:0 -1cqw 2cqw #61290850}
-.dnDock button{color:#fff4cb;text-shadow:0 .4cqw #632b15;position:relative}
+.dnDock button{min-width:0;color:#fff4cb;text-shadow:0 .4cqw #632b15;position:relative}
 #dnAct{width:26cqw;height:25cqw;border-radius:50%;border:.85cqw solid #ffdd88;background:linear-gradient(#ffac48,#dd5421 80%);box-shadow:0 0 0 .85cqw #8a3c1e,0 1.3cqw #783814,inset 0 .8cqw #ffed9c;margin-top:-6cqw;font-size:4.2cqw}
-#dnAct img,#dnAct svg{width:15cqw;height:13cqw}
+#dnAct img,#dnAct>svg{width:15cqw;height:13cqw}
 #dnShop.up:after{content:"↑";position:absolute;right:0;top:0;background:#c84223;border-radius:50%;width:5cqw}
 @keyframes dnEnter{from{margin-left:var(--walk);margin-top:var(--rise);opacity:0}22%{opacity:1}to{margin:0}}
 @keyframes dnCash{0%{opacity:0}30%{transform:translate(4cqw,-12cqw);opacity:1}95%,100%{left:5cqw;top:2%;transform:scale(.5);opacity:0}}
@@ -1545,36 +1546,68 @@ header h1 span{cursor:pointer}
 @keyframes dnPop{from{transform:translate(-50%,-70%) scale(.15)}70%{transform:translate(-50%,-110%) scale(1.06)}}
 @keyframes dnUp{from{opacity:0;transform:translateY(5cqw)}}
 @keyframes dnCook{from{transform:translate(-50%,-90%) scale(.7)}}
-@keyframes dnServe{from{left:var(--hx);top:var(--hy)}55%{left:calc(var(--hx) + var(--reach));top:calc(var(--hy) + var(--drop) - 3cqw)}}
+@keyframes dnServe{from{left:var(--kx,var(--hx));top:var(--ky,var(--hy))}55%{left:calc(var(--hx) + var(--reach));top:calc(var(--hy) + var(--drop) - 3cqw)}}
 @keyframes dnEat{30%{scale:.8}65%{scale:.55}100%{scale:0}}
 @keyframes dnNibble{50%{transform:scale(1.04,.88) rotate(-6deg)}}
 @keyframes dnSteam{to{transform:translate(1cqw,-6cqw);opacity:0}}
-@media(prefers-reduced-motion:reduce){#dining *{animation:none!important;transition:none!important}}
-#dining[data-stage="1"].dnRight{--gx:73%;--dx:74%;--reach:11cqw;--walk:46cqw}
-#dining[data-stage="2"] #dnHelper,#dining[data-stage="1"].dnRight #dnHelper{left:24%;top:54%}
-#dining[data-stage="1"].dnRight #dnHost{left:46%}
-#dining[data-stage="2"] #dnHost{left:48%}
-#dining[data-stage="0"] #dnHost{clip-path:inset(0 0 4%)}
 .dnTables{position:absolute;inset:0;background-size:100% 100%;z-index:1;pointer-events:none;display:none}
 [data-stage="1"] .dnTables{display:block;clip-path:polygon(10% 73%,26% 68%,39% 72%,39% 84%,57% 84%,57% 72%,72% 68%,90% 73%,90% 90%,10% 90%)}
 [data-stage="2"] .dnTables{display:block;clip-path:ellipse(40% 9% at 50% 80.5%)}
-#dnDish{z-index:2}
+.dnDish{z-index:2}
 #dnPrep{z-index:4}
-:is([data-phase=enter],[data-phase=leave]) #dnGuest svg>ellipse{animation:dnFeet .32s infinite alternate}
-:is([data-phase=enter],[data-phase=leave]) #dnGuest svg>ellipse+ellipse{animation-direction:alternate-reverse}
+#dining[data-stage="0"] #dnPrep{top:58%;bottom:auto;padding:1cqw}
+#dining[data-stage="0"] #dnPrep img{height:9.7cqw}
+#dining[data-stage="0"] #dnHelper{left:77%;top:56%}
+#dnCollect,#dnHelper.dnPaid:after{position:absolute;left:19%;top:26.5%;transform:translateX(-50%);color:#fffce1;background:#a64318;box-shadow:0 .7cqw #733419;border:.6cqw solid #ffdb8d;border-radius:6cqw;z-index:4;white-space:nowrap;font-size:3.4cqw;padding:1.55cqw 2.6cqw}
+#dining[data-stage="0"] #dnCollect{left:77%;top:37%}
+#dnHelper.dnPaid:after{content:attr(data-paid);left:50%;top:-60%;background:#266251}
+#dnHelper.dnPaid{animation:dnStep .46s 2}
+.dnSeat[data-phase=ready] .dnTalk{min-width:17cqw;padding:1.2cqw 1.6cqw;background:#e4f4d6;color:#205543}
+.dnSeat[data-phase=ready] .dnTalk:after{border-top-color:#e4f4d6}
+:is(.dnSeat[data-phase=enter],.dnSeat[data-phase=leave]) .dnGuest svg>ellipse{animation:dnFeet .32s infinite alternate}
+:is(.dnSeat[data-phase=enter],.dnSeat[data-phase=leave]) .dnGuest svg>ellipse+ellipse{animation-direction:alternate-reverse}
 @keyframes dnFeet{from{transform:translate(-2px,-4px)}to{transform:translate(2px,0)}}
-#dining[data-phase=order] #dnGuest svg>g[transform]:first-of-type{animation:dnAsk .6s 2;transform-origin:center 60%}
+
 @keyframes dnAsk{50%{rotate:7deg}}
-#dnManage{margin:3cqw auto;background:#a44a21;color:white;border-radius:6cqw;padding:2cqw 5cqw}
-@media(prefers-reduced-motion:reduce){#dining #dnGuest svg>*{animation:none!important}}
-#dnDish img+img{position:absolute;inset:auto 0 13% auto;width:44%;height:44%}
-#dining[data-phase=ready] #dnDish,#dining[data-phase=cook] #dnDish{margin-top:-4cqw}
-#dnDish{transition:margin .35s}
-#dining[data-phase=bill] #dnTalk svg{animation:dnPay 1.25s infinite ease-in-out}
+
+/* 两个席位分开定位，桌面遮住腿，餐盘始终在桌面上。 */
+#dining[data-stage="1"] .side1{--gx:73%;--dx:74%;--reach:14cqw;--walk:46cqw}
+#dining[data-stage="2"] .side1{--gx:77%;--dx:69%;--reach:10cqw;--walk:-10cqw}
+#dining:not([data-stage="0"]) .dnSeat{--kx:42%;--ky:55%}
+#dining:not([data-stage="0"]) .side1{--kx:58%}
+#dining:not([data-stage="0"]) #dnHost{width:32cqw;height:37cqw}
+#dining:not([data-stage="0"]) #dnHelper{left:19%;top:43%;width:17cqw;height:19cqw}
+#dining:not([data-stage="0"]) .wallPic{top:32%;left:76%}
+.dnSeat[data-phase=order] .dnGuest svg>g[transform]:first-of-type{animation:dnAsk .6s 2;transform-origin:center 60%}
+.dnSeat[data-phase=bill] .dnTalk svg{animation:dnPay 1.25s infinite ease-in-out}
 @keyframes dnPay{50%{transform:rotate(18deg) translateY(-.6cqw)}}
-#dining[data-phase=eat] #dnDish{transform-origin:0 0}
-#dining[data-phase=serve] #dnGuest svg{animation:dnBob .45s infinite}
-@media(prefers-reduced-motion:reduce){#dining[data-phase] #dnTalk svg,#dining[data-phase] #dnGuest svg{animation:none!important}}
+.dnSeat[data-phase=eat] .dnDish{transform-origin:0 0}
+.dnSeat[data-phase=serve] .dnGuest svg{animation:dnBob .45s infinite}
+.dnSeat:not(.current) .dnTalk{padding:.7cqw 2cqw;font-size:3.25cqw}
+.dnSeat.current .dnTalk{border-color:#b55320}
+.dnGuest{cursor:pointer}
+#dnSeats{display:flex;gap:2.2cqw;position:absolute;top:18%;left:4%;width:92%;z-index:5}
+#dnSeats button{flex:1;gap:1.6cqw;border:.55cqw solid #98592f;border-radius:3.2cqw;background:linear-gradient(#fffbec,#fce3b9);padding:1.3cqw .5cqw;text-align:left;color:#743919;box-shadow:0 .7cqw 0 #71341d,0 1cqw 2cqw #55281155,inset 0 0 0 .5cqw #fff7d8;font-size:3.6cqw;position:relative}
+#dnSeats button[aria-pressed=true]{background:linear-gradient(#347e69,#1c594d);color:#fffadb;border-color:#79471e;box-shadow:0 .7cqw 0 #71341d,0 1cqw 2cqw #55281155,inset 0 0 0 .55cqw #ffdb91}
+#dnSeats button[aria-pressed=true]:after{content:"";position:absolute;top:100%;left:45%;border:2cqw solid transparent;border-top:2.6cqw solid #ffdb91}
+#dnSeats button[data-phase=bill]:before,#dnSeats button[data-phase=ready]:before{content:"";position:absolute;right:-.6cqw;top:-.8cqw;width:3cqw;height:3cqw;border:.5cqw solid #ffefc3;border-radius:50%;background:#e55434}
+#dnSeats .dnPlate{width:10cqw;height:10cqw;background:#fff7d7;border-radius:3cqw;padding:.6cqw}
+#dnSeats small{display:block;margin-top:.35cqw;font-size:3.2cqw;opacity:.9}
+#dnStars.bonus{background:#ad441f;color:#fff7c1}
+#dnLedger{max-width:28cqw;font-size:3.5cqw}
+#dnLedger span{overflow:hidden;text-overflow:ellipsis}
+.dnFigures,.dnDaily,.dnWaiting{display:flex;align-items:center;justify-content:space-between;padding:2.4cqw 3cqw;border-radius:3cqw;gap:1.8cqw;margin:3cqw auto;background:#f9e4b7;font-size:3.8cqw}
+.dnFigures span{flex:1}
+.dnFigures b{display:block;color:#a03f20;font-size:4.4cqw}
+.dnDaily,.dnWaiting{background:#fff7df;border:.45cqw solid #dcad76;text-align:left}
+.dnLog small{font-size:3.3cqw;display:block;color:#895132;margin-top:.7cqw}
+.dnWaiting>svg{width:13cqw;height:13cqw}
+.dnWaiting div{flex:1}
+#dnBonus{color:#fff9e3;border-radius:4cqw;background:#b4491d;padding:2.2cqw;font-size:3.6cqw}
+#dnBonus:disabled{color:#804426;background:#f6d69a}
+.dnLog p{font-weight:500;text-align:left;font-size:3.75cqw}
+.dnProgress{color:#206653;margin:3cqw auto;line-height:1.6}
+@media(prefers-reduced-motion:reduce){#dining *,#dining .dnSeat .dnGuest svg>*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -6368,10 +6401,10 @@ window.midoShop=api=>{
    (m.photo?'<button id="mdFrame" aria-label="取下合照">'+duo()+'</button>':'')+
    (m.joined?'<div class="mdStaff">'+mouse(m.wear)+'<div><b>米兜 · '+jobNames[m.job]+'　♥ '+m.bond+'</b><br>'+suits[m.wear][1]+' · '+m.owned.length+'/'+(complete()?6:5)+' 套<br>'+tool('mdCloset','伙计衣橱 ›')+'</div></div>'+
    '<div class="mdJobs">'+Object.entries(jobNames).map(([k,v])=>'<button data-post="'+k+'" aria-pressed="'+(m.job===k)+'">'+v+'</button>').join('')+'</div>'+
-   '<p>随行帮忙清障或补货，守柜每单多收 '+due()+' 文。休息时暂停积累好感。</p>':s.orders>=5?'<p>'+main('mdRecruit','米缸里有动静 · 认识米兜')+'</p>':'<p class="quote">米缸旁有几枚小脚印……<br>通过第 5 关，看看是谁来了。</p>')+
-   '<b>本单加赏 · '+(5+m.level*2)+' 文</b><div class="mdJobs">'+['flower','fast'].map((k,i)=>'<button data-plan="'+k+'" aria-pressed="'+(m.plan===k)+'">'+(i?'取得步数星':'采齐桃花')+'</button>').join('')+'</div>'+
+   '<p>随行帮忙清障或补货。守柜时点「代收」可收齐堂食餐费，闯关每单多收 '+due()+' 文。休息时暂停积累好感。</p>':s.orders>=5?'<p>'+main('mdRecruit','米缸里有动静 · 认识米兜')+'</p>':'<p class="quote">米缸旁有几枚小脚印……<br>通过第 5 关，看看是谁来了。</p>')+
+   '<b>闯关加赏 · '+(5+m.level*2)+' 文</b><div class="mdJobs">'+['flower','fast'].map((k,i)=>'<button data-plan="'+k+'" aria-pressed="'+(m.plan===k)+'">'+(i?'取得步数星':'采齐桃花')+'</button>').join('')+'</div>'+
    '<small>'+(locked()?'本单已开工，下一单可重新安排':'开工前可改排班和加赏目标')+'</small>'+
-   (cost?'<p>'+tool('mdExpand','扩建至'+['水巷食堂','月下庭院'][m.level]+' · '+cost+' 文')+'</p><small>堂食与闯关 '+delivered+'/'+need+' 单可扩建，守柜 +3 文，加赏 +2 文</small>':'<p>食坊已开张，街坊都来捧场啦！</p>')+
+   (cost?'<p>'+tool('mdExpand','扩建至'+['水巷食堂','月下庭院'][m.level]+' · '+cost+' 文')+'</p><small>堂食与闯关共 '+delivered+'/'+need+' 单 · '+(m.level?'解锁三道新菜':'再开一桌')+'</small>':'<p>食坊已开张，街坊都来捧场啦！</p>')+
    buttons(main('mdBack','继续经营')))
   if(m.joined&&m.job!=='rest')shopFriends.visit($('.shRoom'),s.suit,m.wear)
   bind('mdAlbum',album);bind('mdMoments',moments);bind('mdRecruit',meet);bind('mdOrders',()=>{if(api.mode()===8){hide();api.go(0)}choose()})
@@ -6379,7 +6412,7 @@ window.midoShop=api=>{
   bind('mdBack',hide);bind('mdCloset',()=>closet())
   bind('mdExpand',()=>{
    if(delivered<need||s.coins<cost)return shop(delivered<need?'还要交 '+(need-delivered)+' 单':'还差 '+(cost-s.coins)+' 文')
-   s.coins-=cost;m.level++;commit();head();shop('新铺开张，守柜和加赏收入提高了。')
+   s.coins-=cost;m.level++;commit();head();shop(m.level===1?'双桌开张！点上方桌牌切换。备料可以分两次，等菜时也能招呼另一桌。':'新上桃花酿丸、双鲜煲、红果薯泥。每桌再多收 2 文！')
   })
   for(const b of document.querySelectorAll('.mdJobs button'))b.onclick=()=>{
    if(locked())return shop('这单已开工，交单后再调换吧。')
@@ -6487,7 +6520,119 @@ window.midoShop=api=>{
 }
 })()
 
-// 只存稳定步骤。离店时已结账，切页或重载不会重复领钱。
+// 成品菜按经营菜单编号。图案只用局部形状，同一餐点可以同时出现在两桌、气泡和账本中。
+window.diningPlate=(()=>{
+ const edge='#773c22'
+ const path=(d,fill,stroke=edge,w=3.5)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`
+ const paint=(d,fill)=>path(d,fill,'none')
+ const line=(d,stroke=edge,w=2.5)=>path(d,'none',stroke,w)
+ const oval=(x,y,a,b,c,stroke='none',w=3.5)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" stroke="${stroke}" stroke-width="${w}"/>`
+ const group=(x,y,s,r,body)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${body}</g>`
+ const leaf=(x,y,r,s=1)=>group(x,y,s,r,
+  path('M0 0Q-3-20 26-16Q22 8 0 0Z','#aed747','#755526',2.5)+
+  paint('M1 0Q13-1 24-15Q10-10 1 0','#59a64b'))
+ const bloom=(x,y,s=1)=>group(x,y,s,0,
+  path('M-4-5C-6-16 6-16 5-5C15-10 18 2 7 3C15 12 3 17 0 7C-4 17-15 10-7 3C-18 1-14-10-4-5Z','#fff0ec','#c5573c',2)+
+  oval(0,0,4,4,'#ffb819'))
+ const ball=(x,y,s,base,shade)=>group(x,y,s,0,
+  oval(0,0,20,19,base,edge)+
+  paint('M-17 6C-3 16 13 6 16-8C23 14-7 28-17 6',shade)+
+  group(-7,-8,1,-32,oval(0,0,6,3,'#fffbe9'))+oval(2,-10,2,2,'#fffbe9'))
+ const berry=(x,y,s=1)=>ball(x,y,s,'#ff5d52','#ce2641')
+ const rice=(x,y,s=1)=>ball(x,y,s,'#fffef0','#ffdab2')
+ const green=(x,y)=>ball(x,y,1,'#afe055','#62b442')
+ const steam=line('M29 25C36 15 24 14 31 6M49 23C56 14 43 12 50 4','#fff7de',7)+
+  line('M29 25C36 15 24 14 31 6M49 23C56 14 43 12 50 4','#cf8553',2.5)
+ const prawn=path('M-5 4Q-19-6-22 4Q-23 10-15 12Q-21 18-12 22Q-5 24 0 12Z','#ff5b34',edge,2.8)+
+  path('M-19-7C-10-29 17-24 21-5Q25 18-4 15L-6 4Q9 5 7-5Q3-13-6-6Q-16 3-19-7Z','#ff9957')+
+  paint('M-17-5Q-9-3-3-11Q-4-5-14-4ZM-4 10Q14 13 19-7Q24 14-3 13Z','#e85527')+
+  line('M-5-18L-1-11M10-16L6-10M18-4L10-3M15 8L8 4M3 12L1 6','#fff2c6',3)+
+  line('M-13-10L-11-12','#fff8d9',3)
+ const scallion=(x,y)=>group(x,y,1,-30,oval(0,0,5,3,'#cbf361','#46743a',3))
+ const fish=path('M17 3Q22-15 38-13Q41-5 35 1Q42 9 34 16Q24 14 17 6Q-7 24-36 7Q-44 0-34-8Q-13-24 17-2Z','#ffc146')+
+  paint('M-37 3Q-3 11 17-3L17 5Q-3 19-34 6M19 3L36-11L32 0L34 14Z','#ea7c31')+
+  line('M-17-12Q-7-1-18 11M0-12L-6 4M11-7L5 5','#b34b24',3)+
+  line('M-29-7L-24-9M-11-11L-7-11','#fff9b5',3)+
+  oval(-25,-1,4,4,'#61321e')+oval(-26,-2,1.4,1.4,'white')
+ function bowl(base,shade,broth){
+  return path('M30 72V82Q48 90 66 82V72Z',shade)+
+   path('M6 45Q9 80 48 80Q86 80 90 45Z',base)+
+   paint('M14 63Q57 84 81 49L88 48Q81 79 46 78Q23 77 14 63',shade)+
+   line('M18 59L24 64','#fff9d8',4)+line('M32 68L34 69','#fff9d8',3)+
+   oval(48,45,42,17,'#fff7ca',edge)+oval(48,45,36,12,broth,'#c6824b',2)
+ }
+ const dishes=[
+  // 桃花糕，竹蒸笼
+  path('M7 53H89V67C81 88 18 88 7 67Z','#e7a153')+
+  line('M15 65Q45 87 83 65','#ffd678',4)+line('M32 67L32 79M70 66L70 78','#9c5623',3)+
+  oval(48,53,41,17,'#ffdc96',edge)+oval(48,53,35,12,'#974823')+
+  leaf(54,38,-14,1.47)+
+  path('M14 34H82V48Q81 56 69 56C60 68 36 68 28 57Q15 54 14 46Z','#ff9290')+
+  line('M30 44L30 54M66 43L66 53','#d45c54',3)+
+  path('M34 21C38 6 60 7 62 21C82 14 93 34 71 42C76 56 56 61 48 48C39 62 16 55 24 40C5 33 15 14 34 21Z','#ffb8b7')+
+  line('M22 30Q22 24 29 24M41 19L45 17M31 44L34 42','#fff0db',4)+
+  line('M47 32L33 39M48 32L63 39M48 33V24','#f37d79',4)+oval(48,33,10,7,'#ffcf42','#bc5b28',2.5)+oval(45,31,4,2,'#fff7b2'),
+  // 青团，嫩叶托
+  path('M6 65Q14 37 51 48Q75 37 90 61Q59 100 6 65Z','#70ad55')+
+  oval(48,57,34,17,'#4d9143')+green(49,33)+green(27,54)+green(65,55)+
+  line('M34 58L36 56M60 62L58 60M69 59L71 57','#fff8be',2.9)+
+  path('M8 64Q33 76 78 71Q53 97 8 64Z','#afd848')+
+  line('M22 71L59 78','#61a847',3)+leaf(51,22,9,.82)+bloom(55,24,.73),
+  // 紫薯糕，层层米香
+  oval(48,69,43,14,'#ffc261',edge)+oval(48,67,40,11,'#fff4cc')+
+  path('M14 31L49 17L82 32V63L46 76L14 62Z','#c58ada')+
+  paint('M46 46L80 33V62L46 74Z','#9a5db7')+
+  path('M15 41L46 54L81 41V51L46 64L15 51Z','#fff2cb','#995039',2.4)+
+  path('M14 31L49 16L82 32L46 45Z','#e5b3f2')+
+  line('M23 31L45 40M20 55L20 60','#fff0f5',3)+
+  line('M31 30L56 20M45 35L66 26','#bf78cd',4)+
+  leaf(46,28,5,.74)+bloom(43,27,.76),
+  // 鲜虾粥，青瓷碗
+  steam+bowl('#a0ebea','#53b4c1','#ffedb3')+
+  paint('M15 46Q18 38 28 41Q36 31 48 42Q61 37 79 48Q48 61 15 46','#fffce6')+
+  group(55,32,1.07,-12,prawn)+scallion(31,44)+scallion(72,46)+
+  line('M33 68Q38 74 43 68Q48 74 53 68Q58 74 63 68','#307fa6',3),
+  // 红果团，糖衣竹签
+  line('M15 83L70 25',edge,9)+line('M15 83L70 25','#ffce6e',4)+
+  berry(34,63,.96)+rice(51,43,.96)+berry(65,24,.96)+
+  path('M48 11Q58 10 69 20Q49 30 48 11Z','#8bc844','#74542a',2.6)+
+  leaf(29,72,65,.98)+
+  paint('M35 38Q51 48 56 37Q61 33 66 38Q70 46 63 49Q60 50 57 47Q52 57 47 52V48Q35 48 35 38','#ef6251'),
+  // 茶香鱼，翠叶拼盘
+  oval(48,54,44,25,'#70c6b2',edge)+oval(48,50,42,23,'#fff6cf',edge,2.5)+
+  oval(48,52,35,16,'#cb6331')+
+  leaf(25,45,-49)+leaf(29,40,-2,1.4)+leaf(58,58,50)+
+  group(48,43,1,-9,fish)+leaf(42,59,58,.71)+leaf(43,57,21,.77)+
+  line('M19 65L25 68M31 70L34 71','#fff6cf',3),
+  // 桃花酿丸，粉釉盏
+  bowl('#ffb5b0','#e87a79','#ff9d61')+
+  leaf(53,28,-7)+
+  path('M36 16Q17 37 39 50Q72 53 66 29Q62 18 51 22Q45 14 36 16Z','#ffa08e')+
+  paint('M36 21Q46 26 46 36Q50 24 59 25Q71 42 50 47Q24 45 36 21','#ffe7a1')+
+  rice(27,41,.64)+rice(66,40,.65)+rice(45,48,.59)+
+  bloom(57,38,.66)+bloom(49,70,.73),
+  // 双鲜煲，陶锅
+  path('M12 47H3V56L18 65M84 47H93V56L78 65','#c45831')+
+  path('M12 43V62Q14 83 48 83Q83 83 84 62V43Z','#d46336')+
+  paint('M15 58Q50 68 82 54L81 63Q72 84 44 81Q22 80 15 69Q41 79 61 69L17 65Z','#94432f')+
+  line('M24 69L34 73','#ffb762',3.5)+oval(48,43,40,19,'#f59f49',edge)+
+  oval(48,43,35,14,'#c34b29',edge,2.5)+
+  group(56,33,.81,-20,fish)+group(33,31,.87,-25,prawn)+leaf(43,48,31,.84)+scallion(69,48)+line('M32 60Q48 65 64 60','#ffcb6b',2.5),
+  // 红果薯泥，轻乳花边托
+  path('M16 59L25 78Q46 89 71 78L80 59Z','#ffbe59')+
+  line('M30 64L35 79M47 65V82M66 64L62 79','#c6702e',3)+
+  path('M16 61Q6 51 21 44Q15 35 32 31Q29 20 52 17Q52 25 64 29Q78 34 72 43Q87 48 78 61Q52 74 16 61Z','#dc9ce5')+
+  paint('M20 62Q62 66 73 44Q84 55 75 60Q54 72 20 62','#a058af')+
+  line('M22 44Q36 52 60 40M32 31Q36 36 49 34','#a558ae',3)+
+  line('M21 54L26 56M28 39L31 40','#ffe1ef',4)+
+  path('M18 35Q24 24 39 28Q60 24 73 39Q69 46 62 42Q56 55 48 49V42Q37 46 34 38Q28 51 21 45Z','#f85256','#993424',2.4)+
+  line('M26 35L30 33M54 38L55 36','#ffbfb7',3.3)+leaf(51,27,-5,.98)+berry(45,19,.73)
+ ]
+ const icons=dishes.map(body=>'<svg class="dnPlate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">'+body+'</svg>')
+ return index=>icons[index]||icons[0]
+})()
+
+// 堂食每桌单独存单据。动画只占用当前桌，上菜时才需要共用桃夭。
 window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hide,alley,nat})=>{
  const root=document.createElement('section')
  root.id='dining'
@@ -6496,137 +6641,283 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  const stages=['临街早铺','水巷食堂','月下庭院']
  const pantry={rice:'香米',peach:'蜜桃',leaf:'茶叶',yam:'紫薯',berry:'红果',flour:'米粉',shrimp:'鲜虾',carp:'鲤鱼'}
  const menu=[
-  ['桃花糕','cake','peach','flour'],['青团','mochi','rice','leaf'],['紫薯糕','cake','yam','flour'],
-  ['鲜虾粥','rice','rice','shrimp'],['红果团','mochi','berry','flour'],['茶香鱼','carp','carp','leaf'],
-  ['桃花酿丸','mochi','peach','rice'],['双鲜煲','steam','shrimp','carp'],['红果薯泥','yam','berry','yam']]
+  ['桃花糕','peach','flour'],['青团','rice','leaf'],['紫薯糕','yam','flour'],
+  ['鲜虾粥','rice','shrimp'],['红果团','berry','flour'],['茶香鱼','carp','leaf'],
+  ['桃花酿丸','peach','rice'],['双鲜煲','shrimp','carp'],['红果薯泥','berry','yam']]
+ const plate=window.diningPlate
+ const phases=['enter','order','prep','ready','bill']
+ const labels={enter:'迎客',order:'接单',prep:'备料',cook:'烹饪中',ready:'上菜',serve:'送餐中',eat:'用餐中',bill:'收钱',leave:'送客'}
  const old=s.dining||{},m=s.mido
- const d=s.dining={}
- for(const k of ['served','stars','day','today','income','step','picked','miss'])d[k]=nat(old[k])
- d.recipe=Math.min(8,nat(old.recipe))
- if(d.step>4)d.step=0
- if(d.picked>=3)d.picked=0
- d.miss=Math.min(2,d.miss)
- function today(){
-  const now=new Date(),day=now.getFullYear()*10000+now.getMonth()*100+now.getDate()+101
-  if(day!==d.day){d.day=day;d.today=d.income=0}
+ const capacity=()=>m.level?2:1
+ const d=s.dining={seats:[],claimed:old.claimed===true}
+ for(const k of ['served','stars','day','today','income','perfect','next','active'])d[k]=nat(old[k])
+ function ticket(guest,recipe,src={}){
+  return {guest:nat(guest)%4,recipe:nat(recipe)%menu.length,step:Math.min(4,nat(src.step)),
+   picked:nat(src.picked)%3,miss:Math.min(2,nat(src.miss)),wrong:nat(src.wrong)&255}
  }
- let timer,phase='',key='',dish,guest,price,paid
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ if(Array.isArray(old.seats)){
+  for(const item of old.seats.slice(0,capacity()))if(item)d.seats.push(ticket(item.guest,item.recipe,item))
+ }else{
+  // 1.23 的结账离场期 step=0，原订单已经付过钱。
+  d.next=d.served
+  if(old.step){d.seats.push(ticket((d.served+1)%4,old.recipe,old));d.next++}
+ }
+ if(d.active>=d.seats.length)d.active=0
+ function waiting(){
+  // 哪一桌先空出来，就把这份候位单交给它。避开在座的街坊和菜品。
+  let guest=(d.next+1)%4,recipe=(d.next+3*m.level)%(3+3*m.level)
+  while(d.seats.some(t=>t.guest===guest))guest=(guest+1)%4
+  while(d.seats.some(t=>t.recipe===recipe))recipe=(recipe+1)%(3+3*m.level)
+  return ticket(guest,recipe)
+ }
+ // 每桌的 v.t 只在送客期间保留刚结账的菜品，d.seats 始终指向可续玩的新订单。
+ const views=[]
+ const addSeat=t=>views.push({t,phase:phases[t.step]})
+ d.seats.forEach(addSeat)
+ function today(){
+  const now=new Date(),day=now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate()
+  if(day!==d.day){d.day=day;d.today=d.income=d.perfect=0;d.claimed=false;save()}
+ }
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const sceneKey=()=>[m.level,m.wear,m.joined,m.job,s.suit,JSON.stringify(m.walls.shop)].join('/')
+ const guestName=t=>alley.neighbors[t.guest][0]
+ const seatName=i=>i?'右桌':'左桌'
+ const charge=t=>12+m.level*2+(3-t.miss)*2
+ const readyGift=()=>!d.claimed&&d.perfect>=3
+ let key='',tipTimer
+ function ledger(){
+  hud()
+  const next=waiting(),n=m.level,complete=d.claimed
+  const reward=complete?'已领 12 文':readyGift()?'领 12 文':'奖励 12 文'
+  popup(heading('今日堂食')+
+   '<section class="dnLog"><div class="dnFigures"><span>招待<b>'+d.today+' 位</b></span><span>餐费<b>'+d.income+' 文</b></span><span>累计口碑<b>★ '+d.stars+'</b></span></div>'+
+   '<div class="dnDaily"><div>今日三星单　'+Math.min(3,d.perfect)+' / 3<small>每日刷新，奖励另计</small></div><button id="dnBonus" '+(readyGift()?'':'disabled')+'>'+icon('coin')+reward+'</button></div>'+
+   '<div class="dnWaiting">'+window.portraits[next.guest]+'<div>下一位 · '+guestName(next)+'<small>想吃'+menu[next.recipe][0]+' · 候位中</small></div>'+plate(next.recipe)+'</div>'+
+   '<p>'+(n?'点桌牌切换，趁一桌烹饪时招呼另一桌。':'扩建到水巷食堂，就能同时招待两桌。')+'<br>按提示各选一份食材。每错一次少一星，保底一星，每星多得 2 文。客人会等你回来。</p>'+
+   '<div class="dnProgress">累计堂食 '+d.served+' 单 · 闯关 '+s.orders+' 单<br>'+(n===2?'月下庭院已开张，九道菜全解锁':('合计满 '+[5,15][n]+' 单，花 '+[90,200][n]+' 文开'+stages[n+1]))+'</div>'+
+   '<div class="buttons"><button class="soft" id="dnReturn">回去招待</button><button id="dnManage" class="primary">'+(n===2?'安排铺务':'去铺务扩建')+'</button></div></section>')
+  document.querySelector('#dnReturn').onclick=hide
+  document.querySelector('#dnManage').onclick=()=>{hide();mido.shop()}
+  document.querySelector('#dnBonus').onclick=()=>{
+   today()
+   if(readyGift()){d.claimed=true;pay(12);sfx('pop')}
+   ledger()
+  }
+ }
  function layout(){
   key=sceneKey()
   root.dataset.stage=m.level
-  root.innerHTML='<div class="dnRoom"><div class="dnTop"><button id="dnLedger">'+icon('coin')+'<span></span></button><strong>'+stages[m.level]+'</strong><button id="dnSettings" aria-label="设置">'+icon('gear')+'</button></div>'+
-   '<button id="dnStars"></button>'+window.mipuFrame('shop')+
+  root.innerHTML='<div class="dnRoom"><div class="dnTop"><button id="dnLedger" aria-label="查看今日堂食账本">'+icon('coin')+'<span></span></button><strong>'+stages[m.level]+'</strong><button id="dnSettings" aria-label="设置">'+icon('gear')+'</button></div>'+
+   '<button id="dnStars"></button><div id="dnSeats"></div>'+window.mipuFrame('shop')+
    '<div id="dnHost">'+shot('suit'+s.suit,'桃夭')+'</div>'+
-   (m.joined&&m.job!=='rest'?'<div id="dnHelper">'+mido.mouse(m.wear)+'</div>':'')+
-   '<div class="dnTables"></div><div id="dnGuest"></div><div id="dnDish"></div><button id="dnTalk"></button><div id="dnCoins"></div><div id="dnPrep"></div><div id="dnHint" aria-live="polite"></div></div>'+
+   (m.joined&&m.job!=='rest'?'<div id="dnHelper">'+mido.mouse(m.wear)+'</div>'+(m.job==='counter'?'<button id="dnCollect" hidden></button>':''):'')+
+   '<div class="dnTables"></div><div id="dnPrep"></div><div id="dnHint" aria-live="polite"></div></div>'+
    '<div class="dnDock"><button id="dnHome">'+alley.houseIcon+'小家</button><button id="dnSuit">'+shot('dress')+'衣橱</button><button id="dnAct"></button><button id="dnPlay">'+shot('basket')+'闯关</button><button id="dnShop">'+shot('book')+'铺务</button></div>'
-  find('.dnRoom').style.backgroundImage='url("'+art['dining'+m.level]+'")'
-  find('.dnTables').style.backgroundImage=find('.dnRoom').style.backgroundImage
+  const room=find('.dnRoom')
+  room.style.backgroundImage=find('.dnTables').style.backgroundImage='url("'+art['dining'+m.level]+'")'
   window.lopPose(find('#dnHost img'),s.suit,'suit',true)
   find('#dnShop').onclick=()=>mido.shop()
   find('#dnHome').onclick=()=>go(7)
   find('#dnSuit').onclick=()=>go(3)
   find('#dnPlay').onclick=()=>go(0)
   find('#dnSettings').onclick=guide
-  find('#dnLedger').onclick=find('#dnStars').onclick=()=>{
-   today()
-   const n=m.level
-   popup(heading('今日堂食')+'<p>招待 '+d.today+' 位街坊　收入 '+d.income+' 文</p><p>累计 '+d.served+' 单　口碑 ★ '+d.stars+'</p><p class="quote">照食谱挑两样食材，选对得三星。<br>每次拿错少一星，保底一星。<br>每星多得 2 文，不限时。</p><p>'+(n===2?'月下庭院已开张':('堂食与闯关共 '+(s.orders+d.served)+' / '+[5,15][n]+' 单<br>扩建至'+stages[n+1]+'需 '+[90,200][n]+' 文'))+'</p><div class="buttons"><button id="dnManage" class="main">去铺务扩建</button></div>')
-   document.querySelector('#dnManage').onclick=()=>{hide();mido.shop()}
+  find('#dnLedger').onclick=find('#dnStars').onclick=ledger
+  find('#dnAct').onclick=()=>act(d.active)
+  const collect=find('#dnCollect')
+  if(collect)collect.onclick=()=>{
+   if(collect.hidden||!collect.isConnected)return
+   const total=cashOut(views.filter(v=>v.phase==='bill'))
+   if(!total)return
+   const helper=find('#dnHelper')
+   helper.classList.add('dnPaid')
+   helper.dataset.paid='代收 +'+total+' 文'
+   clearTimeout(tipTimer)
+   tipTimer=setTimeout(()=>helper.classList.remove('dnPaid'),1350)
   }
-  find('#dnAct').onclick=find('#dnTalk').onclick=act
+  views.forEach((v,i)=>{
+   const node=v.node=document.createElement('div')
+   node.className='dnSeat side'+i
+   node.innerHTML='<div class="dnGuest"></div><div class="dnDish"></div><button class="dnTalk"></button><div class="dnCoins"></div>'
+   room.append(node)
+   v.talk=node.querySelector('.dnTalk')
+   v.talk.onclick=()=>i===d.active?act(i):select(i)
+   node.querySelector('.dnGuest').onclick=()=>select(i)
+   if(views.length===2){
+    const tab=v.tab=document.createElement('button')
+    tab.dataset.seat=i
+    tab.onclick=()=>select(i)
+    find('#dnSeats').append(tab)
+   }
+   fill(v)
+  })
  }
- function setGuest(){
-  guest=(d.served+1)%4
-  // 扩建时已接的订单保持原食谱
-  if(!d.step&&phase!=='leave')d.recipe=(d.served+3*m.level)%(3+3*m.level)
-  dish=menu[d.recipe]
-  root.classList.toggle('dnRight',!!(d.served%2))
-  find('#dnGuest').innerHTML=window.visitorSprites[guest]
+ function fill(v){
+  v.node.querySelector('.dnGuest').innerHTML=window.visitorSprites[v.t.guest]
+  v.node.querySelector('.dnDish').innerHTML=plate(v.t.recipe)+'<i></i><i></i>'
+  v.node.querySelector('.dnCoins').replaceChildren()
  }
- function draw(){
-  const stars=3-d.miss
-  price=12+m.level*2+stars*2
-  const [name,pic,a,b]=dish
-  const t=find('#dnTalk'),actButton=find('#dnAct'),prep=find('#dnPrep')
-  root.dataset.phase=phase
+ function select(i){
+  if(i===d.active)return
+  d.active=i;sfx('tap');save();draw()
+ }
+ function hud(){
+  today()
   find('#dnLedger span').textContent=s.coins
-  find('#dnStars').textContent='★ 口碑 '+d.stars+' ›'
+  const stars=find('#dnStars')
+  stars.classList.toggle('bonus',readyGift())
+  stars.textContent='★ 口碑 '+d.stars+'　│　'+(d.claimed?'今日账本':readyGift()?'领 12 文':'三星单 '+d.perfect+'/3')+' ›'
+  const collect=find('#dnCollect')
+  if(collect){
+   const total=views.reduce((n,v)=>v.phase==='bill'?n+charge(v.t):n,0)
+   collect.hidden=!total
+   collect.textContent='代收 '+total+' 文'
+   collect.setAttribute('aria-label','米兜代收全部待结餐费 '+total+' 文')
+  }
   find('#dnShop').classList.toggle('up',s.orders+d.served>=[5,15][m.level]&&s.coins>=[90,200][m.level])
-  const lines={
-   enter:['迎客','来客啦，准备接单'],
-   order:['接单',alley.neighbors[guest][0]+'想吃'+name+' · 最高 '+(18+m.level*2)+' 文'],
-   prep:['备料','点选 '+pantry[a]+' 和 '+pantry[b]+' · '+'★'.repeat(stars)],
-   cook:['烹饪中',name+'快好啦…'],ready:['上菜','热腾腾的'+name+'，趁热送去吧'],
-   serve:['送餐中','小心烫，慢慢吃～'],eat:['用餐中','咬一口，尝尝味道…'],
-   bill:['收钱','★'.repeat(stars)+'　收取 '+price+' 文'],leave:['送客','已收 '+paid+' 文 · 欢迎再来！']}
-  const [label,hint]=lines[phase]
-  actButton.disabled=!['order','ready','bill'].includes(phase)
-  actButton.innerHTML=(phase==='bill'||phase==='leave'?icon('coin'):shot(phase==='ready'?pic:'steam'))+label
-  find('#dnHint').textContent=hint
-  t.hidden=actButton.disabled
-  t.innerHTML=phase==='bill'?icon('coin')+'结账啦！':phase==='ready'?'这边～':shot(pic)+'来份'+name
-  find('#dnDish').innerHTML=shot(pic)+shot([a,b].find(k=>!['flour','rice',pic].includes(k))||a)+'<i></i><i></i>'
-  prep.replaceChildren()
-  if(phase==='prep'){
-   const other=Object.keys(pantry).filter(k=>k!==a&&k!==b)
-   const i=d.served%other.length,items=[a,other[i],b,other[(i+2)%other.length]]
-   items.unshift(...items.splice((d.served*3+1)%4))
+ }
+ function updateSeat(v,i){
+  const {node,phase,t,talk,tab}=v,active=i===d.active
+  node.dataset.phase=phase
+  node.classList.toggle('current',active)
+  talk.id=active?'dnTalk':''
+  const name=menu[t.recipe][0]
+  const label=phase==='bill'?charge(t)+' 文':phase==='ready'?'这边～':name
+  talk.disabled=false
+  talk.hidden=!['order','ready','bill'].includes(phase)
+  talk.setAttribute('aria-label',(active?labels[phase]:'切换到'+seatName(i))+' · '+guestName(t)+' · '+label)
+  if(talk.dataset.label!==label){
+   talk.dataset.label=label
+   talk.innerHTML=(phase==='bill'?icon('coin'):phase==='ready'?'':plate(t.recipe))+label
+  }
+  if(tab){
+   tab.dataset.phase=phase
+   tab.setAttribute('aria-pressed',String(active))
+   const progress=phase==='prep'&&t.picked?'已选 1/2':labels[phase]
+   const title=seatName(i)+' · '+name+'<small>'+guestName(t)+'　'+progress+'</small>'
+   if(tab.dataset.title!==title){
+    tab.dataset.title=title
+    tab.innerHTML=plate(t.recipe)+'<span>'+title+'</span>'
+   }
+  }
+ }
+ function ingredients(v){
+  const prep=find('#dnPrep')
+  if(v.phase!=='prep'){prep.replaceChildren();delete prep.dataset.ticket;return}
+  const t=v.t,[,a,b]=menu[t.recipe]
+  // 另一桌动画结束时保留手指下的食材，不重新洗牌或播放入场。
+  const key=d.active+'-'+t.recipe
+  if(prep.dataset.ticket!==key){
+   prep.dataset.ticket=key
+   prep.replaceChildren()
+   const kinds=Object.keys(pantry)
+   const other=kinds.filter(k=>k!==a&&k!==b),idx=(t.recipe+t.guest)%other.length
+   const items=[a,other[idx],other[(idx+2)%other.length],b]
+   items.unshift(...items.splice((t.recipe*3+t.guest)%4))
    for(const k of items){
-    const btn=document.createElement('button'),bit=k===a?1:k===b?2:0
+    const btn=document.createElement('button'),bit=k===a?1:k===b?2:0,flag=1<<kinds.indexOf(k)
     btn.innerHTML=shot(k)+pantry[k]
-    btn.disabled=!!(bit&d.picked)
+    btn.disabled=!!((bit&t.picked)||(flag&t.wrong))
+    btn.classList.toggle('wrong',!!(flag&t.wrong))
     btn.onclick=()=>{
-     if(!btn.isConnected||phase!=='prep')return
+     if(btn.disabled||!btn.isConnected||v.phase!=='prep'||v!==views[d.active])return
+     btn.disabled=true
      if(!bit){
-      d.miss=Math.min(2,d.miss+1);sfx('tap');save()
-      find('#dnHint').textContent='再找找 '+pantry[a]+' 和 '+pantry[b]+' · '+'★'.repeat(3-d.miss)
-      btn.classList.add('wrong');btn.disabled=true;return
+      t.wrong|=flag;t.miss=Math.min(2,t.miss+1);sfx('tap')
+      btn.classList.add('wrong')
+     }else{
+      t.picked|=bit;sfx('pop')
+      if(t.picked===3){t.picked=0;t.step=3;save();return run(v,'cook',1650,()=>settle(v,3))}
      }
-     d.picked|=bit;btn.disabled=true;sfx('pop')
-     if(d.picked===3){d.picked=0;run('cook',1450,()=>settle(3))}
-     save()
+     save();draw()
     }
     prep.append(btn)
    }
   }
  }
- function run(next,ms,done){
-  phase=next;draw()
-  timer=setTimeout(done,reduced?250:ms)
- }
- function settle(step){
-  d.step=step;phase=['enter','order','prep','ready','bill'][step];save();draw()
- }
- function arrive(){
-  phase='enter';setGuest();find('#dnCoins').replaceChildren()
-  run('enter',1650,()=>settle(1))
- }
- function act(){
-  if(phase==='order'){sfx('tap');settle(2)}
-  else if(phase==='ready'){
-   sfx('pop')
-   run('serve',1550,()=>run('eat',1700,()=>{sfx('pop');settle(4)}))
-  }else if(phase==='bill'){
-   today()
-   d.served++;d.today++;d.income+=price;d.stars+=3-d.miss;d.step=0;d.miss=0
-   paid=price
-   pay(price);sfx('pop')
-   window.lopPose(find('#dnHost img'),s.suit,'happy',true)
-   find('#dnCoins').innerHTML=reduced?'':icon('coin').repeat(4)
-   run('leave',1900,arrive)
+ function draw(){
+  hud()
+  views.forEach(updateSeat)
+  const v=views[d.active],{phase,t}=v,[name,a,b]=menu[t.recipe],button=find('#dnAct')
+  const serving=views.findIndex(w=>w.phase==='serve')
+  const busy=phase==='ready'&&serving>=0
+  v.talk.disabled=busy
+  root.dataset.phase=phase
+  root.dataset.serving=serving
+  const prefix=views.length>1?seatName(d.active)+' · ':''
+  const other=views[1-d.active]
+  const prompt=other&&['order','ready','bill','prep'].includes(other.phase)?'，可切到'+seatName(1-d.active):'…'
+  const hint={
+   enter:'来客啦，准备接单',order:guestName(t)+'想吃'+name+' · 最高 '+(18+m.level*2)+' 文',
+   prep:(t.picked?'还差 '+pantry[t.picked===1?b:a]:(t.miss?'再找找 ':'点选 ')+pantry[a]+' 和 '+pantry[b])+' · '+'★'.repeat(3-t.miss),
+   cook:name+'在锅里'+prompt,ready:busy?'桃夭正在送菜，稍等一下':name+'出锅啦，趁热送去吧',
+   serve:'小心烫，慢慢吃～',eat:'客人用餐中'+prompt,bill:'★'.repeat(3-t.miss)+'　收取 '+charge(t)+' 文',
+   leave:'已收 '+v.paid+' 文 · 下一位 '+guestName(d.seats[d.active])
   }
+  button.disabled=busy||!['order','ready','bill'].includes(phase)
+  const buttonKey=phase+'-'+t.recipe
+  if(button.dataset.key!==buttonKey){
+   button.dataset.key=buttonKey
+   button.innerHTML=(phase==='bill'||phase==='leave'?icon('coin'):['order','ready'].includes(phase)?plate(t.recipe):shot('steam'))+labels[phase]
+  }
+  const line=prefix+hint[phase]
+  if(find('#dnHint').textContent!==line)find('#dnHint').textContent=line
+  ingredients(v)
  }
- function redraw(){
-  if(key!==sceneKey()){layout();if(phase==='leave')find('#dnGuest').innerHTML=window.visitorSprites[guest];else setGuest()}
+ function run(v,phase,ms,done){
+  v.phase=phase
+  v.timer=setTimeout(done,reduced.matches?240:ms)
   draw()
  }
- today();layout()
- if(d.step){setGuest();settle(d.step)}
- else{d.miss=0;arrive()}
- return {redraw,destroy(){clearTimeout(timer);root.remove()}}
+ function settle(v,step){
+  v.t.step=step;v.phase=phases[step];save();draw()
+ }
+ function arrive(v){
+  if(!views.some(other=>other!==v&&other.phase==='leave'))window.lopPose(find('#dnHost img'),s.suit,'suit')
+  v.t=d.seats[views.indexOf(v)];fill(v)
+  run(v,'enter',1500,()=>settle(v,1))
+ }
+ function act(i){
+  const v=views[i],t=v.t
+  if(v.phase==='order'){sfx('tap');settle(v,2)}
+  else if(v.phase==='ready'&&!views.some(w=>w.phase==='serve')){
+   // 离开页面时已出锅或已上菜的单子无需重做。
+   t.step=4;save();sfx('pop')
+   run(v,'serve',1400,()=>run(v,'eat',1600,()=>{sfx('pop');settle(v,4)}))
+  }else if(v.phase==='bill')cashOut([v])
+ }
+ function cashOut(bills){
+  if(!bills.length)return 0
+  today()
+  let total=0
+  for(const v of bills){
+   const t=v.t,i=views.indexOf(v)
+   v.paid=charge(t)
+   d.served++;d.today++;d.income+=v.paid;d.stars+=3-t.miss
+   if(!t.miss)d.perfect++
+   // 收款和换单在同一次存档完成，离店动画仅展示上一位客人。
+   d.seats[i]=waiting();d.next++
+   total+=v.paid
+   v.phase='leave'
+   v.timer=setTimeout(()=>arrive(v),reduced.matches?240:1700)
+   if(!reduced.matches)v.node.querySelector('.dnCoins').innerHTML=icon('coin').repeat(4)
+  }
+  pay(total);sfx('pop');draw()
+  window.lopPose(find('#dnHost img'),s.suit,'happy',true)
+  return total
+ }
+ function redraw(){
+  if(key!==sceneKey()){
+   while(views.length<capacity()){
+    const seat=waiting()
+    d.next++;d.seats.push(seat);addSeat(seat)
+   }
+   layout();save()
+   for(const v of views)if(v.phase==='enter'&&!v.timer)arrive(v)
+  }
+  draw()
+ }
+ redraw()
+ return {redraw,destroy(){clearTimeout(tipTimer);for(const v of views)clearTimeout(v.timer);root.remove()}}
 }
 
 ;(function(){
@@ -7381,6 +7672,7 @@ function guide(){
   ['Fair','lantern','游园'],['Draw','box','抽卡'],['Dress','dress','换装']
  ].map(([id,pic,label])=>tool('learn'+id,shot(pic)+'学'+label)).join('')+tool('learnHome',alley.houseIcon+'学建房与布置')+'</div></section>'
  popup(heading('米铺小记')+school+'<div class="options">'+tool('audio',s.sound?'音效 · 开':'音效 · 关')+tool('log','开店故事')+'</div><button class="pace" id="pace" aria-pressed="'+s.slow+'"><b>慢速模式</b><small>接桃子、提竿、翻牌更从容</small><i>'+(s.slow?'开':'关')+'</i></button><div class="help">'+[
+  ['steam','堂食','在米铺点气泡接单，照提示选两样食材。上菜后点收钱。扩建后点左桌或右桌切换，选好的食材会留下。每日完成三份三星单，点口碑领 12 文。'],
   ['basket','消消乐','点街坊头像看订单留言。交换相邻食材，横竖连成三个就能收下。凑齐并清完冰块和木箱后自动交单。点剩余步数看花炮规则。提示免费，重排扣一步。'],
   ['suit0','小家','点左上角小屋，花 20 文盖房，另加 88 文扩建。试摆免费，确认购买才会扣钱。打开街坊簿，可邀请收到过点心的客人。'],
   ['rice','菜园','点「小家」里的菜园，收菜后点空地播种，点幼苗浇水。点消消乐的街坊头像，确认用收成补单。'],

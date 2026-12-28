@@ -143,6 +143,17 @@ public final class MainActivity extends Activity {
     }
 
     private final class ExportBridge {
+        // WebView 延迟落盘，快速结束进程时最后一笔可能丢失。
+        // 只存本应用的固定槽位。接口在 WebView 的桥接线程运行。
+        @JavascriptInterface public String readProgress() {
+            return getSharedPreferences("mipu", MODE_PRIVATE).getString("progress", null);
+        }
+
+        @JavascriptInterface public boolean writeProgress(String value) {
+            if (value == null || value.length() > 262144 || !value.startsWith("{")) return false;
+            return getSharedPreferences("mipu", MODE_PRIVATE).edit().putString("progress", value).commit();
+        }
+
         @JavascriptInterface public boolean picture(String name,String data,boolean send) {
             if (name==null || !name.matches("半两米铺-[一-鿿]{1,24}[.]png") ||
                 data==null || data.length()>11200000 || !data.startsWith("data:image/png;base64,")) return false;

@@ -105,6 +105,26 @@
       thread:integer(h.thread), gift:flag(h.gift), history}
   }
 
+  function diningData(value, level) {
+    const d = record(value)
+    const totals = {served:integer(d.served), stars:integer(d.stars), day:integer(d.day),
+      today:integer(d.today), income:integer(d.income)}
+    // 保留旧单桌档的步骤，由进入米铺时的迁移逻辑统一补上客人和新桌。
+    if (d.seats === undefined) {
+      return {...totals, recipe:integer(d.recipe,8), step:integer(d.step,4),
+        picked:integer(d.picked,3), miss:integer(d.miss,2)}
+    }
+    // 从闯关界面扩建后，玩家可能还没回铺开第二桌。
+    check(Array.isArray(d.seats) && d.seats.length >= 1 && d.seats.length <= (level ? 2 : 1))
+    const seats = d.seats.map(item => {
+      const seat = record(item)
+      return {guest:integer(seat.guest,3), recipe:integer(seat.recipe,8), step:integer(seat.step,4),
+        picked:integer(seat.picked,2), miss:integer(seat.miss,2), wrong:integer(seat.wrong,255)}
+    })
+    return {...totals, active:integer(d.active,seats.length-1), next:integer(d.next), seats,
+      perfect:integer(d.perfect), claimed:flag(d.claimed)}
+  }
+
   // 游园三种半局各有自己的可恢复字段，牌面只接受本局图集内的资源名。
   function fairData(value) {
     const f = record(value)
@@ -164,17 +184,13 @@
       check(sent.reduce((a,b)=>a+b,0)===result.orders)
       result.dispatch={sent,pick:integer(d.pick,2)}
     }
-    if(v.dining!==undefined){
-      const d=record(v.dining)
-      result.dining={served:integer(d.served),stars:integer(d.stars),day:integer(d.day),today:integer(d.today),income:integer(d.income),
-        recipe:integer(d.recipe,8),step:integer(d.step,4),picked:integer(d.picked,3),miss:integer(d.miss,2)}
-    }
     if(v.mido!==undefined){
       const m=record(v.mido)
       check(['help','counter','rest'].includes(m.job)&&['flower','fast'].includes(m.plan))
       result.mido={joined:flag(m.joined),job:m.job,plan:m.plan,used:flag(m.used),photo:flag(m.photo),
         memories:m.memories===undefined?[]:ids(m.memories,5),owned:ids(m.owned,6),wear:integer(m.wear,5),charge:integer(m.charge,3),level:integer(m.level,2),bond:integer(m.bond)}
     }
+    if (v.dining !== undefined) result.dining = diningData(v.dining, result.mido?.level)
     if(v.mido?.frames!==undefined){
       const frames=record(v.mido.frames)
       result.mido.frames={}
@@ -221,7 +237,9 @@
 
   const byId = id => document.getElementById(id)
   function summary(label, data) {
-    const rows = [['铜钱',data.coins+' 文'], ['已交单',data.orders+' 份'], ['衣装',data.owned.length+' 套']]
+    const rows = [['铜钱',data.coins+' 文'], ['闯关交单',data.orders+' 份'], ['衣装',data.owned.length+' 套']]
+    const shop = ['临街早铺','水巷食堂','月下庭院'][data.mido?.level || 0]
+    const dining = shop+' · 堂食 '+Number(data.dining?.served || 0)+' 单 · 口碑 '+Number(data.dining?.stars || 0)+' 星'
     const h = data.home
     const home = h?.level ? '小家 '+Number(h.level)+' 级 · 家具 '+h.owned.length+' 件 · 邀客 '+Number(h.invites||0)+' 次' : '尚未建造小家'
     const f = data.farm || farmData()
@@ -229,7 +247,7 @@
     const farm = '已种 '+f.plots.filter(Boolean).length+' 块地 · '+pet
     return '<section class="bk-stats"><h3>'+label+'</h3><div>'+
       rows.map(([name,number]) => '<span>'+name+'<b>'+number+'</b></span>').join('')+
-      '</div><small>'+home+'<br>'+farm+'</small></section>'
+      '</div><small>'+dining+'<br>'+home+'<br>'+farm+'</small></section>'
   }
   const status = '<p id="bkMessage" role="status" aria-live="polite"></p>'
   function message(text, error = false) {
@@ -308,8 +326,9 @@
         try {
           // 游戏内 save() 会吞掉存储异常，恢复须单独核验写入，再由游戏重启完成版本迁移。
           const json = JSON.stringify(incoming)
-          localStorage.setItem(store,json)
-          check(localStorage.getItem(store) === json)
+          const storage = window.mipuStorage || localStorage
+          storage.setItem(store,json)
+          check(storage.getItem(store) === json)
         } catch {
           apply.disabled = false
           return message('未能保存。请检查本机可用空间和存储权限后重试。',true)

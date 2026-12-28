@@ -1,5 +1,14 @@
 # 半两米铺
 
+## 1.24.0 双桌开张
+
+[在线试玩](https://developer-ayou1002.github.io/banliangmipu/) · [经营实录](桃夭/美术/双桌/双桌经营.mp4) · [开发计划与验收](桃夭/开发计划.md)
+
+在水巷食堂和月下庭院，点上方桌牌切换，绿色表示正在照看的桌子。一桌下锅后，可以去另一桌接单、备料。桃夭一次送一桌，刚选过的食材、上桌的菜、未收的账都会保留。客人不催单，点口碑可看下一位街坊。
+
+- 已招募米兜时，在铺务分派「守柜」。点米兜上方的「代收」一次收齐所有待结餐费，也可逐桌收。守柜额外加钱仍适用于闯关订单。
+- 每个本地自然日完成 3 份三星堂食，点上方口碑，再点「领 12 文」。奖励直接进钱袋，与餐费分开记。旧版保留原进度，从升级后开始统计三星单。
+
 进入米铺，点气泡接单，按食谱放入两样食材，出锅后上菜、收钱。点铜钱查今日堂食收入，点铺务扩建。堂食和闯关订单合计满 5 单花 90 文开水巷食堂，满 15 单花 200 文开月下庭院。米兜仍在闯过第 5 关后招募。点闯关可进入原有玩法，点顶部招牌回铺。
 
 ## 双人照片墙
@@ -117,9 +126,9 @@
 
 | 版本 | 文件 | 使用方法 |
 | --- | --- | --- |
-| Android 1.23.0 | [下载 APK](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-1.23.0.apk) | 安卓 10 及以上，使用新版系统 WebView。安装后可离线游玩。 |
-| iPhone 1.23.0 | [下载 Xcode 工程](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-iPhone%E5%B7%A5%E7%A8%8B-1.23.0.zip) | iOS 16.4 及以上。解压后在 Mac 上用 Xcode 选择自己的团队和设备运行。[签名步骤](桃夭/App/iOS/README.md) |
-| 网页 1.23.0 | [下载离线单文件](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA.html) | 下载后用浏览器打开。原版文档和二维码中的私人试玩页需要访问权限。 |
+| Android 1.24.0 | [下载 APK](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-1.24.0.apk) | 安卓 10 及以上，使用新版系统 WebView。安装后可离线游玩。 |
+| iPhone 1.24.0 | [下载 Xcode 工程](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-iPhone%E5%B7%A5%E7%A8%8B-1.24.0.zip) | iOS 16.4 及以上。解压后在 Mac 上用 Xcode 选择自己的团队和设备运行。[签名步骤](桃夭/App/iOS/README.md) |
+| 网页 1.24.0 | [下载离线单文件](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA.html) | 下载后用浏览器打开。原版文档和二维码中的私人试玩页需要访问权限。 |
 | 仓鼠原版 1.0 | [米半两](米半两/游戏/说明.md) | 保留初版角色、玩法、源码和美术。 |
 
 安卓包已在断网的 Android 16 模拟器上从 1.4.1 覆盖升级，盘面和铜钱均保留。iPhone 工程尚待签名与真机验证，仓库不提供签名 IPA。可用 [SHA-256 校验清单](桃夭/App/SHA256.txt) 核对四个 App 交付文件。

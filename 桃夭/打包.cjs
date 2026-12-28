@@ -34,7 +34,7 @@ const pack=JSON.stringify(art)
 const safeRole=JSON.stringify(role).replaceAll('<','\\u003c')
 
 if(rolePath)delete art.part0
-const parts=['兔兔动作','同伴','照片墙','match','merge','fish','花签','锦衣阁','pairs','bamboo','catch','garden','街坊','家具','农趣图','小家','田园','教学','米兜','经营','米铺']
+const parts=['兔兔动作','同伴','照片墙','match','merge','fish','花签','锦衣阁','pairs','bamboo','catch','garden','街坊','家具','农趣图','小家','田园','教学','米兜','餐点','经营','米铺']
 const block=s=>(s==='js'?parts:['match','merge','fish','米铺','锦衣阁','pairs','bamboo','catch','garden','教学','街坊','小家','田园','米兜','经营']).map(n=>get(n+'.'+s)).join('\n')
 const js='const ROLE='+safeRole+';\n'+block('js')
 new Function(js)

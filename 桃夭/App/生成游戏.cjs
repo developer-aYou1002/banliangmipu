@@ -6,7 +6,7 @@ const read = p => fs.readFileSync(path.resolve(__dirname,p),'utf8')
 let html = read('../半两米铺.html')
 // 教学会调用各玩法的组件。核对打包后的页面和本地模块，避免只更新了提示文字。
 const modules = ['教学','米铺','match','merge','fish','garden','pairs','catch','bamboo','锦衣阁','街坊','小家','田园','米兜','经营']
-  .flatMap(name=>[name+'.js',name+'.css']).concat('兔兔动作.js','同伴.js','照片墙.js','花签.js','家具.js','农趣图.js')
+  .flatMap(name=>[name+'.js',name+'.css']).concat('餐点.js','兔兔动作.js','同伴.js','照片墙.js','花签.js','家具.js','农趣图.js')
 for (const name of modules) {
   const source = read('../'+name).trim()
   if (!source || !html.includes(source)) throw Error('缺少最新的 '+name+'，请先在游戏目录运行 node 打包.cjs')
@@ -17,6 +17,8 @@ function edit(needle,value) {
 }
 const policy = "default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
 edit('<meta charset="UTF-8">','<meta charset="UTF-8">\n<meta http-equiv="Content-Security-Policy" content="'+policy+'">')
+edit('localStorage.getItem(STORE)', '(window.mipuStorage || localStorage).getItem(STORE)')
+edit('localStorage.setItem(STORE,JSON.stringify(s))', '(window.mipuStorage || localStorage).setItem(STORE,JSON.stringify(s))')
 edit('</style>', '\n'+read('共享/backup.css')+'\n</style>')
 edit('<script>const ART=', '<script>\n'+read('共享/native.js')+'\n'+read('共享/backup.js')+'\n</script>\n<script>const ART=')
 edit("$('#log').onclick=()=>story(true)",`$('#log').onclick=()=>story(true)

@@ -750,6 +750,7 @@ function guide(){
   ['Fair','lantern','游园'],['Draw','box','抽卡'],['Dress','dress','换装']
  ].map(([id,pic,label])=>tool('learn'+id,shot(pic)+'学'+label)).join('')+tool('learnHome',alley.houseIcon+'学建房与布置')+'</div></section>'
  popup(heading('米铺小记')+school+'<div class="options">'+tool('audio',s.sound?'音效 · 开':'音效 · 关')+tool('log','开店故事')+'</div><button class="pace" id="pace" aria-pressed="'+s.slow+'"><b>慢速模式</b><small>接桃子、提竿、翻牌更从容</small><i>'+(s.slow?'开':'关')+'</i></button><div class="help">'+[
+  ['steam','堂食','在米铺点气泡接单，照提示选两样食材。上菜后点收钱。扩建后点左桌或右桌切换，选好的食材会留下。每日完成三份三星单，点口碑领 12 文。'],
   ['basket','消消乐','点街坊头像看订单留言。交换相邻食材，横竖连成三个就能收下。凑齐并清完冰块和木箱后自动交单。点剩余步数看花炮规则。提示免费，重排扣一步。'],
   ['suit0','小家','点左上角小屋，花 20 文盖房，另加 88 文扩建。试摆免费，确认购买才会扣钱。打开街坊簿，可邀请收到过点心的客人。'],
   ['rice','菜园','点「小家」里的菜园，收菜后点空地播种，点幼苗浇水。点消消乐的街坊头像，确认用收成补单。'],
