@@ -36,7 +36,7 @@ window.alley=(()=>{
   function count(list,n){
    return list.reduce((sum,[who],i)=>sum+(who===id?Math.floor(n/list.length)+Number(i<n%list.length):0),0)
   }
-  return count(requests,s.orders)+count(cakes,s.cakes)
+  return (s.dispatch?.sent?.[id]??count(requests,s.orders))+count(cakes,s.cakes)
  }
  function init(s){
   const h=s.home||{},level=[1,2].includes(h.level)?h.level:0

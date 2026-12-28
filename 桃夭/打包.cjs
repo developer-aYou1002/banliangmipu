@@ -19,6 +19,7 @@ if(rolePath)for(let i=0;i<=30;i++){
 }
 for(let i=0;i<30;i++)if(!art['suit'+i])throw Error('缺少套装 '+i)
 art.route='data:image/jpeg;base64,'+fs.readFileSync(file('美术/街坊合影.jpg')).toString('base64')
+art.midou='data:image/png;base64,'+fs.readFileSync(file('美术/米兜原画.png')).toString('base64')
 const pack=JSON.stringify(art)
 const safeRole=JSON.stringify(role).replaceAll('<','\\u003c')
 

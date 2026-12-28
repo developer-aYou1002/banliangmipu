@@ -110,7 +110,7 @@
    garden('已经浇过水啦，离开菜园也会长大。')
   }
   function garden(msg){
-   const {name:dish,goal}=current(),customer=alley.order(s.orders)
+   const {name:dish,goal}=current(),customer=current().guest
    const missing=Object.entries(goal).filter(([k,n])=>n>(s.progress[k]||0)).map(([k,n])=>names[k]+' × '+(n-(s.progress[k]||0)))
    const useful=Object.keys(portion(s,goal)).length
    const hint=crops.some(k=>goal[k]>(s.progress[k]||0))?'在订单里确认用菜':'水果要在消消乐里收集'

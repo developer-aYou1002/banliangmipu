@@ -159,6 +159,11 @@
       cakes:integer(v.cakes), bonus:integer(v.bonus), found:counts(v.found,collection),
       owned, suit:v.suit, claimed:ids(v.claimed,legacy ? 9 : 12),
       sound:flag(v.sound), silk:silkData(v.silk), home:homeData(v.home), farm:farmData(v.farm)}
+    if(v.dispatch!==undefined){
+      const d=record(v.dispatch),sent=list(d.sent,4).map(n=>integer(n))
+      check(sent.reduce((a,b)=>a+b,0)===result.orders)
+      result.dispatch={sent,pick:integer(d.pick,2)}
+    }
     if(v.mido!==undefined){
       const m=record(v.mido)
       check(['help','counter','rest'].includes(m.job)&&['flower','fast'].includes(m.plan))
