@@ -32,6 +32,7 @@ window.alley=(()=>{
  const customer=([id,wish,reply])=>({id,wish,reply,name:neighbors[id][0],face:window.portraits[id]})
  const order=n=>customer(requests[n%requests.length])
  const cake=n=>customer(cakes[n%cakes.length])
+ const knownGuest=(s,id)=>visits(s,id)>0||s.regulars.visits[id]>0
  function visits(s,id){
   function count(list,n){
    return list.reduce((sum,[who],i)=>sum+(who===id?Math.floor(n/list.length)+Number(i<n%list.length):0),0)
@@ -140,7 +141,7 @@ window.alley=(()=>{
   $('#homeTab').classList.remove('new')
   let tab=h.level&&!h.owned.length?1:0,pick=-1,guest=-1
   const farm=window.farmstead.mount(api,{draw,meet,invitePair(title,detail){guest=-1;pick=-1;draw(title,detail)}})
-  const guests=()=>neighbors.reduce((n,_,i)=>n+Number(visits(s,i)>0),0)
+  const guests=()=>neighbors.reduce((n,_,i)=>n+Number(knownGuest(s,i)),0)
   function changeTab(index){
    tab=index
    pick=-1
@@ -148,21 +149,21 @@ window.alley=(()=>{
   }
   function meet(){
    popup(heading('桃花巷街坊簿')+'<p class="muted">'+
-    (!h.level?'交单结识街坊，盖好小屋就能请客。':'相识 '+guests()+' / 4 · 已招待 '+h.invites+' 人次')+
+    (!h.level?'堂食或交单结识街坊，盖好小屋就能请客。':'相识 '+guests()+' / 4 · 已招待 '+h.invites+' 人次')+
     '</p><section id="addressBook">'+neighbors.map(([name,role],i)=>{
-     const count=visits(s,i)
-     return '<button data-friend="'+i+'"><span class="neighbor-face">'+window.portraits[i]+'</span><span><b>'+name+'　'+farmstead.friendship(s,i)+'</b><small>'+(count?'已送达 '+count+' 份':'还没尝过你的点心')+'</small></span><em>'+(!h.level||!count?'看看':(guest===i||s.farm.guests.includes(i))?'做客中':'邀请')+' ›</em></button>'
+     const count=visits(s,i),served=s.regulars.visits[i]
+     return '<button data-friend="'+i+'"><span class="neighbor-face">'+window.portraits[i]+'</span><span><b>'+name+'　'+farmstead.friendship(s,i)+'</b><small>'+(served?'堂食 '+served+' 次 · 印章 '+specials.count(s.regulars,i)+'/3':count?'已送达 '+count+' 份':'还没尝过你的点心')+'</small></span><em>'+(!h.level||!knownGuest(s,i)?'看看':(guest===i||s.farm.guests.includes(i))?'做客中':'邀请')+' ›</em></button>'
     }).join('')+'</section><div class="buttons">'+tool('backHome','回小家')+main('teaParty',ruralArt('tea')+'街坊茶会')+'</div>')
    $('#teaParty').onclick=farm.teaList
    $('#backHome').onclick=hide
    for(const b of document.querySelectorAll('[data-friend]'))b.onclick=()=>introduce(+b.dataset.friend)
   }
   function introduce(id){
-   const [name,role,bio]=neighbors[id],known=visits(s,id)>0
+   const [name,role,bio]=neighbors[id],known=knownGuest(s,id)
    const can=known&&h.level&&id!==guest&&!s.farm.guests.includes(id)
    const gift=known&&farm.gift(id,meet)
-   popup(face({face:window.portraits[id]})+heading(name)+'<p>'+role+'　'+farmstead.friendship(s,id)+'</p><p class="quote">'+(farmstead.closeWords(s,id)||bio)+'</p>'+(known?gift.html:'')+
-    '<p>'+(can?(s.farm.guests.length?'邀请单独做客会先结束本次茶会。':'来院子里坐一会儿，离开小家时道别。'):!known?'消消乐交单或合米糕出笼，给这位街坊送一次点心就能认识啦。':!h.level?'先盖好小屋，再请街坊过来。':'正在你家做客呢。')+'</p>'+
+   popup(face({face:window.portraits[id]})+heading(name)+'<p>'+role+'　'+farmstead.friendship(s,id)+'</p>'+specials.summary(s,id)+'<p class="quote">'+(farmstead.closeWords(s,id)||bio)+'</p>'+(known?gift.html:'')+
+    '<p>'+(can?(s.farm.guests.length?'邀请单独做客会先结束本次茶会。':'来院子里坐一会儿，离开小家时道别。'):!known?'做一次堂食，或给这位街坊送一次点心就能认识啦。':!h.level?'先盖好小屋，再请街坊过来。':'正在你家做客呢。')+'</p>'+
     '<div class="buttons">'+tool('friendsAgain','街坊簿')+main('invite',can?'请来做客':!known?'去接单':!h.level?'看屋舍':'一起坐坐')+'</div>')
    if(known)gift.bind()
    $('#friendsAgain').onclick=meet
@@ -279,5 +280,5 @@ window.alley=(()=>{
   draw()
   return {garden:farm.garden,redraw:()=>draw(),refreshLesson(restart){if(restart){tab=h.level?1:0;pick=-1}draw()},destroy(){farm.dispose();stage.remove();info.remove()}}
  }
- return {init,order,cake,visits,badge,face,houseIcon,mount,neighbors}
+ return {init,order,cake,visits,knownGuest,badge,face,houseIcon,mount,neighbors}
 })()

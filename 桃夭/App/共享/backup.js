@@ -119,7 +119,8 @@
     const seats = d.seats.map(item => {
       const seat = record(item)
       return {guest:integer(seat.guest,3), recipe:integer(seat.recipe,8), step:integer(seat.step,4),
-        picked:integer(seat.picked,2), miss:integer(seat.miss,2), wrong:integer(seat.wrong,255)}
+        picked:integer(seat.picked,2), miss:integer(seat.miss,2), wrong:integer(seat.wrong,255),
+        signature:seat.signature===undefined?false:flag(seat.signature)}
     })
     return {...totals, active:integer(d.active,seats.length-1), next:integer(d.next), seats,
       perfect:integer(d.perfect), claimed:flag(d.claimed)}
@@ -191,6 +192,16 @@
         memories:m.memories===undefined?[]:ids(m.memories,5),owned:ids(m.owned,6),wear:integer(m.wear,5),charge:integer(m.charge,3),level:integer(m.level,2),bond:integer(m.bond)}
     }
     if (v.dining !== undefined) result.dining = diningData(v.dining, result.mido?.level)
+    if(v.regulars!==undefined){
+      const r=record(v.regulars),limit=3+3*(result.mido?.level||0)
+      result.regulars={special:integer(r.special,limit-1,-1),visits:list(r.visits,4).map(n=>integer(n)),
+        stamps:list(r.stamps,4).map((n,i)=>{
+          check((integer(n,511)&specials.bits(i)&((1<<limit)-1))===n)
+          return n
+        })}
+      for(const seat of result.dining?.seats||[])if(seat.signature)
+        check(seat.step>=2&&seat.recipe<limit&&specials.likes(seat.guest,seat.recipe))
+    }
     if(v.mido?.frames!==undefined){
       const frames=record(v.mido.frames)
       result.mido.frames={}
@@ -239,7 +250,7 @@
   function summary(label, data) {
     const rows = [['铜钱',data.coins+' 文'], ['闯关交单',data.orders+' 份'], ['衣装',data.owned.length+' 套']]
     const shop = ['临街早铺','水巷食堂','月下庭院'][data.mido?.level || 0]
-    const dining = shop+' · 堂食 '+Number(data.dining?.served || 0)+' 单 · 口碑 '+Number(data.dining?.stars || 0)+' 星'
+    const dining = shop+' · 堂食 '+Number(data.dining?.served || 0)+' 单 · 口碑 '+Number(data.dining?.stars || 0)+' 星'+(data.regulars?' · 印章 '+specials.total(data.regulars)+'/12':'')
     const h = data.home
     const home = h?.level ? '小家 '+Number(h.level)+' 级 · 家具 '+h.owned.length+' 件 · 邀客 '+Number(h.invites||0)+' 次' : '尚未建造小家'
     const f = data.farm || farmData()

@@ -36,7 +36,7 @@
    if(!crops.includes(p?.crop)||!natural(p.ready)||(i===2&&!s.home.level))return null
    return {crop:p.crop,ready:Math.min(p.ready,Date.now()+seconds[p.crop]*1000),watered:p.watered===true}
   })
-  const guests=pairs.find(([a,b])=>s.home.level&&a===f.guests?.[0]&&b===f.guests?.[1]&&alley.visits(s,a)&&alley.visits(s,b))
+  const guests=pairs.find(([a,b])=>s.home.level&&a===f.guests?.[0]&&b===f.guests?.[1]&&alley.knownGuest(s,a)&&alley.knownGuest(s,b))
   const produce=Object.fromEntries(crops.map(k=>[k,natural(f.produce?.[k])]))
   s.farm={plots,produce,pet:validPet(f.pet)?f.pet:'',feeds:natural(f.feeds),catFeeds:natural(f.catFeeds),
    favor:list('favor',4),bonds:list('bonds',6),guests:guests?guests.slice(0,2):[]}
@@ -163,7 +163,7 @@
     bind(){
      $('#sendGift').onclick=()=>{
       if(!bag[k])return garden('种'+plants[k]+'能收获'+names[k]+'，'+name(id)+'很喜欢。')
-      if(!alley.visits(s,id)||n!==points(s,id))return
+      if(!alley.knownGuest(s,id)||n!==points(s,id))return
       bag[k]--;f.favor[id]=add(f.favor[id],2);save();sfx('win')
       popup(alley.face({face:window.portraits[id]})+heading(name(id))+
        caption('收下了'+names[k]+'，好感 +2　'+friendship(s,id))+
@@ -186,10 +186,10 @@
    })
   }
   function teaList(){
-   const available=s.home.level&&alley.neighbors.filter((_,i)=>alley.visits(s,i)).length>=2
+   const available=s.home.level&&alley.neighbors.filter((_,i)=>alley.knownGuest(s,i)).length>=2
    pane('teaBook',heading('巷口茶会')+caption(!s.home.level?'先盖好小屋，就能摆茶席啦。':!available?'交单或送糕，认识两位街坊再来吧。':'选两位街坊，用两份收成备一桌茶点。')+
     '<div class="g-list">'+pairs.map(([a,b,k],i)=>{
-     const met=alley.visits(s,a)&&alley.visits(s,b),v=f.bonds[i]
+     const met=alley.knownGuest(s,a)&&alley.knownGuest(s,b),v=f.bonds[i]
      return '<button data-pair="'+i+'" '+(!met||!s.home.level?'disabled':'')+'>'+pairFaces(a,b)+'<span><b>'+name(a)+'和'+name(b)+'</b><small>'+(met?heart(v,bond(v)):'等两人都来过米铺')+'</small></span>'+
       '<em>'+(i===together()?'做客中':names[k]+' × 2')+'</em></button>'
     }).join('')+'</div>'+tool('teaBack','回街坊簿'))
@@ -208,7 +208,7 @@
    $('#teaAgain').onclick=teaList
    $('#startTea').onclick=()=>{
     if(!can)return garden('茶点还缺'+names[k]+'，种点'+plants[k]+'吧。')
-    if(!s.home.level||!alley.visits(s,a)||!alley.visits(s,b)||bag[k]<2||f.bonds[i]!==n)return
+    if(!s.home.level||!alley.knownGuest(s,a)||!alley.knownGuest(s,b)||bag[k]<2||f.bonds[i]!==n)return
     bag[k]-=2;f.bonds[i]=add(n,1);f.guests=[a,b]
     for(const id of f.guests)f.favor[id]=add(f.favor[id],1)
     s.home.invites=add(s.home.invites,2);save();sfx('win');lesson.finishHome()

@@ -6,10 +6,13 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  const find=q=>root.querySelector(q)
  const stages=['临街早铺','水巷食堂','月下庭院']
  const pantry={rice:'香米',peach:'蜜桃',leaf:'茶叶',yam:'紫薯',berry:'红果',flour:'米粉',shrimp:'鲜虾',carp:'鲤鱼'}
- const menu=[
-  ['桃花糕','peach','flour'],['青团','rice','leaf'],['紫薯糕','yam','flour'],
-  ['鲜虾粥','rice','shrimp'],['红果团','berry','flour'],['茶香鱼','carp','leaf'],
-  ['桃花酿丸','peach','rice'],['双鲜煲','shrimp','carp'],['红果薯泥','berry','yam']]
+ const {menu}=specials
+ const regular=specials.mount({s,popup,heading,hide,save,sfx,draw})
+ // 只预览未接单客人的选择，备料开始后每桌各自持有固定食谱。
+ function offer(t){
+  const k=s.regulars.special
+  return t.step<2&&specials.likes(t.guest,k)?{...t,recipe:k,signature:true}:t
+ }
  const plate=window.diningPlate
  const phases=['enter','order','prep','ready','bill']
  const labels={enter:'迎客',order:'接单',prep:'备料',cook:'烹饪中',ready:'上菜',serve:'送餐中',eat:'用餐中',bill:'收钱',leave:'送客'}
@@ -19,7 +22,8 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  for(const k of ['served','stars','day','today','income','perfect','next','active'])d[k]=nat(old[k])
  function ticket(guest,recipe,src={}){
   return {guest:nat(guest)%4,recipe:nat(recipe)%menu.length,step:Math.min(4,nat(src.step)),
-   picked:nat(src.picked)%3,miss:Math.min(2,nat(src.miss)),wrong:nat(src.wrong)&255}
+   picked:nat(src.picked)%3,miss:Math.min(2,nat(src.miss)),wrong:nat(src.wrong)&255,
+   signature:src.step>=2&&src.signature===true&&specials.likes(guest,recipe)}
  }
  if(Array.isArray(old.seats)){
   for(const item of old.seats.slice(0,capacity()))if(item)d.seats.push(ticket(item.guest,item.recipe,item))
@@ -53,7 +57,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  let key='',tipTimer
  function ledger(){
   hud()
-  const next=waiting(),n=m.level,complete=d.claimed
+  const next=offer(waiting()),n=m.level,complete=d.claimed
   const reward=complete?'已领 12 文':readyGift()?'领 12 文':'奖励 12 文'
   popup(heading('今日堂食')+
    '<section class="dnLog"><div class="dnFigures"><span>招待<b>'+d.today+' 位</b></span><span>餐费<b>'+d.income+' 文</b></span><span>累计口碑<b>★ '+d.stars+'</b></span></div>'+
@@ -74,7 +78,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   key=sceneKey()
   root.dataset.stage=m.level
   root.innerHTML='<div class="dnRoom"><div class="dnTop"><button id="dnLedger" aria-label="查看今日堂食账本">'+icon('coin')+'<span></span></button><strong>'+stages[m.level]+'</strong><button id="dnSettings" aria-label="设置">'+icon('gear')+'</button></div>'+
-   '<button id="dnStars"></button><div id="dnSeats"></div>'+window.mipuFrame('shop')+
+   '<button id="dnStars"></button><button id="dnSignature"></button><div id="dnSeats"></div>'+window.mipuFrame('shop')+
    '<div id="dnHost">'+shot('suit'+s.suit,'桃夭')+'</div>'+
    (m.joined&&m.job!=='rest'?'<div id="dnHelper">'+mido.mouse(m.wear)+'</div>'+(m.job==='counter'?'<button id="dnCollect" hidden></button>':''):'')+
    '<div class="dnTables"></div><div id="dnPrep"></div><div id="dnHint" aria-live="polite"></div></div>'+
@@ -88,6 +92,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   find('#dnPlay').onclick=()=>go(0)
   find('#dnSettings').onclick=guide
   find('#dnLedger').onclick=find('#dnStars').onclick=ledger
+  find('#dnSignature').onclick=()=>regular.open(d.seats[d.active])
   find('#dnAct').onclick=()=>act(d.active)
   const collect=find('#dnCollect')
   if(collect)collect.onclick=()=>{
@@ -129,6 +134,13 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  function hud(){
   today()
   find('#dnLedger span').textContent=s.coins
+  const badge=find('#dnSignature'),k=s.regulars.special
+  badge.classList.toggle('spNews',regular.unread.size>0)
+  if(badge.dataset.recipe!==String(k)){
+   badge.innerHTML=k<0?icon('flower')+'选招牌 ›':plate(k)+'招牌·'+menu[k][0]+' ›'
+   badge.setAttribute('aria-label',k<0?'选招牌，查看印章册':'换招牌，当前是'+menu[k][0])
+   badge.dataset.recipe=k
+  }
   const stars=find('#dnStars')
   stars.classList.toggle('bonus',readyGift())
   stars.textContent='★ 口碑 '+d.stars+'　│　'+(d.claimed?'今日账本':readyGift()?'领 12 文':'三星单 '+d.perfect+'/3')+' ›'
@@ -142,7 +154,8 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   find('#dnShop').classList.toggle('up',s.orders+d.served>=[5,15][m.level]&&s.coins>=[90,200][m.level])
  }
  function updateSeat(v,i){
-  const {node,phase,t,talk,tab}=v,active=i===d.active
+  const {node,phase,talk,tab}=v,active=i===d.active,t=offer(v.t)
+  talk.classList.toggle('spHouse',phase==='order'&&!!t.signature)
   node.dataset.phase=phase
   node.classList.toggle('current',active)
   talk.id=active?'dnTalk':''
@@ -203,7 +216,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  function draw(){
   hud()
   views.forEach(updateSeat)
-  const v=views[d.active],{phase,t}=v,[name,a,b]=menu[t.recipe],button=find('#dnAct')
+  const v=views[d.active],{phase}=v,t=offer(v.t),[name,a,b]=menu[t.recipe],button=find('#dnAct')
   const serving=views.findIndex(w=>w.phase==='serve')
   const busy=phase==='ready'&&serving>=0
   v.talk.disabled=busy
@@ -213,8 +226,8 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   const other=views[1-d.active]
   const prompt=other&&['order','ready','bill','prep'].includes(other.phase)?'，可切到'+seatName(1-d.active):'…'
   const hint={
-   enter:'来客啦，准备接单',order:guestName(t)+'想吃'+name+' · 最高 '+(18+m.level*2)+' 文',
-   prep:(t.picked?'还差 '+pantry[t.picked===1?b:a]:(t.miss?'再找找 ':'点选 ')+pantry[a]+' 和 '+pantry[b])+' · '+'★'.repeat(3-t.miss),
+   enter:'来客啦，准备接单',order:guestName(t)+' · '+(s.regulars.visits[t.guest]?'第 '+(s.regulars.visits[t.guest]+1)+' 次来':'初次来')+' · '+(t.signature?'♥ +1':'最高 '+charge(t)+' 文'),
+   prep:name+' · '+(t.picked?'还差 '+pantry[t.picked===1?b:a]:(t.miss?'再找找 ':'点选 ')+pantry[a]+' 和 '+pantry[b])+' · '+'★'.repeat(3-t.miss),
    cook:name+'在锅里'+prompt,ready:busy?'桃夭正在送菜，稍等一下':name+'出锅啦，趁热送去吧',
    serve:'小心烫，慢慢吃～',eat:'客人用餐中'+prompt,bill:'★'.repeat(3-t.miss)+'　收取 '+charge(t)+' 文',
    leave:'已收 '+v.paid+' 文 · 下一位 '+guestName(d.seats[d.active])
@@ -226,7 +239,15 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    button.innerHTML=(phase==='bill'||phase==='leave'?icon('coin'):['order','ready'].includes(phase)?plate(t.recipe):shot('steam'))+labels[phase]
   }
   const line=prefix+hint[phase]
-  if(find('#dnHint').textContent!==line)find('#dnHint').textContent=line
+  const voice=phase==='order'?specials.greet(s.regulars,t.guest):
+   phase==='bill'&&t.signature?specials.profiles[t.guest].thanks:phase==='leave'?v.review:''
+  const hintNode=find('#dnHint')
+  if(hintNode.dataset.line!==line+voice){
+   hintNode.dataset.line=line+voice;hintNode.textContent=line
+   if(voice){
+    const extra=document.createElement('span');extra.className='dnLine';extra.textContent=voice;hintNode.append(extra)
+   }
+  }
   ingredients(v)
  }
  function run(v,phase,ms,done){
@@ -244,7 +265,11 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  }
  function act(i){
   const v=views[i],t=v.t
-  if(v.phase==='order'){sfx('tap');settle(v,2)}
+  if(v.phase==='order'){
+   Object.assign(t,offer(t))
+   v.node.querySelector('.dnDish').innerHTML=plate(t.recipe)+'<i></i><i></i>'
+   sfx('tap');settle(v,2)
+  }
   else if(v.phase==='ready'&&!views.some(w=>w.phase==='serve')){
    // 离开页面时已出锅或已上菜的单子无需重做。
    t.step=4;save();sfx('pop')
@@ -258,6 +283,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   for(const v of bills){
    const t=v.t,i=views.indexOf(v)
    v.paid=charge(t)
+   v.review=regular.record(t)
    d.served++;d.today++;d.income+=v.paid;d.stars+=3-t.miss
    if(!t.miss)d.perfect++
    // 收款和换单在同一次存档完成，离店动画仅展示上一位客人。
