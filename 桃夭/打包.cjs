@@ -4,19 +4,20 @@ const file=n=>path.join(__dirname,n)
 const dist='手机版/dist/'
 fs.mkdirSync(file(dist),{recursive:true})
 const get=n=>fs.readFileSync(file(n),'utf8'),put=(n,s)=>fs.writeFileSync(file(n),s)
-// 可选的角色包目录包含角色.json、suit0.png 至 suit23.png，允许另附 ending.png。
+// 可选的角色包目录包含角色.json、suit0.png 至 suit29.png，允许另附 ending.png。
 // 提供角色包时在构建阶段整体替换。游戏只持有稳定的服装编号。
 const rolePath=process.argv[2]?path.resolve(process.argv[2]):null
 const role=JSON.parse(fs.readFileSync(rolePath?path.join(rolePath,'角色.json'):file('角色.json'),'utf8'))
-if(!role.name||!role.species||!role.sayings?.length||role.tales?.length!==4||role.outfits?.length!==24||!role.promise)throw Error('请检查角色配置和 24 套造型')
+if(!role.name||!role.species||!role.sayings?.length||role.tales?.length!==4||role.outfits?.length!==30||!role.promise)throw Error('请检查角色配置和 30 套造型')
 const art=JSON.parse(get('美术/游戏图包.json'))
-if(rolePath)for(let i=0;i<=24;i++){
- const key=i===24?'ending':'suit'+i
+if(rolePath)for(let i=0;i<=30;i++){
+ const key=i===30?'ending':'suit'+i
  const fn=path.join(rolePath,key+'.png')
- if(i===24&&!fs.existsSync(fn))continue
+ if(i===30&&!fs.existsSync(fn))continue
+ if(i<30)for(const pose of ['happy','sleep','shy'])delete art[pose+i]
  art[key]='data:image/png;base64,'+fs.readFileSync(fn).toString('base64')
 }
-for(let i=0;i<24;i++)if(!art['suit'+i])throw Error('缺少套装 '+i)
+for(let i=0;i<30;i++)if(!art['suit'+i])throw Error('缺少套装 '+i)
 art.route='data:image/jpeg;base64,'+fs.readFileSync(file('美术/街坊合影.jpg')).toString('base64')
 const pack=JSON.stringify(art)
 const safeRole=JSON.stringify(role).replaceAll('<','\\u003c')

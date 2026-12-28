@@ -1,6 +1,6 @@
-# 半两米铺 1.10.0 · Android
+# 半两米铺 1.11.0 · Android
 
-把 `半两米铺-1.10.0.apk` 传到安卓手机，在文件管理器里打开，按系统提示安装。启动图标是穿粉色古装的桃夭。最低系统为 Android 10，需支持现代网页特性的 Android 系统 WebView。若设备的 WebView 长期未更新，请先更新。
+把 `半两米铺-1.11.0.apk` 传到安卓手机，在文件管理器里打开，按系统提示安装。启动图标是穿粉色古装的桃夭。最低系统为 Android 10，需支持现代网页特性的 Android 系统 WebView。若设备的 WebView 长期未更新，请先更新。
 
 从 1.5.0 升级时，先导出一份进度备份，再用同签名 APK 直接更新。保留原应用即可沿用进度。
 
@@ -26,6 +26,6 @@ export ANDROID_SDK_ROOT="$HOME/Library/Android/sdk"
 bash build.sh
 ```
 
-如 SDK 目录不同，可分别设置 `ANDROID_JAR` 和 `BUILD_TOOLS`。也可以用 `MIPU_APK` 指定输出文件绝对路径。应用标识为 `cn.halfrice.mipu`，构建号 200，目标 API 36。Android WebView 在应用内拦截唯一的资源入口，文件直接来自 APK。清单没有申请网络或共享存储权限。
+如 SDK 目录不同，可分别设置 `ANDROID_JAR` 和 `BUILD_TOOLS`。也可以用 `MIPU_APK` 指定输出文件绝对路径。应用标识为 `cn.halfrice.mipu`，构建号 210，目标 API 36。Android WebView 在应用内拦截唯一的资源入口，文件直接来自 APK。清单没有申请网络或共享存储权限。
 
 首次运行脚本时会在 `~/.local/share/banliang-mipu/signing/` 生成专用的本地签名密钥与密码文件。后续构建复用同一身份。请私下安全保管整个目录，切勿随源码分享。在另一台电脑上重新生成密钥会使已有版本无法直接覆盖安装。更换签名前先导出存档。构建时可用 `MIPU_SIGN_DIR` 指向原签名目录。

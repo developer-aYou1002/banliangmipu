@@ -247,7 +247,32 @@ function unlock(){
  try{ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume().catch(()=>{})}catch{}
 }
 document.addEventListener('pointerdown',unlock,{passive:true})
+// 耳朵随情绪切换独立手绘姿态，衣装编号始终取当前试穿或已穿戴项。
+let mood='suit',moodTimer,idleTimer
+const expressions={suit:'日常',happy:'欢呼',shy:'害羞',sleep:'瞌睡'}
+function portrait(){
+ const id=mode===3?selected:s.suit
+ const el=mode===7?$('#yardBunny img'):pet
+ if(!el)return
+ const key=art[mood+id]?mood+id:'suit'+id
+ if(el.dataset.pose!==key){el.dataset.pose=key;el.src=art[key]}
+ el.alt=ROLE.name+' · '+looks[id]+' · '+expressions[mood]
+}
+function react(pose){
+ clearTimeout(moodTimer)
+ mood=pose;portrait()
+ if(pose==='happy'||pose==='shy')moodTimer=setTimeout(()=>react('suit'),1900)
+}
+function wake(){
+ if(mood==='sleep')react('suit')
+ clearTimeout(idleTimer)
+ idleTimer=setTimeout(()=>react('sleep'),30000)
+}
+for(const e of ['pointerdown','keydown'])document.addEventListener(e,wake,true)
+wake()
 function sfx(key){
+ if(key==='win'||key==='merge')react('happy')
+ if(key==='fail')react('shy')
  if(!s.sound||!ac||ac.state!=='running')return
  const [start,end,sec,vol,type='sine']={tap:[700,540,.078,.039],pop:[350,940,.115,.069],cast:[610,180,.25,.042],merge:[505,1160,.195,.054],fail:[240,125,.166,.033,'triangle'],win:[630,1400,.295,.055,'triangle']}[key]||[420,700,.1,.04]
  const osc=ac.createOscillator(),g=ac.createGain(),now=ac.currentTime
@@ -298,9 +323,8 @@ function current(){
 const targets=()=>Object.entries(current().goal).filter(([k,n])=>(s.progress[k]||0)<n).map(([k])=>k)
 function head(){
  if(mode===7){engine?.redraw();showMoney();return}
- pet.src=art['suit'+(mode===3?selected:s.suit)]
- pet.alt=ROLE.name+' · '+looks[mode===3?selected:s.suit]
- ham.setAttribute('aria-label',mode===1?'小掌柜袖袋，点击存取食材':'和'+ROLE.name+'说话')
+ portrait()
+ ham.setAttribute('aria-label',mode===1?'小掌柜袖袋，点击存取食材':'和'+ROLE.name+'说话，看看害羞的耳朵')
  let html=''
  if(mode===6){engine?.redraw?.();showMoney();return}
  if(mode===0){
@@ -396,7 +420,7 @@ function collectOrder(counts,combo,hits=[]){
   head();save()
   if(!targets().length)note('食材已齐，还需清障 · '+obstacleText())
   else if(broken.length)note('清障 ×'+broken.length+'　'+goods.join(' '))
-  else if(goods.length){note((combo>1?combo+' 连消！':'')+goods.join('　'));animate(ham,'nod')}
+  else if(goods.length){if(combo>1)react('happy');note((combo>1?combo+' 连消！':'')+goods.join('　'));animate(ham,'nod')}
   else note('消掉订单里的食材就能交单啦')
   return
  }
@@ -488,6 +512,7 @@ function recipe(){
 }
 function go(index){
  if(index===mode)return
+ react('suit')
  leaving=true;engine?.destroy?.();engine=null;leaving=false
  tray.replaceChildren();tools.replaceChildren()
  $('#cheek').hidden=true;$('#toast').classList.remove('show');$('#spark').innerHTML=''
@@ -519,13 +544,13 @@ function go(index){
   })
   showMoney()
  }else if(mode===7){
-  engine=alley.mount({s,names,current,readOrder,tray,tools,shot,icon,tool,main,heading,popup,hide,save,lesson,pay,sfx,note,go,spark})
+  engine=alley.mount({s,react,names,current,readOrder,tray,tools,shot,icon,tool,main,heading,popup,hide,save,lesson,pay,sfx,note,go,spark})
  }else ledger()
 }
 ham.onclick=()=>{
  animate(ham,'nod')
  if(mode===1){engine.pocket();return}
- sfx('pop');note(sayings[Math.floor(Math.random()*sayings.length)])
+ react('shy');sfx('pop');note(sayings[Math.floor(Math.random()*sayings.length)])
 }
 
 let category='全'
@@ -562,14 +587,14 @@ function closet(focus=false){
  const previous=tray.querySelector('.cloth-list')?.scrollTop||0
  const shown=looks.map((name,i)=>i).filter(accepts)
  const own=s.owned.includes(selected),r=tierFor(selected),redeemable=r>=0&&!own
- const prizeLook=selected>=21,locked=prizeLook&&!own
+ const prizeLook=selected>=21&&selected<24,locked=prizeLook&&!own
  const target=festival.goals[selected-21]
  const fairTag='<span class="tier fg-grade">游园</span>'
  const title=locked?'已集 '+festival.sets(s.fair)+' / '+target+' 套章':redeemable?spool+'锦缎 '+s.silk.thread:('已收集 '+s.owned.length+' / '+looks.length)
  $('#order').insertAdjacentHTML('beforeend','<div class="cloth-count">'+(prizeLook?fairTag:r<0?'':silktag(r))+title+'</div>')
  tray.innerHTML='<div class="rack"><div class="pick-tier">'+filters.map(f=>'<button data-select="'+f+'" aria-pressed="'+(f===category)+'">'+(f==='全'?'全部':f)+'</button>').join('')+'</div><div class="cloth-list">'+shown.map(i=>{
   const have=s.owned.includes(i),lv=tierFor(i)
-  return '<button class="look silk'+lv+'" aria-pressed="'+(selected===i)+'" data-id="'+i+'">'+(i>=21?fairTag:lv<0?'':silktag(lv))+shot('suit'+i)+'<b>'+looks[i]+'</b><span class="'+(s.suit===i?'worn':'')+'">'+(have?(s.suit===i?'穿戴中':'已拥有'):i>=21?'集 '+festival.goals[i-21]+' 套章':lv<0?icon('coin')+' '+price[i]:spool+' '+silkPool.need[lv]+' 兑换')+'</span></button>'
+  return '<button class="look silk'+lv+'" aria-pressed="'+(selected===i)+'" data-id="'+i+'">'+(i>=21&&i<24?fairTag:lv<0?'':silktag(lv))+shot('suit'+i)+'<b>'+looks[i]+'</b><span class="'+(s.suit===i?'worn':'')+'">'+(have?(s.suit===i?'穿戴中':'已拥有'):i>=21&&i<24?'集 '+festival.goals[i-21]+' 套章':lv<0?icon('coin')+' '+price[i]:spool+' '+silkPool.need[lv]+' 兑换')+'</span></button>'
  }).join('')+'</div></div>'
  const box=$('.cloth-list')
  box.scrollTop=previous
@@ -610,11 +635,24 @@ function closet(focus=false){
   popup(heading(looks[selected])+(prizeLook?fairTag:r<0?'':silktag(r))+'<div class="large">'+shot('suit'+selected)+'</div><p>'+about[selected]+'</p>'+(own?'<a id="saveLook" class="primary" download="'+ROLE.name+'·'+looks[selected]+'.png">保存透明立绘</a>':main('ok','继续试穿')),()=>{
    if(mode===3&&!own){lesson.mirror();lesson.dress(selected,category)}
   })
-  if(own){
-   const c=document.createElement('canvas');c.width=c.height=640
-   const link=$('#saveLook'),pic=new Image();pic.onload=()=>{c.getContext('2d').drawImage(pic,0,0);link.href=c.toDataURL()}
-   pic.src=art['suit'+selected]
-  }else $('#ok').onclick=hide
+  const mirror=$('.large img'),link=$('#saveLook')
+  $('.large').insertAdjacentHTML('afterend','<div class="earChoices">'+Object.entries(expressions).map(([key,name])=>'<button data-ear="'+key+'" aria-pressed="'+(key==='suit')+'">'+name+'</button>').join('')+'</div>')
+  function preview(key){
+   for(const b of $$('.earChoices button'))b.setAttribute('aria-pressed',b.dataset.ear===key)
+   mirror.alt=looks[selected]+' · '+expressions[key]
+   if(link){
+    link.removeAttribute('href')
+    link.download=ROLE.name+'·'+mirror.alt+'.png'
+    mirror.onload=()=>{
+     const c=document.createElement('canvas');c.width=c.height=640
+     c.getContext('2d').drawImage(mirror,0,0,640,640);link.href=c.toDataURL()
+    }
+   }
+   mirror.src=art[key+selected]||art['suit'+selected]
+  }
+  for(const b of $$('.earChoices button'))b.onclick=()=>preview(b.dataset.ear)
+  preview('suit')
+  if(!own)$('#ok').onclick=hide
  }
  lesson.dress(selected,category)
 }

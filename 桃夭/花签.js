@@ -5,8 +5,8 @@ const silkPool=(()=>{
  const rates=[60,27,10,2.5,.5],refund=[1,2,5,12,30],need=[3,6,12,24,60]
  const price={1:20,10:180}
  const gift=20,marks={1:2,10:16}
- const sets=ROLE.outfits.slice(5,21)
- const groups=[[5,6,7,8],[9,10,11,12],[13,14,15,16],[17,18,19],[20]]
+ const groups=[[5,6,7,8,24],[9,10,11,12,25,26],[13,14,15,16,27],[17,18,19,28],[20,29]]
+ const sets=groups.flat().map(id=>ROLE.outfits[id])
  function tier(id){return groups.findIndex(ids=>ids.includes(id))}
  function init(s){
   const old=s.silk||{}

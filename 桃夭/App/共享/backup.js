@@ -97,7 +97,8 @@
     const history = h.history.map(v => {
       record(v)
       check([0,1,2,5,12,30].includes(v.silk))
-      return {id:integer(v.id,20,5), no:integer(v.no,total,1), fresh:flag(v.fresh),
+      check(v.id<21||v.id>=24)
+      return {id:integer(v.id,29,5), no:integer(v.no,total,1), fresh:flag(v.fresh),
         silk:v.silk, guarantee:flag(v.guarantee)}
     })
     return {total, sr:integer(h.sr,9), ssr:integer(h.ssr,29),
@@ -140,7 +141,7 @@
   function clean(value) {
     const v = record(value)
     const legacy = v.fair === undefined
-    const owned = ids(v.owned, legacy ? 21 : 24)
+    const owned = ids(v.owned, legacy ? 21 : 30)
     check(owned.includes(0) && owned.includes(v.suit))
     const match = {}, merge = {}, fish = {}
     if (!empty(v.match)) match.board = board(v.match.board,25,ingredients)
@@ -154,7 +155,7 @@
       fish.perfectCount = integer(v.fish.perfectCount,fish.total)
     }
     const result = {coins:integer(v.coins), orders:integer(v.orders),
-      progress:counts(v.progress,ingredients,21), match, merge, fish,
+      progress:counts(v.progress,ingredients,30), match, merge, fish,
       cakes:integer(v.cakes), bonus:integer(v.bonus), found:counts(v.found,collection),
       owned, suit:v.suit, claimed:ids(v.claimed,legacy ? 9 : 12),
       sound:flag(v.sound), silk:silkData(v.silk), home:homeData(v.home), farm:farmData(v.farm)}
