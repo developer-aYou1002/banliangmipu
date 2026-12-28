@@ -181,7 +181,7 @@
   function book(){
    page('窗下的街坊',scene(k.view?2:0)+'<div class="buttons">'+button('Kid','月牙',k.view?'soft':'primary')+button('Wood','木伯',k.view?'primary':'soft')+'</div>'+
     [1,2,3,6].map((n,j)=>'<p class="kwQuote">'+(n<=k.count+1?'第 '+n+' 回 · '+(!k.view&&j===1?memory():story[+k.view][j]):'再交 '+(n-k.count-1)+' 单，听下一段。')+'</p>').join('')+
-    '<p>来取过糕的街坊 · '+(guests.filter((_,i)=>k.good&(1<<i)).join('、')||'还没来')+'</p>'+prize.map((n,i)=>frontier()>=220+i*20?button('Gift'+i,n+([k.sign][i]?' · 已挂':' ›')):'').join('')+button('Back','回小窗','kwTxt'))
+    '<p>来取过糕的街坊 · '+(guests.filter((_,i)=>k.good&(1<<i)).join('、')||'还没来')+'</p>'+prize.map((n,i)=>frontier()>=220+i*20?(i===0?button('Gift0',n+(k.sign?' · 已挂':' ›')):'<p>'+n+' · '+['','笼仔的案台','窗台花箱','裁衣桌','米铺外景'][i]+'</p>'):'').join('')+button('Back','回小窗','kwTxt'))
    link('Gift0',()=>{k.sign=!k.sign;keep();book()})
    link('Wood',()=>{k.view=true;keep();book()});link('Kid',()=>{k.view=false;keep();book()});link('Back',desk)
   }

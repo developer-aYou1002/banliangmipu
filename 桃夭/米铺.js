@@ -868,6 +868,7 @@ window.longTable=window.startTable({s,popup,hide,save,heading,shot,sfx,go,mode:(
 const windowApi={s,popup,hide,heading,save,sfx,shot,art,pay,head,go,note,mode:()=>mode,mido,refresh:()=>engine?.redraw?.()}
 window.kiosk=window.startKiosk(windowApi)
 window.cook=window.cookClub({...windowApi,lesson,refresh:()=>engine?.refreshLesson?.()})
+window.loft=window.loftHouse(windowApi)
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:8)
 window.addEventListener('hashchange',()=>{

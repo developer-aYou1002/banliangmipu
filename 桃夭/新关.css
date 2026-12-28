@@ -56,4 +56,15 @@
 .riverSieve.flipped{background:#38765c;color:white;border-color:#fff0b4}
 .mb-tile:has(.riverSieve) .riverWisp{left:auto;right:0;width:40%;bottom:5%}
 @media(prefers-reduced-motion:no-preference){.riverSieve.flipped{animation:turnBamboo .33s ease-out both}@keyframes turnBamboo{from{transform:rotateY(90deg)}65%{transform:scale(1.1)}to{opacity:0}}}
+
+.riverSpring{left:2%;bottom:2%;width:43%;aspect-ratio:1;background:#d7faff;border:.42cqw solid #2488b5;border-radius:50%;box-shadow:0 .45cqw .3cqw #804b2444;z-index:4;font:bold 4.6cqw/1 system-ui}
+.riverSpring svg{width:85%}
+.riverSpring.dry{background:#fff6d1;border-color:#637f33;color:#b83d58;border-radius:40% 40% 25% 25%;box-shadow:inset 0 -.72cqw #819e42;padding-bottom:.75cqw}
+.riverSpring.bloom{background:#258670;border-color:#eeffce;color:white}
+.riverChannel{inset:2%;border-radius:20%;border:.65cqw dashed #1976a0;z-index:2}
+.riverChannel.open{border-style:solid;background:#ade7ec33;border-color:#46899a}
+.riverChannel.flowing{border-style:solid;border-color:#28b1dc;box-shadow:inset 0 0 0 .46cqw #d1ffff;background:#71eafa30}
+.riverJoin{width:13%;height:9%;border-radius:50%;background:#35b4db;border:.25cqw solid #b5f5ff;z-index:3}
+.riverJoin.j4{left:-9%;top:45%}.riverJoin.j6{right:-9%;top:45%}
+.riverJoin.j0,.riverJoin.j10{width:9%;height:13%;left:46%}.riverJoin.j0{top:-9%}.riverJoin.j10{bottom:-9%}
 #counter[data-mode="0"] #tools #learn{white-space:pre-line;line-height:1.08;text-wrap:balance;padding:0 .4cqw}

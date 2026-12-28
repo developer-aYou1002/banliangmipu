@@ -81,6 +81,14 @@ function simulation(){
  assert.deepEqual(trail.restore(220,once.mission).faces,[2])
  assert.deepEqual(trail.advance(once,[17],true,row).mission.faces,[2])
  assert.equal(trail.label(trail.advance(once,[17],true,col).mission),'')
+ const garden={ice:[],wood:[],mission:trail.restore(240)}
+ const dry=trail.advance(garden,[17,18])
+ assert.equal(trail.label(dry.mission),'浇花1')
+ assert.deepEqual(trail.restore(240,{...dry.mission,dug:[-1,16,30,16]}).dug,[16])
+ assert.equal(trail.label(trail.advance(dry,[16]).mission),'')
+ const final={ice:[],wood:[],mission:trail.restore(259)}
+ assert.equal(trail.label(trail.advance(final,[7,12,17,16,18]).mission),'')
+ assert.equal(trail.label(trail.advance(final,[1,6,11,16,21,3,8,13,18,23]).mission),'')
  const rates=[]
  const start=Math.max(1,Number(process.env.FROM||1))
  let worst=36

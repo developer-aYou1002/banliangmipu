@@ -105,6 +105,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   const room=find('.dnRoom')
   window.alleyBook.mount(room)
   window.kiosk.mount(room)
+  window.loft.shop(room)
   room.style.backgroundImage=find('.dnTables').style.backgroundImage='url("'+art['dining'+m.level]+'")'
   shopDecor.paint(room,s.decor)
   window.needle.paint()
@@ -160,6 +161,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   v.node.querySelector('.dnGuest').innerHTML=window.visitorSprites[v.t.guest]
   v.node.querySelector('.dnDish').innerHTML=plate(v.t.recipe)+'<i></i><i></i>'
   v.node.querySelector('.dnCoins').replaceChildren()
+  window.loft.admire(v.node,v.t.guest)
  }
  function select(i){
   if(i===d.active)return

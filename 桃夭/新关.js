@@ -188,10 +188,43 @@
    ['双色桃包','04303',14,[6,-12,18],'cross',{sieves:[6,13]},[7,11,17],[8,16]],
    ['随船小食','05304',17,[-7,12,16],'cross',{sieves:[8,16]},[7,11,13,17],[6,12,18]],
    ['纸包两两','60035',15,[6,-12,18],'cross',{sieves:[7,13]},[6,8,16,18],[11,12,17]])
+  const canal=(spring,beds,tiles)=>({canal:{spring,beds,tiles}})
+  add('窗台新芽',
+   ['小满的花籽','33000',11,[16,18],null,canal(15,[19],[16,17,18])],
+   ['花箱初绿','30300',12,[6,12,18],'col',canal(2,[22],[7,12,17])],
+   ['金盏团子','40003',12,[7,11,16],'row',canal(4,[0],[1,2,3]),[1,3]],
+   ['桃花小饮','35000',13,[8,12,-16],null,canal(21,[3],[16,17,18,13,8]),[7,11]])
+  add('一瓢井水',
+   ['石井甜汤','40040',12,[6,11,18],'row',canal(5,[17],[6,7,12]),[7,17]],
+   ['白露花饮','00304',13,[7,12,18],'col',canal(14,[6],[13,12,11,8,7]),[10,18]],
+   ['两行薄荷','30500',14,[6,13,-18],null,canal(0,[14],[1,2,7,12,13,5,10,11]),[8,16],[6]],
+   ['木勺点露','03304',13,[8,11,-17],'cross',canal(22,[4],[17,12,7,2,3,18,19,14,9]),[],[8,13]])
+  add('水分两路',
+   ['花边青饼','40500',13,[7,12,17],'row',canal(2,[10,14],[7,12,11,13])],
+   ['日照窗台','04004',14,[8,-12,16],'col',canal(10,[2,22],[11,12,7,17]),[6,18]],
+   ['翠叶初分','00434',15,[7,12,-18],null,canal(20,[5,23],[15,16,17,18,10,11,6]),[7,17],[12]],
+   ['雨水紫团','44005',13,[-6,13,17],'cross',canal(4,[10,22],[3,8,13,12,11,17,18,23]),[2,7,16],[6,14]])
+  add('冰下春溪',
+   ['春水茶饼','30400',13,[7,11,18],'row',canal(10,[14],[11,12,13,5,6,7,8,9]),[11,12,13]],
+   ['冰泉甜果','03304',14,[8,12,16],'col',canal(22,[2],[17,12,7,21,16,11,6,1]),[7,12,17],[18]],
+   ['融雪花盏','05005',15,[7,-12,18],'cross',canal(14,[1,21],[13,12,7,17,2,22,8,18,3,23]),[7,12,17],[6,16]],
+   ['斜桥东风','50504',14,[6,8,-12,17],'cross',canal(1,[10,23],[6,11,12,17,22,5,2,3,8,13,18]),[6,11,12,17],[7,16]])
+  add('燕子来信',
+   ['小满的回信','45000',14,[6,8,17],'col',canal(2,[6,18],[7,12,13,17]),[10,14],[11]],
+   ['窗上蓝花','03404',15,[7,-11,18],'row',canal(10,[3,23],[11,12,13,8,18,7,17,2,22]),[6,12,16],[9,19]],
+   ['夹花信笺','50403',14,[6,-12,18],'cross',canal(22,[0,4],[17,12,7,2,1,3,11,13,6,8,5,9]),[7,11,12,13,17],[10,14]],
+   ['燕归花开','05505',13,[-6,16,-18],'cross',canal(2,[21,23],[7,12,17,1,6,11,16,3,8,13,18]),[7,12,17],[10,14]])
   // 新章接在这里。
  }
  const task=i=>stages[i-100]
  const adjacent=(a,b)=>Math.abs(a%5-b%5)+Math.abs(Math.floor(a/5)-Math.floor(b/5))===1
+ // 已凿开的水道永久保留。从泉眼向四邻灌水，孤立的水道要等上游接通。
+ function waterway(canal,dug){
+  const {spring,beds}=canal,wet=new Set([spring])
+  for(const p of wet)for(const n of dug)if(!wet.has(n)&&adjacent(p,n))wet.add(n)
+  const dry=beds.filter(b=>![...wet].some(i=>adjacent(i,b)))
+  return {wet,dry}
+ }
  function restore(i,old){
   const def=task(i)
   if(!def)return null
@@ -210,6 +243,7 @@
    result.heat=active?prior.heat:0
   }
   if(def.sieves)result.faces=def.sieves.map((_,k)=>[0,1,2,3].includes(prior.faces?.[k])?prior.faces[k]:3)
+  if(def.canal)result.dug=def.canal.tiles.filter(p=>Array.isArray(prior.dug)&&prior.dug.includes(p))
   return result
  }
  function describe(i){
@@ -222,6 +256,7 @@
   if(t.needle)rules.push(t.lamps?'按数字顺序在灯笼格消除，点亮席边的小灯。':'从红色针脚开始，按数字顺序消除针脚上的食材。提前碰到后面的针脚不会扣分。')
   if(t.bowls)rules.push('两碗趁热。在碗格消除，再用 3 步点亮另一碗。同一步点亮两碗也行，超时只需重新点亮。')
   if(t.sieves)rules.push('每只竹筛横竖各消一次，箭头只显示还差的方向。十字花炮的交点能翻两面。')
+  if(t.canal)rules.push('消掉虚线框里的食材，接通蓝色水滴与花畦。只走上下左右，选一条路通水就行。')
   return rules.join('')
  }
  const flips=m=>m.faces.reduce((n,x)=>n+(x&1)+(x>>1),0)
@@ -234,6 +269,10 @@
   if(m.sewn<nPins)todo.push((task(m.stage).lamps?'灯':'针')+(m.sewn+1)+'/'+nPins)
   if(m.served===false)todo.push(m.hot<0?'热碗×2':'余'+m.heat+'步')
   if(m.faces&&flips(m))todo.push('翻筛'+flips(m))
+  if(m.dug){
+   const left=waterway(task(m.stage).canal,m.dug).dry.length
+   if(left)todo.push('浇花'+left)
+  }
   return todo.join(' · ')
  }
  // 一次消除与每一轮连消都各自推进。木箱被拆后，从这一轮起就可通过。
@@ -284,6 +323,7 @@
    }
   }
   if(def.sieves)next.faces=def.sieves.map((p,k)=>m.faces[k]&~(axes[p]||0))
+  if(def.canal)next.dug=def.canal.tiles.filter(p=>m.dug.includes(p)||hits.includes(p))
   return {ice,wood,mission:next}
  }
  function value(zone,hits,axes){
@@ -299,6 +339,11 @@
   if(!m.served&&n.served)score+=164
   else if(m.hot===-1&&n.hot>=0)score+=52
   if(m.faces)score+=82*(flips(m)-flips(n))
+  const canal=task(m.stage).canal
+  if(canal){
+   const before=waterway(canal,m.dug),after=waterway(canal,n.dug)
+   if(before.dry.length)score+=20*(n.dug.length-m.dug.length)+19*(after.wet.size-before.wet.size)+80*(before.dry.length-after.dry.length)
+  }
   return score
  }
  function paint(root,m,old){
@@ -324,6 +369,22 @@
    if(mask)pin(p,'riverSieve'+(mask===3?'':' turned'),'竹筛，还需'+['','横消','竖消','横消与竖消'][mask],['','↔','↕','✚'][mask])
    else if(old?.faces?.[k])pin(p,'riverSieve flipped','已翻好两面','✓')
   })
+  if(def.canal){
+   const {spring,beds,tiles}=def.canal
+   const {wet,dry}=waterway(def.canal,m.dug)
+   const icon=(i,kind,title,inner)=>pin(i,'riverSpring '+kind,title,inner)
+   icon(spring,'source','泉眼，挖水道去浇花','<svg viewBox="0 0 28 30"><path d="M14 2Q4 13 4 18a10 10 0 0 0 20 0Q24 13 14 2" fill="#4da6e1" stroke="#174e88" stroke-width="2"/><path d="M10 14Q6 19 11 22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>')
+   for(const bed of beds)icon(bed,dry.includes(bed)?'dry':'bloom',dry.includes(bed)?'花畦，等水来':'花畦开花了',dry.includes(bed)?'✿':'✓')
+   for(const p of tiles){
+    const open=m.dug.includes(p),flowing=wet.has(p)
+    if(!open&&!dry.length)continue
+    pin(p,'riverChannel '+(flowing?'flowing':open?'open':'dig'),flowing?'已通水':open?'水道等上游接通':'消除以挖开水道','')
+    if(open)for(const q of [...wet,...beds]){
+     if(!flowing||!adjacent(p,q))continue
+     pin(p,'riverJoin j'+(q-p+5),'水流','')
+    }
+   }
+  }
   const pins=task(m.stage).needle
   if(pins){
    if(m.sewn>=2&&!task(m.stage).lamps){
@@ -378,7 +439,7 @@
  // 练习只借用棋盘引擎，真实的订单、米兜蓄力、菜篮与花炮均不接入。
  function practice({idx,demo,onBack,popup,hide,sfx,route,entries,art,shot,save,budgets,barriers,petals,layers,boosts,decorateBoard}){
   const [dish,goal]=entries[idx]
-  const lesson=idx>=220?['翻面竹筛','把十字花炮移到竹筛上，横竖各翻一面。','翻好两面啦！平常也可以分两次消。']:idx>=200?['两碗趁热','交换亮起的两格，一起点亮两只碗。','两碗都热啦！分开点亮时，第二碗要在三步内赶上。']:idx>=180?['渡口送香','交换亮起的两格，一次送米又添香。','两笼沾桂香，米袋也装船啦！']:idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
+  const lesson=idx>=240?['引水过花畦','交换亮起的两格，凿开一条水道。','泉眼通到花畦啦！岔路任选，浇到花就好。']:idx>=220?['翻面竹筛','把十字花炮移到竹筛上，横竖各翻一面。','翻好两面啦！平常也可以分两次消。']:idx>=200?['两碗趁热','交换亮起的两格，一起点亮两只碗。','两碗都热啦！分开点亮时，第二碗要在三步内赶上。']:idx>=180?['渡口送香','交换亮起的两格，一次送米又添香。','两笼沾桂香，米袋也装船啦！']:idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
   const $=id=>document.getElementById(id)
   const max=demo?6:budgets[idx]
   let game,run,zone,state,progress,finished,exited
@@ -460,6 +521,11 @@
   else if(next.served===false&&before.hot>=0&&next.hot<0)effects.push('凉啦，重新热两碗')
   else if(next.hot>=0)effects.push('再热一碗 · 余'+next.heat+'步')
   if(next.faces&&flips(next)<flips(before))effects.push(flips(next)?'翻好 '+(flips(before)-flips(next))+' 面':'竹筛翻齐啦')
+  if(next.dug){
+   const canal=task(next.stage).canal
+   const blooms=waterway(canal,before.dug).dry.length-waterway(canal,next.dug).dry.length
+   if(blooms)effects.push('花开啦 ×'+blooms)
+  }
   return effects.join(' · ')
  }
  function request(i,alley,dish){
@@ -469,6 +535,8 @@
   if(i===219)return {...alley.order(0),wish:'今天她说要请我一起吃，两只碗都得是热的。',reply:'这块价牌是月牙写的，挂在小窗正合适。'}
   if(i===220)return {...alley.order(1),wish:'我从笼仔那儿借了个筛子，横竖都得过一次。',reply:'细细的米粉，刚好做个花样子。'}
   if(i===239)return {...alley.order(2),wish:'两位船客，一人一袋，劳你用竹筛筛细些。',reply:'一袋桂花，一袋红果，闻味道就知道是哪份啦。'}
+  if(i===240)return {...alley.order(1),wish:'挖条浅浅的水渠，花畦就不怕渴了。',reply:'第一朵蓝花，留给你的窗边。'}
+  if(i===259)return {...alley.order(3),wish:'两畦花想喝水，走中间近，走两边好挖。',reply:'小满说，燕子来信开花时，风铃也响了。'}
   if(i===199)return {...alley.order(3),wish:'这是最后一份请帖。掌柜，我帮你把灯点起来吧。',reply:'桃花糕留了一半，大的那块给你！长桌合影可以换上夜景啦。'}
   if(i===180)return {...alley.order(2),wish:'今晚一条船，正好把米袋和桂花糕一起送去长桌。',reply:'浮浮已经替你留好座位啦。'}
   if(i===160)return {...alley.order(0),wish:'你来给我送一份茶点，顺道学绣只小兔好不好？',reply:'耳朵歪一点儿，像你！铃枝说这下可以拆掉铃铛上的布了。'}

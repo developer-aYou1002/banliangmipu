@@ -1,0 +1,107 @@
+/* 花窗木牌和铺子里的插花 */
+#loftLink{z-index:1;position:absolute;left:50%;top:19.2cqw;translate:-50% 0;min-height:10.6cqw;font:900 3.6cqw var(--kai);color:#783611;gap:.5cqw;border:.5cqw solid #854327;border-radius:5cqw;background:linear-gradient(#fffbed,#ffda7f);box-shadow:0 .7cqw #863818aa,inset 0 .55cqw #fffde2;padding:0 2.1cqw 0 1cqw;white-space:nowrap}
+#loftLink svg{width:10.3cqw;height:10.3cqw;filter:drop-shadow(0 .3cqw #fff)}
+#loftLink.lfNew:after{content:"";position:absolute;width:3cqw;height:3cqw;top:0;right:.3cqw;background:#ed532c;border:.4cqw solid #fff7da;border-radius:50%}
+.lfVase{position:absolute;left:10%;top:41%;width:17cqw;height:18cqw;filter:drop-shadow(0 .8cqw .3cqw #572b1880);pointer-events:none}
+#dining[data-stage="0"] .lfVase{left:19%;top:51%}
+.dnSeat.lfAdmire[data-phase="order"] .dnGuest svg{animation:lfSniff 2s ease-out, dnBob 2s ease-in-out 2s infinite}
+.dnSeat.lfAdmire[data-phase="order"] .dnGuest:after{content:"✿";font-size:6cqw;position:absolute;color:#ffc4bc;text-shadow:.2cqw .35cqw #ad4325;bottom:50%;right:3%;opacity:0;animation:lfFragrance 1.8s 2 both}
+#lfPanel{--plum:#913d22;--lfMat:#e4aa69}
+#page #lfPanel h2{font-size:5.65cqw;padding-inline:4cqw}
+#lfPanel svg,.lfVase svg{width:100%;height:100%;display:block}
+#lfPanel button{border:.45cqw solid #b97338;padding:1.2cqw .75cqw;font-size:3.55cqw;border-radius:3.2cqw;background:linear-gradient(#fffce9,#ffe4a7);box-shadow:inset 0 .48cqw #fff9dc,0 .6cqw #ba7032}
+#lfPanel button:active{translate:0 .35cqw}
+#lfPanel button:disabled{opacity:.65}
+#lfPanel button[aria-pressed=true]{background:linear-gradient(#398875,#176755);border-color:#215242;color:#fff9d9;box-shadow:inset 0 .55cqw #87bc94,0 .55cqw #214938}
+#lfPanel button.lfPrimary{color:#fffbe4;background:linear-gradient(#f69241,#ce451d);border-color:#9d3e18;text-shadow:0 .2cqw #aa4324;box-shadow:inset 0 .6cqw #ffcc72,0 .65cqw #8d3415}
+.lfRow,.lfTabs,.lfLetter,.lfSeeds,.lfRack{display:flex;align-items:stretch;justify-content:center;gap:1.6cqw;margin:2.5cqw 0 .7cqw}
+.lfRow>button,.lfTabs>button,.lfRack>button{min-height:10.6cqw;flex:1;min-width:0}
+.lfTabs{margin:1cqw auto 3cqw}
+#lfPanel .lfTabs button{min-height:9.5cqw;border-radius:5cqw}
+.lfLine{color:#824222;background:#ffdf9d80;font-size:3.52cqw;line-height:1.5;border-radius:2.8cqw;padding:1.5cqw 2cqw;margin:2.4cqw 0;text-wrap:pretty}
+.lfLine[role=status]:last-of-type{color:#236453}
+.lfSeeds>div{width:30%;font-size:3.65cqw}
+#lfPanel .lfSeeds svg{height:19cqw}
+.lfLetter{height:31cqw}
+#lfPanel .lfLetter>*{height:100%;width:33cqw;display:block}
+#lfPanel .lfBox{position:relative;flex-direction:column;gap:.1cqw;background:linear-gradient(#addfcf,#ffface 50%,#bfdd82 50%,#d6ee9b 62%,#fff5d9 62%);padding:1cqw 0 1.4cqw;font-size:3.95cqw;border-radius:3.3cqw}
+#lfPanel .lfBox svg{height:19cqw;filter:drop-shadow(0 .6cqw .2cqw #5c38182e)}
+#lfPanel .lfBox small{background:#286a58;color:#fff5d8;border-radius:4cqw;font-size:3.25cqw;padding:.5cqw 2.1cqw}
+#lfPanel .lfLocked{filter:saturate(.5)}
+#lfPanel .lfLocked small{background:#9d6436}
+#lfPanel .lfBox[data-phase="2"]{border-color:#c35920;background:linear-gradient(#ffd385,#ffeeb1 50%,#c2de7d 50%,#e4f18d 62%,#fff6d0 62%)}
+#lfPanel .lfBox[data-phase="2"] small{background:#bd481d}
+#lfPanel .lfBox[data-phase="2"] svg{animation:lfRock 3s ease-in-out infinite;transform-origin:50% 100%}
+.lfList{display:grid;gap:2.6cqw;margin:3cqw 0}
+#lfPanel .lfList button{gap:2cqw;padding:1.7cqw 2.2cqw;text-align:left;justify-content:flex-start;min-height:17.5cqw}
+#lfPanel .lfList button>svg,#lfPanel .lfList button>span{width:15cqw;height:15.5cqw;flex-shrink:0}
+#lfPanel .lfList strong{font-size:4cqw;color:#245d51}
+#lfPanel .lfList small{display:block;font-size:3.3cqw;font-weight:600;margin-top:.5cqw;color:#89431e}
+#lfPanel .lfList b{margin-left:auto;font-size:3.3cqw;text-align:center;flex-shrink:0}
+.lfRoom,.lfStage{position:relative;isolation:isolate;overflow:hidden;margin:3cqw 0 1cqw;border:.62cqw solid #93542b;border-radius:3.3cqw;background:repeating-linear-gradient(#f1b86b 0,#ffdc91 12%,#df9046 13%,#ab512d 14%);box-shadow:0 .7cqw #8a461e}
+.lfStage{height:37cqw}
+.lfWall{position:relative;width:100%;aspect-ratio:320/108;background:#ffe69c}
+.lfWall>svg{position:absolute;inset:0}
+.lfWall .lfCurtain{position:absolute;inset:4% 55% 24% 22%;overflow:hidden}
+.lfFrames{position:absolute;inset:18% 24% 18% 47%;display:flex;align-items:center;justify-content:center;gap:3%}
+.lfFrames:not(:empty){background:#d18e53;box-shadow:inset 0 0 0 .5cqw #8e451e;border-radius:1.6cqw}
+.lfFrames>span{flex:1;min-width:0;height:82%;display:grid;place-items:center}
+.lfRuler{position:absolute;right:22%;height:92%;width:8%;bottom:3%}
+.lfBell{position:absolute;top:3%;left:40%;width:9%;transform-origin:50% 0;animation:lfRock 3s infinite;filter:drop-shadow(0 .4cqw .2cqw #61311455)}
+.lfHost,.lfStage .lfVisitor,.lfStation,.lfPlate,.lfStool{position:absolute;height:80%;width:36%;bottom:10%;right:7%;filter:drop-shadow(0 .6cqw .2cqw #80471e50)}
+.lfHost img,.lfWaiter img{width:100%;height:100%;object-position:center bottom}
+.lfStation{width:22%;height:44%;bottom:7%;left:22%}
+.lfMat,.lfDrag{position:absolute;bottom:0;left:5%;width:90%;height:52%;border-radius:55%;background:var(--lfMat);border:.6cqw solid #95502a;box-shadow:inset 0 -.7cqw #733d2138,0 .5cqw #a05c30;transform:rotate(-6deg)}
+.lfMat:after,.lfDrag:after{content:"";position:absolute;inset:9%;border:.34cqw dashed #fff7bc;border-radius:50%}
+.lfPet{position:absolute;inset:-8% 0 8%;transform-origin:50% 80%;animation:breathe 2.7s ease-in-out infinite}
+.lfPlate{width:13%;height:25%;left:6%;bottom:8%}
+.lfStool{width:17%;height:39%;left:41%;bottom:4%}
+.lfStage .lfVisitor{width:25%;height:62%;bottom:15%;left:39%;animation:lfGreet .9s both}
+.lfVisit.wood .lfVisitor{height:74%;left:34%;bottom:10%}
+.lfVisit.measure .lfVisitor{left:54%;bottom:26%}
+.lfVisit.measure .lfHost{right:56%}
+.lfVisit.sit .lfVisitor{left:37%;bottom:22%;animation:lfSit 1.4s ease both}
+.lfVisit.sit .lfHost{right:1%}
+.lfVisit.wood .lfStation,.lfVisit.measure .lfStation,.lfVisit.wood .lfStool{visibility:hidden}
+.lfSketch{margin:0 auto;width:51%;transform:rotate(-3deg)}
+.lfSketch .lfRoom{border:.9cqw solid #fffcec;box-shadow:0 .2cqw 1.2cqw #70301b7a}
+.lfSketch .lfFloor{height:20cqw}
+.lfSketch .lfRunner,.lfSketch .lfFloor b{display:none}
+.lfFloor{position:relative;height:39cqw;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);background:linear-gradient(35deg,#ffd98794,transparent 50%),repeating-linear-gradient(transparent 0,transparent 16%,#9e4d2950 16.1%,#9e4d2950 16.66%)}
+.lfFloor>span,#lfPanel .lfFloor>button{position:relative;display:grid;place-items:center;padding:0;min-height:0;min-width:0}
+#lfPanel .lfFloor button{box-shadow:none;border-radius:0;background:#fff2c12e;border:.23cqw dashed #914c2380}
+#lfPanel .lfFloor button[aria-pressed=true]{background:#a7df9c;box-shadow:inset 0 0 0 .65cqw #26725e}
+.lfFloor b{font-weight:900;background:#995433;border-radius:3cqw;font-size:2.9cqw;color:#fff5c0;padding:.5cqw 1.9cqw;white-space:nowrap}
+.lfFloor .lfObject{position:absolute;bottom:4%;left:5%;width:90%;height:126%;pointer-events:none;filter:drop-shadow(0 .65cqw .3cqw #80441b44)}
+.lfFloor .lfObject.flip{transform:scaleX(-1)}
+.lfFloor .lfPaw{position:absolute;top:28%;left:31%;height:45%;width:38%;opacity:.62;transform:rotate(13deg)}
+.lfFloor .lfRunner,.lfFloor .lfWaiter,.lfFloor .lfLoftCake{position:absolute;top:0;left:25%;width:25%;height:33.333%;pointer-events:none}
+.lfFloor .lfRunner>svg{filter:drop-shadow(0 .65cqw .3cqw #80441b55);transform:translateY(-10%)}
+.lfFloor .lfWaiter{left:49%;top:55%;height:42%}
+.lfFloor .lfLoftCake{top:-31%;left:2%;height:30%;width:20%}
+.lfEditing .lfFloor{height:36cqw}
+.lfDusk{background:linear-gradient(#c98859,#ffd89b)}
+.lfDusk .lfWall>svg{filter:sepia(.45) hue-rotate(-47deg) saturate(1.22)}
+#lfPanel .lfRack button{position:relative;flex-direction:column;gap:.5cqw;font-size:3.28cqw}
+#lfPanel .lfRack button svg{height:12cqw}
+.lfRack i{position:absolute;right:.65cqw;top:.5cqw;width:4cqw;height:4cqw;font-size:3.2cqw;font-style:normal;border-radius:5cqw;background:#27654a;color:white}
+.lfRunner.lfNap>svg{transform-origin:50% 80%;animation:lfSleep 4.8s ease-in-out infinite}
+.lfRunner.lfNap b{position:absolute;left:80%;top:-22%;color:#5d3932;background:none;animation:lfFragrance 2.5s infinite}
+.lfRunner.lfKnead i{position:absolute;bottom:6%;left:30%;height:22%;width:20%;border:.45cqw solid #7f4323;border-radius:55%;background:#fff1ca;animation:lfPaws .9s infinite alternate ease-in-out}
+.lfRunner.lfKnead i+i{left:51%;animation-delay:-.9s}
+.lfParcel{position:absolute;bottom:12%;left:46%;width:36%}
+.lfDrag{left:56%;bottom:-5%;width:80%;height:45%;transform:rotate(19deg)}
+.lfJog>svg{animation:lfStep .32s 12 alternate}
+.lfSniff .lfVisitor{animation:lfSniff 1.6s}
+@keyframes lfSniff{20%,65%{transform:rotate(-14deg) translate(-4%,6%)}}
+@keyframes lfFragrance{0%{opacity:0;translate:0 0}30%{opacity:1}100%{opacity:0;translate:35% -90%}}
+@keyframes lfRock{50%{rotate:8deg}}
+@keyframes lfGreet{from{translate:-12cqw 0;opacity:0}}
+@keyframes lfSit{0%{translate:-6cqw 4cqw;opacity:.3}50%{translate:0 -2.6cqw}100%{translate:0 0}}
+@keyframes lfSleep{25%,70%{transform:rotate(-10deg) scale(1.12,.77)}}
+@keyframes lfPaws{to{transform:translateY(-42%)}}
+@keyframes lfStep{to{transform:translateY(-22%) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){#lfPanel *,#loftLink,.lfAdmire .dnGuest:after{animation:none!important;transition:none!important}}
+
+#lfPanel .lfFloor button{position:relative}
+#lfPanel i.lfMove{position:absolute;top:0;right:.3cqw;background:#ae3f2a;border:.32cqw solid #fff8da;border-radius:50%;width:5cqw;height:5cqw;color:#fff7ce;font:900 3.1cqw/4.4cqw var(--kai);box-shadow:0 .5cqw #77391f}
