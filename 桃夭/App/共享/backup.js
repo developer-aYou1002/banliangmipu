@@ -159,6 +159,12 @@
       cakes:integer(v.cakes), bonus:integer(v.bonus), found:counts(v.found,collection),
       owned, suit:v.suit, claimed:ids(v.claimed,legacy ? 9 : 12),
       sound:flag(v.sound), silk:silkData(v.silk), home:homeData(v.home), farm:farmData(v.farm)}
+    if(v.mido!==undefined){
+      const m=record(v.mido)
+      check(['help','counter','rest'].includes(m.job)&&['flower','fast'].includes(m.plan))
+      result.mido={joined:flag(m.joined),job:m.job,plan:m.plan,used:flag(m.used),photo:flag(m.photo),
+        owned:ids(m.owned,5),wear:integer(m.wear,4),charge:integer(m.charge,3),level:integer(m.level,2),bond:integer(m.bond)}
+    }
     if(v.challenge!==undefined){
       const c=record(v.challenge)
       const powers=list(c.powers,25).map(k=>{check(['','row','col','cross'].includes(k));return k})

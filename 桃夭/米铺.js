@@ -235,7 +235,7 @@ function out(){
  popup(heading('这单用完步数啦')+(obstacleText()?'<p>还剩 '+obstacleText()+'，先重试清障吧。</p>':'')+'<p>重试加步 · 本关累计 +'+Math.min(2,route.help+1)+' 步</p>'+'<p>免费重试会清空本单食材和花炮，已用的收成不返还。菜园能补食材，不能清障。</p><div class="buttons">'+tool('rescue','看订单')+main('retryOrder','重新挑战')+'</div>')
  $('#rescue').onclick=readOrder
  $('#retryOrder').onclick=()=>{
-  hide();route.help=Math.min(2,route.help+1);route.cleared=[];route.picked=[];route.touched=[];challenge.used=0;challenge.powers.fill('');supplyPower();s.progress={}
+  hide();mido.reset();route.help=Math.min(2,route.help+1);route.cleared=[];route.picked=[];route.touched=[];challenge.used=0;challenge.powers.fill('');supplyPower();s.progress={}
   head();engine.retry()
  }
 }
@@ -323,6 +323,7 @@ function current(){
 }
 const targets=()=>Object.entries(current().goal).filter(([k,n])=>(s.progress[k]||0)<n).map(([k])=>k)
 function head(){
+ mido.paint()
  if(mode===7){engine?.redraw();showMoney();return}
  portrait()
  ham.setAttribute('aria-label',mode===1?'小掌柜袖袋，点击存取食材':'和'+ROLE.name+'说话，看看害羞的耳朵')
@@ -399,6 +400,7 @@ dialog.querySelector('form').onsubmit=e=>{e.preventDefault();hide()}
 dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))hide()})
 const heading=t=>'<h2 id="dtitle">'+t+'</h2>'
 function collectOrder(counts,combo,hits=[]){
+ mido.turn(combo,hits)
  const zone=obstacles()
  const broken=window.breakTiles(zone,hits)
  route.cleared.push(...broken)
@@ -428,8 +430,9 @@ function collectOrder(counts,combo,hits=[]){
  const stamps=left()>=par()?2:1
  const bloom=route.picked.length===flowers().length
  const stars=stamps+Number(bloom),chest=(s.orders+1)%4===0
- const bonus=(bloom?5:0)+(chest?20:0)
- const result='<div class="stars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div><small>'+(bloom?'采齐桃花 +5 文':'桃花 '+route.picked.length+'/'+flowers().length)+(chest?' · 章末礼 +20 文':'')+'</small>'
+ const shift=mido.finish(bloom,stamps===2)
+ const bonus=shift.coins+(bloom?5:0)+(chest?20:0)
+ const result=shift.html+'<div class="stars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div><small>'+(bloom?'采齐桃花 +5 文':'桃花 '+route.picked.length+'/'+flowers().length)+(chest?' · 章末礼 +20 文':'')+'</small>'
  route.stars.push(stars);route.picked=[];route.touched=[];route.legacy=false;route.span=total;route.cleared=[];route.help=0;route.keepBudget=false
  challenge.stamps+=stamps;challenge.used=0
  s.orders++;supplyPower();s.progress={};s.bonus+=2
@@ -443,6 +446,7 @@ function collectOrder(counts,combo,hits=[]){
  const story=([60,68,76].includes(stage())?rules(stage()):'')+(s.orders%4===0&&s.orders<=12?'<p>'+tales[s.orders/4][1]+'</p>':'')
  const lead=(!s.home.level&&s.orders===1)?'<div class="houseLead">'+alley.houseIcon+' 攒够 20 文啦，点左上「小家」能盖房。</div>':''
  popup(alley.face(guest)+heading(title)+result+'<br><b>'+name+'送到了'+guest.name+'手上</b><p class="quote">「'+guest.reply+'」</p><div class="g-line">花印 +'+stamps+' · 好感 +1　'+farmstead.friendship(s,guest.id)+'</div><div class="reward">'+icon('coin')+' +'+(fee+extra+bonus)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+lead+main('more',(s.orders%total===0?'新一轮':'下一关')+' · '+current().name))
+ mido.after()
  $('#more').onclick=hide
 }
 function pouch(key,chosen){
@@ -750,6 +754,7 @@ $$('#tabs button').forEach(b=>b.onclick=()=>{
 $('#settings').insertAdjacentHTML('afterend','<button id="homeTab" class="round">'+alley.houseIcon+'<b>小家</b></button>')
 $('#homeTab').onclick=()=>{sfx('tap');go(mode===7?0:7)}
 $('#settings').onclick=guide
+const mido=window.midoShop({s,nat,save,head,popup,heading,main,tool,hide,react,sfx,note,obstacles,current,targets,names,left,collectOrder,route,challenge,shot,out,mode:()=>mode,refresh:()=>engine.refreshLesson()})
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:0)
 window.addEventListener('hashchange',()=>{
