@@ -4,7 +4,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const clamp=x=>Math.min(1,Math.max(x,0)),mix=(a,b,k)=>a+(b-a)*k
 const art=[]
 function atlas(id){
- const n=Number(id>0)
+ const n=Number(id>0&&id!==5)
  if(!art[n]){
   const img=new Image()
   img.src=n?ART.midouCostumes:ART.midou
@@ -12,12 +12,15 @@ function atlas(id){
  }
  return art[n]
 }
+const cape=new Image(),pin=new Image()
+cape.src=ART.cape;pin.src=ART.part41
 const roles=[
  [335,47,1,'#f8b540',[[286,209],[425,176]]],
  [338,29,1,'#eb8062',[[282,193],[421,170]]],
  [990,31,1.03,'#4c907d',[[955,193],[1077,174]]],
  [321,646,1.13,'#d74443',[[277,812]]],
- [951,645,1.12,'#9777bd',[]]
+ [951,645,1.12,'#9777bd',[]],
+ [335,47,1,'#237f97',[[286,209],[425,176]]]
 ]
 // 按耳廓和腮帮裁切，避开各套衣服本来持有的道具。
 const heads=[
@@ -41,7 +44,7 @@ const jewels=[[],[[154,186,'M108 181L168 188L178 254L104 244Z']],
  [],[[157,822,'M92 866L143 820L183 822L188 890L124 894Z']],
  [[955,752,'M945 747H968L980 789H947Z'],[775,811,'M737 854L771 806L784 815L764 868Z']]
 ].map(list=>list.map(([x,y,d])=>[x,y,new Path2D(d)]))
-const specials=['捏饭团','分桂糕','展家书','点鱼灯','拉年糕']
+const specials=['捏饭团','分桂糕','展家书','点鱼灯','拉年糕','连星河']
 // 每组用米兜衣装编号作固定索引。角色穿搭和已收录的回忆分开保存。
 const duets=[
  [12,'杏香翻翻乐','接住这张小杏饼！','嘿，翻了个面！','第一张留给你。'],
@@ -115,11 +118,18 @@ function draw(c){
  }
  function hamster(id,x,y,lean,eyes,bob,cloth,dangle){
   const [cx,cy,scale,color,coords]=roles[id],img=atlas(id)
+  const star=id===5
+  if(star)id=0
   at(x,y,0,()=>{
    const {x:u,y:v,s,mask}=clothes[id]
    // 保持脚底固定，弹跳和急停时腰部与下摆反向回弹。
    at(0,0,0,()=>{
     c.transform(1,0,cloth,1-bob*.003,0,0)
+    if(star){
+     for(const side of [-1,1])oval(34*side,-13,19,12,'#ffeed9','#995330')
+     if(cape.naturalWidth)c.drawImage(cape,-108,-146,216,144)
+     return
+    }
     c.scale(-s,s);c.translate(-u,-v)
     c.save();c.clip(mask)
     if(!id)c.clip(originalCut ||= new Path2D(document.querySelector('#mdShape path').getAttribute('d')))
@@ -172,6 +182,7 @@ function draw(c){
       path('M-98 3Q0 36 98 3',null,'#ffdc96',5)
      })
     }
+    if(star&&pin.naturalWidth)at(196,172,dangle-.55,()=>c.drawImage(pin,-86,-69,172,133))
     if(eyes>0)for(const [a,b] of coords){
      at(a,b,-.14,()=>{
       c.globalAlpha=eyes
@@ -266,7 +277,25 @@ function draw(c){
   const ready=hold(.18,1,3.6,4.43),raise=hold(.82,1.58,2.98,3.65)
   const arc=(start,end)=>Math.sin(Math.PI*clamp((t-start)/(end-start)))
   const x=379
-  if(i===0){
+  if(i===5){
+   const high=hold(1.06,2.12,2.7,3.48)
+   const y=288-high*75
+   for(const side of [-1,1])hand(side===1,x+side*(40+high*54),y,ready)
+   c.save();c.globalAlpha=ready
+   c.beginPath()
+   for(let n=-2;n<=2;n++){
+    const a=x+n*(20+high*27),b=y-high*(4-n*n)*26
+    c.lineTo(a,b)
+   }
+   c.strokeStyle='#fff5af';c.lineWidth=5;c.stroke()
+   for(let n=-2;n<=2;n++)at(x+n*(20+high*27),y-high*(4-n*n)*26,t+n,()=>{
+    oval(0,0,27,27,'#ffd24850')
+    path('M0 -22L7 -6L21 0L7 6L0 22L-7 6L-21 0L-7 -6Z','#ffe463','#cd7538')
+    oval(0,0,5,5,'white')
+   })
+   c.restore()
+   spark(x,135,(t-2)/1.32,true)
+  }else if(i===0){
    const pass=ease(1.2,2.15)-ease(2.53,3.48)
    const air=arc(1.2,2.15)+arc(2.53,3.48)
    const pans=[1.2,2.53].map((time,k)=>299-35*arc(time-.29,time+.26)+14*arc(time+.81,time+1.26))
@@ -383,7 +412,7 @@ function play(root,suit,wear){
   const color=roles[wear][3],sleeve=host.cuff||'#f3a58e'
   const ax=rx+29,ay=ry+257,bx=mx-54,by=my-99
   pen.arm(mx+49,by,mx+32,my-73,color)
-  if(duet){
+  if(duet||(special&&wear===5)){
    pen.scene(wear,t,hold,ease,(k,x,y,u)=>{
     if(k)pen.arm(bx,by,mix(bx+6,x,u),mix(by+18,y,u),color)
     else pen.arm(ax,ay,mix(ax,x,u),mix(ay,y,u),sleeve)
@@ -420,7 +449,7 @@ function play(root,suit,wear){
    pen.arm(bx,by,mix(bx+5,404,clap),mix(by+14,y,clap),color,clap>.25)
    pen.spark(385,184,(t-.74)/.8,false)
   }
-  const line=duet?duets[wear][t<1.53?2:t<3.39?3:4]:special?(t>3.6?'再玩一次吧！':t<1.6?['一起捏个饭团！','桂花糕，掰一半？','来信啦，快打开！','一起点亮它吧！','一人拉一边哦！'][wear]:['捏得和米兜一样圆！','大的那块给你。','家里一切都好。','小鱼游起来啦！','哇，还能拉好长！'][wear]):tea?(t<1.55?'掌柜的，喝口热茶吧。':t<3.6?'唔，好香呀！':'给米兜也留一杯。'):pat?(t<1?'今天辛苦啦。':'嘿嘿，再摸一下嘛！'):(t<.8?'来，击个掌！':'好搭档！')
+  const line=special&&wear===5?(t<1.6?'一张合照一颗星！':t<3.4?'连成星桥啦！':'我们还有好多明天。'):duet?duets[wear][t<1.53?2:t<3.39?3:4]:special?(t>3.6?'再玩一次吧！':t<1.6?['一起捏个饭团！','桂花糕，掰一半？','来信啦，快打开！','一起点亮它吧！','一人拉一边哦！'][wear]:['捏得和米兜一样圆！','大的那块给你。','家里一切都好。','小鱼游起来啦！','哇，还能拉好长！'][wear]):tea?(t<1.55?'掌柜的，喝口热茶吧。':t<3.6?'唔，好香呀！':'给米兜也留一杯。'):pat?(t<1?'今天辛苦啦。':'嘿嘿，再摸一下嘛！'):(t<.8?'来，击个掌！':'好搭档！')
   if(label.textContent!==line)label.textContent=line
  }
  function tick(now){
@@ -451,7 +480,7 @@ function visit(room,suit,wear){
  if(reduced.matches)return
  const show=()=>{
   if(!room.isConnected||!room.closest('dialog[open]')||reduced.matches||document.hidden)return
-  const action=paired(suit,wear)&&Math.random()<.7?'duet':wear===1?'tea':'pat'
+  const action=suit===30&&wear===5?"special":paired(suit,wear)&&Math.random()<.7?'duet':wear===1?'tea':'pat'
   room.insertAdjacentHTML('afterend',stage(action,suit))
   const node=room.nextElementSibling
   node.classList.add('dropIn');room.hidden=true

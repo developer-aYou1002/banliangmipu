@@ -21,6 +21,14 @@ for(let i=0;i<30;i++)if(!art['suit'+i])throw Error('缺少套装 '+i)
 art.route='data:image/jpeg;base64,'+fs.readFileSync(file('美术/街坊合影.jpg')).toString('base64')
 art.midou='data:image/png;base64,'+fs.readFileSync(file('美术/米兜原画.png')).toString('base64')
 art.midouCostumes='data:image/png;base64,'+fs.readFileSync(file('美术/米兜四衣.png')).toString('base64')
+role.outfits.push(['星桥仙子','把五次奇遇绣成星星，和米兜共赴星河。'])
+Object.assign(art,require('./美术/奇遇/星衣.cjs'))
+for(const key of ['suit30','starMouse','photo0','photo1','photo2','photo3','photo4']){
+ const png=key.startsWith('photo')?'jpeg':'png'
+ const fn=file('美术/奇遇/'+key+'.'+png)
+ if(!fs.existsSync(fn)&&process.env.MAKE_ALBUM)continue
+ art[key]='data:image/'+png+';base64,'+fs.readFileSync(fn).toString('base64')
+}
 const pack=JSON.stringify(art)
 const safeRole=JSON.stringify(role).replaceAll('<','\\u003c')
 

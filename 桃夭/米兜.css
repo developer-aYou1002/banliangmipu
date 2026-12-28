@@ -218,3 +218,30 @@ h1[data-rank="2"]{background:linear-gradient(#c85c52,#791931)}
 .scene.duetNow #ham,.scene.duetNow #mdBuddy{opacity:0}
 .scene .friends.atCounter{position:absolute;left:-4%;bottom:0;width:60%;max-height:100%;background:none;box-shadow:none;border:0;pointer-events:none;overflow:visible}
 .atCounter small{font-size:2.85cqw;right:10%;top:-10%;padding:.55cqw 1.6cqw}
+
+/* 每处各挂一张，正文里的相框可点开管理。 */
+.wallPic{position:absolute;width:20%;left:2%;top:9%;border:.85cqw solid #944e27;border-radius:1.25cqw;padding:.6cqw;background:#ffe1a5;box-shadow:0 .75cqw #623318,0 1.5cqw 2cqw #72361550;z-index:2;transform:rotate(-3deg)}
+.wallPic img,.print img,.negatives img{display:block;width:100%;height:auto}
+.wallPic:before{content:"";position:absolute;z-index:-1;bottom:102%;left:30%;width:36%;height:2.1cqw;background:#9f6029;clip-path:polygon(0 100%,50% 0,100% 100%,86% 100%,50% 35%,14% 100%)}
+.shRoom .wallPic{top:21%;left:78%;width:19%;z-index:0}
+.yard-art .wallPic{width:21%;top:33%;left:5%}
+.scene.duetNow .wallPic{visibility:hidden}
+.print{background:#fffaf0;margin:3cqw 0 2cqw;border-radius:2cqw;padding:1.5cqw;box-shadow:0 .6cqw 1cqw #98441844;border:.4cqw solid #dfab69}
+.print b{display:block;margin:1.2cqw 0 .2cqw;font:900 4.8cqw var(--kai)}
+.negatives,.hang,.starPrize{display:flex;gap:1cqw;margin:2cqw 0}
+.negatives>*{flex:1;min-width:0;padding:.5cqw;border:.55cqw solid #dab686;border-radius:1.5cqw;background:#edce9a;font-size:2.65cqw;display:grid;place-items:center}
+.negatives button[aria-pressed=true]{border-color:#237358;background:#90cfb3}
+.hang button{flex:1;padding:1.75cqw 0;font-weight:700;font-size:3.7cqw;background:#ffdea0;border:.4cqw solid #cf8850;border-radius:3cqw}
+.hang small,.starPrize small{display:block;font-size:3.1cqw;margin-top:.5cqw}
+.starPrize{width:100%;justify-content:center;align-items:center;border:.5cqw solid #e1ad58;background:radial-gradient(ellipse at top,#306d86,#252c54);color:#ffedac;border-radius:3cqw;font-weight:800;font-size:3.85cqw;padding:.8cqw}
+.starPrize img{width:13cqw;height:13cqw;object-fit:contain}
+.starPrize small{color:#fff6e5}
+.photoEntry{background:#fdd993;padding:1.7cqw;border-radius:4cqw;margin-top:1.5cqw;color:#813c1d;font:bold 3.55cqw sans-serif}
+@media(prefers-reduced-motion:no-preference){
+ .shStaff .starMouse,.mdPortrait .starMouse,.mdPreview .starMouse{animation:mdTogether 2.8s ease-in-out infinite}
+}
+.scene .wallPic{width:14%;left:1%;top:6%;padding:.4cqw;border-width:.65cqw}
+.scene.withPic #ham{scale:.86;translate:4cqw 0}
+.scene.withPic #mdBuddy{left:0}
+.hang button{display:block}
+.hang button small{display:block}

@@ -126,7 +126,7 @@
    pose=mood
    if(id===index)return
    id=index;assets=null;host.classList.remove('lopReady')
-   Promise.all([load(0),load(4+id),id>=24?load(10+id):null]).then(parts=>{
+   Promise.all([load(0),load(id===30?40:4+id),id>=24?load(id===30?41:10+id):null]).then(parts=>{
     if(index!==id)return
     assets=parts;last=0
    }).catch(()=>{canvas.remove();host.classList.remove('lopReady')})
@@ -230,7 +230,7 @@
    }
    c.restore()
    if(pin){
-    const w=[155,189,160,165,202,218][id-24]
+    const w=[155,189,160,165,202,218,194][id-24]
     c.save();c.translate(134,-80);c.rotate(swing-lean*.85);c.drawImage(pin,-w/2,-61,w,w*pin.height/pin.width);c.restore()
    }
    if(q>.18){

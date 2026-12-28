@@ -225,7 +225,7 @@ window.alley=(()=>{
    if(!building&&pick>=0)place[slot]=pick
    const preview=lv!==h.level||(!building&&pick>=0&&pick!==h.placed[slot])
    const hasFriend=guest>=0
-   stage.innerHTML='<div class="yard-art">'+yardBase+yardHouse(lv)+
+   stage.innerHTML='<div class="yard-art">'+yardBase+yardHouse(lv)+(window.mipuFrame?.('home')||'')+
      (preview?'<span class="yard-preview">预览</span>':'')+
      '<button id="yardBunny" class="'+(hasFriend?'with-guest':'')+'" aria-label="和'+ROLE.name+'说话">'+shot('suit'+s.suit)+'</button>'+
      (hasFriend?'<button id="yardGuest" aria-label="和'+neighbors[guest][0]+'说话">'+window.visitorSprites[guest]+'</button>':'')+

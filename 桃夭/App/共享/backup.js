@@ -141,7 +141,7 @@
   function clean(value) {
     const v = record(value)
     const legacy = v.fair === undefined
-    const owned = ids(v.owned, legacy ? 21 : 30)
+    const owned = ids(v.owned, legacy ? 21 : 31)
     check(owned.includes(0) && owned.includes(v.suit))
     const match = {}, merge = {}, fish = {}
     if (!empty(v.match)) match.board = board(v.match.board,25,ingredients)
@@ -168,7 +168,16 @@
       const m=record(v.mido)
       check(['help','counter','rest'].includes(m.job)&&['flower','fast'].includes(m.plan))
       result.mido={joined:flag(m.joined),job:m.job,plan:m.plan,used:flag(m.used),photo:flag(m.photo),
-        memories:m.memories===undefined?[]:ids(m.memories,5),owned:ids(m.owned,5),wear:integer(m.wear,4),charge:integer(m.charge,3),level:integer(m.level,2),bond:integer(m.bond)}
+        memories:m.memories===undefined?[]:ids(m.memories,5),owned:ids(m.owned,6),wear:integer(m.wear,5),charge:integer(m.charge,3),level:integer(m.level,2),bond:integer(m.bond)}
+    }
+    if(v.mido?.frames!==undefined){
+      const frames=record(v.mido.frames)
+      result.mido.frames={}
+      for(const key of ['shop','home'])if(frames[key]!==undefined){
+        const id=integer(frames[key],4)
+        check(result.mido.memories.includes(id))
+        result.mido.frames[key]=id
+      }
     }
     if(v.challenge!==undefined){
       const c=record(v.challenge)

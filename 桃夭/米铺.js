@@ -618,9 +618,9 @@ function summon(){
 function closet(focus=false){
  head()
  const filters=['全','已有','常服','游园',...silkPool.tierNames]
- const accepts=i=>category==='全'||(category==='已有'?s.owned.includes(i):category==='常服'?i<5:category==='游园'?i>=21:silkPool.tierNames[tierFor(i)]===category)
+ const accepts=i=>category==='全'||(category==='已有'?s.owned.includes(i):category==='常服'?i<5:category==='游园'?i>=21&&i<24:silkPool.tierNames[tierFor(i)]===category)
  const previous=tray.querySelector('.cloth-list')?.scrollTop||0
- const shown=looks.map((name,i)=>i).filter(accepts)
+ const shown=looks.map((name,i)=>i).filter(i=>accepts(i)&&(i!==30||s.owned.includes(i)))
  const own=s.owned.includes(selected),r=tierFor(selected),redeemable=r>=0&&!own
  const prizeLook=selected>=21&&selected<24,locked=prizeLook&&!own
  const target=festival.goals[selected-21]
@@ -629,7 +629,7 @@ function closet(focus=false){
  $('#order').insertAdjacentHTML('beforeend','<div class="cloth-count">'+(prizeLook?fairTag:r<0?'':silktag(r))+title+'</div>')
  tray.innerHTML='<div class="rack"><div class="pick-tier">'+filters.map(f=>'<button data-select="'+f+'" aria-pressed="'+(f===category)+'">'+(f==='全'?'全部':f)+'</button>').join('')+'</div><div class="cloth-list">'+shown.map(i=>{
   const have=s.owned.includes(i),lv=tierFor(i)
-  return '<button class="look silk'+lv+'" aria-pressed="'+(selected===i)+'" data-id="'+i+'">'+(i>=21&&i<24?fairTag:lv<0?'':silktag(lv))+shot('suit'+i)+'<b>'+looks[i]+'</b><span class="'+(s.suit===i?'worn':'')+'">'+(have?(s.suit===i?'穿戴中':'已拥有'):i>=21&&i<24?'集 '+festival.goals[i-21]+' 套章':lv<0?icon('coin')+' '+price[i]:spool+' '+silkPool.need[lv]+' 兑换')+'</span></button>'
+  return '<button class="look silk'+lv+'" aria-pressed="'+(selected===i)+'" data-id="'+i+'">'+(i===30?'<span class="tier fg-grade">奇遇</span>':i>=21&&i<24?fairTag:lv<0?'':silktag(lv))+shot('suit'+i)+'<b>'+looks[i]+'</b><span class="'+(s.suit===i?'worn':'')+'">'+(have?(s.suit===i?'穿戴中':'已拥有'):i>=21&&i<24?'集 '+festival.goals[i-21]+' 套章':lv<0?icon('coin')+' '+price[i]:spool+' '+silkPool.need[lv]+' 兑换')+'</span></button>'
  }).join('')+'</div></div>'
  const box=$('.cloth-list')
  box.scrollTop=previous
@@ -653,6 +653,7 @@ function closet(focus=false){
  $('#wear').disabled=selected===s.suit
  $('#drawHere').onclick=summon
  $('#wear').onclick=()=>{
+  if(selected===30&&!own)return
   if(locked){go(6);return}
   if(!own){
    if(r<0){
