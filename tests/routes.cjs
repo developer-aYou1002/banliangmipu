@@ -103,6 +103,24 @@ function simulation(){
  const missed=trail.advance(loom,[(point+6)%25])
  assert.equal(missed.mission.woven,0)
  assert.equal(missed.mission.stop,1)
+ assert(total>=300)
+ const pair={ice:[],wood:[],mission:trail.restore(280)}
+ assert.equal(trail.label(trail.advance(pair,[16,17,18,21,22,23]).mission),'')
+ const parade={ice:[],wood:[],mission:trail.restore(299)}
+ const creek=trail.advance(parade,[7,12,17,16,18])
+ assert.match(trail.label(creek.mission),/^织布/)
+ let all=creek
+ for(let n=0;n<12;n++)all=trail.advance(all,Array.from({length:25},(_,i)=>i))
+ assert.equal(trail.label(all.mission),'')
+ for(let stage=200;stage<300;stage++){
+  const m=trail.restore(stage)
+  assert.deepEqual(trail.restore(stage,JSON.parse(JSON.stringify(m))),m)
+  assert.ok(trail.label(m),'缺少特殊任务 '+(stage+1))
+  const [,recipe,flowers,boost,ice=[],wood=[]]=stages[stage-100]
+  assert.match(recipe,/^[0-9]{5}$/)
+  assert.ok(new Set(ice.concat(wood)).size===ice.length+wood.length,'冰箱重叠 '+(stage+1))
+  assert.ok(ice.concat(wood,flowers.map(Math.abs)).every(p=>p>=0&&p<25))
+ }
  const rates=[]
  const start=Math.max(1,Number(process.env.FROM||1))
  let worst=36
@@ -135,7 +153,17 @@ async function ui(){
  const read=()=>page.evaluate(()=>JSON.parse(localStorage['miban-shop.v1']))
  const tap=q=>page.tap(q)
  const shot=async name=>{if(EVIDENCE){fs.mkdirSync(EVIDENCE,{recursive:true});await page.screenshot({path:path.join(EVIDENCE,BROWSER+'-'+name+'.png')})}}
- const restore=async s=>{await page.evaluate(s=>{localStorage['miban-shop.v1']=JSON.stringify(s);localStorage['miban-school.v1']=JSON.stringify({match:true,taken:true,explained:true})},s);await page.reload();await tap('#dnPlay')}
+ // 在新文档脚本启动前写入旧档，防止上页退出时的保存覆盖用例。
+ await page.addInitScript(()=>{
+  if(!sessionStorage.routeFixture)return
+  localStorage['miban-shop.v1']=sessionStorage.routeFixture
+  localStorage['miban-school.v1']=JSON.stringify({match:true,taken:true,explained:true})
+  delete sessionStorage.routeFixture
+ })
+ const restore=async s=>{
+  await page.evaluate(s=>{sessionStorage.routeFixture=JSON.stringify(s)},s)
+  await page.reload();await tap('#dnPlay')
+ }
  const old=(n,span=100)=>({...base,orders:n,route:{edition:3,span,start:0,stars:Array(n).fill(1)}})
  const complete=async (field='#square',max=25)=>{
   for(let n=0;n<max;n++){
@@ -189,12 +217,35 @@ async function ui(){
   await tap('#rBack')
   assert.deepEqual(await read(),live)
  }
+ // 1.35 及此后各版的循环单均可按旧配方收尾，切换到第一个未玩关卡。
+ for(let span=200;span<total;span+=20){
+  const save=old(span,span)
+  Object.assign(save.route,{edition:4,cursor:span,frontier:span})
+  save.challenge={...base.challenge,used:2};save.progress={rice:6,peach:3}
+  await restore(save)
+  const prior=await read()
+  assert.equal(prior.route.span,span)
+  assert.equal(prior.route.cursor,span)
+  assert.equal(prior.challenge.used,2)
+  assert.deepEqual(prior.progress,save.progress)
+  await complete()
+  const next=await read()
+  assert.equal(next.route.span,total)
+  assert.equal(next.route.frontier,span)
+  assert.equal(next.route.cursor,span)
+ }
+ const overshoot=old(260,200)
+ await restore(overshoot)
+ assert.equal((await read()).route.cursor,200)
  const start=Number(process.env.START||Math.max(100,total-20))
  for(let i=start;i<total;i++){
   if(![0,3].includes(i%4)&&!(process.env.FULL==='1'||[105,106,109,117,118].includes(i)))continue
-  await restore(old(i,total))
+  // 全程模式从首关开始连续按「下一单」，把上一盘剩下的花炮和步数结算也覆盖到。
+  if(i>start&&process.env.FULL==='1')await tap('#more')
+  else await restore(old(i,total))
   const prior=await read()
   assert.equal(prior.route.cursor,i)
+  assert(await page.locator('#learn').evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1),'关卡目标溢出 '+(i+1))
   if(i===total-1||i===start)await shot('第'+(i+1)+'关')
   for(let tryNo=0;tryNo<14;tryNo++){
    await complete()
@@ -210,6 +261,27 @@ async function ui(){
   if(i===199)assert(await page.isVisible('#ftPrize'))
   if(i===total-1)await shot('第'+total+'关通过')
   process.stdout.write(' '+(i+1))
+ }
+ if(process.env.FULL==='1'&&total===300){
+  assert.equal(await page.locator('#page .laneView .lanePane').count(),100)
+  const before=await read()
+  await tap('#more')
+  await tap('#route')
+  await page.selectOption('#rJump','74')
+  await tap('[data-replay="299"]')
+  await complete('#rBoard')
+  await page.waitForSelector('.rResult')
+  await tap('#rBack');await tap('#resumeRoute')
+  const check=await read()
+  assert.equal(check.coins,before.coins)
+  assert.equal(check.route.frontier,300)
+  assert.equal(check.orders,300)
+  assert(check.route.best[299]>=before.route.best[299])
+  assert.equal(await page.locator('#page .laneView').count(),0)
+  await complete()
+  assert.equal((await read()).route.cursor,301)
+  assert.equal((await read()).route.frontier,300)
+  assert.equal(await page.locator('#page .laneView').count(),0)
  }
  assert.deepEqual(errors,[])
  console.log('\nPASS '+BROWSER+' 旧循环续单、独立补星、试学、章首与末关')

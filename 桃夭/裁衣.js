@@ -148,6 +148,6 @@
    })
    show('早晚两套搭配','<p class="seMsg">'+(msg||'先在衣橱换衣或给围裙加绣样，再把搭配记在这里。')+'</p>'+pages.join('')+row(button('back','回裁衣桌'),button('try','去试衣')),actions)
   }
-  return {open,curtain,color,paint,take,apply}
+  return {open,curtain,color,paint,take,apply,fabric}
  }
 })()

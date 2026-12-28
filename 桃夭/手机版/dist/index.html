@@ -93,6 +93,13 @@
 .riverShuttle.col{left:33%;top:-2%;width:34%;height:37%}
 #counter[data-mode="0"] #tools #learn{white-space:pre-line;line-height:1.08;text-wrap:balance;padding:0 .4cqw}
 
+.mb-tile:has(.riverBag) .riverBowl,.mb-tile:has(.riverRail) .riverSpring{left:auto;right:1%}
+.mb-tile:has(.riverBowl.hot) .riverBag,.mb-tile:has(.riverBowl.target) .riverBag{width:38%}
+.mb-tile:has(.riverBag) .riverBowl b{left:auto;right:86%}
+.mb-tile:has(.riverWeave) .riverChannel{inset:6%}
+.mb-tile:has(.riverWeave) .riverJoin{width:17%}
+.mb-tile:has(.riverWeave) :is(.riverJoin.j0,.riverJoin.j10){height:17%;width:9%}
+
 #alMail,#alSign{position:absolute;z-index:4;left:3%;top:18.4%;background:#fff4ca;border:.55cqw solid #95502b;color:#78351a;border-radius:3cqw;padding:.6cqw 1.4cqw;box-shadow:0 .75cqw #69270988;font-size:3.35cqw}
 #alMail{flex-direction:column;gap:0;line-height:1.2;min-height:12cqw;min-width:13cqw}
 #alMail svg{width:8cqw;height:6cqw}
@@ -145,6 +152,87 @@
 #app .alActor.alWho3 img{left:-100%}
 .alPaths{display:flex;gap:1.5cqw;justify-content:center;margin-bottom:1.8cqw}
 .alPaths .alText{min-height:10.3cqw;padding:1.5cqw 3.1cqw;background:#fbe2b4;border-radius:3cqw;font-size:3.75cqw;border:.38cqw solid #d5a75e}
+
+.bzLink{display:flex;align-items:center;justify-content:space-between;gap:2cqw;width:100%;margin:2cqw auto;padding:2cqw 4cqw;min-height:12cqw;background:linear-gradient(115deg,#205e55,#33806b);border:.6cqw solid #614722;border-radius:4cqw;color:#ffefc2;box-shadow:inset 0 0 0 .52cqw #ffdc91,0 .65cqw #ae7346;font:bold 5cqw var(--kai)}
+#bzLane{background:linear-gradient(120deg,#343059,#755579)}
+.bzLink small{color:#fff5d4;font:600 3.4cqw sans-serif}
+#bz{--fg:#935532;--mid:#c66135;--pale:#ffebbd;font-size:4.1cqw;line-height:1.45;color:#693722}
+#bz.bzT1{--fg:#306762;--mid:#27776e;--pale:#dbefd8}
+#bz.bzT2{--fg:#93425a;--mid:#b74d66;--pale:#ffe2ce}
+#page #bz h2{margin:0 auto 2cqw;color:var(--fg)}
+#page #bz p{margin:2cqw 0;font-size:3.6cqw;line-height:1.45}
+#page #bz .bzSlip{padding:2cqw 1cqw;border-radius:2cqw;background:var(--pale);color:var(--fg);font-weight:bold;font-size:3.75cqw}
+#bz .bzRow,#bz .bzTeam{display:flex;align-items:stretch;gap:1.6cqw;margin:2cqw auto}
+#bz .bzTeam{display:grid;grid-template-columns:repeat(3,1fr)}
+#page #bz button{min-width:0;min-height:max(11cqw,42px);font-size:3.75cqw;line-height:1.35;padding:1.6cqw .4cqw;flex:1;color:var(--fg);background:linear-gradient(#fffef4,var(--pale));border:.5cqw solid var(--fg);box-shadow:0 .55cqw var(--fg);border-radius:3.4cqw;font-weight:bold}
+#page #bz button.on{color:#fffeed;background:var(--mid);box-shadow:inset 0 0 0 .54cqw #ffd995,0 .55cqw var(--fg)}
+#page #bz button:disabled{background:#f1ddb8;color:#805135;opacity:.75;box-shadow:none}
+#page #bz button:active{transform:translateY(.45cqw)}
+#bz button small{display:block;font-size:3.1cqw;line-height:1.45;font-weight:500}
+#bz .bzRow button>img:not(.morningArt){display:block;margin:auto;width:9cqw;height:9cqw}
+#page #bz .bzDay{display:flex;gap:1.5cqw;align-items:center;padding:1.4cqw 2cqw;width:100%;margin:1.9cqw auto;text-align:left}
+#bz .bzDay b{flex:1;font-size:4.3cqw}
+#bz .bzDay i{font-style:normal;font-size:3.3cqw;color:#fff4ce;background:var(--mid);padding:.7cqw 1.7cqw;border-radius:3cqw}
+#bz .bzFace{width:13cqw;height:13cqw;display:block;position:relative;flex:none;isolation:isolate}
+#bz .bzTeam .bzFace{margin:auto;width:11cqw;height:11cqw}
+#bz .bzFace>*{width:100%;height:100%;position:relative;inset:auto;object-fit:contain;max-width:100%;display:block}
+.bzStage{position:relative;isolation:isolate;overflow:hidden;border-radius:3cqw;border:.55cqw solid var(--fg);height:35cqw;background:linear-gradient(#ffdda529,#ffd8918a),var(--room) center 35%/cover}
+.bzStage.bzBg1{background-image:linear-gradient(#9bd0e25e,#66cfd8a3),var(--room)}
+.bzStage.bzBg2{background-image:linear-gradient(#efa7ab42,#f999c38c),var(--room)}
+.bzHost,.bzBar,.bzAides,.bzGuest,.bzDish,.bzHost i{position:absolute}
+.bzHost{left:31%;width:30%;height:74%;bottom:7%;animation:bzSoft 2.5s ease-in-out infinite}
+.bzHost img,.bzDish img,.bzHost i svg{width:100%;height:100%;object-fit:contain}
+.bzHost i{width:22%;bottom:12%;left:38%;height:22%}
+#bz .bzAides{display:flex;align-items:flex-end;left:1%;bottom:14%}
+#bz .bzAides .bzFace{width:16cqw;height:18cqw;margin-right:-3cqw;animation:bzSoft 2.1s -.9s ease-in-out infinite}
+#bz .bzAides .bzFace+.bzFace{animation-delay:-1.75s}
+.bzBar{bottom:0;left:0;width:100%;height:22%;border-top:.45cqw solid #7d4224;background:linear-gradient(#ffcf85 45%,#86451c 45% 52%,#c97d3b 53% 65%,#9e552b 66%)}
+.bzGuest{right:3%;bottom:0;animation:bzIn .43s ease-out}
+#bz .bzGuest .bzFace{width:23cqw;height:24cqw}
+.bzDish{width:14cqw;height:14cqw;bottom:1%;left:44%;filter:drop-shadow(0 .75cqw .5cqw #63422061)}
+.bzStage .seCurtain{height:27%}
+#bz .giving .bzDish{animation:giveDish .78s both}
+#bz .giving .bzGuest{animation:bzSoft .52s .48s ease-in-out}
+#bz .bzBill{display:grid;grid-template-columns:1fr auto;text-align:left;padding:1.1cqw 2cqw;border-bottom:.39cqw dashed #c38a5c}
+#bz .bzBill small{grid-column:1/3}
+#bz .bzEnd{display:flex;align-items:end;justify-content:space-evenly;padding:0 6cqw}
+#bz .bzEnd i{font-size:0;display:block;height:6cqw;width:9cqw;border:.95cqw solid #b56e38;border-top-width:2cqw;border-bottom:0;box-shadow:0 -1cqw #7e4825;animation:bzPush 1.6s ease-in-out both}
+#bz .morningArt{margin:1cqw auto}
+#bz .bzRow img.morningArt{width:100%}
+.dnRoom .laneStrip{position:absolute;z-index:-1;top:calc(10.5% + 12.5cqw);left:6%;width:88%;pointer-events:none;border:1.3cqw solid #874323;box-shadow:0 0 0 .6cqw #ffdf99;border-radius:3cqw}
+@keyframes bzSoft{50%{transform:translateY(-1.2cqw) rotate(-3deg)}}
+@keyframes bzIn{from{transform:translateX(70%);opacity:0}}
+@keyframes giveDish{0%{transform:translateX(-45%)}50%{transform:translate(55%,-53%) rotate(9deg)}100%{transform:translate(118%,-3%)}}
+@keyframes bzPush{from{transform:translateX(-10cqw)}to{transform:translateX(9cqw)}}
+@media(prefers-reduced-motion:reduce){#bz *{animation:none!important}#bz .giving .bzDish{transform:translateX(118%)}}
+
+#page #bz .bzRow button,#page #bz .bzTeam button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5cqw;white-space:normal;line-height:1.25}
+#bz .bzFace :is(.alWho0,.alWho1){width:57%;object-fit:cover;margin:auto}
+#bz .bzFace .alWho0{width:50%}
+#bz .bzPlate{width:100%;height:100%;display:block;overflow:visible}
+#bz .bzRow .bzPlate{width:11cqw;height:10cqw}
+#bz .bzRow button small{font-size:3cqw}
+#bz .bzRow:empty{display:none}
+#bz .bzRow .morningArt{height:auto}
+
+img.morningArt{display:block;aspect-ratio:20/11;width:100%;height:auto;max-width:100%;border-radius:3%;object-fit:contain;background:#ffe3a9}
+img.morningArt:not([src]){visibility:hidden}
+#lfPanel .lfFrames .morningArt{max-height:100%;height:auto;width:100%;border:1px solid #fff1c9}
+#lfPanel .lfList .morningArt{height:100%;width:100%;background:none}
+
+svg.laneView{display:block;width:100%;height:auto;aspect-ratio:16/9;overflow:hidden;border-radius:inherit;pointer-events:none;background:#50487b}
+svg.laneView.laneThin,.laneStrip svg.laneView{aspect-ratio:4/1}
+.laneView.laneOff .lanePane,.laneView.laneOff .laneReflection{opacity:0}
+.laneView.laneOff .laneLamp{opacity:.48}
+@media (prefers-reduced-motion:no-preference){
+ .laneView.laneOn .lanePane{animation:laneLight .56s ease-out var(--lit) both}
+ .laneView.laneOn .laneReflection{animation:laneLight 1.1s .92s both}
+ .laneView.laneOn .laneBoat{animation:laneFloat 3.8s ease-in-out infinite}
+}
+@keyframes laneLight{0%{opacity:0}65%{opacity:1}82%{opacity:.8}100%{opacity:1}}
+@keyframes laneFloat{0%,100%{transform:translate(0,0) rotate(-1deg)}50%{transform:translate(1px,-3.5px) rotate(1deg)}}
+/* 店内每次换客都会重绘。扁长条常亮，领奖和回忆大图才轮流点灯。 */
+.laneView.laneThin .lanePane,.laneView.laneThin .laneReflection,.laneStrip .lanePane,.laneStrip .laneReflection{animation:none}
 
 svg.swSheep{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
 .swSheep .swLook{transform-origin:653px 462px;animation:swPeek 4.35s ease-in-out infinite}
@@ -4652,6 +4740,31 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
    ['竹帘点露','50404',14,[6,-12,18],'cross',shuttle(7,turn),[1,7,13,19],[5,11,17,23]],
    ['桃夭春衫','05044',15,[7,-11,13,17],null,shuttle(8,reverse),[6,8,16,18],[2,10,14,22]],
    ['燕尾金线','50405',14,[-6,8,16,-18],'col',shuttle(10,turn),[1,3,7,17,21,23],[6,8,16,18]])
+  add('热碗送米',
+   ['开窗第一碗','43000',12,[16,18],null,{bags:[12],bowls:[16,18]}],
+   ['晨渡双盏','05400',13,[7,11,18],'col',{bags:[2],bowls:[11,13]},[7,17]],
+   ['菜市热粥','50303',14,[6,-12,18],'row',{bags:[6,8],bowls:[10,14]},[2,22],[11,13]],
+   ['两船满载','60044',15,[-7,11,13,17],'cross',{bags:[1,3],bowls:[7,17]},[6,8,16,18],[11,13]])
+  add('竹筛添香',
+   ['桂香印糕','45000',13,[8,12,16],'cross',{sieves:[12],scents:[11,13]}],
+   ['双模红果','04005',14,[7,11,17],'row',{sieves:[11,13],scents:[6,18]},[7,17]],
+   ['隔窗花影','05404',15,[6,-12,18],'col',{sieves:[7,17],scents:[6,8,16,18]},[10,14],[11,13]],
+   ['一笼桂花','64004',14,[-6,8,16,-18],'cross',{sieves:[6,18],scents:[7,11,13,17]},[],[2,10,14,22]])
+  add('冰渠浇花',
+   ['冰露团子','33003',12,[7,12,17],'row',{...canal(10,[14],[11,12,13]),rails:[row(2)]}],
+   ['双溪青饼','40500',14,[8,11,17],'col',{...canal(2,[20,24],[7,12,11,16,21,13,18,23]),rails:[col(1),col(3)]}],
+   ['霜花小饮','00405',15,[7,-12,18],'row',{...canal(10,[4,24],[11,12,7,17,8,18,3,23,13,14,9,19]),rails:[row(1),row(3)]},[],[6,16]],
+   ['两畦春光','06505',15,[6,11,-13,18],'cross',{...canal(22,[0,4],[17,12,7,2,1,3,11,13,6,8,5,9]),rails:[row(1),row(3),col(2)]},[],[6,18]])
+  add('梭过针脚',
+   ['新帘起针','44000',13,[7,12,17],'row',{...shuttle(4,turn),needle:[7,17]}],
+   ['店前飞燕','04044',14,[6,-12,18],'col',{...shuttle(6,reverse),needle:[16,12,8]},[7,17]],
+   ['百花帘边','50304',15,[-6,12,18],'row',{...shuttle(7,turn),needle:[6,7,13,18]},[8,16],[11,17]],
+   ['春衣绣成','05405',15,[7,-11,13,-17],'cross',{...shuttle(8,reverse),needle:[17,12,11,7]},[6,8,16,18],[10,14]])
+  add('全巷开张',
+   ['上学路的早糕','45004',15,[6,-12,18],'cross',{sieves:[12],bowls:[6,18]},[7,11,13,17]],
+   ['渡口两份甜','60404',14,[7,-11,13,17],'cross',{sieves:[7,17],bowls:[11,13]},[6,8,16,18],[2,22]],
+   ['花间茶初沏','00455',15,[6,12,-18],'row',{...canal(10,[4,24],[11,12,7,8,3,17,18,23,13,14,9,19]),...shuttle(7,reverse)},[7,12,17],[6,16]],
+   ['桃花巷百窗齐开','56500',15,[-6,8,16,-18],'cross',{...canal(2,[21,23],[7,12,17,1,6,11,16,3,8,13,18]),...shuttle(11,turn)},[7,12,17],[5,9,15,19]])
   // 新章接在这里。
  }
  const task=i=>stages[i-100]
@@ -4910,7 +5023,7 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
  // 练习只借用棋盘引擎，真实的订单、米兜蓄力、菜篮与花炮均不接入。
  function practice({idx,demo,onBack,popup,hide,sfx,route,entries,art,shot,save,budgets,barriers,petals,layers,boosts,decorateBoard}){
   const [dish,goal]=entries[idx]
-  const lesson=idx>=260?['穿梭送布','交换亮起的两格，在实线带里织一段布。','织好啦！每次成功交换后，虚线变实线。']:idx>=240?['引水过花畦','交换亮起的两格，凿开一条水道。','泉眼通到花畦啦！岔路任选，浇到花就好。']:idx>=220?['翻面竹筛','把十字花炮移到竹筛上，横竖各翻一面。','翻好两面啦！平常也可以分两次消。']:idx>=200?['两碗趁热','交换亮起的两格，一起点亮两只碗。','两碗都热啦！分开点亮时，第二碗要在三步内赶上。']:idx>=180?['渡口送香','交换亮起的两格，一次送米又添香。','两笼沾桂香，米袋也装船啦！']:idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
+  const lesson=idx>=280?['热碗送米','交换亮起的两格，一起热两碗，还能送米上船。','米袋上船、两碗趁热！两项任务都做好才算送达。']:idx>=260?['穿梭送布','交换亮起的两格，在实线带里织一段布。','织好啦！每次成功交换后，虚线变实线。']:idx>=240?['引水过花畦','交换亮起的两格，凿开一条水道。','泉眼通到花畦啦！岔路任选，浇到花就好。']:idx>=220?['翻面竹筛','把十字花炮移到竹筛上，横竖各翻一面。','翻好两面啦！平常也可以分两次消。']:idx>=200?['两碗趁热','交换亮起的两格，一起点亮两只碗。','两碗都热啦！分开点亮时，第二碗要在三步内赶上。']:idx>=180?['渡口送香','交换亮起的两格，一次送米又添香。','两笼沾桂香，米袋也装船啦！']:idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
   const $=id=>document.getElementById(id)
   const max=demo?6:budgets[idx]
   let game,run,zone,state,progress,finished,exited
@@ -5011,6 +5124,8 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
   if(i===259)return {...alley.order(3),wish:'两畦花想喝水，走中间近，走两边好挖。',reply:'小满说，燕子来信开花时，风铃也响了。'}
   if(i===260)return {...alley.order(0),wish:'绵绵借来一架织机，红梭子指着哪里，就往哪里送线。',reply:'这一截做滚边，刚好给你的小窗添些颜色。'}
   if(i===279)return {...alley.order(0),wish:'月牙挑了燕尾帘，想请你帮忙赶最后一段。',reply:'她穿着我做的新鞋，从新帘子底下跑过去啦。'}
+  if(i===280)return {...alley.order(2),wish:'今天要捎两个孩子来吃糕，船上的米也托你了。',reply:'踩着船里的米袋，我也看见窗里的糕了。'}
+  if(i===299)return {...alley.order(3),wish:'等花喝足水，再把这匹布织完，巷里的窗就要亮了。',reply:'快看！从巷口到桥头，每扇窗前都有人向你招手。'}
   if(i===199)return {...alley.order(3),wish:'这是最后一份请帖。掌柜，我帮你把灯点起来吧。',reply:'桃花糕留了一半，大的那块给你！长桌合影可以换上夜景啦。'}
   if(i===180)return {...alley.order(2),wish:'今晚一条船，正好把米袋和桂花糕一起送去长桌。',reply:'浮浮已经替你留好座位啦。'}
   if(i===160)return {...alley.order(0),wish:'你来给我送一份茶点，顺道学绣只小兔好不好？',reply:'耳朵歪一点儿，像你！铃枝说这下可以拆掉铃铛上的布了。'}
@@ -5140,6 +5255,684 @@ window.mountLetters=ctx=>{
  }
  return {open,hub,hud,mount,inBook,avatar,poster,btn,bind,face,shell}
 }
+})()
+
+// 开窗日和堂食、晚市各有自己的单子。额外原料只在交到客人手中时才扣。
+;(()=>{
+ const themes=['上学路','渡口班','花间茶'],scenes=['巷口书声','早渡炊烟','帘下花影','窗边群像']
+ const hours=['小书包排到窗前了','第一班摇橹船还在等','檐下的花刚刚开好']
+ const crew=['米兜','栗栗','芋圆','冰啵','笼仔','绵绵']
+ const jobs=['递纸袋','核客单','挑花叶','配茶饮','分软糕','换搭配']
+ const extras=['多带了一只小纸袋','把邻桌那份也记上了','挑了片带露水的叶子','又添了一杯冰茶','小块刚好分给朋友','照着帘子选了花样']
+ const pantry=['rice','yam','leaf'],crops=['水稻','紫薯','青菜']
+ // 取餐人、主打牌、客人愿望、插画、园中食材、原料钱、售价、合适做法、另一选项、熟手、回访
+ const orders=[
+  ['月牙','月牙软糕','我想和新同桌一人一袋。','mochi',0,3,8,'分两小袋','装一大袋',0,'明早还一起上学！'],
+  ['阿婆','双喜对装','一对儿，别忘了爷爷那份。','yam',1,4,10,'两只并排','只装一只',1,'赶集时再带一对。'],
+  ['木伯','青叶包','手里拿着尺，给我留个提手吧。','leaf',2,3,8,'叶柄朝上','叶柄收起',2,'明天来量新窗。'],
+  ['阿笼','渡头船点','船上颠，切小些就不掉了。','cake',0,4,10,'分成四块','整块包好',4,'回程还给船娘带一份。'],
+  ['浮浮','双扣食盒','这盒要过两座桥，系紧点。','bag',2,4,10,'系双扣','敞着装',0,'晚船还靠这儿。'],
+  ['冰啵','紫薯凉饮','船舱热，给师傅带杯凉的。','yam',1,3,8,'添碎冰','趁热灌',3,'下回拿一壶来装。'],
+  ['小满','金盏茶糕','想吃和那丛黄花一样的。','mochi',0,3,8,'选金盏','选蓝花',2,'花开时带你看。'],
+  ['阿翎','燕子回信糕','把信夹在帘边，别让它碰着茶。','leaf',2,3,8,'夹上短帘','垫在杯底',5,'下次还来捎信。'],
+  ['铃枝','桃花绣饼','我照着糕印绣朵桃花。','peach',1,4,10,'压桃花印','压叶脉印',4,'绣好了就带给你。']
+ ]
+ const valid=(x,n)=>Number.isInteger(x)&&x>=0&&x<=n
+ const num=(x,n)=>valid(x,n)?x:0
+ const bits=n=>[0,1,2].filter(i=>n&(1<<i)).length
+ // 同一套食盒图用在主打牌、取餐台和递出动作里。盘子上方留出一小块加点位。
+ let serial=0
+ function platter(n,side=false){
+  const id='bzFood'+(++serial)
+  const cake=(x,y,color,mark)=>'<g transform="translate('+x+' '+y+')"><rect x="-15" y="-10" width="30" height="24" rx="8" fill="#e99d54"/><rect x="-15" y="-13" width="30" height="21" rx="8" fill="'+color+'"/>'+mark+'</g>'
+  const petals=fill=>Array.from({length:5},(_,i)=>'<ellipse rx="3" ry="5.2" cy="-5" fill="'+fill+'" stroke-width="1" transform="rotate('+72*i+')"/>').join('')+'<circle r="3" fill="#ffcd66" stroke-width="1"/>'
+  const moon='<path d="M2-9A9 9 0 1 0 9 2Q-4 4 2-9" fill="#f6b547" stroke-width="1.5"/>'
+  const twinkle='<path fill="#fff2a5" d="M0-7L2-2 7 0 2 2 0 7-2 2-7 0-2-2Z" stroke-width="1.2"/>'
+  const leaf='<path d="M-8 4Q-9-8 9-7Q6 8-8 4ZM-8 4L1-2" stroke-width="1.3" fill="#7abd76"/>'
+  const cup='<path d="M-9-8H9L7 8Q0 11-7 8Z" fill="#fbdba2"/><ellipse rx="10" ry="4" cy="-8" fill="#a35d4a"/>'
+  const garnish=[
+   '<g transform="translate(40,39) scale(1.4)">'+cake(0,0,'#fff4d3',moon)+'</g>',
+   cake(25,43,'#f7c5e0',twinkle)+cake(53,38,'#fff5d2',twinkle),
+   '<path fill="#8eba61" d="M17 44Q17 26 40 13Q61 25 63 45Q42 66 17 44Z"/><path d="M21 35L50 51M57 32L32 52M40 16Q34 4 23 9Q23 18 40 16Q48 4 56 11Q51 19 40 16" fill="#fbd68e"/>',
+   cake(40,28,'#fff0c5',twinkle)+cake(24,44,'#ffd6ac',twinkle)+cake(55,44,'#ffe8be',twinkle)+'<path fill="#cc8246" d="M6 43Q40 56 74 43L62 59H18Z"/>',
+   '<rect x="16" y="22" width="48" height="34" rx="8" fill="#a6413e"/><rect x="12" y="17" width="56" height="17" rx="6" fill="#f88257"/><path fill="#ffc954" d="M35 17H45V56H35Z"/><path fill="#ffdf72" d="M40 18C12 16 32-7 40 18C57-8 69 16 40 18Z"/>',
+   '<path fill="#ab88d6" d="M21 23H59L53 55Q40 65 27 55Z"/><ellipse cy="24" cx="40" rx="20" ry="7" fill="#f6eaff"/><path d="M46 27L52 5 61 8" stroke="#498a7f" stroke-width="6" fill="none"/><path d="M29 20L37 14 42 21 34 26Z" fill="#c2eaff"/><path d="M29 39Q41 43 53 38" stroke="#ffeaae" fill="none"/>',
+   '<g transform="translate(37,39) scale(1.5)">'+cake(0,0,'#ffe6b4',petals('#ffa730'))+'</g>',
+   cake(24,46,'#bcd684',leaf)+'<g transform="translate(49 33) rotate(10)"><rect x="-19" y="-14" width="38" height="29" rx="4" fill="#fff6db"/><path d="M-17-10L0 2 17-10" fill="none"/><circle r="5" fill="#e25557"/></g>',
+   '<g transform="translate(40,38) scale(1.55)">'+cake(0,0,'#ffc5c0',petals('#ee7980'))+'</g>',
+   cake(40,42,'#fff4d8',leaf)
+  ][n]
+  return '<svg class="bzPlate" viewBox="0 0 80 74" aria-hidden="true"><defs><linearGradient id="'+id+'" x2="0" y2="1"><stop stop-color="#fffdde"/><stop offset="1" stop-color="#ffd599"/></linearGradient></defs><g stroke="#894724" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="40" cy="56" rx="32" ry="14" fill="#519584"/><ellipse cx="40" cy="51" rx="36" ry="14" fill="url(#'+id+')"/>'+garnish+(side?'<g transform="translate(67 52)">'+cup+'</g>':'')+'</g></svg>'
+ }
+ function price(r,i,kind){
+  const o=orders[r.t*3+i],special=kind!==0
+  const cost=kind===1?o[5]:0
+  const extra=special&&r.main===i?3:0
+  const help=special&&r.team.includes(o[9])?2:0
+  const income=special?o[6]+extra+help:2
+  return {cost,income,extra,help,net:income-cost}
+ }
+ window.readBazaar=v=>{
+  const b=v.bazaar||{},won=num(b.won,7)
+  function read(x,finish){
+   if(!valid(x?.t,2)||!valid(x.main,2)||!Array.isArray(x.sales))return null
+   const team=[...new Set(Array.isArray(x.team)?x.team.filter(n=>valid(n,5)):[])].slice(0,2)
+   const sales=[]
+   for(const j of x.sales)if(valid(j?.i,2)&&valid(j.kind,2)&&!sales.some(k=>k.i===j.i))sales.push({i:j.i,kind:j.kind})
+   if(finish!==(sales.length===3))return null
+   const look=x.look&&team.includes(5)?window.readSewing({...v,sewing:{...v.sewing,sets:[x.look]}}).sets[0]:null
+   return {t:x.t,main:x.main,team,sales,look}
+  }
+  return {won,street:!!b.street,run:read(b.run,false),last:read(b.last,true),rounds:num(b.rounds,999999)}
+ }
+ window.mountBazaar=api=>{
+  const {s,popup,heading,shot,hide,save,pay,sfx,art}=api,b=s.bazaar
+  const $=q=>document.querySelector(q),eligible=()=>s.kiosk.count>0,finished=()=>s.route.frontier>=300
+  const openCrew=()=>[s.mido.joined,true,s.stalls.rows[0].joined,s.stalls.rows[1].joined,s.cook.joined,s.sewing.joined]
+  const actor=(i,x)=>[()=>api.mido.mouse(s.mido.wear),()=>window.shopCrew.lili(),()=>window.alleyBook.avatar(1),
+    ()=>window.alleyBook.avatar(2),()=>window.cook.portrait(x.cook),()=>window.sheepArt(x.sheep,['#dba968','#e9a02d','#d56468','#557dbc'][x.shop.tint])][i]()
+  const faces=[()=>window.kioskArt('kid'),()=>window.portraits[0],()=>window.kioskArt('wood'),()=>window.portraits[2],
+   ()=>window.alleyBook.avatar(0),()=>window.alleyBook.avatar(2),()=>window.portraits[1],()=>window.portraits[3],()=>window.alleyBook.avatar(3)]
+  const face=i=>'<span class="bzFace">'+faces[i]()+'</span>'
+  const btn=(key,label,active=false,off=false)=>'<button data-bz="'+key+'" class="'+(active?'on':'')+'" '+(off?'disabled':'')+'>'+label+'</button>'
+  const row=(...items)=>'<div class="bzRow">'+items.join('')+'</div>'
+  const text=msg=>'<p class="bzSlip">'+msg+'</p>'
+  function page(title,body,handlers,t=0){
+   popup('<section id="bz" class="bzT'+t+'">'+heading(title)+body+'</section>')
+   for(const el of document.querySelectorAll('#bz [data-bz]'))el.onclick=()=>{if(el.isConnected)handlers[el.dataset.bz]?.()}
+  }
+  let back=hide
+  function menu(root,ret){
+   const link=(id,label,fn)=>{
+    const el=document.createElement('button')
+    el.className='bzLink';el.id=id;el.innerHTML=label+'<strong>›</strong>';root.prepend(el);el.onclick=fn
+   }
+   if(finished())link('bzLane','百窗全景 <small>'+(b.street?'已挂上':'换个外景')+'</small>',()=>lane(ret))
+   if(eligible())link('bzMenu','开窗日 <small>'+(b.run?themes[b.run.t]+' · 续摊 '+b.run.sales.length+'/3':'办早市 · 街景 '+bits(b.won)+'/3')+'</small>',()=>open(ret))
+  }
+  function paint(){
+   const room=$('.dnRoom')
+   if(!room)return
+   room.querySelector('.laneStrip')?.remove()
+   if(finished()&&b.street)room.insertAdjacentHTML('afterbegin','<div class="laneStrip">'+window.laneView(true,true)+'</div>')
+  }
+  function lane(ret){
+   if(!finished())return
+   page('桃花巷百窗全景',window.laneView(true)+text('每一盏都是街坊为你亮的灯。')+row(btn('back','回店匾'),btn('toggle',b.street?'换回白天':'挂上夜景',true)),{
+    back:ret,toggle(){b.street=!b.street;save();paint();hide()}
+   })
+  }
+  function open(ret=hide){
+   if(!eligible())return
+   back=ret
+   if(b.run)queue()
+   else book()
+  }
+  function book(){
+   const actions={back,album,log:()=>receipt(b.last,false),try:()=>window.previewRoute(book,281)}
+   const choices=themes.map((name,t)=>{
+    actions['day'+t]=()=>prep({t,main:0,team:[],sales:[],look:null})
+    return '<button class="bzDay" data-bz="day'+t+'"><span>'+face(t*3)+'</span><b>'+name+'<small>'+hours[t]+'</small></b><i>'+(b.won&(1<<t)?'再开':'开摊')+' ›</i></button>'
+   }).join('')
+   page('桃花巷开窗日',text('三客一早市 · 不限时，收起可续摊')+choices+
+    row(btn('album','街景册 '+bits(b.won)+'/3'),b.last?btn('log','上回账本'):'')+row(btn('back','回米铺'),btn('try','试学第 281 关')),actions)
+  }
+  function prep(r,msg=''){
+   const t=r.t,look=window.sewing.take(),stock=s.farm.produce
+   const actions={back:book,start(){
+    if(b.run)return
+    b.run=r;save();queue()
+   }}
+   const specials=[0,1,2].map(i=>{
+    const o=orders[3*t+i]
+    actions['main'+i]=()=>{r.main=i;prep(r)}
+    return btn('main'+i,platter(3*t+i)+o[1]+'<small>'+crops[o[4]]+' ×1 或 '+o[5]+'文</small>',i===r.main)
+   })
+   const team=crew.map((name,i)=>{
+    const has=r.team.includes(i),ok=openCrew()[i]
+    actions['help'+i]=()=>{
+     if(has){r.team=r.team.filter(n=>n!==i);if(i===5)r.look=null}
+     else if(r.team.length<2)r.team.push(i)
+     else return prep(r,'最多两位，再点已选的伙伴就能换人。')
+     prep(r)
+    }
+    return btn('help'+i,(ok?'<span class="bzFace">'+actor(i,look)+'</span>':'')+name+'<small>'+(ok?jobs[i]:['第5关相识','','去蒸笼','去刨冰','去套印','去裁衣'][i])+'</small>',has,!ok)
+   })
+   const sets=r.team.includes(5)?s.sewing.sets.map((x,i)=>{
+    actions['look'+i]=()=>{r.look=r.look===x?null:x;prep(r)}
+    return btn('look'+i,x?'搭配'+(i+1)+' · '+ROLE.outfits[x.suit][0]:'第'+(i+1)+'套待存',x&&x===r.look,!x)
+   }).join(''):''
+   page(themes[t]+' · 挂主打牌',text('备料 '+pantry.map((k,i)=>crops[i]+stock[k]).join('　')+'　'+s.coins+'文')+
+    row(...specials)+'<p>客人点主打会加一杯茶，多收 3 文。基础糕免费借。</p><b>请谁值窗？选 0～2 位</b>'+
+    '<div class="bzTeam">'+team.join('')+'</div>'+row(sets)+
+    '<p>'+(msg||'熟手帮对单多收 2 文，收摊各回原岗。')+'</p>'+row(btn('back','换主题'),btn('start','挂好，开窗！',true)),actions,t)
+  }
+  function stage(r,id,passing=false,basic=false){
+   const x=r.look||window.sewing.take(),team=r.team.filter(i=>!(id===5&&i===3))
+   return '<div class="bzStage bzBg'+r.t+(passing?' giving':'')+'" style="--room:url(&quot;'+art['dining'+s.mido.level]+'&quot;)">'+
+    '<div class="bzAides">'+team.map(i=>'<span class="bzFace">'+actor(i,x)+'</span>').join('')+'</div>'+
+    '<div class="bzHost">'+shot('suit'+x.suit)+(x.apron?'<i>'+window.needle.emblem(x.apron)+'</i>':'')+'</div><div class="bzBar"></div>'+
+    '<div class="bzGuest">'+face(id)+'</div><div class="bzDish">'+platter(basic?9:id,!basic&&id%3===r.main)+'</div>'+window.sewing.fabric(x.shop)+'</div>'
+  }
+  function queue(){
+   const r=b.run,t=r.t,actions={pause:hide,cancel:cancel}
+   let first=-1
+   const tickets=[0,1,2].map(i=>{
+    const id=t*3+i,o=orders[id],j=r.sales.find(x=>x.i===i)
+    if(!j&&first===-1)first=id
+    actions['serve'+i]=()=>choose(i)
+    const c=price(r,i,1)
+    return '<button class="bzDay" data-bz="serve'+i+'" '+(j?'disabled':'')+'>'+face(id)+'<b>'+o[0]+' · '+o[1]+'<small>'+
+     (j?'已交 · 净赚 '+price(r,i,j.kind).net+' 文':crops[o[4]]+' 或 '+c.cost+'文　收 '+c.income+'文')+'</small></b><i>'+(j?'✓':i===r.main?'主打':'接单')+'</i></button>'
+   }).join('')
+   page(themes[t]+' · 已交 '+r.sales.length+'/3',stage(r,first)+tickets+row(btn('cancel','收摊'),btn('pause','暂停回铺'))+
+    '<p>想先做哪张都可以。店匾里能接着做。</p>',actions,t)
+  }
+  function cancel(){
+   page('今天先收摊？',text('已卖 '+b.run.sales.length+' 份，钱照收。未交单没有扣钱扣菜，值窗伙伴回原岗。下次从第一客重开。')+
+    row(btn('go','继续做',true),btn('end','确认收摊')),{go:queue,end(){b.run=null;save();book()}})
+  }
+  function choose(i,wrong=false){
+   const r=b.run,id=r.t*3+i,o=orders[id],helper=r.team.includes(o[9])
+   const option=n=>btn(n?'right':'other',o[n?7:8],helper&&n)
+   const correct=(r.main+id)%2===0
+   const choices=correct?row(option(1),option(0)):row(option(0),option(1))
+   page(o[0]+'的'+o[1],stage(r,id)+text('“'+o[2]+'”')+choices+
+    '<p>'+(wrong?'再听听客人的话，换个做法吧。':helper?crew[o[9]]+'已经备好「'+o[7]+'」，搭把手多收 2 文。':'按客人的心愿做，还可以用自家的菜。')+'</p>'+
+    row(btn('back','换张单'),btn('free','基础糕 · 收 2 文')),{back:queue,right:()=>pick(i),other:()=>choose(i,true),free:()=>pick(i,true)},r.t)
+  }
+  function pick(i,basic=false){
+   const r=b.run,id=r.t*3+i,o=orders[id],k=pantry[o[4]],n=s.farm.produce[k],c=price(r,i,1)
+   const actions={back:()=>choose(i),buy:()=>deliver(r,i,1),crop:()=>deliver(r,i,2),base:()=>deliver(r,i,0),plain:()=>pick(i,true)}
+   const details=basic?'借糕盘 · 不用钱和菜 · 收 2 文':'收 '+c.income+' 文 = 售价 '+o[6]+(c.extra?' ＋ 加茶 3':'')+(c.help?' ＋ '+crew[o[9]]+' 2':'')
+   page('交给'+o[0],stage(r,id,false,basic)+text(details)+(basic?'':('<p>'+o[7]+'　'+crops[o[4]]+'余 '+n+'　铜钱 '+s.coins+' 文</p>'+
+    row(btn('crop','用一份'+crops[o[4]]+'<small>净赚 '+c.income+' 文</small>',true,!n),btn('buy','买料 '+c.cost+' 文<small>净赚 '+c.net+' 文</small>',!n,c.cost>s.coins))))+
+    row(btn('back','再想想'),basic?btn('base','交基础糕',true):btn('plain','改用基础糕')),actions,r.t)
+  }
+  function deliver(r,i,kind){
+   if(b.run!==r||r.sales.some(x=>x.i===i))return
+   const id=r.t*3+i,o=orders[id],k=pantry[o[4]],c=price(r,i,kind)
+   if(c.cost>s.coins||(kind===2&&!s.farm.produce[k]))return pick(i)
+   if(kind===2)s.farm.produce[k]--
+   r.sales.push({i,kind})
+   const last=r.sales.length===3,first=last&&!(b.won&(1<<r.t))
+   if(last){
+    b.run=null;b.last=r;b.rounds=Math.min(999999,b.rounds+1)
+    b.won|=1<<r.t
+   }
+   pay(c.net);api.refresh();sfx(last?'win':'tap')
+   page(o[0]+'接过了'+(kind?o[1]:'基础糕'),stage(r,id,true,!kind)+text(c.help?crew[o[9]]+extras[o[9]]+'。':'“'+o[10]+'”')+
+    '<p>入账 '+c.income+' 文，料钱 '+c.cost+' 文，净赚 '+c.net+' 文。</p>'+
+    row(btn('next',last?'打开账本':'下一位',true)),{next:()=>last?receipt(r,first):queue()},r.t)
+  }
+  function receipt(r,first){
+   let income=0,cost=0
+   const list=r.sales.map(({i,kind})=>{
+    const o=orders[r.t*3+i],c=price(r,i,kind)
+    income+=c.income;cost+=c.cost
+    return '<div class="bzBill"><b>'+o[0]+' · '+(kind?o[1]:'基础糕')+'</b><span>收 '+c.income+' 文</span><small>'+
+     (kind===2?crops[o[4]]+'一份':'料钱 '+c.cost+' 文')+(c.extra?' · 主打茶 +3':'')+(c.help?' · '+crew[o[9]]+' +2':'')+'</small></div>'
+   }).join('')
+   const j=r.sales.find(x=>x.i===r.main&&x.kind)||r.sales[2],o=orders[3*r.t+j.i]
+   page(themes[r.t]+' · 收摊账本',list+text('共收 '+income+'，料钱 '+cost+'，净赚 '+(income-cost)+' 文')+
+    '<p>'+o[0]+'约好再来，“'+o[10]+'”</p><b>'+(first?'新街景 · '+scenes[r.t]:'已收藏 · '+scenes[r.t])+'</b>'+
+    window.morningArt(r.t)+row(btn('back','回到早市'),btn('photo','挂墙或保存'))+
+    (b.won===7?row(btn('all',first?'月牙还有话说 ›':'再看窗边群像',true)):''),{
+     back:book,photo:()=>window.showGathering(9+r.t),all:ending
+   },r.t)
+  }
+  function ending(){
+   page('矮一寸的窗',window.morningArt(3)+text('木伯问，窗台还要再低一寸吗？')+
+    '<div class="bzEnd">'+face(0)+'<i>凳</i>'+face(2)+'</div><p>月牙摇摇头，把小凳子推给身后更矮的小客人。</p><b>“明天，我带个朋友来。”</b>'+
+    row(btn('back','街景册'),btn('group','保存窗边群像',true)),{back:album,group:()=>window.showGathering(12)})
+  }
+  function album(){
+   const actions={back:book,all:ending}
+   const cards=scenes.slice(0,3).map((name,i)=>{
+    actions['photo'+i]=()=>window.showGathering(9+i)
+    return btn('photo'+i,(b.won&(1<<i)?window.morningArt(i):'办完'+themes[i])+'<small>'+name+'</small>',false,!(b.won&(1<<i)))
+   })
+   page('开窗日 · 街景册',row(...cards)+(b.won===7?row(btn('all','窗边群像 ›',true)):text('三场都办过，月牙还有一个小秘密。'))+row(btn('back','回到早市')),actions)
+  }
+  return {menu,paint,open,postcard:window.morningArt}
+ }
+})()
+
+// 早市留影。原画按角色轮廓叠到四幅矢量街景中，存档只保留已获街景的标记。
+;(()=>{
+ 'use strict'
+ const names=['巷口书声','早渡炊烟','帘下花影','窗边群像']
+ const ready=new Map(),sources=new Map(),images=new Map()
+ const join=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+ const place=(x,y,s,inside,tilt=0)=>'<g transform="translate('+x+' '+y+') rotate('+tilt+') scale('+s+')">'+inside+'</g>'
+ const path=(d,fill='none',stroke='none',w=2)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'
+ const oval=(x,y,rx,ry,fill,stroke='none',w=2)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'
+ const rect=(x,y,w,h,color,r=0,edge='none',n=2)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+color+'" rx="'+r+'" stroke="'+edge+'" stroke-width="'+n+'"/>'
+ const line=(d,c,w)=>path(d,'none',c,w)
+ const palette=['#783e27','#ffe199','#fff9e0','#428b76','#d45747','#fa9f78','#2b605c']
+ const [ink,gold,milk,spruce,red,peach,jade]=palette
+ const gradient=(id,...colors)=>'<linearGradient id="'+id+'" x2="0" y2="1">'+colors.map((c,i)=>'<stop offset="'+(i/(colors.length-1))+'" stop-color="'+c+'"/>').join('')+'</linearGradient>'
+ const defs=i=>'<defs>'+
+  gradient('sky',...[
+   ['#98d8d5','#fff3cd','#ffeeaa'],['#829ec4','#f8bc96','#ffedbb'],['#ffc7ba','#ffeed7','#fee2b2'],['#5f9d92','#ffe5aa','#f7bb76']
+  ][i])+gradient('wood','#ffe5a9','#eca764','#c67546')+gradient('mount','#5aaa95','#a8cdac')+
+  gradient('petal','#fff7e9','#ffd0c0','#f47981')+gradient('green','#9ac969','#3b8d6e')+
+  gradient('red','#bd463f','#eb7160','#d84540')+gradient('canal','#73beb1','#9edbcc','#61afa6')+
+  gradient('brick','#faead0','#e9c79a','#ddaa80')+gradient('leaf','#ffe795','#8dc269')+
+  gradient('roof','#417d7f','#285155','#508d8d')+gradient('lamp','#fff0ad','#ffb24d','#f46832')+
+  '<radialGradient id="sun"><stop stop-color="#fffbe0"/><stop offset="1" stop-color="#fff2aa" stop-opacity="0"/></radialGradient></defs>'
+
+ const flower=join(5,i=>place(0,0,1,path('M0 2Q-17-12 -10-21Q-6-25 0-20Q8-27 12-18Q15-9 0 2','url(#petal)','#bd5b50',1.3),i*72))+
+  join(8,i=>place(0,0,1,line('M0 0V-9','#c46044',1.2)+oval(0,-9,1.5,1.5,gold),i*45))+oval(0,0,4.5,4.5,'#feca60','#c57a42')
+ const leaf=path('M0 0Q-35-3-40-32Q-10-35 0 0Z','url(#leaf)','#537451')+line('M-31-25L0 0','#778f51',2)
+ const sparkle=path('M0 -20Q1-1 15 0Q1 2 0 20Q-2 2 -15 0Q-1-1 0-20Z','#fffde6','#f8c161',1)
+ const knot=rect(-6,-22,12,40,gold,6,ink,2)+oval(0,15,11,10,'#6bd1a8',ink)+line('M-6 28V65M0 28V72M6 28V65',gold,5)
+ const lamp=line('M0-99V-42',ink,5)+place(0,53,.9,knot)+
+  oval(0,0,52,57,'url(#red)',ink,4)+oval(0,0,35,57,'url(#lamp)','#c74d36',3)+oval(0,0,16,54,'none',red,2)+
+  rect(-24,-60,48,14,gold,4,ink,3)+rect(-24,46,48,13,gold,4,ink,3)+place(0,-2,.96,flower)+
+  line('M-42-9Q-40-28-27-34',milk,5)
+ const arch=path('M0 132Q182-64 400 130L385 157Q189-19 14 156Z','#a7a89a','#6c756e',5)+join(12,i=>{
+  const x=18+i*32,y=100-92*Math.sin(i/11*Math.PI)
+  return rect(x,y-23,9,31,'#929f98',2,'#5b7065',2)+oval(x+4,y-26,7,7,'#e8d5bb','#806759',2)
+ })+line('M9 78Q192-115 388 78','#a7694b',6)
+ const deck=rect(0,0,1200,170,'url(#wood)')+join(4,i=>line('M0 '+(i*42)+'H1200','#ad6039',3)+line('M0 '+(i*42+4)+'H1200','#ffe4a7',2))+
+  join(33,i=>line('M'+(i*167%1170)+' '+(10+i*37%105)+'q22-4 46 0t37 0','#b77346',1.6))
+ const bush=(x,y,size)=>place(x,y,size,join(8,i=>oval(i*17,Math.sin(i*.77)*18,27+4*(i%3),22+i%3*8,i%2?'#699852':'#639669'))+
+  join(8,i=>oval(i*18,-14+Math.sin(i*.77)*19,15,21,'url(#leaf)'))+
+  join(7,i=>place(11+i*19,(i*13)%17-16,.28+i%3*.11,flower,i*29)))
+ function branch(){
+  const d='M-10-6Q90 85 149 66T365 101M161 69Q200 21 297 18M78 36Q131 106 113 184M205 60Q291 65 291 142'
+  const clusters=[[66,24],[78,42],[115,68],[136,56],[134,103],[147,118],[117,174],[193,50],[212,23],[239,17],[261,90],[273,68],[290,116],[325,102],[363,98]]
+  return line(d,'#814529',14)+line(d,'#b8704a',5)+clusters.map(([x,y],i)=>place(x,y,.75+i%3*.23,leaf,54*i)+place(x,y,.62+i%3*.21,flower,22*i)).join('')
+ }
+ function houses(){
+  return join(9,i=>place(5+i*151,22+(i*39)%57,.8+(i%3)*.16,
+   rect(-64,48,130,115,'#f8eace',0,'#c59a72')+rect(-56,59,114,18,'#ad7453')+
+   rect(-19,82,41,78,'#976044',0,ink)+join(2,j=>rect(-54+j*87,84,24,30,'#ffcf80',3,'#826147',4)+line('M'+(-42+j*87)+' 84v30','#995d4b',3))+
+   path('M-36 0Q-56 37 -92 44Q15 58 88 43Q45 22 38 0Z','url(#roof)','#386565',5)+
+   line('M-46 0H46M-94 39Q0 62 93 39','#386567',6)+line('M-40-3H38M-88 36Q0 58 81 37','#e7cb97',2)))
+ }
+ function sky(i){
+  const sun=i===1?375:704
+  return defs(i)+rect(0,0,1200,528,'url(#sky)')+
+   oval(sun,136,157,157,'url(#sun)')+oval(sun,136,55,55,'#fff6cb',milk,3)+
+   join(10,j=>line('M'+((j*345)%1050)+' '+(66+(j*59)%125)+'h'+(38+(j*27)%182),milk,j%3+3))+
+   path('M0 179Q42 115 115 143Q204 219 268 170Q359 79 428 134Q469 212 565 168Q667 93 727 187Q853 191 935 115Q1021 56 1097 190Q1150 160 1200 178V317H0Z','#88b1aa')+
+   path('M0 216Q72 95 172 202Q306 123 375 202Q409 240 529 202Q570 158 668 189Q727 212 804 172Q863 119 950 167Q1024 227 1123 180L1200 196V307H0Z','url(#mount)')+
+   '<g opacity=".83">'+place(0,188,.9,houses())+'</g>'+
+   join(4,j=>place(sun-178+j*43,98-4*j-18*Math.sin(j),.8+j%2*.3,path('M-19-4Q-8-7 0 0Q12-13 23-8Q8-6 1 5Q-7-2-19-4Z',jade)))+
+   rect(0,331,1200,355,'url(#canal)')+
+   join(90,j=>line('M'+((j*173)%1170)+' '+(336+(j*73)%326)+'h'+(16+(j*21)%68),j%3?'#b6ecd5':'#ffeea4',2+j%3))+
+   place(i===1?626:386,244,.82,arch)
+ }
+ const willow=join(14,j=>{
+  const x=j*23,y=(137+j*71%162),d='M'+x+' -5Q'+(x+27)+' '+(y-86)+' '+(x-12)+' '+y
+  return line(d,'#5e8451',2.5)+join(8,k=>place(x+Math.sin(k*.51)*14-4*k*k/22,(k+1)*y/8,.29+k*.025,leaf,k%2?169:256))
+ })
+ const tassels=join(15,i=>{
+  const x=i*82-10,y=28+Math.sin(.8*i)*12
+  return path('M'+x+' -12v'+(y+45)+'q41 60 82 0v-'+(y+45)+'Z',i%2?'#fff2bf':'url(#red)',ink,3)+
+   line('M'+(x+3)+' '+(y+22)+'q37 59 76 0',i%2?'#fdd88b':gold,4)
+ })
+ const curtain=rect(0,0,1200,36,'url(#wood)',4,ink,4)+
+  join(10,i=>place(120*i,0,1,path('M0 14V87Q60 149 120 87V14Z','url(#red)',ink,3)+line('M5 81Q60 141 115 81',gold,3)+
+   place(60,59,.82,flower)+line('M17 24H104',gold,2)))
+ const railing=rect(0,383,1200,75,'#995b37')+join(17,j=>rect(40+j*70,340,18,95,'url(#wood)',3,'#824b30',3)+oval(49+j*70,339,13,10,gold,ink,2))+
+  rect(0,348,1200,18,'url(#wood)',4,ink,4)+rect(0,388,1200,12,'url(#wood)',3,ink,3)
+ const bridgeSteps=rect(0,432,1200,235,'url(#brick)')+
+  join(4,j=>join(7,k=>rect(k*208-(j%2)*75,434+62*j,205,60,'url(#brick)',6,'#af7860',2)))
+ function room(){
+  return rect(30,58,1140,425,'#ffe0a5',5,'#976441',8)+
+   join(6,i=>place(30+i*190,88,1,rect(0,0,186,290,'#f7bc69',3,'#94502f',10)+rect(12,15,162,229,'#ffde99',10,'#a36941',6)+
+    join(4,j=>line('M'+(36+j*41)+' 14V240','#af673b',7))+join(5,j=>line('M10 '+(26+j*53)+'H176','#994e2a',6))+
+    rect(11,259,159,22,'#935330',3)))+
+   rect(0,315,1200,65,'url(#wood)',4,ink,5)+rect(0,325,1200,10,'#fff3ae')+
+   place(0,374,1,deck)+rect(0,535,1200,125,'url(#wood)')+place(0,514,1,deck)+curtain+
+   place(82,91,.85,lamp)+place(1118,91,.85,lamp)+
+   rect(419,14,362,93,'#6f341d',12,'#ffbd5b',6)+rect(429,24,342,73,'#91451d',8,gold,3)+
+   place(454,59,.79,flower)+place(746,59,.79,flower)
+ }
+ function backdrop(i){
+  let body=sky(i)
+  if(i===0){
+   body+=railing+bridgeSteps+bush(4,402,1.55)+bush(1013,419,1.36)+branch()+
+    '<g transform="translate(1200,0) scale(-1,1)">'+branch()+'</g>'+place(108,175,.88,lamp)+place(1117,130,.89,lamp)
+  }else if(i===1){
+   body+=place(0,0,.9,willow)+place(960,0,.95,willow)+
+    path('M45 390Q91 147 246 140H419Q305 170 284 397Z','url(#wood)',ink,6)+
+    path('M278 410Q310 146 424 140Q535 152 551 394Z','#81432f',ink,5)+
+    path('M314 400Q339 180 424 177Q491 184 518 394Z','#ffe5ae',ink,5)+
+    join(5,j=>line('M'+(31+45*j)+' 389q48-200 220-245','#ba7746',5))+
+    place(269,211,.63,lamp)+
+    path('M45 393H1088L1185 314Q1172 524 1054 553H166Q86 506 45 393Z','url(#wood)',ink,6)+
+    line('M127 477H1052L1165 398','#a45a36',8)+line('M1115 239L901 603','#78412a',22)+line('M1115 239L901 603','#e5aa6c',11)
+  }else if(i===2){
+   body+='<path d="M0 176H466Q600 60 734 176H1200V480H0Z M600 146A191 191 0 1 0 601 146Z" fill-rule="evenodd" fill="#fff1da"/>'+
+    oval(600,337,195,195,'none','#79a79b',20)+oval(600,337,204,204,'none',jade,4)+oval(600,337,184,184,'none',jade,5)+
+    rect(0,156,462,22,'url(#roof)',5,ink,3)+rect(738,156,462,22,'url(#roof)',5,ink,3)+
+    join(2,j=>place(173+j*852,280,1,oval(0,0,68,68,'#ffeab9',ink,7)+oval(0,0,59,59,'#a4d0b0',jade,7)+
+     join(8,n=>place(0,0,1,line('M0-57V0',jade,4),45*n))+place(0,0,1.4,flower)))+
+    place(0,419,1,deck)+place(0,560,1,deck)+
+    '<g transform="translate(1200,0) scale(-1,1)">'+branch()+'</g>'+branch()+
+    tassels+place(113,169,.84,lamp)+place(1092,178,.86,lamp)+
+    bush(-23,403,1.4)+bush(1068,382,1.3)
+  }else body+=room()
+  return body
+ }
+ function foreground(i){
+  const plate=rect(445,563,310,76,'#71341f',15,'#ffde83',4)+rect(452,570,296,62,'#994824',11,'#ffce87',2)+
+   place(474,601,.7,flower)+place(726,601,.7,flower)
+  let body=''
+  if(i===0){
+   const page=path('M0 6Q32-22 91-8V67Q40 58 0 80Z','#fff8d8',ink,4)+
+    join(6,n=>line('M'+(13+n*12)+' 10v'+(29+n*13%19),'#96765a',2))
+   body=place(588,431,.82,page+'<g transform="scale(-1,1)">'+page+'</g>'+line('M0 10V78',red,5),-7)+
+    bush(8,594,1.48)+bush(1035,604,1.42)+place(1079,639,.84,leaf)
+  }else if(i===1){
+   body=path('M45 417H1026Q1120 418 1176 347L1160 418Q1111 532 1047 545H179Q102 530 45 417Z','url(#wood)',ink,7)+
+    path('M61 432H1025Q1110 438 1176 350Q1162 409 1119 438L1021 464H87Z',jade,ink,4)+
+    line('M95 460H1054Q1116 460 1151 417',gold,5)+
+    join(17,j=>place(341+j*43,486,1,line('M-23 0Q-11-16 0 0Q11 17 23 0','#ffdc9a',4)+line('M-23 15Q-11-1 0 15Q11 32 23 15','#af5931',3)))+
+    place(300,490,.78,flower)+place(1055,490,.78,flower)+
+    join(15,j=>line('M'+(j*79%1190)+' '+(553+(j*21)%79)+'q22-21 40-4t31-4',milk,4))+
+    place(66,500,.71,flower)+place(1108,568,1.2,flower)
+  }else if(i===2){
+   body=rect(147,432,912,74,'url(#wood)',18,ink,6)+rect(104,423,993,48,'#ffd181',22,ink,6)+
+    rect(264,424,661,95,'#45866f',7,ink,4)+
+    join(28,n=>line('M'+(277+n*23)+' 509h14',gold,3))+
+    join(5,n=>place(214+n*188,442,.68,n===2?'':oval(0,4,60,12,'#4a5b3b66')+path('M-37-33Q-32 4 0 4T37-33Z','#fef9da',ink,4)+oval(0,-33,38,12,'#fffce0',ink,4)+oval(0,-33,29,7,'#83a847')+place(0,-11,.43,flower)))+
+    bush(-12,528,1.53)+bush(1053,523,1.32)
+  }else{
+   body=place(0,515,1,deck)+rect(0,510,1200,20,'#fcc471',8,ink,4)+
+    rect(142,518,913,117,jade,5,ink,3)+join(43,n=>rect(145+n*21,524,15,3,milk))+
+    place(26,593,1.72,flower)+place(1175,602,1.82,flower)
+  }
+  const edge=rect(13,13,1174,634,'none',21,'#fff5cf',10)+rect(24,24,1152,612,'none',15,'#d78345',2)
+  const specks=join(27,n=>{
+   const x=(n*137+120)%1200,y=(n*167+61)%540
+   if(x>=115&&x<1085&&y>208&&y<515)return ''
+   return place(x,y,.44+n%4*.11,n%3===0?sparkle:oval(0,0,7,12,'#ffbeb6','#fff3dc',1.8),n*58)
+  })
+  return defs(i)+body+specks+edge+plate
+ }
+ // 三张画片只在第一次打开时绘制。自定义图层是离线 SVG，角色与点心复用游戏的原图。
+ const vector=source=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(source)
+ const scene=markup=>vector('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" stroke-linecap="round" stroke-linejoin="round">'+markup+'</svg>')
+ function portrait(key){
+  const src=typeof key==='number'?window.visitorSprites[key]:window.kioskArt(key).replace('<path d="M59 122v25h28" stroke=', '<path fill="none" d="M59 122v25h28" stroke=')
+  return vector(src.replace(/<svg[^>]*>/,tag=>tag.replace(/ (width|height)="[^"]*"/g,'').replace('<svg ','<svg '+(tag.includes('xmlns=')?'':'xmlns="http://www.w3.org/2000/svg" ')+'width="400" height="492" ')))
+ }
+ function load(key,source){
+  if(!images.has(key)){
+   const img=new Image()
+   img.src=source
+   images.set(key,img.decode().then(()=>img).catch(err=>{images.delete(key);throw err}))
+  }
+  return images.get(key)
+ }
+ // 浮浮和铃枝沿用长桌饭抓取的原画边线。
+ const duck='M49 320C19 224 119 140 204 181C211 127 259 102 263 128Q260 138 249 163C305 105 372 155 318 173L270 191Q425 189 382 280L395 316C442 376 393 418 371 432L377 445C443 460 447 531 423 549Q432 561 414 571Q447 695 372 712L370 725C440 740 429 782 332 771Q278 767 309 734L309 722Q280 722 280 715Q265 726 225 724Q265 786 141 773Q70 753 164 724L165 714Q87 732 37 696L24 610Q7 595 25 573Q35 502 94 491Q84 473 110 448L96 436Q58 437 47 415Q44 459 24 421Q-4 426 22 380L34 374Q-21 344 49 320Z'
+ const deer='M805 688Q759 676 779 650Q783 644 810 655Q827 592 838 635L834 652L843 672Q885 670 873 693Q885 689 892 702Q929 692 944 698Q945 688 931 675Q921 640 956 665Q974 644 948 623Q937 590 977 616L988 634Q1023 604 1022 633Q1020 645 993 654L975 698Q991 699 1001 708C1009 661 1138 590 1142 663Q1156 784 1071 785L1083 825Q1129 885 1068 926Q1083 940 1083 955Q1144 972 1124 1041Q1158 1082 1123 1090Q1143 1112 1113 1121Q1124 1156 1083 1147Q1071 1171 1030 1168Q1023 1213 946 1193L946 1181Q925 1192 891 1183Q857 1222 810 1184Q750 1179 754 1150Q718 1141 725 1100Q672 1084 698 1038Q710 1023 736 1029L777 1007Q780 991 809 991Q797 967 826 955Q754 921 784 830Q759 835 733 831L731 854Q779 892 735 902Q719 933 705 900Q665 894 713 853L710 818Q662 796 663 731C661 689 737 676 804 717Q795 703 805 688Z'
+ const rows=[
+  [[0,318,504,268,7],['kid',580,505,221,-6],['wood',858,512,284,-7]],
+  [[2,404,464,260,5],['duck',658,460,286,-1],['ice',906,464,265,-6]],
+  [[1,353,457,256,6],[3,600,458,232,-3],['deer',873,456,283,-6]],
+  [[0,112,337,175,5],['wood',249,339,166,1],[2,388,333,175,0],['duck',529,324,177,2],[1,668,332,169,5],[3,804,337,165,-5],['deer',935,333,183,-3],['pig',1084,337,169,-4],
+   ['panda',138,509,218,6],['sheep',296,513,209,3],['chestnut',449,520,188,4],['peach',606,520,242,-2],['kid',748,522,158,-4],['mouse',894,514,191,-5],['ice',1050,516,190,-5]]
+ ]
+ function clipPath(id){
+  const shape=document.querySelector('#'+id+' path')
+  return shape?.getAttribute('d')||''
+ }
+ async function render(i){
+  if(i===3)window.sheepArt() // 挂入绵绵原画分件，和裁衣桌共用。
+  const bodies=rows[i].filter(([k])=>typeof k==='number'||k==='kid'||k==='wood').map(([k])=>k)
+  const assets=[['basket','book'],['riverFriends','steam'],['midou','mochi'],['midou','riverFriends','suit0','cake','mochi','steam','basket']][i]
+  const keys=[...bodies,...assets]
+  const [base,top,,...pictures]=await Promise.all([
+   load('back'+i,scene(backdrop(i))),load('front'+i,scene(foreground(i))),
+   i===1||i===3?window.festivalCrew.ready():null,
+   ...bodies.map(k=>load(k,portrait(k))),...assets.map(k=>load(k,ART[k]))
+  ])
+  const library=Object.fromEntries(keys.map((key,n)=>[key,pictures[n]]))
+  const sheet=document.createElement('canvas')
+  sheet.width=1200;sheet.height=660
+  const c=sheet.getContext('2d')
+  c.drawImage(base,0,0)
+  // 纤维层和暖色渐晕留在背景，缩到照片墙时仍能看清脸。
+  const paper=document.createElement('canvas')
+  paper.width=paper.height=96
+  const g=paper.getContext('2d')
+  let seed=37
+  const random=()=>{seed=seed*16807%2147483647;return seed/2147483647}
+  for(let j=0;j<4700;j++){
+   g.fillStyle=j%2?'#fffad22d':'#b46a3b1a'
+   g.fillRect(random()*96,random()*96,1.1,1)
+  }
+  const wash=c.createRadialGradient(600,344,115,600,344,685)
+  wash.addColorStop(0,'#fff9d90a');wash.addColorStop(1,'#67321434')
+  c.fillStyle=wash;c.fillRect(0,0,1200,660)
+  c.save();c.globalAlpha=.56;c.fillStyle=c.createPattern(paper,'repeat');c.fillRect(0,0,1200,660);c.restore()
+  function stamp(img,x,y,w,h=w){
+   c.drawImage(img,x-w/2,y-h,w,h)
+  }
+  function clipped(im,x,y,w,h,paths){
+   c.save()
+   const scale=300/h
+   c.scale(scale,scale);c.translate(h/2-x-w/2,-y)
+   for(const path of paths){if(!path)continue;c.save();c.clip(new Path2D(path));c.drawImage(im,0,0);c.restore()}
+   c.restore()
+  }
+  for(const [k,x,y,h,tilt] of rows[i]){
+   c.save();c.translate(x,y)
+   c.fillStyle='#63281636';c.beginPath();c.ellipse(0,-.06*h,.36*h,.05*h,0,0,Math.PI*2);c.fill()
+   c.rotate(tilt*Math.PI/180);c.scale(h/300,h/300);c.translate(-150,-300)
+   if(k==='peach')stamp(library.suit0,150,300,300)
+   else if(k==='ice'||k==='pig')window.festivalCrew.draw(c,k==='ice'?2:1,false,0)
+   else if(k==='mouse')clipped(library.midou,53,13,548,574,[clipPath('mdShape')])
+   else if(k==='chestnut')clipped(library.midou,630,0,594,594,[clipPath('liBody'),clipPath('liApple')])
+   else if(k==='deer')clipped(library.midou,639,592,597,646,[deer])
+   else if(k==='duck')clipped(library.riverFriends,-16,88,461,721,[duck])
+   else if(k==='panda')clipped(library.riverFriends,842,61,500,738,[clipPath('cktail'),clipPath('ckbody')])
+   else if(k==='sheep'){
+    c.fillStyle='#fff0d2';c.beginPath();c.ellipse(154,218,59,43,0,0,Math.PI*2);c.fill()
+    clipped(library.riverFriends,391,115,524,672,['woolFeet','sheepHem','sideBow','cotton','sheepHead','leftEar','rightEar','yarn','sleeveL','pawL','pawR'].map(n=>clipPath('sw_'+n)))
+   }else stamp(library[k],150,300,244,300)
+   c.restore()
+  }
+  c.drawImage(top,0,0)
+  if(i===0){stamp(library.basket,204,532,139);stamp(library.book,970,550,94)}
+  if(i===1||i===3){
+   const x=i===1?196:330,y=i===1?505:601
+   stamp(library.steam,x,y,i===1?205:106)
+   for(let j=-1;j<=1;j++){
+    c.lineWidth=i===1?9:6;c.lineCap='round';c.strokeStyle='#fffdf6c4'
+    c.save();c.translate(x+j*31,y-(i===1?147:81));c.scale(i===1?1:.5,i===1?1:.5)
+    c.stroke(new Path2D('M0 0q19-30 1-44t-5-40'));c.restore()
+   }
+  }
+  if(i===2)stamp(library.mochi,595,492,135)
+  if(i===3){stamp(library.cake,837,605,123);stamp(library.mochi,994,590,91);stamp(library.basket,170,592,94)}
+  function title(str,y,sz,gap){
+   c.save();c.font='900 '+sz+'px "Kaiti SC","STKaiti","Noto Serif CJK SC",serif';c.textAlign='center';c.textBaseline='middle'
+   c.fillStyle='#fff6d4';c.shadowColor='#602f18';c.shadowOffsetY=3
+   Array.from(str).forEach((letter,n)=>c.fillText(letter,600+(n-1.5)*gap,y))
+   c.restore()
+  }
+  if(i===3)title('半两米铺',62,54,61)
+  title(names[i],604,43,53)
+  images.delete('back'+i);images.delete('front'+i)
+  return sheet.toDataURL('image/jpeg',.945)
+ }
+ function make(i){
+  if(!ready.has(i)){
+   ready.set(i,render(i).then(src=>{
+    sources.set(i,src)
+    for(const node of document.querySelectorAll('img[data-morning="'+i+'"]'))node.src=src
+    return src
+   }).catch(err=>{ready.delete(i);throw err}))
+  }
+  return ready.get(i)
+ }
+ window.morningArt=i=>{
+  if(!Number.isInteger(i)||i<0||i>3)return ''
+  const src=sources.get(i)
+  if(!src)make(i).catch(()=>{})
+  return '<img class="morningArt" data-morning="'+i+'" alt="'+names[i]+'" draggable="false"'+(src?' src="'+src+'"':'')+'>'
+ }
+ window.morningArt.ready=make
+ window.hasMorningArt=(v,i)=>{
+  const n=v.bazaar?.won
+  return Number.isInteger(n)&&n>=0&&n<=7&&Number.isInteger(i)&&i>=0&&i<=3&&(i===3?n===7:!!(n&(1<<i)))
+ }
+ window.mountMorningGallery=s=>{
+  const old=window.rememberPic
+  window.rememberPic={
+   names:[...old.names,...names],
+   ids:()=>old.ids().concat([9,10,11,12].filter(id=>window.hasMorningArt(s,id-9))),
+   ready:id=>id<9?old.ready(id):window.hasMorningArt(s,id-9)?make(id-9):Promise.resolve(''),
+   source:id=>id<9?old.source(id):sources.get(id-9)||''
+  }
+ }
+})()
+
+// 桃花巷百窗全景。每张图自带唯一的 SVG 定义，可同时摆在店内和回忆页。
+;window.laneView=(()=>{
+ let serial=0
+ return function laneView(active=true,compact=false){
+  const prefix='lane'+(++serial)+'-'
+  const paint=key=>'url(#'+prefix+key+')'
+  const each=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+  const g=(x,y,s,body,r=0)=>'<g transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')">'+body+'</g>'
+  const rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'
+  const oval=(x,y,w,h,c,a=1)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="'+c+'" opacity="'+a+'"/>'
+  const dot=(x,y,r,c,a=1)=>oval(x,y,r,r,c,a)
+  const p=(d,c,s='none',b=2)=>'<path d="'+d+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+b+'"/>'
+  const line=(d,c,w)=>p(d,'none',c,w)
+  const use=(name,x,y,s=1,r=0,attrs='')=>'<use href="#'+prefix+name+'" transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')" '+attrs+'/>'
+  const sym=(name,body)=>'<g id="'+prefix+name+'">'+body+'</g>'
+  const grad=(name,colors)=>'<linearGradient id="'+prefix+name+'" x1="0" y1="0" x2="0" y2="1">'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>'
+  const glow=(name,c)=>'<radialGradient id="'+prefix+name+'"><stop offset="0" stop-color="'+c+'"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>'
+  const ink='#502c3e',wood='#7f3d39',light='#ffe7ac'
+  // 一排排花窗由远及近亮起。窗格、花瓣、灯笼复用同一张图的矢量符号。
+  const roof=p('M-17 -17Q1 -6 24 -32H76Q99 -6 117 -17Q111 -3 99 0Q51 6 1 0Q-12 -4 -17 -17Z',paint('roof'),ink,2.5)+
+   each(13,i=>line('M'+(24+i*4.3)+' -30Q'+(18+i*5.3)+' -17 '+(1+i*8.2)+' -2','#9185a3',1.15))+
+   line('M-16 -16Q-1 -2 24 -32H76Q101 -3 116 -16','#c5adbc',2)+line('M0 -2Q50 4 100 -2','#ffc585',2)+
+   rect(20,-35,60,5,ink,2.5)+rect(23,-35,54,2,'#d59d8d',1)+dot(21,-34,2.8,'#eda864')+dot(79,-34,2.8,'#eda864')
+  const petal=p('M0 1C-16 -6 -12 -19 -4 -17L0 -14L5 -17C13 -18 15 -3 0 1',paint('petal'),'#b74956',.9)
+  const defs=grad('sky',['#252761','#726997','#faa08e','#ffd997'])+grad('water',['#ffc58e','#b07695','#42658b','#302d65'])+
+   grad('roof',['#80779a','#4a436f','#2e2a50'])+grad('lit',['#ffffc5','#ffdf76','#ff8039'])+
+   grad('lantern',['#b72935','#ff733d','#ffad44','#ce3230'])+grad('petal',['#ffe5df','#ff9298'])+
+   grad('wall',['#b76555','#ffe2b1','#c26954'])+grad('rail',['#ffd9a3','#b76752'])+
+   glow('moonlight','#fff7c9')+glow('gold','#ffa946')+sym('eaves',roof)+
+   sym('star',p('M0 -8Q1 -1 6 0Q1 1 0 8Q-1 1 -6 0Q-1 -1 0 -8','#fff6ce'))+
+   sym('flower',each(5,i=>g(0,0,1,petal,i*72))+each(6,i=>g(0,0,1,line('M0 0V-7','#f68532',1.2)+dot(0,-7,1.4,'#fff3a2'),15+i*60))+dot(0,0,3,'#ffe693'))+
+   sym('lamp',dot(0,0,53,paint('gold'),.46)+rect(-2,-42,4,80,wood)+rect(-13,-25,26,52,'#643039',5)+
+    oval(0,1,23,23,paint('lantern'))+
+    line('M-9 -21Q-23 0 -9 22M9 -21Q23 0 9 22M0 -21V22','#ffd566',1.4)+
+    rect(-13,21,26,4,'#ffbe58',2)+rect(-13,-24,26,4,'#ffbe58',2)+dot(0,30,4,'#ffd97b')+p('M-3 34L-6 48H6L3 34Z','#ee5141'))+
+   sym('panel',rect(0,0,18,27,paint('lit'),1)+oval(9,15,25,32,paint('gold'),.42))+
+   sym('lattice',line('M0 8H18M9 0V27M0 22H18',wood,1.4)+line('M0 28H18',light,1.3))+
+   sym('spark',dot(0,0,5,paint('moonlight'))+dot(0,0,1.5,light))
+  const lantern=(x,y,s)=>use('lamp',x,y,s,0,'class="laneLamp"')
+  const moonY=compact?157:101,moonR=compact?28:51
+  const sky=rect(0,0,960,320,paint('sky'))+dot(480,moonY,moonR*2.8,paint('moonlight'),.7)+dot(480,moonY,moonR,'#fff2bc')+
+   dot(473,moonY-6,moonR*.77,'#fff9d6',.6)+
+   each(41,i=>dot(27+i*83%910,9+i*37%125,1+(i%3)*.6,'#fff3d0',.85))+
+   each(7,i=>use('star',132+i*111,29+i*47%99,1-i%3*.16))+
+   line('M146 68H264Q294 68 284 52H330M557 87H648Q666 86 670 73H712M370 133H414Q423 133 430 122H460','#ffd8bc88',6)+
+   p('M0 188Q88 60 161 126Q211 168 282 144Q324 133 363 158Q414 203 452 198Q547 177 590 214Q626 163 724 136Q808 80 883 152L960 131V315H0Z','#82729d')+
+   p('M0 198Q128 142 199 200Q278 122 398 221Q484 250 523 218Q601 143 730 192Q830 216 960 160V329H0Z','#605987')+
+   p('M0 246Q145 153 344 239Q407 204 520 248Q608 193 776 196L960 140V330H0Z','#52466c')
+  const tower=g(333,208,.65,each(3,i=>g(0,-i*49,1.05-i*.17,rect(-44,-9,88,54,'#644059')+
+   each(5,n=>rect(-36+n*16,6,8,23,'#ffd68b',2))+use('eaves',-50,0)))+line('M0 -119V-161',ink,4)+dot(0,-151,6,'#ffd2a4'))
+  let windows=0
+  function house(x,y,w,h,tiers,count,sign=false){
+   const dy=h/tiers,cell=(w-14)/count,sz=Math.min(cell/23,(dy-9)/28)
+   const glowAt=120+Math.round(Math.abs(x+w/2-480))*3
+   const panels=each(tiers,k=>each(count,j=>{
+    const px=7+(j+.5)*cell-9*sz,py=dy*(k+.5)-13.5*sz
+    const delay=glowAt+k*120+j*44
+    windows++
+    return g(px,py,sz,rect(-1,-1,20,29,'#473753',2)+
+     use('panel',0,0,1,0,'class="lanePane" style="--lit:'+delay+'ms"')+use('lattice',0,0))
+   }))
+   const poles=rect(1,0,5,h,wood)+rect(w-6,0,5,h,wood)+rect(6+Math.floor(count/2)*cell,0,2,h,wood)
+   const decks=each(tiers,k=>rect(-4,dy*(k+1)-4,w+8,8,ink,2)+rect(-3,dy*(k+1)-4,w+6,2,'#fbc48a',1))
+   const fringe=w>100?each(tiers-1,k=>{
+    const top=dy*(k+1)
+    return g(w/2,top,1,p('M-'+(w*.5)+' -8Q0 -1 '+w*.5+' -8L'+(w*.5+5)+' 6Q0 15 -'+(w*.5+5)+' 6Z',paint('roof'),ink,2)+
+     line('M-'+(w*.5+5)+' 6Q0 15 '+(w*.5+5)+' 6','#eb9d68',2))
+   }):''
+   const name=sign?g(w/2,dy,1,rect(-67,-18,134,36,ink,5)+rect(-65,-16,130,32,'#ffda85',4)+rect(-62,-13,124,26,'#873e32',3)+
+    '<text y="8" fill="#ffedb3" text-anchor="middle" font-family="STKaiti,KaiTi,serif" font-size="23" font-weight="bold" letter-spacing="3">半两米铺</text>'):''
+   const lamps=w>100?lantern(7,29,.62)+lantern(w-7,29,.62):''
+   return g(x,y,1,rect(0,0,w,h,paint('wall'))+p('M0 0H'+w+'V18L0 9Z','#a65f52')+panels+poles+decks+fringe+use('eaves',0,0,w/100)+lamps+name)
+  }
+  const street=rect(172,255,616,61,'#604661')+rect(322,245,338,48,'#935956')+house(321,211,86,77,2,6)+house(410,216,80,42,1,6)+house(494,185,80,65,2,5)+house(578,201,82,91,2,6)+
+   house(173,181,144,141,2,7)+house(663,142,136,191,3,6)+house(-4,203,171,173,2,7)+house(805,208,159,176,2,7,true)
+  const shore=p('M0 375L175 363L175 342L320 334L379 319L397 332L317 368L0 469Z','#63394b')+
+   p('M566 318L664 334L800 343L800 378L960 384V472L664 366L550 331Z','#63394b')+
+   line('M0 376L175 362V342L320 334L379 319M566 318L664 334L800 343V378L960 384','#ffcb91',9)+
+   line('M0 394L175 375L318 349L380 326M576 323L663 344L796 365L960 402','#b4796d',4)+
+   each(7,i=>rect(175+i*23,315-i*1.8,8,29,paint('rail'),2)+rect(662+i*23,306+i*2,8,30,paint('rail'),2))+
+   line('M175 321L318 310M663 312L803 322','#c88b68',6)
+  const bridge='<g transform="translate(0 95) scale(1 .74)">'+p('M313 330V314Q465 198 622 314V330H546Q471 241 392 330Z',paint('rail'),ink,3)+
+   line('M313 306Q465 191 622 306','#fff2c4',7)+line('M388 332Q471 232 550 332','#ffe29c',6)+
+   line('M395 330Q471 248 543 330','#763f46',5)+
+   each(11,i=>{const x=316+i*30,y=278-56*Math.sin(i*Math.PI/10);return rect(x,y,8,28,'#ecad86',2)+dot(x+4,y,6,'#ffe6b8')})+
+   line('M317 286Q467 174 621 286','#ffdbac',5)+lantern(339,296,.42)+lantern(592,296,.42)+'</g>'
+  const water=rect(0,296,960,244,paint('water'))+
+   each(28,i=>oval(478+15*Math.sin(i),305+i*9,19+i*2.7,1.8+i*.045,light,.65))+
+   each(44,i=>oval(30+(i*117)%920,316+(i*33)%220,8+(i*137)%43,2.5,'#a2c0df',.46))+
+   '<g class="laneReflection">'+[112,194,291,352,585,665,758,865].map((x,n)=>g(x,345+Math.abs(460-x)*.22,1,
+    each(7,i=>oval(Math.sin(i+n)*9,i*10,29-i*2,4-i*.3,'#ffbd72',.8-i*.08)))).join('')+'</g>'
+  function face(rabbit){
+   const fur='#fff2d9',apricot='#ffad62'
+   const ears=rabbit?p('M-40 -18Q-66 -94 -40 -98Q-15 -102 -15 -34L9 -34Q13 -92 42 -71Q70 -43 47 -38Q38 -38 35 -49L32 -23Z',fur,ink,4)+
+    p('M-35 -24Q-50 -86 -38 -84T-26 -32M17 -29Q19 -57 35 -59Q25 -44 26 -21','#ffb0a1'):
+    [-1,1].map(d=>dot(d*28,-27,16,ink)+dot(d*28,-27,13,apricot)+dot(d*28,-27,9,'#ff9588')).join('')
+   const head=p('M-47 0C-40 -52 39 -52 47 0C68 51 -68 51 -47 0Z',rabbit?fur:apricot,ink,4)
+   const detail=rabbit?use('flower',-34,-32,.92,-20):
+    p('M-47 1Q-30 -13 -15 -4Q0 1 17 -6Q34 -12 47 1C65 47 -63 47 -47 1M-10 -31Q-14 -43 -3 -40Q13 -40 8 -31Q7 -24 0 -28Q-7 -19 -10 -31',fur)
+   const smile=rabbit?line('M-4 7L4 14M-4 14L4 7',ink,3):
+    line('M-7 10Q-4 16 0 10Q4 16 7 10',ink,3)+dot(0,7,2,'#da7855')+oval(35,17,4,2,fur)
+   const eyes=[-1,1].map(d=>oval(d*29,11,10,5,'#f58b7d',.76)+oval(d*19,1,5,6,ink)+dot(d*19-1,0,1.6,'#fff')).join('')
+   return ears+head+detail+eyes+smile
+  }
+  const couple=g(-38,-39,.88,face(true),-6)+g(41,-31,.86,face(false),9)+
+   p('M-130 -13Q-30 12 128 -13L99 19Q-14 42 -99 19Z',wood,ink,4)+
+   line('M-132 -15Q0 12 130 -15','#ffba64',8)+line('M-100 5Q-8 21 99 5','#d67d4c',5)+
+   each(4,i=>oval(-55+i*26,-3,9,8,'#fff4da'))+use('flower',0,10,.58)+
+   line('M-99 -11V-86H-129','#71383b',5)+lantern(-125,-60,.65)
+  const boat=g(478,compact?352:462,compact?.61:1.05,
+   oval(0,30,118,10,'#383063',.56)+oval(-26,42,95,2,'#fcd9a9',.7)+
+   '<g class="laneBoat">'+couple+'</g>')
+  const peach=g(0,compact?95:0,compact?.68:1,
+   p('M-8 151Q60 68 142 57Q208 46 269 11Q223 53 128 75Q65 86 -10 209Z','#5e3545')+
+   line('M94 73Q132 52 155 7M98 72Q172 63 218 86M25 109Q67 5 169 -8','#573449',7)+
+   line('M61 98L94 82Q141 70 204 45','#bb6c68',4)+
+   line('M71 85L71 138',wood,5)+lantern(71,148,1.55)+use('flower',71,149,.86)+
+   [[12,103],[20,63],[53,45],[45,12],[88,20],[99,67],[135,67],[139,34],[173,44],[183,79],[218,87],[252,30],[292,8],[153,-4]].map(([x,y],i)=>
+    use('flower',x,y,1.4-i*.042,i*37)+use('flower',x+22,y+11,.8-i*.017,i*27)+dot(x+11,y-16,5,'#ff8c94')).join(''))
+  const willow=g(960,compact?99:-8,compact?.7:1,line('M-225 -8Q-120 58 0 29','#3c354d',21)+
+   each(11,i=>{
+    const x=-12-i*20,y=21-1.5*i,len=145-8*i
+    return g(x,y,1,line('M0 0Q27 38 -5 '+len,'#476767',3)+
+     each(5,j=>g(7+Math.sin(j)*5,j*len/6,1,p('M0 0Q-29 3 -17 35Q-3 22 0 0',j%2?'#5da48d':'#65897a'),j%2?0:-53)))
+   }))
+  const flowers=each(15,i=>{
+   const x=42+i*157%900,y=397+i*53%136
+   if((Math.abs(x-476)<146&&y<500)||y<347+Math.abs(x-476)*.28)return ''
+   return oval(x+5,y+5,12,2,'#ffdfc4',.53)+use('flower',x,y,.31+i%4*.092,i*74)
+  })
+  const fireflies=each(12,i=>use('spark',55+i*139%863,253+i*33%119,1.45))
+  const eaves=each(3,i=>g(0,i*19,1,
+   line('M-2 400L174 371M800 378L964 401','#875265',1.3)+
+   each(5,j=>line('M'+(15+(i%2)*11+j*34)+' '+(389-j*5)+'l2 15M'+(815+(i%2)*11+j*35)+' '+(365+j*5)+'l-1 17','#875265',2))))
+  const area=compact?'0 127 960 240':'0 0 960 540'
+  return '<svg xmlns="http://www.w3.org/2000/svg" class="laneView '+(active?'laneOn':'laneOff')+(compact?' laneThin':'')+'" role="img" aria-label="桃花巷百窗全景，'+(active?'沿岸'+windows+'扇窗依次亮起，桃夭和米兜同舟赏灯':'月上石桥，沿岸尚未亮灯')+'" viewBox="'+area+'" preserveAspectRatio="xMidYMid slice" stroke-linecap="round" stroke-linejoin="round"><defs>'+defs+'</defs>'+sky+tower+water+street+shore+eaves+bridge+fireflies+flowers+boat+willow+peach+'</svg>'
+ }
 })()
 
 // 绵绵。耳朵、双蹄、卷毛、裙摆取自「河畔四邻」。布样随两只蹄子运动，衣袖和带穗有各自的延迟。
@@ -5385,7 +6178,7 @@ window.mountLetters=ctx=>{
    })
    show('早晚两套搭配','<p class="seMsg">'+(msg||'先在衣橱换衣或给围裙加绣样，再把搭配记在这里。')+'</p>'+pages.join('')+row(button('back','回裁衣桌'),button('try','去试衣')),actions)
   }
-  return {open,curtain,color,paint,take,apply}
+  return {open,curtain,color,paint,take,apply,fabric}
  }
 })()
 
@@ -11269,7 +12062,7 @@ window.alley=(()=>{
   icon.querySelector('b').textContent=text
   icon.setAttribute('aria-label','栗栗 · '+text)
  }
- return {init,roles,entry,show,tray}
+ return {init,roles,entry,show,tray,lili}
 })()
 
 ;(()=>{
@@ -11594,7 +12387,7 @@ window.midoShop=api=>{
  function bind(id,fn){const el=$('#'+id);if(el)el.onclick=()=>{if(el.isConnected)fn()}}
  const buttons=html=>'<div class="buttons">'+html+'</div>'
  // 首屏读档时留影绘制器可能尚未挂载，先根据四个留影槽保留墙上的照片。
- const gatherings=()=>[5,6,7,8].filter(id=>window.rememberPic?.ids?window.rememberPic.ids().includes(id):!!s.keepsakes?.[id-5])
+ const gatherings=()=>[5,6,7,8,9,10,11,12].filter(id=>window.rememberPic?.ids?window.rememberPic.ids().includes(id):!!s.keepsakes?.[id-5])
  const {photos,frame,count}=window.photoStudio({m,old,duets,remembered,gatherings,shot,panel,heading,bind,buttons,tool,main,prize,treasure,album,shop,head,save,hide,sfx})
  const effects=()=>['✦','✿','❧','🏮','★','✧'][m.wear]
  const duo=()=>'<div class="mdDuo">'+shot('suit0','桃夭')+mouse(1)+'<b>桃花与桂香</b></div>'
@@ -12706,6 +13499,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   document.getElementById('dnMarket').style.setProperty('--nmPoster','url("'+art.dining2+'")')
   identity.bind()
   window.kiosk.menu(document.getElementById("dnMenu"),events)
+  window.bazaar.menu(document.getElementById("dnMenu"),events)
   if(d.served)window.longTable.link(document.getElementById('dnMenu'),events)
   bind('dnMenuBack',hide)
   bind('dnLogLink',ledger)
@@ -12744,6 +13538,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   window.kiosk.mount(room)
   window.loft.shop(room)
   window.sewing.paint()
+  window.bazaar.paint()
   room.style.backgroundImage=find('.dnTables').style.backgroundImage='url("'+art['dining'+m.level]+'")'
   shopDecor.paint(room,s.decor)
   window.needle.paint()
@@ -13550,7 +14345,7 @@ function collectOrder(counts,combo,hits=[],after){
  sfx('win')
  if(s.orders===12){ending(fee+extra+bonus,guest,stamps,result);mido.after();return}
  const title=continued?'旧单送达 · 新章开启':route.cursor%total===0?chapters.at(-1)+' · 全程通关':s.orders%4===0&&s.orders<=12?tales[s.orders/4][0]:'第 '+cleared+' 关通过'
- const story=(milestone?'<p class="kwQuote">首通礼 · '+milestone+'</p>':'')+(firstLights?'<p class="quote" id="ftPrize">百家灯火亮啦！在长桌饭分工时切换夜景，收一张灯下合照。</p>':'')+([60,68,76].includes(stage())||stage()>=100&&stage()%20===0?rules(stage()):'')+(s.orders%4===0&&s.orders<=12?'<p>'+tales[s.orders/4][1]+'</p>':'')
+ const story=(milestone&&cleared===300?window.laneView(true)+'<p>在米铺点店匾，选「百窗全景」换外景。</p>':'')+(milestone?'<p class="kwQuote">首通礼 · '+milestone+'</p>':'')+(firstLights?'<p class="quote" id="ftPrize">百家灯火亮啦！在长桌饭分工时切换夜景，收一张灯下合照。</p>':'')+([60,68,76].includes(stage())||stage()>=100&&stage()%20===0?rules(stage()):'')+(s.orders%4===0&&s.orders<=12?'<p>'+tales[s.orders/4][1]+'</p>':'')
  const lead=(!s.home.level&&s.orders===1)?'<div class="houseLead">'+alley.houseIcon+' 攒够 20 文啦，点左上「小家」能盖房。</div>':''
  popup(alley.face(guest)+heading(title)+result+'<br><b>'+name+'送到了'+guest.name+'手上</b><p class="quote">「'+guest.reply+'」</p><div class="g-line">花印 +'+stamps+' · 好感 +1　'+farmstead.friendship(s,guest.id)+'</div><div class="reward">'+icon('coin')+' +'+(fee+extra+bonus)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+lead+'<p>'+tool('nextPick','自选下一单 ›')+'</p>'+main('more',(route.cursor%total===0?'新一轮':'下一关')+' · '+current().name))
  $('#nextPick').onclick=mido.choose
@@ -13885,6 +14680,8 @@ returnSign.setAttribute('role','button');returnSign.tabIndex=0
 returnSign.onkeydown=e=>{if(['Enter',' '].includes(e.key))returnSign.click()}
 $('#settings').onclick=guide
 window.needle=window.mountNeedle({s,art,popup,save,heading,shot,sfx,head,hide})
+s.bazaar=window.readBazaar(s)
+window.mountMorningGallery(s)
 const delivery=window.delivery=window.mountDelivery({s,art,icon,names,shot,go,head,mode:()=>mode,popup,heading,hide,pay,sfx,save,main,tool,sell,lesson,note,refresh:()=>engine?.refreshSupply?.(),changeSpot:()=>engine?.changeSpot?.()})
 const mido=window.midoShop({go,
  refreshLook(){if(mode===3){category='全';selected=s.suit;closet(true)}else head()},
@@ -13898,6 +14695,7 @@ window.kiosk=window.startKiosk(windowApi)
 window.cook=window.cookClub({...windowApi,lesson,refresh:()=>engine?.refreshLesson?.()})
 window.loft=window.loftHouse(windowApi)
 window.sewing=window.tailorShop({...windowApi,wardrobe(){category='全';selected=s.suit;closet(true)}})
+window.bazaar=window.mountBazaar(windowApi)
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:8)
 window.addEventListener('hashchange',()=>{

@@ -1,0 +1,4 @@
+img.morningArt{display:block;aspect-ratio:20/11;width:100%;height:auto;max-width:100%;border-radius:3%;object-fit:contain;background:#ffe3a9}
+img.morningArt:not([src]){visibility:hidden}
+#lfPanel .lfFrames .morningArt{max-height:100%;height:auto;width:100%;border:1px solid #fff1c9}
+#lfPanel .lfList .morningArt{height:100%;width:100%;background:none}

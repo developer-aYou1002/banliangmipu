@@ -69,6 +69,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   document.getElementById('dnMarket').style.setProperty('--nmPoster','url("'+art.dining2+'")')
   identity.bind()
   window.kiosk.menu(document.getElementById("dnMenu"),events)
+  window.bazaar.menu(document.getElementById("dnMenu"),events)
   if(d.served)window.longTable.link(document.getElementById('dnMenu'),events)
   bind('dnMenuBack',hide)
   bind('dnLogLink',ledger)
@@ -107,6 +108,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   window.kiosk.mount(room)
   window.loft.shop(room)
   window.sewing.paint()
+  window.bazaar.paint()
   room.style.backgroundImage=find('.dnTables').style.backgroundImage='url("'+art['dining'+m.level]+'")'
   shopDecor.paint(room,s.decor)
   window.needle.paint()

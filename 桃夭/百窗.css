@@ -1,0 +1,13 @@
+svg.laneView{display:block;width:100%;height:auto;aspect-ratio:16/9;overflow:hidden;border-radius:inherit;pointer-events:none;background:#50487b}
+svg.laneView.laneThin,.laneStrip svg.laneView{aspect-ratio:4/1}
+.laneView.laneOff .lanePane,.laneView.laneOff .laneReflection{opacity:0}
+.laneView.laneOff .laneLamp{opacity:.48}
+@media (prefers-reduced-motion:no-preference){
+ .laneView.laneOn .lanePane{animation:laneLight .56s ease-out var(--lit) both}
+ .laneView.laneOn .laneReflection{animation:laneLight 1.1s .92s both}
+ .laneView.laneOn .laneBoat{animation:laneFloat 3.8s ease-in-out infinite}
+}
+@keyframes laneLight{0%{opacity:0}65%{opacity:1}82%{opacity:.8}100%{opacity:1}}
+@keyframes laneFloat{0%,100%{transform:translate(0,0) rotate(-1deg)}50%{transform:translate(1px,-3.5px) rotate(1deg)}}
+/* 店内每次换客都会重绘。扁长条常亮，领奖和回忆大图才轮流点灯。 */
+.laneView.laneThin .lanePane,.laneView.laneThin .laneReflection,.laneStrip .lanePane,.laneStrip .laneReflection{animation:none}

@@ -320,7 +320,7 @@ window.midoShop=api=>{
  function bind(id,fn){const el=$('#'+id);if(el)el.onclick=()=>{if(el.isConnected)fn()}}
  const buttons=html=>'<div class="buttons">'+html+'</div>'
  // 首屏读档时留影绘制器可能尚未挂载，先根据四个留影槽保留墙上的照片。
- const gatherings=()=>[5,6,7,8].filter(id=>window.rememberPic?.ids?window.rememberPic.ids().includes(id):!!s.keepsakes?.[id-5])
+ const gatherings=()=>[5,6,7,8,9,10,11,12].filter(id=>window.rememberPic?.ids?window.rememberPic.ids().includes(id):!!s.keepsakes?.[id-5])
  const {photos,frame,count}=window.photoStudio({m,old,duets,remembered,gatherings,shot,panel,heading,bind,buttons,tool,main,prize,treasure,album,shop,head,save,hide,sfx})
  const effects=()=>['✦','✿','❧','🏮','★','✧'][m.wear]
  const duo=()=>'<div class="mdDuo">'+shot('suit0','桃夭')+mouse(1)+'<b>桃花与桂香</b></div>'

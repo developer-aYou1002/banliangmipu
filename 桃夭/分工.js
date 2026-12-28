@@ -86,5 +86,5 @@
   icon.querySelector('b').textContent=text
   icon.setAttribute('aria-label','栗栗 · '+text)
  }
- return {init,roles,entry,show,tray}
+ return {init,roles,entry,show,tray,lili}
 })()

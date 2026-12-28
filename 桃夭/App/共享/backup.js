@@ -219,6 +219,7 @@
     if(v.market!==undefined)result.market=nightMarket.read(v.market,result.mido?.level)
     if(window.tableLog)result.dinner=window.tableLog.read(v)
     if(window.cleanCook)result.cook=window.cleanCook(v.cook)
+    if(window.readBazaar)result.bazaar=window.readBazaar(v)
     if(window.readSewing)result.sewing=window.readSewing(v)
     if(window.readLoft)result.loft=window.readLoft(v)
     if(window.readKiosk)result.kiosk=window.readKiosk(v.kiosk)
@@ -252,8 +253,9 @@
         const seen=new Set()
         result.mido.walls[key]=list(walls[key],6).map(item=>{
           if(item===null)return null
-          const id=integer(record(item).id,8)
+          const id=integer(record(item).id,12)
           if(id<5)check(result.mido.memories.includes(id))
+          else if(id>=9)check(window.hasMorningArt(v,id-9))
           else record(list(result.keepsakes??v.keepsakes,4)[id-5])
           check(!seen.has(id))
           seen.add(id)

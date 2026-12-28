@@ -80,3 +80,10 @@
 .riverShuttle.row{left:-2%;top:34%;height:34%;width:38%}
 .riverShuttle.col{left:33%;top:-2%;width:34%;height:37%}
 #counter[data-mode="0"] #tools #learn{white-space:pre-line;line-height:1.08;text-wrap:balance;padding:0 .4cqw}
+
+.mb-tile:has(.riverBag) .riverBowl,.mb-tile:has(.riverRail) .riverSpring{left:auto;right:1%}
+.mb-tile:has(.riverBowl.hot) .riverBag,.mb-tile:has(.riverBowl.target) .riverBag{width:38%}
+.mb-tile:has(.riverBag) .riverBowl b{left:auto;right:86%}
+.mb-tile:has(.riverWeave) .riverChannel{inset:6%}
+.mb-tile:has(.riverWeave) .riverJoin{width:17%}
+.mb-tile:has(.riverWeave) :is(.riverJoin.j0,.riverJoin.j10){height:17%;width:9%}
