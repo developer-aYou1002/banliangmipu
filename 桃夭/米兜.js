@@ -6,30 +6,42 @@ const suits=[
  ['SSR','灯市锦衣',12,120,'#d74448','#862038','#ffdf76','点花灯'],
  ['典藏','月宫捣米官',20,260,'#8069bc','#44347c','#ffdd89','落星光']
 ]
-// 原画按 1254 方形图集坐标取左上角，所有尺寸与皮肤共用同一只米兜。
+// 原画按 1254 方形图集坐标取左上角，四套新衣使用另一张独立图集。
 const ns='http://www.w3.org/2000/svg'
 const sheet=document.createElementNS(ns,'svg')
 sheet.style.cssText='position:absolute;width:0;height:0;overflow:hidden'
 sheet.setAttribute('aria-hidden','true')
 sheet.innerHTML='<defs><image id="mdOriginal" width="1254" height="1254"/>'+
  '<clipPath id="mdShape"><path d="M187 167C125 142 199 31 260 84L274 100Q323 69 373 89C399 14 522 53 468 140Q489 161 495 175C581 190 604 343 496 363Q517 392 501 416L507 439L490 451Q507 471 476 480Q486 520 420 523Q406 571 351 549L291 558Q242 583 218 554Q188 553 180 533Q148 525 155 472L136 501Q118 505 99 481L125 435C76 395 126 363 176 377L197 371Q144 373 116 321Q94 297 119 252L113 246Q126 222 143 214Q148 197 175 186Z"/></clipPath>'+
- '<clipPath id="mdCloth"><path d="M111 473L139 429Q85 383 182 378L253 358L206 395L214 442L298 405L433 403L462 441L487 417L510 450L466 470L477 522Q337 542 206 520L222 481L146 444L133 505L98 486Z"/></clipPath>'+
+ '<image id="mdCostumes" width="1254" height="1254"/>'+
+ '<radialGradient id="mdLight"><stop stop-color="#fff8b7" stop-opacity=".88"/><stop offset="1" stop-color="#ffae28" stop-opacity="0"/></radialGradient>'+
  '<radialGradient id="mdCream"><stop offset="55%" stop-color="#fff1df"/><stop offset="100%" stop-color="#fff1df" stop-opacity="0"/></radialGradient>'+
- '<g id="mdBloom" stroke="#ae592e" stroke-width="3">'+[0,72,144,216,288].map(r=>'<ellipse cy="-18" rx="14" ry="21" transform="rotate('+r+')"/>').join('')+'<circle r="10" fill="#f5a32d"/></g></defs>'
-sheet.querySelector('image').setAttribute('href',ART.midou)
+ '</defs>'
+sheet.querySelector('#mdOriginal').setAttribute('href',ART.midou)
+sheet.querySelector('#mdCostumes').setAttribute('href',ART.midouCostumes)
 document.body.append(sheet)
+// 每套原画各自取景，右下格与鱼灯尾部之间只留了几像素的透明边。
+const frames=[
+ ['77 29 518 552',[[286,209],[425,176]]],
+ ['15 0 604 636',[[282,193],[421,170]]],
+ ['622 0 604 636',[[955,193],[1077,174]]],
+ ['31 620 614 646',[[277,812]]],
+ ['642 620 594 626',[]]
+]
+function eyelids(eyes){
+ return '<g class="mdLids">'+eyes.map(([x,y])=>'<g transform="translate('+x+' '+y+') rotate(-10)"><ellipse rx="43" ry="47" fill="url(#mdCream)"/><path d="M-20 2Q0 -16 20 2" fill="none" stroke="#803820" stroke-linecap="round" stroke-width="9"/></g>').join('')+'</g>'
+}
+const accents=[
+ '',
+ '<g fill="none" stroke="#fffef2" stroke-linecap="round" stroke-width="8"><path class="mdVapor" d="M429 284q-18 -12 0 -25t0 -23"/><path class="mdVapor" d="M451 276q15 -11 0 -27"/></g>',
+ '<g fill="#91b352" stroke="#596b38" stroke-width="2"><path class="mdLeaf" d="M676 350q-1 -28 36 -28q-8 31 -36 28"/><path class="mdLeaf" d="M726 474q-36 -7 -39 21q29 2 39 -21"/></g>',
+ '<ellipse class="mdGlow" cx="543" cy="1005" rx="102" ry="98" fill="url(#mdLight)"/>',
+ '<g fill="#fff6ab" stroke="#cf932f" stroke-width="2">'+[[854,1036],[1089,1001],[1023,884]].map(([x,y])=>'<path class="mdTwinkle" d="M'+x+' '+y+'q13 -1 16 -22q2 21 16 22q-14 3 -16 22q-3 -19 -16 -22Z"/>').join('')+'</g>'
+]
 function mouse(i){
- const hat=[
-  '',
-  '<path fill="#7fa752" d="M204 149Q148 158 145 207Q199 204 204 149Q220 106 269 111Q252 154 204 149"/><use href="#mdBloom" x="205" y="159" fill="#ffcb53"/><use href="#mdBloom" transform="translate(243 139) scale(.62)" fill="#fff3c7"/>',
-  '<path d="M206 171Q117 130 101 191L151 181L116 219Q180 212 206 171" fill="#5089a0"/><path d="M175 189Q275 82 470 155L458 130Q263 67 182 161Z" fill="#385d7b"/><path d="M179 181Q261 96 465 146" stroke="#ffe295" fill="none"/><circle cx="204" cy="158" r="21" fill="#8adfc7"/>',
-  '<path d="M341 93Q374 20 413 91Q460 67 466 110L360 131Z" fill="#b72c44"/><use href="#mdBloom" x="403" y="101" fill="#ffbd43"/><use href="#mdBloom" transform="translate(449 114) scale(.65)" fill="#ff8e74"/><path stroke="#ffbd43" d="M449 136l16 57m-33-67l12 51"/><circle cx="466" cy="196" r="10" fill="#de3b34"/><circle cx="445" cy="181" r="8" fill="#ffe689"/>',
-  '<path d="M238 130Q203 135 176 105Q193 163 233 160L280 126L264 71Z" fill="#9277be"/><path fill="#ffda70" d="M272 50A55 55 0 1 0 311 137Q231 148 272 50Z"/><path d="M280 73L291 96L315 98L295 115L298 134L275 122L256 136L262 111L246 96L268 95Z" fill="#fff7c2"/><path d="M218 133L190 212" stroke="#ffc852"/><circle cx="190" cy="212" r="13" fill="#b3dfee"/>'
- ][i]
- return '<svg class="mdArt md'+i+'" viewBox="77 29 518 552" aria-hidden="true"><g clip-path="url(#mdShape)"><use href="#mdOriginal"/>'+
- (i?'<g clip-path="url(#mdCloth)"><use href="#mdOriginal" style="filter:hue-rotate('+[0,-24,141,-43,222][i]+'deg) saturate(.87)"/></g>':'')+
- '<g class="mdLids" transform="rotate(-12 357 192)">'+[284,427].map(x=>'<ellipse cx="'+x+'" cy="193" rx="49" ry="53" fill="url(#mdCream)"/><path d="M'+(x-21)+' 195q21 -20 42 0" fill="none" stroke="#833e20" stroke-linecap="round" stroke-width="9"/>').join('')+'</g></g>'+
- '<g stroke="#924d2a" stroke-linejoin="round" stroke-width="4">'+hat+'</g></svg>'
+ const [view,eyes]=frames[i]
+ const art=i?'<use href="#mdCostumes"/>':'<g clip-path="url(#mdShape)"><use href="#mdOriginal"/></g>'
+ return '<svg class="mdArt md'+i+'" viewBox="'+view+'" aria-hidden="true">'+art+eyelids(eyes)+accents[i]+'</svg>'
 }
 window.midoShop=api=>{
  const {current,s,nat,save,head,popup,heading,main,tool,hide,react,sfx,note,obstacles,targets,names,left,collectOrder,route,challenge,refresh,shot}=api
@@ -71,10 +83,10 @@ window.midoShop=api=>{
  const backdrop=document.createElement('div')
  backdrop.className='shopBackdrop';$('#porch').prepend(backdrop)
  function shopView(){
-  const caption=!m.joined?'桃夭在看顾摊子':['米兜在备米','米兜在称米收钱','米兜在歇脚'][['help','counter','rest'].indexOf(m.job)]
+  const caption=!m.joined?'桃夭在看顾摊子':[['米兜在备米','米兜在送桂花茶','米兜在送货','米兜在挂鱼灯','米兜在捣米'][m.wear],'米兜在称米收钱','米兜在歇脚'][['help','counter','rest'].indexOf(m.job)]
   return '<div class="shRoom lv'+m.level+' '+m.job+'" role="img" aria-label="'+caption+'">'+decor()+
    '<div class="shBoss">'+shot('suit'+s.suit,'桃夭掌柜')+'</div>'+
-   (m.joined?'<div class="shStaff">'+mouse(m.wear)+(m.job==='rest'?'<b>z Z</b>':m.job==='counter'?'<b class="sale">'+api.icon('coin')+'</b>':'<b class="sale">'+shot('rice')+'</b>')+'</div>':'')+
+   (m.joined?'<div class="shStaff">'+mouse(m.wear)+(m.job==='rest'?'<b>z Z</b>':m.job==='counter'?'<b class="sale">'+api.icon('coin')+'</b>':m.wear?'':'<b class="sale">'+shot('rice')+'</b>')+'</div>':'')+
    (m.joined&&m.job==='counter'?'<svg class="shScale" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#783817" stroke-width="4" stroke-linecap="round"><path fill="#efac42" d="M46 22h8v59l24 5v9H22v-9l24-5Z"/><g class="beam"><path d="M7 25H93" stroke-width="7"/><circle cx="50" cy="25" r="7" fill="#ffd670"/><path d="M4 61L19 25L34 61M66 61L81 25L96 61" fill="none" stroke-width="2"/><path fill="#fff6df" d="M5 60Q17 37 32 60"/><path fill="#ad6c40" d="M74 60V49H87V60Z"/><path d="M3 60H35Q19 82 3 60M65 60H97Q81 82 65 60" fill="#ffcc54"/></g></g></svg>':'')+
    '<div class="shDesk">'+shot('bag')+shot('cake')+shot('peach')+'</div><small>'+caption+'</small></div>'
  }
@@ -169,12 +181,17 @@ window.midoShop=api=>{
   const [tier,name,need,price,,,,act]=suits[i],own=m.owned.includes(i)
   const trial=i===1&&m.bond<3
   panel(heading('米兜的小衣箱')+'<small>好感 ♥ '+m.bond+'　·　随行或守柜每单 +1</small>'+
-   '<div class="mdPreview">'+mouse(i)+'</div><b>'+tier+' · '+name+'　'+act+'</b>'+
+   '<button class="mdPreview" id="mdZoom" aria-label="放大查看'+name+'">'+mouse(i)+'<small>放大</small></button><b>'+tier+' · '+name+'　'+act+'</b>'+
    '<div class="mdList">'+suits.map(([r,n],k)=>'<button data-md="'+k+'" aria-pressed="'+(i===k)+'">'+mouse(k)+'<b>'+r+'</b><small>'+(k===m.wear?'穿戴中':m.owned.includes(k)?'已收集':'♥ '+suits[k][2])+'</small></button>').join('')+'</div>'+
    '<p>'+(own?'换装改变演出，帮忙本领不变。':trial?'先试试拍合照吧，合作满 3 单永久拥有。':'好感达到 '+need+(price?'，再用 '+price+' 文购入':' 自动获得'))+'</p>'+
    buttons(tool('mdReturn','回铺务')+main('mdWear',own?(i===m.wear?'穿戴中':'换上'):trial?'试穿合照':m.bond<need?'还差 '+(need-m.bond)+' ♥':price>s.coins?'还差 '+(price-s.coins)+' 文':'购买并穿上'))+
    (i===1&&own?tool('mdPhoto','与桃夭合照 · 挂上柜台'):''))
   for(const b of document.querySelectorAll('[data-md]'))b.onclick=()=>closet(+b.dataset.md)
+  bind('mdZoom',()=>{
+   const lines=['「掌柜的，今天这斗米我量得可准了！」','「壶嘴朝外，桂花糕给你留了两块。」','「包裹在背上，签收的卷轴在爪里！」','「你看，这条小金鱼会发光！」','「等月亮升起来，第一颗糯米团就捣好啦。」']
+   panel(heading(name)+'<div class="mdPortrait">'+mouse(i)+'</div><p>'+lines[i]+'</p>'+main('mdShrink','回衣箱'))
+   bind('mdShrink',()=>closet(i))
+  })
   bind('mdReturn',()=>shop())
   bind('mdWear',()=>{
    if(trial){panel(heading('桃花与桂香 · 试拍')+duo()+'<p>合作满 3 单即可把合照挂在铺子里。</p>'+main('mdClose','回衣箱'));bind('mdClose',()=>closet(1));return}
