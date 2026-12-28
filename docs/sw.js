@@ -1,12 +1,25 @@
 // Each project under github.io shares the same origin. Only touch this game's cache.
 const root = self.registration.scope
 const prefix = 'mipu:'+root+':'
-const cacheId = prefix+'de3c8fb9f95bab64'
+const cacheId = prefix+'2614ab5e0ad60e63'
 const entries = ["index.html","icon180.png","icon192.png","icon512.png","manifest.webmanifest"].map(name => new URL(name,root).href)
 const entry = new URL('index.html',root).href
+const integrity = ["sha256-kBNiLIwnC1ZvQ9jPT0SFgL7h2r6ja/k5ZahDE1gi/TU=","sha256-X88+ybvSAGB4ad6YFmI/jSZVYQgF6N9JRpY6EMzvgFU=","sha256-shv46YRBi1eRzV6NZI46tEHjMPVi2aV0nIO6KO+mC+4=","sha256-Mt6VdkXKY/wUQ296+zEz5ZheoJrP5WMk0N+Lu3gfnP4=","sha256-PbUQK1cOPiVhdgC84ALkE3xZpiVoH985kbQ6pw4jT+0="]
+async function load(url,i) {
+  // A Pages edge can still have yesterday's HTML when it already has today's worker.
+  // Only the private cache requests carry a revision. The shared URL stays the same.
+  for(const target of [url, url+'?mipu=2614ab5e0ad60e63']){
+    try{
+      const response = await fetch(target,{cache:'no-store',redirect:'error',integrity:integrity[i]})
+      if(response.ok)return response
+    }catch{}
+  }
+  throw Error('未取到本版资源 '+url)
+}
 self.addEventListener('install', event => event.waitUntil((async () => {
+  const responses = await Promise.all(entries.map(load))
   const cache = await caches.open(cacheId)
-  await cache.addAll(entries.map(url => new Request(url,{cache:'reload'})))
+  await Promise.all(entries.map((url,i)=>cache.put(url,responses[i])))
   await self.skipWaiting()
 })()))
 self.addEventListener('activate', event => event.waitUntil((async () => {

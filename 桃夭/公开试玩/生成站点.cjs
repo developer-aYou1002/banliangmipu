@@ -29,7 +29,9 @@ html = html.replace('<title>半两米铺 · 桃夭</title>', () => `<title>${tit
 <meta name="twitter:card" content="summary">`)
 const files = new Map([['index.html',Buffer.from(html)]])
 for(const name of ['icon180.png','icon192.png','icon512.png','manifest.webmanifest']) files.set(name,read(name))
-const hash = crypto.createHash('sha256')
+// 资源即使没变，也要替换旧策略下可能混入上版网页的缓存。
+const hash = crypto.createHash('sha256').update('checked-v1')
+const sums = [...files.values()].map(buf=>'sha256-'+crypto.createHash('sha256').update(buf).digest('base64'))
 for (const [name,buf] of files) hash.update(name).update(buf)
 const id = hash.digest('hex').slice(0,16)
 const sw = `// Each project under github.io shares the same origin. Only touch this game's cache.
@@ -38,9 +40,22 @@ const prefix = 'mipu:'+root+':'
 const cacheId = prefix+'${id}'
 const entries = ${JSON.stringify([...files.keys()])}.map(name => new URL(name,root).href)
 const entry = new URL('index.html',root).href
+const integrity = ${JSON.stringify(sums)}
+async function load(url,i) {
+  // A Pages edge can still have yesterday's HTML when it already has today's worker.
+  // Only the private cache requests carry a revision. The shared URL stays the same.
+  for(const target of [url, url+'?mipu=${id}']){
+    try{
+      const response = await fetch(target,{cache:'no-store',redirect:'error',integrity:integrity[i]})
+      if(response.ok)return response
+    }catch{}
+  }
+  throw Error('未取到本版资源 '+url)
+}
 self.addEventListener('install', event => event.waitUntil((async () => {
+  const responses = await Promise.all(entries.map(load))
   const cache = await caches.open(cacheId)
-  await cache.addAll(entries.map(url => new Request(url,{cache:'reload'})))
+  await Promise.all(entries.map((url,i)=>cache.put(url,responses[i])))
   await self.skipWaiting()
 })()))
 self.addEventListener('activate', event => event.waitUntil((async () => {
