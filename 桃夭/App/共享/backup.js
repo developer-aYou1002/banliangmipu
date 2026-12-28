@@ -168,7 +168,7 @@
       const m=record(v.mido)
       check(['help','counter','rest'].includes(m.job)&&['flower','fast'].includes(m.plan))
       result.mido={joined:flag(m.joined),job:m.job,plan:m.plan,used:flag(m.used),photo:flag(m.photo),
-        owned:ids(m.owned,5),wear:integer(m.wear,4),charge:integer(m.charge,3),level:integer(m.level,2),bond:integer(m.bond)}
+        memories:m.memories===undefined?[]:ids(m.memories,5),owned:ids(m.owned,5),wear:integer(m.wear,4),charge:integer(m.charge,3),level:integer(m.level,2),bond:integer(m.bond)}
     }
     if(v.challenge!==undefined){
       const c=record(v.challenge)

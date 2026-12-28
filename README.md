@@ -1,5 +1,19 @@
 # 半两米铺
 
+## [双人奇遇](桃夭/美术/双人奇遇.mp4)
+
+招募米兜后打开「铺务 → 双人奇遇」。红字表示尚未拥有，点「去衣橱」可查看。集齐后点「穿上」或分别穿好，奇遇就会收进当前存档。回看保留当前穿搭，想在铺中偶遇可点「穿上这一对」。
+
+| 桃夭 | 米兜 | 奇遇 |
+| --- | --- | --- |
+| 桃花春衫 | 桂花跑堂 | 桃花与桂香 · 碰杯赏花 |
+| 竹溪钓客 | 竹林镖师 | 锦鲤送福 · 抬网放鱼 |
+| 杏酪小厨 | 稻香伙计 | 杏香翻翻乐 · 接力翻饼 |
+| 花灯照夜 | 灯市锦衣 | 灯火寄愿 · 放飞花灯 |
+| 月下丰年 | 月宫捣米官 | 月上双影 · 月下手影 |
+
+米兜随行或守柜时，保持成对穿搭，在消消乐主界面空闲约 10～24 秒或在铺务里停留一会儿，有机会看到这段互动。主界面两次奇遇至少间隔 55 秒。休息或开启减少动态效果会关闭自动演出。回看免费，不改变订单和奖励。
+
 ## [两个人的衣装小剧场](桃夭/美术/衣装小剧场.mp4)
 
 在「铺务 → 和米兜玩一会儿」点第四个按钮。稻香伙计和桃夭捏饭团，桂花跑堂分桂糕，竹林镖师展家书，灯市锦衣点鱼灯，月宫捣米官拉年糕。桃夭穿月下丰年、潮汐水手、凤鸣朝霞等衣裳时，身边会飘起弯月、水珠或火花。双人动作跟随双方当前穿搭。手里原有的物件会按动作让位，活动袖口、衣领和被挡住的下摆由原衣纹样与补绘部件拼合。
@@ -89,9 +103,9 @@
 
 | 版本 | 文件 | 使用方法 |
 | --- | --- | --- |
-| Android 1.19.0 | [下载 APK](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-1.19.0.apk) | 安卓 10 及以上，使用新版系统 WebView。安装后可离线游玩。 |
-| iPhone 1.19.0 | [下载 Xcode 工程](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-iPhone%E5%B7%A5%E7%A8%8B-1.19.0.zip) | iOS 16.4 及以上。解压后在 Mac 上用 Xcode 选择自己的团队和设备运行。[签名步骤](桃夭/App/iOS/README.md) |
-| 网页 1.19.0 | [下载离线单文件](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA.html) | 下载后用浏览器打开。原版文档和二维码中的私人试玩页需要访问权限。 |
+| Android 1.20.0 | [下载 APK](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-1.20.0.apk) | 安卓 10 及以上，使用新版系统 WebView。安装后可离线游玩。 |
+| iPhone 1.20.0 | [下载 Xcode 工程](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-iPhone%E5%B7%A5%E7%A8%8B-1.20.0.zip) | iOS 16.4 及以上。解压后在 Mac 上用 Xcode 选择自己的团队和设备运行。[签名步骤](桃夭/App/iOS/README.md) |
+| 网页 1.20.0 | [下载离线单文件](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA.html) | 下载后用浏览器打开。原版文档和二维码中的私人试玩页需要访问权限。 |
 | 仓鼠原版 1.0 | [米半两](米半两/游戏/说明.md) | 保留初版角色、玩法、源码和美术。 |
 
 安卓包已在断网的 Android 16 模拟器上从 1.4.1 覆盖升级，盘面和铜钱均保留。iPhone 工程尚待签名与真机验证，仓库不提供签名 IPA。可用 [SHA-256 校验清单](桃夭/App/SHA256.txt) 核对四个 App 交付文件。

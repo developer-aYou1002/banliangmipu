@@ -194,3 +194,27 @@ h1[data-rank="2"]{background:linear-gradient(#c85c52,#791931)}
 .friends.dropIn .friendBunny{height:95.45%;aspect-ratio:auto}
 .friends.dropIn .friendBunny>*{object-fit:fill}
 #page .friendNext button{font-size:3.4cqw;padding-inline:1cqw}
+
+/* 双人奇遇册 */
+.duoLinks{display:flex;align-items:center;justify-content:center;gap:1cqw}
+.mdShop .albumLink,.duoLinks #mdMoments{border-radius:4cqw;font-size:3.25cqw;font-weight:700;padding:2cqw;margin:1.7cqw 0;min-height:9cqw}
+.mdShop .albumLink{background:#226451;color:#fff2cc;box-shadow:0 .7cqw #154633}
+.pairShelf{display:grid;gap:1.5cqw;margin:2.5cqw 0}
+.pairCard{display:flex;align-items:center;text-align:left;padding:1.6cqw 1.2cqw;gap:1cqw;border:.42cqw solid #e7b77b;border-radius:3cqw;background:#fff6de;color:#77361e}
+.pairCard[data-state=saved]{background:#e9f4d7;border-color:#98b980}
+.pairCard[data-state=ready]{background:#ffebae;border-color:#e99638}
+.pairCard b{font:900 4.1cqw var(--kai)}
+.pairCard small{display:block;font-size:2.85cqw;line-height:1.5}
+.pairCard em{font-style:normal}
+.pairCard .lack{color:#ae3025;font-weight:bold}
+.pairCard strong{margin-left:auto;border-radius:4cqw;padding:1.4cqw 1.6cqw;font-size:3cqw;background:#874522;color:#fff7da}
+.pairCard[data-state=saved] strong{background:#216553}
+.pairCard[data-state=ready] strong{background:#b93f21}
+.pairArt{display:flex;width:23cqw;align-items:end}
+.pairArt img{width:14cqw}
+.pairArt .mdArt{width:12cqw;margin-left:-3cqw}
+.pairArt .mdStill{display:inline}
+.pairArt .mdLive{display:none}
+.scene.duetNow #ham,.scene.duetNow #mdBuddy{opacity:0}
+.scene .friends.atCounter{position:absolute;left:-4%;bottom:0;width:60%;max-height:100%;background:none;box-shadow:none;border:0;pointer-events:none;overflow:visible}
+.atCounter small{font-size:2.85cqw;right:10%;top:-10%;padding:.55cqw 1.6cqw}

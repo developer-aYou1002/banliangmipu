@@ -42,6 +42,15 @@ const jewels=[[],[[154,186,'M108 181L168 188L178 254L104 244Z']],
  [[955,752,'M945 747H968L980 789H947Z'],[775,811,'M737 854L771 806L784 815L764 868Z']]
 ].map(list=>list.map(([x,y,d])=>[x,y,new Path2D(d)]))
 const specials=['捏饭团','分桂糕','展家书','点鱼灯','拉年糕']
+// 每组用米兜衣装编号作固定索引。角色穿搭和已收录的回忆分开保存。
+const duets=[
+ [12,'杏香翻翻乐','接住这张小杏饼！','嘿，翻了个面！','第一张留给你。'],
+ [0,'桃花与桂香','桃花落进茶里啦。','叮！敬小掌柜。','也敬我的好搭档！'],
+ [2,'锦鲤送福','网里有动静！','哇，金色的锦鲤！','游回家吧，小锦鲤。'],
+ [23,'灯火寄愿','悄悄许个愿吧。','三、二、一，放手！','明年也一起开店！'],
+ [27,'月上双影','对着月亮比一比？','小兔子遇到小仓鼠。','原来是我俩呀！']
+]
+function paired(suit,wear){return duets[wear]?.[0]===suit}
 function draw(c){
  function path(d,fill,edge='#904624',w=3){
   const p=new Path2D(d)
@@ -252,9 +261,88 @@ function draw(c){
    })
   }
  }
- return {arm,hamster,cup,spark,oval,gift}
+ // 双人道具以两只手的位置为锚点。抛饼、放灯和鱼跃离手后各走自己的轨迹。
+ function scene(i,t,hold,ease,hand){
+  const ready=hold(.18,1,3.6,4.43),raise=hold(.82,1.58,2.98,3.65)
+  const arc=(start,end)=>Math.sin(Math.PI*clamp((t-start)/(end-start)))
+  const x=379
+  if(i===0){
+   const pass=ease(1.2,2.15)-ease(2.53,3.48)
+   const air=arc(1.2,2.15)+arc(2.53,3.48)
+   const pans=[1.2,2.53].map((time,k)=>299-35*arc(time-.29,time+.26)+14*arc(time+.81,time+1.26))
+   for(const k of [0,1]){
+    const side=k?1:-1,y=pans[k]
+    hand(k,x+side*105,y-1,ready)
+    at(x+side*52,y,0,()=>{
+     c.globalAlpha=ready
+     path('M0 0h'+side*54,null,'#894629',10)
+     path('M-46 -5Q0 49 46 -5Z','#744543')
+     oval(0,-6,46,9,'#bb7761','#6e3929')
+    })
+   }
+   at(x+52-104*pass,mix(pans[1],pans[0],pass)-17-148*air,Math.PI*2*pass,()=>{
+    c.globalAlpha=ready
+    oval(0,0,37,13,'#ffc457','#a94e1f');oval(0,-5,35,10,'#ffe698','#c77723');flower(0,-6,5)
+   })
+   spark(x-52,245,(t-2.12)/.49,false)
+  }else if(i===1){
+   const toast=hold(.9,1.66,2.03,2.78),sip=hold(2.46,2.99,3.29,3.75)
+   for(const k of [0,1]){
+    const side=k?1:-1,px=x+side*(77-37*toast+41*sip),py=270-61*toast-76*sip
+    hand(k,px+side*24,py+32,ready)
+    c.save();c.globalAlpha=ready;cup(px,py,-side*(.18*sip+.06*toast),t,ready*(1-sip));c.restore()
+   }
+   spark(x,209,(t-1.6)/.78,false)
+   for(let n=0;n<9;n++)at(x+Math.sin(n*4+t)*125,32+((t*.39+.23*n)%1)*230,t+n,()=>{
+    c.globalAlpha=ready;oval(0,0,6,10,'#ff9eaa','#ffede2')
+   })
+  }else if(i===2){
+   const y=326-60*raise,jump=arc(1.52,3.17)
+   for(const k of [0,1])hand(k,x+(k?89:-89),y,ready)
+   at(x,y,0,()=>{
+    c.globalAlpha=ready
+    path('M-85 0Q0 133 85 0Z','#8ed3cebf','#34797b')
+    for(let n=-2;n<=2;n++)path('M'+n*26+' 0l'+(-n*10)+' '+(57-n*n*6),null,'#efffff',3)
+    oval(0,0,86,11,'#9ae0e4','#92502c')
+   })
+   at(x+66*(ease(1.52,3.17)-.5),y-3-151*jump,-1.1*Math.cos(Math.PI*clamp((t-1.52)/1.65)),()=>{
+    c.globalAlpha=ready*(1-ease(3.16,3.41))
+    path('M-23 0Q-65 -45 -53 3Q-64 41 -23 0Z','#ffb437')
+    oval(0,0,36,23,'#ff8736','#a93f26');oval(-3,-3,9,20,'#fff1c0')
+    oval(19,-4,6,6,'#633624');oval(20,-6,2,2,'white')
+   })
+   for(let n=-3;n<=3;n++)oval(x+n*23,y+8-(85-n*n*4)*arc(3.08,3.69),4*ready,7*ready,'#65cdde')
+  }else if(i===3){
+   const fly=ease(2,4.1),y=286-62*raise-270*fly-62*fly*(1-raise)
+   for(const k of [0,1])hand(k,x+(k?44:-44)*(1+fly),286-62*raise,ready)
+   at(x+fly*24,y,.1*Math.sin(5*t),()=>{
+    c.globalAlpha=ready*(1-fly**4)
+    oval(0,-32,82,83,'#ffcc5540')
+    path('M-42 5L-56 -76Q0 -99 56 -76L42 5Z',gradient(-84,89,'#ed5040','#ffe065'))
+    path('M-44 4H44M-17 -82L-13 2M17 -82L13 2',null,'#c54e2a',4)
+    flower(0,-40,14);oval(0,3,14,8,'#fffad8')
+   })
+   spark(x,137,(t-2.17)/1.2,true)
+  }else{
+   const y=221-54*raise
+   at(x,y,0,()=>{
+    c.globalAlpha=ready
+    oval(0,0,93,93,'#fff88557');oval(0,0,79,79,gradient(-79,158,'#fffde2','#ffce68'),'#fff8b4')
+    for(const k of [0,1]){
+     const shade='#81505a',side=k?1:-1
+     at(side*(51-24*raise),22-10*arc(1.6+k*.4,2.48+k*.4),-side*.17,()=>{
+      for(const n of [-1,1])oval(n*12,-19,n===1&&k?10:9,k?10:26,shade,null,n*.2)
+      oval(0,0,26,22,shade);oval(-side*12,-3,3,3,'#ffe496')
+     })
+    }
+   })
+   for(const k of [0,1])hand(k,x+(k?51:-51),y+57,ready)
+   spark(x,y-17,(t-1.68)/1.45,true)
+  }
+ }
+ return {scene,arm,hamster,cup,spark,oval,gift}
 }
-const titles={special:'衣装小剧场',tea:'米兜奉茶',pat:'摸摸米兜',five:'击掌庆祝'}
+const titles={duet:"双人奇遇",special:'衣装小剧场',tea:'米兜奉茶',pat:'摸摸米兜',five:'击掌庆祝'}
 function stage(key,suit){
  return '<button class="friends" data-act="'+key+'" aria-label="'+titles[key]+'，点击重播"><span class="friendBunny"><img alt="" src="'+ART['suit'+suit]+'"></span><canvas width="800" height="440" aria-hidden="true"></canvas><small></small></button>'
 }
@@ -264,11 +352,11 @@ function play(root,suit,wear){
  const canvas=root.querySelector('canvas'),c=canvas.getContext('2d'),pen=draw(c)
  c.lineCap=c.lineJoin='round'
  let key,origin,frame=0,last=0,loadId=0
- const durations={special:4.5,tea:5.4,pat:4.1,five:2.8}
+ const durations={duet:4.5,special:4.5,tea:5.4,pat:4.1,five:2.8}
  function pose(t){
   const ease=(a,b)=>{const k=clamp((t-a)/(b-a));return k*k*(3-2*k)}
   const hold=(a,b,d,e)=>ease(a,b)*(1-ease(d,e))
-  const special=key==='special',tea=key==='tea',pat=key==='pat'
+  const duet=key==='duet',special=duet||key==='special',tea=key==='tea',pat=key==='pat'
   const near=special?hold(.1,.96,3.58,4.46):tea?hold(.15,1.18,4.18,5.2):pat?hold(.06,.94,3.18,4):hold(.05,.66,1.8,2.68)
   const sip=tea?hold(1.47,2.29,3.12,3.85):0
   const rub=pat?hold(.97,1.22,2.75,3.08):0
@@ -277,8 +365,8 @@ function play(root,suit,wear){
   const stroke=rub*Math.cos((t-1.22)*8.4)
   const lift=pat?hold(.45,1.06,2.85,3.44):0
   const hop=near*(1-near)*Math.sin(15*t)*25
-  const rx=211+near*(pat?87:48),ry=14-27*bounce+8*sip+4*stroke
-  const mx=588-near*(pat?133:tea?104:87),my=409+hop+8*rub+5*stroke-33*bounce
+  const rx=211+near*(duet?26:pat?87:48),ry=14-27*bounce+8*sip+4*stroke
+  const mx=588-near*(duet?60:pat?133:tea?104:87),my=409+hop+8*rub+5*stroke-33*bounce
   const reach=tea?hold(.45,1.42,3.93,4.91):0
   const delighted=special?hold(1.76,1.95,2.76,2.99):tea?hold(2.16,2.43,3.1,3.55):pat?rub:clap
   bunny.style.transform='translate('+((rx-210)/420*100)+'%,'+(ry/420*100)+'%)'
@@ -295,7 +383,12 @@ function play(root,suit,wear){
   const color=roles[wear][3],sleeve=host.cuff||'#f3a58e'
   const ax=rx+29,ay=ry+257,bx=mx-54,by=my-99
   pen.arm(mx+49,by,mx+32,my-73,color)
-  if(special){
+  if(duet){
+   pen.scene(wear,t,hold,ease,(k,x,y,u)=>{
+    if(k)pen.arm(bx,by,mix(bx+6,x,u),mix(by+18,y,u),color)
+    else pen.arm(ax,ay,mix(ax,x,u),mix(ay,y,u),sleeve)
+   })
+  }else if(special){
    const open=hold(.28,1.08,3.55,4.36)
    const pulse=hold(1,1.54,1.62,2.18)+hold(2.18,2.72,2.84,3.4)
    const long=hold(1.06,2,2.78,3.51)
@@ -327,12 +420,12 @@ function play(root,suit,wear){
    pen.arm(bx,by,mix(bx+5,404,clap),mix(by+14,y,clap),color,clap>.25)
    pen.spark(385,184,(t-.74)/.8,false)
   }
-  const line=special?(t>3.6?'再玩一次吧！':t<1.6?['一起捏个饭团！','桂花糕，掰一半？','来信啦，快打开！','一起点亮它吧！','一人拉一边哦！'][wear]:['捏得和米兜一样圆！','大的那块给你。','家里一切都好。','小鱼游起来啦！','哇，还能拉好长！'][wear]):tea?(t<1.55?'掌柜的，喝口热茶吧。':t<3.6?'唔，好香呀！':'给米兜也留一杯。'):pat?(t<1?'今天辛苦啦。':'嘿嘿，再摸一下嘛！'):(t<.8?'来，击个掌！':'好搭档！')
+  const line=duet?duets[wear][t<1.53?2:t<3.39?3:4]:special?(t>3.6?'再玩一次吧！':t<1.6?['一起捏个饭团！','桂花糕，掰一半？','来信啦，快打开！','一起点亮它吧！','一人拉一边哦！'][wear]:['捏得和米兜一样圆！','大的那块给你。','家里一切都好。','小鱼游起来啦！','哇，还能拉好长！'][wear]):tea?(t<1.55?'掌柜的，喝口热茶吧。':t<3.6?'唔，好香呀！':'给米兜也留一杯。'):pat?(t<1?'今天辛苦啦。':'嘿嘿，再摸一下嘛！'):(t<.8?'来，击个掌！':'好搭档！')
   if(label.textContent!==line)label.textContent=line
  }
  function tick(now){
-  if(!root.isConnected||!root.closest('dialog[open]'))return
-  if(reduced.matches){pose({special:2.68,tea:2.6,pat:1.8,five:.91}[key]);return}
+  if(!root.isConnected||(!root.classList.contains('atCounter')&&!root.closest('dialog[open]')))return
+  if(reduced.matches){pose({duet:2.15,special:2.68,tea:2.6,pat:1.8,five:.91}[key]);return}
   if(!origin)origin=now
   const t=(now-origin)/1000
   if(now-last>=32){last=now;pose(Math.min(t,durations[key]))}
@@ -358,7 +451,7 @@ function visit(room,suit,wear){
  if(reduced.matches)return
  const show=()=>{
   if(!room.isConnected||!room.closest('dialog[open]')||reduced.matches||document.hidden)return
-  const action=wear===1?'tea':'pat'
+  const action=paired(suit,wear)&&Math.random()<.7?'duet':wear===1?'tea':'pat'
   room.insertAdjacentHTML('afterend',stage(action,suit))
   const node=room.nextElementSibling
   node.classList.add('dropIn');room.hidden=true
@@ -369,5 +462,5 @@ function visit(room,suit,wear){
  }
  setTimeout(show,6500)
 }
-window.shopFriends={specials,play,stage,visit}
+window.shopFriends={duets,paired,specials,play,stage,visit}
 })()

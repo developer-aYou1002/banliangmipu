@@ -1408,6 +1408,30 @@ h1[data-rank="2"]{background:linear-gradient(#c85c52,#791931)}
 .friends.dropIn .friendBunny{height:95.45%;aspect-ratio:auto}
 .friends.dropIn .friendBunny>*{object-fit:fill}
 #page .friendNext button{font-size:3.4cqw;padding-inline:1cqw}
+
+/* 双人奇遇册 */
+.duoLinks{display:flex;align-items:center;justify-content:center;gap:1cqw}
+.mdShop .albumLink,.duoLinks #mdMoments{border-radius:4cqw;font-size:3.25cqw;font-weight:700;padding:2cqw;margin:1.7cqw 0;min-height:9cqw}
+.mdShop .albumLink{background:#226451;color:#fff2cc;box-shadow:0 .7cqw #154633}
+.pairShelf{display:grid;gap:1.5cqw;margin:2.5cqw 0}
+.pairCard{display:flex;align-items:center;text-align:left;padding:1.6cqw 1.2cqw;gap:1cqw;border:.42cqw solid #e7b77b;border-radius:3cqw;background:#fff6de;color:#77361e}
+.pairCard[data-state=saved]{background:#e9f4d7;border-color:#98b980}
+.pairCard[data-state=ready]{background:#ffebae;border-color:#e99638}
+.pairCard b{font:900 4.1cqw var(--kai)}
+.pairCard small{display:block;font-size:2.85cqw;line-height:1.5}
+.pairCard em{font-style:normal}
+.pairCard .lack{color:#ae3025;font-weight:bold}
+.pairCard strong{margin-left:auto;border-radius:4cqw;padding:1.4cqw 1.6cqw;font-size:3cqw;background:#874522;color:#fff7da}
+.pairCard[data-state=saved] strong{background:#216553}
+.pairCard[data-state=ready] strong{background:#b93f21}
+.pairArt{display:flex;width:23cqw;align-items:end}
+.pairArt img{width:14cqw}
+.pairArt .mdArt{width:12cqw;margin-left:-3cqw}
+.pairArt .mdStill{display:inline}
+.pairArt .mdLive{display:none}
+.scene.duetNow #ham,.scene.duetNow #mdBuddy{opacity:0}
+.scene .friends.atCounter{position:absolute;left:-4%;bottom:0;width:60%;max-height:100%;background:none;box-shadow:none;border:0;pointer-events:none;overflow:visible}
+.atCounter small{font-size:2.85cqw;right:10%;top:-10%;padding:.55cqw 1.6cqw}
 </style>
 </head>
 <body>
@@ -1802,6 +1826,15 @@ const jewels=[[],[[154,186,'M108 181L168 188L178 254L104 244Z']],
  [[955,752,'M945 747H968L980 789H947Z'],[775,811,'M737 854L771 806L784 815L764 868Z']]
 ].map(list=>list.map(([x,y,d])=>[x,y,new Path2D(d)]))
 const specials=['捏饭团','分桂糕','展家书','点鱼灯','拉年糕']
+// 每组用米兜衣装编号作固定索引。角色穿搭和已收录的回忆分开保存。
+const duets=[
+ [12,'杏香翻翻乐','接住这张小杏饼！','嘿，翻了个面！','第一张留给你。'],
+ [0,'桃花与桂香','桃花落进茶里啦。','叮！敬小掌柜。','也敬我的好搭档！'],
+ [2,'锦鲤送福','网里有动静！','哇，金色的锦鲤！','游回家吧，小锦鲤。'],
+ [23,'灯火寄愿','悄悄许个愿吧。','三、二、一，放手！','明年也一起开店！'],
+ [27,'月上双影','对着月亮比一比？','小兔子遇到小仓鼠。','原来是我俩呀！']
+]
+function paired(suit,wear){return duets[wear]?.[0]===suit}
 function draw(c){
  function path(d,fill,edge='#904624',w=3){
   const p=new Path2D(d)
@@ -2012,9 +2045,88 @@ function draw(c){
    })
   }
  }
- return {arm,hamster,cup,spark,oval,gift}
+ // 双人道具以两只手的位置为锚点。抛饼、放灯和鱼跃离手后各走自己的轨迹。
+ function scene(i,t,hold,ease,hand){
+  const ready=hold(.18,1,3.6,4.43),raise=hold(.82,1.58,2.98,3.65)
+  const arc=(start,end)=>Math.sin(Math.PI*clamp((t-start)/(end-start)))
+  const x=379
+  if(i===0){
+   const pass=ease(1.2,2.15)-ease(2.53,3.48)
+   const air=arc(1.2,2.15)+arc(2.53,3.48)
+   const pans=[1.2,2.53].map((time,k)=>299-35*arc(time-.29,time+.26)+14*arc(time+.81,time+1.26))
+   for(const k of [0,1]){
+    const side=k?1:-1,y=pans[k]
+    hand(k,x+side*105,y-1,ready)
+    at(x+side*52,y,0,()=>{
+     c.globalAlpha=ready
+     path('M0 0h'+side*54,null,'#894629',10)
+     path('M-46 -5Q0 49 46 -5Z','#744543')
+     oval(0,-6,46,9,'#bb7761','#6e3929')
+    })
+   }
+   at(x+52-104*pass,mix(pans[1],pans[0],pass)-17-148*air,Math.PI*2*pass,()=>{
+    c.globalAlpha=ready
+    oval(0,0,37,13,'#ffc457','#a94e1f');oval(0,-5,35,10,'#ffe698','#c77723');flower(0,-6,5)
+   })
+   spark(x-52,245,(t-2.12)/.49,false)
+  }else if(i===1){
+   const toast=hold(.9,1.66,2.03,2.78),sip=hold(2.46,2.99,3.29,3.75)
+   for(const k of [0,1]){
+    const side=k?1:-1,px=x+side*(77-37*toast+41*sip),py=270-61*toast-76*sip
+    hand(k,px+side*24,py+32,ready)
+    c.save();c.globalAlpha=ready;cup(px,py,-side*(.18*sip+.06*toast),t,ready*(1-sip));c.restore()
+   }
+   spark(x,209,(t-1.6)/.78,false)
+   for(let n=0;n<9;n++)at(x+Math.sin(n*4+t)*125,32+((t*.39+.23*n)%1)*230,t+n,()=>{
+    c.globalAlpha=ready;oval(0,0,6,10,'#ff9eaa','#ffede2')
+   })
+  }else if(i===2){
+   const y=326-60*raise,jump=arc(1.52,3.17)
+   for(const k of [0,1])hand(k,x+(k?89:-89),y,ready)
+   at(x,y,0,()=>{
+    c.globalAlpha=ready
+    path('M-85 0Q0 133 85 0Z','#8ed3cebf','#34797b')
+    for(let n=-2;n<=2;n++)path('M'+n*26+' 0l'+(-n*10)+' '+(57-n*n*6),null,'#efffff',3)
+    oval(0,0,86,11,'#9ae0e4','#92502c')
+   })
+   at(x+66*(ease(1.52,3.17)-.5),y-3-151*jump,-1.1*Math.cos(Math.PI*clamp((t-1.52)/1.65)),()=>{
+    c.globalAlpha=ready*(1-ease(3.16,3.41))
+    path('M-23 0Q-65 -45 -53 3Q-64 41 -23 0Z','#ffb437')
+    oval(0,0,36,23,'#ff8736','#a93f26');oval(-3,-3,9,20,'#fff1c0')
+    oval(19,-4,6,6,'#633624');oval(20,-6,2,2,'white')
+   })
+   for(let n=-3;n<=3;n++)oval(x+n*23,y+8-(85-n*n*4)*arc(3.08,3.69),4*ready,7*ready,'#65cdde')
+  }else if(i===3){
+   const fly=ease(2,4.1),y=286-62*raise-270*fly-62*fly*(1-raise)
+   for(const k of [0,1])hand(k,x+(k?44:-44)*(1+fly),286-62*raise,ready)
+   at(x+fly*24,y,.1*Math.sin(5*t),()=>{
+    c.globalAlpha=ready*(1-fly**4)
+    oval(0,-32,82,83,'#ffcc5540')
+    path('M-42 5L-56 -76Q0 -99 56 -76L42 5Z',gradient(-84,89,'#ed5040','#ffe065'))
+    path('M-44 4H44M-17 -82L-13 2M17 -82L13 2',null,'#c54e2a',4)
+    flower(0,-40,14);oval(0,3,14,8,'#fffad8')
+   })
+   spark(x,137,(t-2.17)/1.2,true)
+  }else{
+   const y=221-54*raise
+   at(x,y,0,()=>{
+    c.globalAlpha=ready
+    oval(0,0,93,93,'#fff88557');oval(0,0,79,79,gradient(-79,158,'#fffde2','#ffce68'),'#fff8b4')
+    for(const k of [0,1]){
+     const shade='#81505a',side=k?1:-1
+     at(side*(51-24*raise),22-10*arc(1.6+k*.4,2.48+k*.4),-side*.17,()=>{
+      for(const n of [-1,1])oval(n*12,-19,n===1&&k?10:9,k?10:26,shade,null,n*.2)
+      oval(0,0,26,22,shade);oval(-side*12,-3,3,3,'#ffe496')
+     })
+    }
+   })
+   for(const k of [0,1])hand(k,x+(k?51:-51),y+57,ready)
+   spark(x,y-17,(t-1.68)/1.45,true)
+  }
+ }
+ return {scene,arm,hamster,cup,spark,oval,gift}
 }
-const titles={special:'衣装小剧场',tea:'米兜奉茶',pat:'摸摸米兜',five:'击掌庆祝'}
+const titles={duet:"双人奇遇",special:'衣装小剧场',tea:'米兜奉茶',pat:'摸摸米兜',five:'击掌庆祝'}
 function stage(key,suit){
  return '<button class="friends" data-act="'+key+'" aria-label="'+titles[key]+'，点击重播"><span class="friendBunny"><img alt="" src="'+ART['suit'+suit]+'"></span><canvas width="800" height="440" aria-hidden="true"></canvas><small></small></button>'
 }
@@ -2024,11 +2136,11 @@ function play(root,suit,wear){
  const canvas=root.querySelector('canvas'),c=canvas.getContext('2d'),pen=draw(c)
  c.lineCap=c.lineJoin='round'
  let key,origin,frame=0,last=0,loadId=0
- const durations={special:4.5,tea:5.4,pat:4.1,five:2.8}
+ const durations={duet:4.5,special:4.5,tea:5.4,pat:4.1,five:2.8}
  function pose(t){
   const ease=(a,b)=>{const k=clamp((t-a)/(b-a));return k*k*(3-2*k)}
   const hold=(a,b,d,e)=>ease(a,b)*(1-ease(d,e))
-  const special=key==='special',tea=key==='tea',pat=key==='pat'
+  const duet=key==='duet',special=duet||key==='special',tea=key==='tea',pat=key==='pat'
   const near=special?hold(.1,.96,3.58,4.46):tea?hold(.15,1.18,4.18,5.2):pat?hold(.06,.94,3.18,4):hold(.05,.66,1.8,2.68)
   const sip=tea?hold(1.47,2.29,3.12,3.85):0
   const rub=pat?hold(.97,1.22,2.75,3.08):0
@@ -2037,8 +2149,8 @@ function play(root,suit,wear){
   const stroke=rub*Math.cos((t-1.22)*8.4)
   const lift=pat?hold(.45,1.06,2.85,3.44):0
   const hop=near*(1-near)*Math.sin(15*t)*25
-  const rx=211+near*(pat?87:48),ry=14-27*bounce+8*sip+4*stroke
-  const mx=588-near*(pat?133:tea?104:87),my=409+hop+8*rub+5*stroke-33*bounce
+  const rx=211+near*(duet?26:pat?87:48),ry=14-27*bounce+8*sip+4*stroke
+  const mx=588-near*(duet?60:pat?133:tea?104:87),my=409+hop+8*rub+5*stroke-33*bounce
   const reach=tea?hold(.45,1.42,3.93,4.91):0
   const delighted=special?hold(1.76,1.95,2.76,2.99):tea?hold(2.16,2.43,3.1,3.55):pat?rub:clap
   bunny.style.transform='translate('+((rx-210)/420*100)+'%,'+(ry/420*100)+'%)'
@@ -2055,7 +2167,12 @@ function play(root,suit,wear){
   const color=roles[wear][3],sleeve=host.cuff||'#f3a58e'
   const ax=rx+29,ay=ry+257,bx=mx-54,by=my-99
   pen.arm(mx+49,by,mx+32,my-73,color)
-  if(special){
+  if(duet){
+   pen.scene(wear,t,hold,ease,(k,x,y,u)=>{
+    if(k)pen.arm(bx,by,mix(bx+6,x,u),mix(by+18,y,u),color)
+    else pen.arm(ax,ay,mix(ax,x,u),mix(ay,y,u),sleeve)
+   })
+  }else if(special){
    const open=hold(.28,1.08,3.55,4.36)
    const pulse=hold(1,1.54,1.62,2.18)+hold(2.18,2.72,2.84,3.4)
    const long=hold(1.06,2,2.78,3.51)
@@ -2087,12 +2204,12 @@ function play(root,suit,wear){
    pen.arm(bx,by,mix(bx+5,404,clap),mix(by+14,y,clap),color,clap>.25)
    pen.spark(385,184,(t-.74)/.8,false)
   }
-  const line=special?(t>3.6?'再玩一次吧！':t<1.6?['一起捏个饭团！','桂花糕，掰一半？','来信啦，快打开！','一起点亮它吧！','一人拉一边哦！'][wear]:['捏得和米兜一样圆！','大的那块给你。','家里一切都好。','小鱼游起来啦！','哇，还能拉好长！'][wear]):tea?(t<1.55?'掌柜的，喝口热茶吧。':t<3.6?'唔，好香呀！':'给米兜也留一杯。'):pat?(t<1?'今天辛苦啦。':'嘿嘿，再摸一下嘛！'):(t<.8?'来，击个掌！':'好搭档！')
+  const line=duet?duets[wear][t<1.53?2:t<3.39?3:4]:special?(t>3.6?'再玩一次吧！':t<1.6?['一起捏个饭团！','桂花糕，掰一半？','来信啦，快打开！','一起点亮它吧！','一人拉一边哦！'][wear]:['捏得和米兜一样圆！','大的那块给你。','家里一切都好。','小鱼游起来啦！','哇，还能拉好长！'][wear]):tea?(t<1.55?'掌柜的，喝口热茶吧。':t<3.6?'唔，好香呀！':'给米兜也留一杯。'):pat?(t<1?'今天辛苦啦。':'嘿嘿，再摸一下嘛！'):(t<.8?'来，击个掌！':'好搭档！')
   if(label.textContent!==line)label.textContent=line
  }
  function tick(now){
-  if(!root.isConnected||!root.closest('dialog[open]'))return
-  if(reduced.matches){pose({special:2.68,tea:2.6,pat:1.8,five:.91}[key]);return}
+  if(!root.isConnected||(!root.classList.contains('atCounter')&&!root.closest('dialog[open]')))return
+  if(reduced.matches){pose({duet:2.15,special:2.68,tea:2.6,pat:1.8,five:.91}[key]);return}
   if(!origin)origin=now
   const t=(now-origin)/1000
   if(now-last>=32){last=now;pose(Math.min(t,durations[key]))}
@@ -2118,7 +2235,7 @@ function visit(room,suit,wear){
  if(reduced.matches)return
  const show=()=>{
   if(!room.isConnected||!room.closest('dialog[open]')||reduced.matches||document.hidden)return
-  const action=wear===1?'tea':'pat'
+  const action=paired(suit,wear)&&Math.random()<.7?'duet':wear===1?'tea':'pat'
   room.insertAdjacentHTML('afterend',stage(action,suit))
   const node=room.nextElementSibling
   node.classList.add('dropIn');room.hidden=true
@@ -2129,7 +2246,7 @@ function visit(room,suit,wear){
  }
  setTimeout(show,6500)
 }
-window.shopFriends={specials,play,stage,visit}
+window.shopFriends={duets,paired,specials,play,stage,visit}
 })()
 
 // 小掌柜 · 五行五列的食材盘。每手先算出稳定局面，再按各轮的来源格播放掉落。
@@ -5678,7 +5795,86 @@ window.midoShop=api=>{
  buddy.id='mdBuddy';$('.scene').append(buddy)
  const busy=()=>!!$('.mb-grid[aria-busy=true]')
  const locked=()=>challenge.used>0||m.used||Object.keys(s.progress).length>0
- const pair=()=>m.wear===1&&s.suit===0
+ const {duets,paired}=shopFriends
+ const fits=i=>m.joined&&m.owned.includes(i)&&s.owned.includes(duets[i][0])
+ const wearing=i=>m.wear===i&&paired(s.suit,i)&&fits(i)
+ m.memories=duets.map((_,i)=>i).filter(i=>fits(i)&&Array.isArray(old.memories)&&old.memories.includes(i))
+ const remembered=i=>m.memories.includes(i)
+ const pair=()=>wearing(m.wear)
+ const albumButton=()=>'<button class="albumLink" id="mdAlbum">双人奇遇　'+m.memories.length+'/5'+(duets.some((_,i)=>fits(i)&&!remembered(i))?' · 可搭配':'')+' ›</button>'
+ function remember(){
+  if(pair()&&!remembered(m.wear)){
+   m.memories.push(m.wear);save()
+   return true
+  }
+  return false
+ }
+ function playMemory(i,fresh){
+  if(!remembered(i))return
+  const [look,title]=duets[i]
+  panel(heading(title)+'<small>'+(fresh?'新收录 · ':'')+ROLE.outfits[look][0]+' × '+suits[i][1]+'</small>'+
+   shopFriends.stage('duet',look)+'<small>轻点重播 · '+(wearing(i)?'当班时可在铺里偶遇':'回看不会改变当前穿搭')+'</small>'+
+   buttons(tool('mdShelf','回奇遇册')+main('mdMatch',wearing(i)?'回铺务':'穿上这一对')))
+  shopFriends.play($('.friends'),look,i)
+  bind('mdShelf',album)
+  bind('mdMatch',()=>wearing(i)?shop():dressPair(i))
+ }
+ function dressPair(i){
+  if(!fits(i))return
+  m.wear=i;s.suit=duets[i][0]
+  const fresh=remember()
+  if(!fresh)save()
+  api.refreshLook();sfx('win')
+  playMemory(i,fresh)
+ }
+ function album(){
+  const cards=[1,2,0,3,4].map(i=>{
+   const [look,title]=duets[i],rabbit=s.owned.includes(look),mouseOwn=m.owned.includes(i)
+   const [,name,need,price]=suits[i]
+   const missing=!rabbit?['花签 SR · 6 锦缎可兑','','常服 · 65 文','游园 · 集齐 6 套章','花签 SSR · 12 锦缎可兑'][i]:
+    !mouseOwn?(m.bond<need?'再合作 '+(need-m.bond)+' 单':'伙计衣橱 · '+price+' 文'):wearing(i)?'正在穿戴':remembered(i)?'已收录':'已集齐 · 穿上即收录'
+   const act=remembered(i)?'回看':fits(i)?'穿上':'去衣橱'
+   return '<button class="pairCard" data-duo="'+i+'" data-state="'+(remembered(i)?'saved':fits(i)?'ready':'missing')+'">'+
+    '<span class="pairArt">'+shot('suit'+look)+mouse(i)+'</span><span><b>'+title+'</b><small>'+
+    '<em class="'+(rabbit?'':'lack')+'">'+ROLE.outfits[look][0]+'</em> × <em class="'+(mouseOwn?'':'lack')+'">'+name+'</em></small><small>'+missing+'</small></span><strong>'+act+'</strong></button>'
+  }).join('')
+  panel(heading('双人奇遇')+'<small>已收录 '+m.memories.length+' / 5　·　穿齐一次，随时回看</small><div class="pairShelf">'+cards+'</div>'+
+   '<small>红字是缺少的衣装。穿着成对衣装当班，闲下来时就可能遇见。</small>'+buttons(main('mdHome','回铺务')))
+  for(const b of document.querySelectorAll('[data-duo]'))b.onclick=()=>{
+   const i=Number(b.dataset.duo),look=duets[i][0]
+   if(remembered(i))playMemory(i,false)
+   else if(fits(i))dressPair(i)
+   else if(!s.owned.includes(look))api.findLook(look)
+   else closet(i)
+  }
+  bind('mdHome',()=>shop())
+ }
+ // 只在掌柜停手后借用左边的人物区。第一下操作直接交给原控件。
+ let idleTimer,ambient,nextChance=0
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const available=()=>api.mode()===0&&pair()&&m.job!=='rest'&&!reduced.matches&&!document.hidden
+ function idle(){
+  clearTimeout(idleTimer)
+  if(ambient){ambient.remove();ambient=null;$('.scene').classList.remove('duetNow')}
+  idleTimer=null
+  if(available())idleTimer=setTimeout(encounter,Math.max(nextChance-Date.now(),10000+Math.random()*14000))
+ }
+ function encounter(){
+  idleTimer=null
+  if(!available())return
+  const scene=$('.scene')
+  if(busy()||$('dialog[open]')||!$('#lesson').hidden||!$('#cheek').hidden||scene.matches(':active'))return idle()
+  scene.insertAdjacentHTML('beforeend',shopFriends.stage('duet',s.suit))
+  ambient=scene.lastElementChild
+  ambient.classList.add('atCounter');ambient.inert=true;scene.classList.add('duetNow')
+  shopFriends.play(ambient,s.suit,m.wear)
+  nextChance=Date.now()+55000
+  idleTimer=setTimeout(idle,4900)
+ }
+ document.addEventListener('pointerdown',idle,true)
+ document.addEventListener('keydown',idle,true)
+ document.addEventListener('visibilitychange',idle)
+ reduced.addEventListener('change',idle)
  const due=()=>6+3*m.level
  const mark=()=>m.plan==='flower'?'采齐桃花':'取得步数星'
  // 檐下货架、窗格和灶台随店面等级增设，米兜和货物在前景独立活动。
@@ -5710,6 +5906,8 @@ window.midoShop=api=>{
    '<div class="shDesk">'+shot('bag')+shot('cake')+shot('peach')+'</div><small>'+caption+'</small></div>'
  }
  function paint(){
+  remember()
+  if(!available()||!idleTimer)idle()
   if(backdrop.dataset.rank!==String(m.level)){
    backdrop.dataset.rank=m.level
    backdrop.innerHTML=m.level?decor():''
@@ -5768,7 +5966,8 @@ window.midoShop=api=>{
  }
  function moments(){
   panel(heading('掌柜和小伙计')+shopFriends.stage('tea',s.suit)+
-   '<div class="mdJobs"><button data-play="tea">递杯茶</button><button data-play="pat">摸摸头</button><button data-play="five">击个掌</button><button data-play="special">'+shopFriends.specials[m.wear]+'</button></div><small>'+suits[m.wear][1]+'专属 · 换装试试不同的互动</small>'+buttons(main('mdHome','回铺务')))
+   '<div class="mdJobs"><button data-play="tea">递杯茶</button><button data-play="pat">摸摸头</button><button data-play="five">击个掌</button><button data-play="special">'+shopFriends.specials[m.wear]+'</button></div><small>'+suits[m.wear][1]+'专属 · 换装试试不同的互动</small>'+(pair()?'<button class="albumLink" data-play="duet">合穿专属 · '+duets[m.wear][1]+' ›</button>':albumButton())+buttons(main('mdHome','回铺务')))
+  bind('mdAlbum',album)
   shopFriends.play($('.friends'),s.suit,m.wear)
   bind('mdHome',()=>shop())
  }
@@ -5778,7 +5977,7 @@ window.midoShop=api=>{
   const cost=[90,200][m.level],need=[5,15][m.level]
   panel(heading(['街边小摊','半两米铺','桃花食坊'][m.level])+
    '<small>掌柜 · 桃夭　｜　账上 '+s.coins+' 文</small>'+
-   shopView()+(m.joined?'<button id="mdMoments">和米兜玩一会儿 ›</button>':'')+'<button id="mdOrders"><span>'+current().guest.name+' · '+current().name+'</span><b>'+(locked()||!s.orders?'本单详情':'自选订单')+' ›</b></button>'+
+   shopView()+(m.joined?'<div class="duoLinks"><button id="mdMoments">和米兜玩一会儿 ›</button>'+albumButton()+'</div>':'')+'<button id="mdOrders"><span>'+current().guest.name+' · '+current().name+'</span><b>'+(locked()||!s.orders?'本单详情':'自选订单')+' ›</b></button>'+
    (msg?'<p class="quote">'+msg+'</p>':'')+
    (m.photo?'<button id="mdFrame" aria-label="取下合照">'+duo()+'</button>':'')+
    (m.joined?'<div class="mdStaff">'+mouse(m.wear)+'<div><b>米兜 · '+jobNames[m.job]+'　♥ '+m.bond+'</b><br>'+suits[m.wear][1]+' · '+m.owned.length+'/5 套<br>'+tool('mdCloset','伙计衣橱 ›')+'</div></div>'+
@@ -5789,7 +5988,7 @@ window.midoShop=api=>{
    (cost?'<p>'+tool('mdExpand','扩建至'+['半两米铺','桃花食坊'][m.level]+' · '+cost+' 文')+'</p><small>交满 '+need+' 单可扩建，守柜 +3 文，加赏 +2 文</small>':'<p>食坊已开张，街坊都来捧场啦！</p>')+
    buttons(main('mdBack','继续经营')))
   if(m.joined&&m.job!=='rest')shopFriends.visit($('.shRoom'),s.suit,m.wear)
-  bind('mdMoments',moments);bind('mdRecruit',meet);bind('mdOrders',choose)
+  bind('mdAlbum',album);bind('mdMoments',moments);bind('mdRecruit',meet);bind('mdOrders',choose)
   bind('mdFrame',()=>{m.photo=false;commit();shop('收好合照啦，可以在桂花跑堂衣装页重新挂上。')})
   bind('mdBack',hide);bind('mdCloset',()=>closet())
   bind('mdExpand',()=>{
@@ -5810,7 +6009,7 @@ window.midoShop=api=>{
    '<button class="mdPreview" id="mdZoom" aria-label="放大查看'+name+'">'+mouse(i)+'<small>放大</small></button><b>'+tier+' · '+name+'　'+act+'</b>'+
    '<div class="mdList">'+suits.map(([r,n],k)=>'<button data-md="'+k+'" aria-pressed="'+(i===k)+'">'+mouse(k)+'<b>'+r+'</b><small>'+(k===m.wear?'穿戴中':m.owned.includes(k)?'已收集':'♥ '+suits[k][2])+'</small></button>').join('')+'</div>'+
    '<p>'+(own?'换装改变演出，帮忙本领不变。':trial?'先试试拍合照吧，合作满 3 单永久拥有。':'好感达到 '+need+(price?'，再用 '+price+' 文购入':' 自动获得'))+'</p>'+
-   buttons(tool('mdReturn','回铺务')+main('mdWear',own?(i===m.wear?'穿戴中':'换上'):trial?'试穿合照':m.bond<need?'还差 '+(need-m.bond)+' ♥':price>s.coins?'还差 '+(price-s.coins)+' 文':'购买并穿上'))+
+   (m.joined?albumButton():'')+buttons(tool('mdReturn','回铺务')+main('mdWear',own?(i===m.wear?'穿戴中':'换上'):trial?'试穿合照':m.bond<need?'还差 '+(need-m.bond)+' ♥':price>s.coins?'还差 '+(price-s.coins)+' 文':'购买并穿上'))+
    (i===1&&own?tool('mdPhoto','与桃夭合照 · 挂上柜台'):''))
   for(const b of document.querySelectorAll('[data-md]'))b.onclick=()=>closet(+b.dataset.md)
   bind('mdZoom',()=>{
@@ -5818,11 +6017,15 @@ window.midoShop=api=>{
    panel(heading(name)+'<div class="mdPortrait">'+mouse(i)+'</div><p>'+lines[i]+'</p>'+main('mdShrink','回衣箱'))
    bind('mdShrink',()=>closet(i))
   })
-  bind('mdReturn',()=>shop())
+  bind('mdAlbum',album);bind('mdReturn',()=>shop())
   bind('mdWear',()=>{
    if(trial){panel(heading('桃花与桂香 · 试拍')+duo()+'<p>合作满 3 单即可把合照挂在铺子里。</p>'+main('mdClose','回衣箱'));bind('mdClose',()=>closet(1));return}
    if(!own){if(m.bond<need||s.coins<price)return;s.coins-=price;m.owned.push(i)}
-   m.wear=i;commit();head();closet()
+   m.wear=i
+   const fresh=remember()
+   commit();head()
+   if(fresh)playMemory(i,true)
+   else closet()
   })
   bind('mdPhoto',()=>{m.photo=true;m.wear=1;commit();shop('「掌柜的，拍照的时候可以吃糕吗？」')})
  }
@@ -5877,10 +6080,10 @@ window.midoShop=api=>{
    text='米兜 ♥ '+m.bond+(coins?' · 守柜 +'+coins+' 文':'')+(unlock>0?' · '+suits[unlock][1]+(suits[unlock][3]?' 可购':' 到手！'):'')
   }
   if(m.plan==='flower'?bloom:fast){coins+=5+m.level*2;text+='　'+mark()+' +'+(5+m.level*2)+' 文'}
-  return {coins,html:(s.orders===4?'<p>'+tool('mdMeet','米缸里有动静！去看看')+'</p>':'')+(m.joined&&m.job!=='rest'?shopFriends.stage('five',s.suit)+(pair()?'<small>桃花与桂香 · 默契搭档</small>':''):'')+(text?'<p class="quote">'+text+'</p>':'')}
+  return {coins,html:(s.orders===4?'<p>'+tool('mdMeet','米缸里有动静！去看看')+'</p>':'')+(m.joined&&m.job!=='rest'?shopFriends.stage('five',s.suit)+(pair()?'<small>'+duets[m.wear][1]+' · 默契搭档</small>':''):'')+(text?'<p class="quote">'+text+'</p>':'')}
  }
  button.onclick=()=>api.mode()===3?closet():shop();buddy.onclick=assist
- return {choose,paint,turn,finish,reset,after(){
+ return {choose,paint,turn,finish,reset,remember,after(){
   bind('mdMeet',meet)
   const scene=$('.friends')
   if(!scene)return
@@ -6563,8 +6766,11 @@ function closet(focus=false){
    }
    spark()
   }
-  s.suit=selected;save();sfx('win');closet()
-  if(!lesson.worn(selected))note('换好啦！'+looks[selected])
+  s.suit=selected
+  const fresh=mido.remember()
+  if(!fresh)save()
+  sfx('win');closet()
+  if(!lesson.worn(selected))note(fresh?'双人奇遇新收录 · '+shopFriends.duets[s.mido.wear][1]:'换好啦！'+looks[selected])
  }
  $('.mirror').onclick=()=>{
   popup(heading(looks[selected])+(prizeLook?fairTag:r<0?'':silktag(r))+'<div class="large">'+shot('suit'+selected)+'</div><p>'+about[selected]+'</p>'+(own?'<a id="saveLook" class="primary" download="'+ROLE.name+'·'+looks[selected]+'.png">保存透明立绘</a>':main('ok','继续试穿')),()=>{
@@ -6679,7 +6885,10 @@ $$('#tabs button').forEach(b=>b.onclick=()=>{
 $('#settings').insertAdjacentHTML('afterend','<button id="homeTab" class="round">'+alley.houseIcon+'<b>小家</b></button>')
 $('#homeTab').onclick=()=>{sfx('tap');go(mode===7?0:7)}
 $('#settings').onclick=guide
-const mido=window.midoShop({icon,s,nat,save,head,popup,heading,main,tool,hide,react,sfx,note,obstacles,current,targets,names,left,collectOrder,route,challenge,shot,out,mode:()=>mode,refresh:()=>engine.refreshLesson()})
+const mido=window.midoShop({
+ refreshLook(){if(mode===3){category='全';selected=s.suit;closet(true)}else head()},
+ findLook(id){hide();if(mode!==3)go(3);category='全';selected=id;closet(true)},
+ icon,s,nat,save,head,popup,heading,main,tool,hide,react,sfx,note,obstacles,current,targets,names,left,collectOrder,route,challenge,shot,out,mode:()=>mode,refresh:()=>engine.refreshLesson()})
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:0)
 window.addEventListener('hashchange',()=>{

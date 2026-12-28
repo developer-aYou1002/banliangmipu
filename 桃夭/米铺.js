@@ -663,8 +663,11 @@ function closet(focus=false){
    }
    spark()
   }
-  s.suit=selected;save();sfx('win');closet()
-  if(!lesson.worn(selected))note('换好啦！'+looks[selected])
+  s.suit=selected
+  const fresh=mido.remember()
+  if(!fresh)save()
+  sfx('win');closet()
+  if(!lesson.worn(selected))note(fresh?'双人奇遇新收录 · '+shopFriends.duets[s.mido.wear][1]:'换好啦！'+looks[selected])
  }
  $('.mirror').onclick=()=>{
   popup(heading(looks[selected])+(prizeLook?fairTag:r<0?'':silktag(r))+'<div class="large">'+shot('suit'+selected)+'</div><p>'+about[selected]+'</p>'+(own?'<a id="saveLook" class="primary" download="'+ROLE.name+'·'+looks[selected]+'.png">保存透明立绘</a>':main('ok','继续试穿')),()=>{
@@ -779,7 +782,10 @@ $$('#tabs button').forEach(b=>b.onclick=()=>{
 $('#settings').insertAdjacentHTML('afterend','<button id="homeTab" class="round">'+alley.houseIcon+'<b>小家</b></button>')
 $('#homeTab').onclick=()=>{sfx('tap');go(mode===7?0:7)}
 $('#settings').onclick=guide
-const mido=window.midoShop({icon,s,nat,save,head,popup,heading,main,tool,hide,react,sfx,note,obstacles,current,targets,names,left,collectOrder,route,challenge,shot,out,mode:()=>mode,refresh:()=>engine.refreshLesson()})
+const mido=window.midoShop({
+ refreshLook(){if(mode===3){category='全';selected=s.suit;closet(true)}else head()},
+ findLook(id){hide();if(mode!==3)go(3);category='全';selected=id;closet(true)},
+ icon,s,nat,save,head,popup,heading,main,tool,hide,react,sfx,note,obstacles,current,targets,names,left,collectOrder,route,challenge,shot,out,mode:()=>mode,refresh:()=>engine.refreshLesson()})
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:0)
 window.addEventListener('hashchange',()=>{
