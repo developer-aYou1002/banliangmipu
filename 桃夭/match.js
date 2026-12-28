@@ -321,6 +321,7 @@
       } finally {
         if(!disposed){
           settle()
+          draw(state.board)
           busy=false
           grid.removeAttribute('aria-busy')
           if(!api.left())api.out()
@@ -410,7 +411,7 @@
         clearHint();select(-1);draw(state.board);api.save();schedule()
       },
       hint:()=>api.left()?hint(false):api.out(),
-      refreshLesson(){clearHint();select(-1);schedule()},
+      refreshLesson(){clearHint();select(-1);draw(state.board);schedule()},
       shuffle,
       destroy(){
         if(disposed) return

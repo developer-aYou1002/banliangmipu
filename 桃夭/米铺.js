@@ -49,14 +49,65 @@ const challenge=s.challenge={used:nat(prior.used),stamps:nat(prior.stamps),
  powers:Array.from({length:25},(_,i)=>['row','col','cross'].includes(prior.powers?.[i])?prior.powers[i]:'')}
 // 花格固定在棋盘上，交换、重排不会挪走花朵。旧订单只记录通关，不补发奖励。
 const petals=[[16],[7,17],[6,18],[10,12,14],[11,13],[6,8],[7,12,17],[6,12,18],[8,16],[11,12,13],[6,12,18],[7,11,13,17]]
-const flowers=()=>petals[s.orders%12]
-const route=s.route={start:Math.min(s.orders,nat(s.route?.start??s.orders)),stars:Array.isArray(s.route?.stars)?s.route.stars.filter(n=>[1,2,3].includes(n)).slice(0,s.orders):[],
- picked:flowers().filter(i=>s.route?.picked?.includes?.(i))}
+// 每章四单。配方依次为稻、桃、叶、薯、樱的份数，每份三枚。
+// 负数花格需命中两次，末项是开局赠送的花炮。
+const chapters=['米铺初开','荷塘集市','桥头夜宴']
+const boosts=[],layers=[]
+function chapter(title,...list){
+ chapters.push(title)
+ for(const [name,recipe,cells,power] of list){
+  const i=entries.length
+  boosts[i]=power
+  layers[i]=cells.filter(x=>x<0).map(Math.abs)
+  petals.push(cells.map(Math.abs))
+  entries.push([name,Object.fromEntries([...recipe].flatMap((n,k)=>+n?[[['rice','peach','leaf','yam','berry'][k],n*3]]:[]))])
+ }
+}
+chapter('桃溪早市',
+ ['桃花饭','43000',[5,12,19]],['樱桃青饮','00403',[1,7,13]],['桃泥薯饼','13030',[6,7,8],'row'],['春溪三色糕','32300',[2,11,13,22]])
+chapter('竹筏渡口',
+ ['翠叶卷','30400',[5,10,15],'col'],['樱桃米酿','40004',[3,7,11,15]],['紫薯青团','20330',[1,8,16,23]],['渡口桃酥','34002',[6,8,12,17],'row'])
+chapter('小满花田',
+ ['花田甜粥','33002',[-12,17]],['青叶薯球','00440',[-7,11,13]],['双果冰盏','04004',[6,-12,18]],['花心糯团','30204',[7,-12,16,18],'cross'])
+chapter('绣楼茶会',
+ ['紫玉茶糕','30330',[2,7,12,17],'col'],['桃香凉粉','45000',[-11,-13]],['樱花茶冻','00405',[8,12,16,20]],['锦绣汤圆','33030',[6,-8,-16,18],'row'])
+chapter('柳岸风筝',
+ ['柳叶饭包','50400',[1,5,7,11]],['紫薯米糕','50040',[-6,12,-18]],['春风果茶','03303',[2,6,8,12,17]],['纸鸢拼盘','04303',[7,-11,-13,22],'cross'])
+chapter('雨巷甜铺',
+ ['青叶桃露','05300',[0,6,12,18,24]],['樱桃芋圆','30034',[-8,-16,12]],['荷香糯卷','50500',[1,6,11,16],'col'],['雨花酥','34003',[5,9,-12,15,19]])
+chapter('灯船码头',
+ ['桃香紫泥','05040',[2,-7,-17,22]],['樱桃船糕','50005',[10,16,17,18,14],'row'],['青叶甜粥','40420',[3,-8,13,-18]],['渔灯米酿','44003',[-6,8,12,16,-18],'cross'])
+chapter('桂树小院',
+ ['庭前桃饼','55000',[4,8,12,16,20]],['桂香薯糕','50050',[-7,-12,-17],'col'],['翠玉果冻','00505',[6,8,-11,-13,17]],['满院秋色','30440',[1,3,-12,21,23],'row'])
+chapter('枫林野餐',
+ ['枫糖紫糕','40060',[6,7,8,11,13]],['桃叶饭团','44300',[-5,-10,-15],'col'],['红果茶','06005',[3,-7,11,17,-23]],['秋游食盒','40044',[2,10,-12,14,22],'cross'])
+chapter('雪桥暖锅',
+ ['暖手甜汤','60005',[-6,8,-12,16,18]],['雪顶桃泥','06050',[-11,-12,-13],'row'],['冬青米糕','60500',[0,4,-12,20,24]],['围炉甜粥','44040',[-2,6,8,16,18,-22],'cross'])
+chapter('岁末邮局',
+ ['青叶信封','50600',[0,6,12,8,4]],['红印桃糕','35003',[-7,-11,-13,17],'row'],['紫薯方糖','60060',[6,-7,8,16,-17,18]],['归乡礼盒','40404',[-6,-8,-16,-18],'cross'])
+chapter('团圆灯市',
+ ['灯笼果','06006',[2,6,8,16,18,22],'col'],['如意米糕','50430',[-6,7,-8,12,-17]],['花火甜酿','50007',[5,-7,9,15,-17,19],'row'],['桃夭团圆宴','55004',[-7,-11,-12,-13,-17],'cross'])
+const total=entries.length
+// 旧版已开局的循环单沿用原配方直到交付。
+const legacy=s.orders>=12 && (s.route?.legacy??(!s.route?.edition&&(challenge.used>0||Object.keys(s.progress).length>0)))
+const stage=()=>s.orders%(route.legacy?12:total)
+const flowers=()=>petals[stage()]
+const double=i=>layers[stage()]?.includes(i)
+function supplyPower(){
+ const type=boosts[stage()]
+ if(!type)return
+ const pos=[12,11,13,7,17,...challenge.powers.keys()].find(i=>!challenge.powers[i])
+ if(pos!==undefined)challenge.powers[pos]=type
+}
+const route=s.route={edition:2,legacy,touched:Array.isArray(s.route?.touched)?s.route.touched:[],start:Math.min(s.orders,nat(s.route?.start??s.orders)),stars:Array.isArray(s.route?.stars)?s.route.stars.filter(n=>[1,2,3].includes(n)).slice(0,s.orders):[],
+ picked:petals[s.orders%(legacy?12:total)].filter(i=>s.route?.picked?.includes?.(i))}
+if(!legacy&&!challenge.used&&!route.picked.length&&!challenge.powers.some(Boolean))supplyPower()
 const flowerText=()=> '✿ '+route.picked.length+'/'+flowers().length
 function markFlowers(){
  document.querySelectorAll('.mb-tile').forEach((el,i)=>{
   const need=flowers().includes(i)&&!route.picked.includes(i)
   if(need&&!el.querySelector('.bud'))el.insertAdjacentHTML('beforeend','<span class="bud">✿</span>')
+  if(need)el.querySelector('.bud').textContent=double(i)&&!route.touched.includes(i)?'✿²':'✿'
   if(!need)el.querySelector('.bud')?.remove()
  })
  if($('#route'))$('#route').textContent='第'+(s.orders+1)+'关 '+flowerText()+' ›'
@@ -64,21 +115,22 @@ function markFlowers(){
 function showRoute(page=Math.floor(s.orders/4)){
  if($('.mb-grid[aria-busy=true]'))return
  const last=Math.floor(s.orders/4),base=page*4
- const stops=entries.slice(base%12,base%12+4).map(([dish],i)=>{
+ const stops=entries.slice(base%total,base%total+4).map(([dish],i)=>{
   const n=base+i,score=route.stars[n-route.start]
-  return '<div class="'+(n===s.orders?'here':'')+'"><b>'+(n+1)+'</b>'+dish+'<em>'+(n>s.orders?'未开启':n===s.orders?'挑战中':score?'★'.repeat(score):'已通过')+'</em></div>'
+  return '<div class="'+(n===s.orders?'here':'')+'"><b>'+(n+1)+'</b>'+(n===s.orders?current().name:dish)+'<em>'+(n>s.orders?'未开启':n===s.orders?'挑战中':score?'★'.repeat(score):'已通过')+'</em></div>'
  }).join('')
- popup(heading('第 '+(page+1)+' 章 · '+['米铺初开','荷塘集市','桥头夜宴'][page%3])+shot('route','桃夭和街坊')+
-  '<section class="stops">'+stops+'</section><p class="routeGift">'+(page<last?'本章已完成':'过第 '+(base+4)+' 关额外得 20 文')+'</p>'+
-  '<p>交单得一星，剩至少 '+par()+' 步再得一星。消掉所有粉花格上的食材再得一星，额外奖 5 文。</p>'+
-  '<div class="buttons">'+(page?tool('prevPage','上一章'):'')+main('resumeRoute','回第 '+(s.orders+1)+' 关')+(page<last?tool('nextPage','下一章'):'')+'</div>')
+ popup(heading('第 '+(page+1)+' 章 · '+chapters[page%chapters.length])+shot('route','桃夭和街坊')+
+  '<section class="stops">'+stops+'</section><p class="routeGift">'+(page<last?'本章已完成':page>last?'完成前一章解锁':'过第 '+(base+4)+' 关额外得 20 文')+'</p>'+
+  '<p>共 '+total+' 关 · 第 '+(Math.floor(page/chapters.length)+1)+' 轮　✿² 要消两次</p><p>交单得一星，本关剩 '+par()+' 步再得一星。采齐桃花加一星和 5 文。</p>'+
+  '<div class="buttons">'+(page?tool('prevPage','上一章'):'')+main('resumeRoute','回第 '+(s.orders+1)+' 关')+(page<Math.max(last,chapters.length-1)?tool('nextPage','下一章'):'')+'</div>')
  $('#page img[alt="桃夭和街坊"]').className='routeArt'
  $('#resumeRoute').onclick=()=>{hide();if(!left())out()}
  if(page)$('#prevPage').onclick=()=>showRoute(page-1)
- if(page<last)$('#nextPage').onclick=()=>showRoute(page+1)
+ if($('#nextPage'))$('#nextPage').onclick=()=>showRoute(page+1)
 }
 function limit(){
  const need=Object.values(current().goal).reduce((a,b)=>a+b,0)
+ if(!route.legacy&&s.orders>=12)return Math.ceil(need*.34)+2+(layers[stage()]?.length?1:0)
  return s.orders===0?10:Math.max(6,Math.ceil(need*.29)+Math.max(0,3-Math.floor(s.orders/4)))
 }
 const left=()=>Math.max(0,limit()-challenge.used)
@@ -89,7 +141,7 @@ function out(){
  popup(heading('这单用完步数啦')+'<p>免费重试会清空本单食材和花炮，已用的收成不返还。也可以先去菜园补齐缺口。</p><div class="buttons">'+tool('rescue','看订单')+main('retryOrder','重新挑战')+'</div>')
  $('#rescue').onclick=readOrder
  $('#retryOrder').onclick=()=>{
-  hide();route.picked=[];challenge.used=0;challenge.powers.fill('');s.progress={}
+  hide();route.picked=[];route.touched=[];challenge.used=0;challenge.powers.fill('');supplyPower();s.progress={}
   head();engine.retry()
  }
 }
@@ -145,7 +197,7 @@ const ribbon=t=>'<span class="ribbon">'+t+'</span>'
 const feature=t=>'<div class="feature">'+t+'</div>'
 const prize=t=>'<div class="prize">'+t+'</div>'
 function current(){
- const [name,recipe]=entries[s.orders%entries.length],batch=Math.floor(s.orders/entries.length),goal={}
+ const [name,recipe]=entries[stage()],batch=Math.floor(s.orders/(route.legacy?12:total)),goal={}
  for(const [k,n] of Object.entries(recipe))goal[k]=n+Math.min(batch,3)*3
  return {name,goal,fee:24+Math.min(24,Math.floor(s.orders/2)*3)}
 }
@@ -228,7 +280,11 @@ dialog.querySelector('form').onsubmit=e=>{e.preventDefault();hide()}
 dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))hide()})
 const heading=t=>'<h2 id="dtitle">'+t+'</h2>'
 function collectOrder(counts,combo,hits=[]){
- route.picked=flowers().filter(i=>route.picked.includes(i)||hits.includes(i))
+ for(const i of hits){
+  if(!flowers().includes(i)||route.picked.includes(i))continue
+  if(double(i)&&!route.touched.includes(i))route.touched.push(i)
+  else route.picked.push(i)
+ }
  const {name,goal,fee}=current(),wants=targets(),guest=alley.order(s.orders)
  let goods=[]
  for(const [k,n] of Object.entries(counts)){
@@ -250,19 +306,19 @@ function collectOrder(counts,combo,hits=[]){
  const stars=stamps+Number(bloom),chest=(s.orders+1)%4===0
  const bonus=(bloom?5:0)+(chest?20:0)
  const result='<div class="stars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div><small>'+(bloom?'采齐桃花 +5 文':'桃花 '+route.picked.length+'/'+flowers().length)+(chest?' · 章末礼 +20 文':'')+'</small>'
- route.stars.push(stars);route.picked=[]
+ route.stars.push(stars);route.picked=[];route.touched=[];route.legacy=false
  challenge.stamps+=stamps;challenge.used=0
- s.orders++;s.progress={};s.bonus+=2
+ s.orders++;supplyPower();s.progress={};s.bonus+=2
  const extra=Math.min(combo-1,5)*2
  const tip=lesson.orderTip(!leaving&&s.orders!==12)
  pay(fee+extra+bonus);head()
  if(leaving){return}
  sfx('win')
  if(s.orders===12){ending(fee+extra+bonus,guest,stamps,result);return}
- const title=s.orders%4===0&&s.orders<=12?tales[s.orders/4][0]:'第 '+s.orders+' 关通过'
+ const title=s.orders%total===0?'团圆宴 · 全程通关':s.orders%4===0&&s.orders<=12?tales[s.orders/4][0]:'第 '+s.orders+' 关通过'
  const story=s.orders%4===0&&s.orders<=12?'<p>'+tales[s.orders/4][1]+'</p>':''
  const lead=(!s.home.level&&s.orders===1)?'<div class="houseLead">'+alley.houseIcon+' 攒够 20 文啦，点左上「小家」能盖房。</div>':''
- popup(alley.face(guest)+heading(title)+result+'<br><b>'+name+'送到了'+guest.name+'手上</b><p class="quote">「'+guest.reply+'」</p><div class="g-line">花印 +'+stamps+' · 好感 +1　'+farmstead.friendship(s,guest.id)+'</div><div class="reward">'+icon('coin')+' +'+(fee+extra+bonus)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+lead+main('more','下一关 · '+current().name))
+ popup(alley.face(guest)+heading(title)+result+'<br><b>'+name+'送到了'+guest.name+'手上</b><p class="quote">「'+guest.reply+'」</p><div class="g-line">花印 +'+stamps+' · 好感 +1　'+farmstead.friendship(s,guest.id)+'</div><div class="reward">'+icon('coin')+' +'+(fee+extra+bonus)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+lead+main('more',(s.orders%total===0?'新一轮':'下一关')+' · '+current().name))
  $('#more').onclick=hide
 }
 function pouch(key,chosen){
