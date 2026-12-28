@@ -7,6 +7,8 @@ const {pathToFileURL}=require('node:url')
 const {chromium,webkit}=require('playwright-core')
 
 global.window={}
+require('../桃夭/招牌铺.js');global.shopIdentity=window.shopIdentity
+require('../桃夭/晚市.js');global.nightMarket=window.nightMarket
 require('../桃夭/招牌.js')
 global.specials=window.specials
 new Function('window',fs.readFileSync(path.join(__dirname,'../桃夭/App/共享/backup.js'),'utf8')

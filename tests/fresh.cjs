@@ -1,5 +1,7 @@
 const {chromium,webkit}=require('playwright-core'),assert=require('assert/strict'),fs=require('fs')
 global.window={}
+require('../桃夭/招牌铺.js');global.shopIdentity=window.shopIdentity
+require('../桃夭/晚市.js');global.nightMarket=window.nightMarket
 require('../桃夭/招牌.js');global.specials=window.specials
 new Function('window',fs.readFileSync(__dirname+'/../桃夭/App/共享/backup.js','utf-8').replace('  const byId = id','  window.decode=decode;const byId = id'))(window)
 const decode=state=>window.decode(JSON.stringify({game:'miban-shop',version:1,data:state}))
@@ -24,6 +26,12 @@ async function main(kind){
  old.found.blue=8;old.fish={total:8,perfectCount:0}
  await restore(decode(old));await phase('order')
  const normal=await state()
+ // 口碑不足、未达到宴席目标的存档不能带入锁定外观或冒领记录。
+ for(const invalid of [{sign:3},{cloth:-1},{active:1},{counts:[3,0,0]},{claimed:1}]){
+  assert.throws(()=>decode({...normal,decor:{...normal.decor,...invalid}}))
+ }
+ const styled={...normal,dining:{...normal.dining,stars:42},decor:{sign:2,light:3,cloth:1,active:2,counts:[3,1,0],claimed:1}}
+ assert.deepEqual(decode(styled).decor,styled.decor)
  assert.equal(normal.found.blue,8);assert.equal(normal.creel.blue,0)
  await act();await phase('prep');await prep('蜜桃')
  await act();assert.ok(await p.isDisabled('#frOK'));await tap('#frGrow')
