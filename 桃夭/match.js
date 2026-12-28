@@ -42,8 +42,8 @@
       }
       if(!hits.length)continue
       const blast=powers?resolve(next,hits,swap(powers,i,j),[j,i]).blast:hits
-      const cleared=zone?window.breakTiles(zone,blast).length:0
-      const score=blast.length+10*blast.filter(x=>wanted.includes(next[x])).length+32*cleared
+      const cleared=zone?window.riverTrail.value(zone,blast):0
+      const score=blast.length+10*blast.filter(x=>wanted.includes(next[x])).length+cleared
       if(!best || best.score<score) best={i,j,score}
     }
     return best
@@ -254,6 +254,7 @@
       if(disposed) return
       for(const pos of wave.hits) cells[pos].classList.remove('mb-burst')
       draw(wave.next,wave.powers)
+      if(wave.zone)window.riverTrail.paint(grid,wave.zone.mission,wave.from)
       let duration=0
       wave.origin.forEach((src,dst)=>{
         if(src===dst) return
@@ -298,7 +299,7 @@
       pending=null
       state.board=result.board
       challenge.used++;challenge.powers=result.powers
-      api.collect(result.counts,result.waves.length,result.waves.flatMap(w=>w.hits))
+      api.collect(result.counts,result.waves.length,result.waves.flatMap(w=>w.hits),result.waves.at(-1).zone)
       api.save()
     }
     async function attempt(i,j){
@@ -310,6 +311,11 @@
       grid.setAttribute('aria-busy','true')
       const board=state.board
       pending=turn(board,i,j,api.targets(),challenge.powers)
+      let zone=api.obstacles()
+      if(pending&&zone.mission)for(const wave of pending.waves){
+        wave.from=zone.mission
+        zone=wave.zone=window.riverTrail.advance(zone,wave.hits)
+      }
       try{
         if(!pending) api.sfx('fail')
         await exchange(i,j,!!pending)

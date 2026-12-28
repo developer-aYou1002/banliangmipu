@@ -199,6 +199,7 @@
     }
     if (v.dining !== undefined) result.dining = diningData(v.dining, result.mido?.level)
     if(v.market!==undefined)result.market=nightMarket.read(v.market,result.mido?.level)
+    if(v.letters!==undefined&&window.readLetters)result.letters=window.readLetters(v.letters)
     if(v.decor!==undefined)result.decor=shopIdentity.read(v.decor,result.dining?.stars||0)
     if(v.regulars!==undefined){
       const r=record(v.regulars),limit=3+3*(result.mido?.level||0)
@@ -231,6 +232,25 @@
           seen.add(id)
           return {id,style:integer(item.style,3)}
         })
+      }
+    }
+    if(v.route!==undefined){
+      const r=record(v.route)
+      const seq=(a,max,len)=>{check(Array.isArray(a)&&a.length<=len);return a.map(v=>integer(v,max,-1))}
+      const path=result.route={
+        edition:integer(r.edition??1,4),span:integer(r.span??100,200),legacy:!!r.legacy,keepBudget:!!r.keepBudget,
+        help:integer(r.help??0,2),start:integer(r.start??0,result.orders),
+        cleared:seq(r.cleared||[],24,25),picked:seq(r.picked||[],24,25),touched:seq(r.touched||[],24,25),
+        stars:seq(r.stars||[],3,result.orders)
+      }
+      if(path.edition===4){
+        path.cursor=integer(r.cursor,result.orders)
+        path.frontier=integer(r.frontier,Math.min(path.span,result.orders))
+        path.best=seq(r.best,3,path.frontier)
+        if(r.mission){
+          const m=record(r.mission)
+          path.mission={stage:integer(m.stage,199),bags:seq(m.bags,19,5)}
+        }
       }
     }
     if(v.challenge!==undefined){

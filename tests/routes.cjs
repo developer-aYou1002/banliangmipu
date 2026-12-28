@@ -1,0 +1,138 @@
+// 新关难度巡检与触屏回归。node tests/routes.cjs [单文件或试玩链接]，SIM=1 仅测规则。
+'use strict'
+const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path')
+const project=path.resolve(__dirname,'../桃夭')
+const window={}
+const random=Object.create(Math)
+function seed(n){random.random=()=>((n=Math.imul(1664525,n)+1013904223>>>0)/4294967296)}
+const load=n=>fs.readFileSync(path.join(project,n+'.js'),'utf8')
+new Function('window',load('新关'))(window)
+new Function('window','Math',load('match').replace('  window.mountMatch=', '  window.test={first,bestMove,rearrange,turn,playable,keys};window.mountMatch='))(window,random)
+const {first,bestMove,rearrange,turn,playable,keys}=window.test
+const trail=window.riverTrail,stages=[],limits=[]
+trail.install((chapter,...rows)=>stages.push(...rows),limits)
+const total=stages.length+100
+function solve(i,n){
+ const [dish,recipe,flowers,boost,ice=[],wood=[]]=stages[i]
+ let zone={ice,wood,mission:trail.restore(i+100)}
+ let board=n?rearrange(first,[]):first
+ assert.ok(playable(board))
+ let powers=Array(25).fill('')
+ if(boost)powers[12]=boost
+ const need=recipe.split('').map(n=>+n*3)
+ for(let k=1;k<=limits[i];k++){
+  const wants=keys.filter((_,j)=>need[j]>0)
+  const step=bestMove(board,wants,-1,zone,powers)
+  assert.ok(step,'棋盘停滞 '+dish)
+  const result=turn(board,step.i,step.j,wants,powers)
+  assert.ok(result)
+  for(const wave of result.waves)zone=trail.advance(zone,wave.hits)
+  board=result.board;powers=result.powers
+  assert.ok(playable(board))
+  keys.forEach((key,j)=>need[j]-=result.counts[key]||0)
+  if(!need.some(n=>n>0)&&!zone.ice.length&&!zone.wood.length&&!trail.label(zone.mission))return k
+ }
+ return 0
+}
+function simulation(){
+ const rates=[]
+ for(let i=0;i<stages.length;i++){
+  let successes=0
+  for(let n=0;n<36;n++){seed(171*(i+1)+n);if(solve(i,n))successes++}
+  assert(successes,'第 '+(101+i)+' 关未找到通路')
+  rates.push(successes)
+ }
+ console.log('101～'+total+' 关各测 36 盘，按提示且不用库存的过关数',rates.join(' '))
+}
+simulation()
+
+async function ui(){
+ const {chromium,webkit}=require('playwright-core'),{BROWSER='chrome',EVIDENCE}=process.env
+ const browser=BROWSER==='webkit'?await webkit.launch():await chromium.launch({channel:'chrome'})
+ const target=process.argv[2]||path.join(project,'半两米铺.html')
+ const url=/^https?:|^file:/.test(target)?target:require('url').pathToFileURL(path.resolve(target)).href
+ try{
+ const page=await browser.newPage({isMobile:true,hasTouch:true,reducedMotion:'reduce',viewport:BROWSER==='webkit'?{width:320,height:568}:{width:390,height:844}})
+ page.setDefaultTimeout(4500)
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ const read=()=>page.evaluate(()=>JSON.parse(localStorage['miban-shop.v1']))
+ const tap=q=>page.tap(q)
+ const shot=async name=>{if(EVIDENCE){fs.mkdirSync(EVIDENCE,{recursive:true});await page.screenshot({path:path.join(EVIDENCE,BROWSER+'-'+name+'.png')})}}
+ const restore=async s=>{await page.evaluate(s=>{localStorage['miban-shop.v1']=JSON.stringify(s);localStorage.removeItem('miban-school.v1')},s);await page.reload();await tap('#dnPlay')}
+ const old=(n,span=100)=>({...base,orders:n,route:{edition:3,span,start:0,stars:Array(n).fill(1)}})
+ const complete=async (field='#square',max=25)=>{
+  for(let n=0;n<max;n++){
+   const result=await page.evaluate(async field=>{
+    const q=s=>document.querySelector(s),main=field==='#square'
+    const done=()=>!!q(main?'#dialog[open]':'.rResult')
+    if(done())return true
+    q(main?'#hint':'#rHint').click()
+    const moves=[...document.querySelectorAll(field+' [data-move]')]
+    if(moves.length!==2)throw Error('未找到提示对')
+    moves.forEach(m=>m.click())
+    while(q(field+' [aria-busy=true]'))await new Promise(r=>setTimeout(r,5))
+    return done()
+   },field)
+   if(result)return
+  }
+  throw Error('订单未结')
+ }
+ await page.goto(url);await page.waitForSelector('#dnPlay')
+ const base=await read()
+ // 旧版循环单做到一半，保存跨版本下的原配方与剩步。
+ let interrupted=old(100)
+ interrupted.progress={rice:6,peach:3}
+ interrupted.challenge={...base.challenge,used:2}
+ await restore(interrupted)
+ assert.equal((await read()).route.span,100)
+ assert.match(await page.innerText('#order'),/春日桃糕/)
+ assert.match(await page.innerText('#moveMeter'),/剩 10\/12 步/)
+ await complete()
+ assert.equal((await read()).orders,101)
+ assert.equal((await read()).route.cursor,100)
+ assert.equal((await read()).route.frontier,100)
+ await tap('#more');await shot('新关接单')
+ const live=await read()
+ await tap('#route');await tap('#rFirst');await tap('[data-replay="0"]')
+ await complete('#rBoard')
+ assert.match(await page.innerText('.rResult'),/最高/)
+ await tap('#rBack');await tap('#resumeRoute')
+ const after=await read()
+ assert(after.route.best[0]>=live.route.best[0]);live.route.best[0]=after.route.best[0]
+ assert.deepEqual(after,live)
+ // 试学每种已上线的新机制，不改动主盘或任何真实库存。
+ for(let level=101;level<=total;level+=20){
+  await page.evaluate(level=>window.previewRoute(null,level),level)
+  if(level===101){await tap('#rBoard [data-i="17"]');await tap('#rBoard [data-i="22"]')}
+  else await complete('#rBoard')
+  assert.match(await page.innerText('.rResult'),/送到啦/)
+  await tap('#rBack')
+  assert.deepEqual(await read(),live)
+ }
+ const start=Number(process.env.START||Math.max(100,total-20))
+ for(let i=start;i<total;i++){
+  if(![0,3].includes(i%4))continue
+  await restore(old(i,total))
+  const prior=await read()
+  assert.equal(prior.route.cursor,i)
+  if(i===total-1||i===start)await shot('第'+(i+1)+'关')
+  for(let tryNo=0;tryNo<14;tryNo++){
+   await complete()
+   if(await page.isVisible('#more'))break
+   assert(await page.isVisible('#retryOrder'))
+   await tap('#retryOrder')
+  }
+  const s=await read()
+  assert.equal(s.orders,i+1,'未能完成 '+(i+1))
+  assert.equal(s.route.frontier,i+1)
+  assert.equal(s.route.cursor,i+1)
+  assert(s.route.best[i]>0)
+  if(i===total-1)await shot('第'+total+'关通过')
+  process.stdout.write(' '+(i+1))
+ }
+ assert.deepEqual(errors,[])
+ console.log('\nPASS '+BROWSER+' 旧循环续单、独立补星、试学、章首与末关')
+ }finally{await browser.close()}
+}
+if(!process.env.SIM)ui().catch(e=>{console.error(e);process.exitCode=1})

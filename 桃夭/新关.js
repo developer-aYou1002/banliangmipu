@@ -1,0 +1,187 @@
+// 闯关和补星共用同一份关卡配置、逐轮判定与标记。格号从左上角 0 计。
+;window.riverTrail=(()=>{
+ const stages=[]
+ function install(chapter,budgets){
+  function add(name,...rows){
+   chapter(name,...rows.map(([dish,recipe,turns,flowers,boost,task,ice,wood])=>{
+    budgets.push(turns)
+    stages.push(task)
+    return [dish,recipe,flowers,boost,ice,wood]
+   }))
+  }
+  add('浮浮的渡口',
+   ['末班船的青团','30200',10,[16,18],null,{bags:[12]}],
+   ['船头甜桃','33000',10,[6,16],null,{bags:[6]}],
+   ['米香小舟','40201',11,[7,17],null,{bags:[2]}],
+   ['双桨桃酥','04003',11,[11,13,17],'row',{bags:[11,13]}])
+  add('芦苇浅滩',
+   ['芦叶糕','30400',11,[7,18],null,{bags:[8]}],
+   ['竹篓薯饼','30040',12,[10,14],null,{bags:[10,14]}],
+   ['两岸樱桃','03004',12,[6,12,18],null,{bags:[5,9]}],
+   ['双桥茶船','30230',12,[8,-12,16],'col',{bags:[2,10]}])
+  add('青石船坞',
+   ['篷下小酥','00404',11,[6,13,16],'col',{bags:[2]}],
+   ['灯影桃冻','04202',14,[5,12,19],'row',{bags:[5,9]}],
+   ['三色帆','30303',13,[8,16,18],'row',{bags:[10,12,14]}],
+   ['花炮迎船','50040',12,[6,-12,18],'cross',{bags:[1,3,12]}])
+  add('仓门夜渡',
+   ['灯下米卷','40400',12,[7,17],'col',{bags:[2]},[],[12]],
+   ['紫玉货箱','00054',13,[8,12,16],'row',{bags:[6,8]},[],[11,13]],
+   ['霜叶清茶','04401',14,[10,12,14],null,{bags:[0,4]},[7,17],[15,19]],
+   ['桥东货船','50400',13,[11,-12,13],'cross',{bags:[1,3]},[15,19],[6,8,17]])
+  add('满舱归来',
+   ['杏红米饼','44000',13,[7,11,13],'row',{bags:[6,8]},[],[16,18]],
+   ['船夫的早饭','40500',14,[6,12,18],'col',{bags:[0,2,4]},[11,13],[7,17]],
+   ['同舟甜汤','04303',15,[8,-12,16],'row',{bags:[5,7,9]},[6,8,12],[15,17,19]],
+   ['渡口团圆饭','50403',15,[6,-12,18],'col',{bags:[1,2,3]},[5,9,22],[11,12,13]])
+  // 新章接在这里。
+ }
+ const task=i=>stages[i-100]
+ const adjacent=(a,b)=>Math.abs(a%5-b%5)+Math.abs(Math.floor(a/5)-Math.floor(b/5))===1
+ function restore(i,old){
+  const def=task(i)
+  if(!def)return null
+  const prior=old?.stage===i?old:{}
+  const bags=(def.bags||[]).map((p,k)=>{
+   const n=prior.bags?.[k]
+   return n===-1||Number.isInteger(n)&&n>=p&&n<20&&n%5===p%5?n:p
+  })
+  return {stage:i,bags}
+ }
+ function describe(i){
+  const t=task(i)
+  if(!t)return ''
+  let rules=[]
+  if(t.bags)rules.push('消除米袋同列下方的食材，送到底行船舱。木箱挡路要先拆箱。')
+  return rules.join('')
+ }
+ function label(m){
+  if(!m)return ''
+  const n=m.bags.filter(i=>i>=0).length
+  let todo=n?['送米'+n]:[]
+  return todo.join(' · ')
+ }
+ // 一次消除与每一轮连消都各自推进。木箱被拆后，从这一轮起就可通过。
+ function advance(zone,hits){
+  const m=zone.mission
+  const broken=window.breakTiles(zone,hits)
+  const ice=zone.ice.filter(p=>!broken.includes(p)),wood=zone.wood.filter(p=>!broken.includes(p))
+  if(!m)return {ice,wood,mission:null}
+  const next={...m,bags:m.bags.map(p=>{
+   if(p<0)return -1
+   let to=p
+   for(const i of hits)if(i>p&&i%5===p%5&&!wood.includes(to+5))to+=5
+   return to>=20?-1:to
+  })}
+  return {ice,wood,mission:next}
+ }
+ function value(zone,hits){
+  if(!zone.mission)return 32*window.breakTiles(zone,hits).length
+  const next=advance(zone,hits)
+  let score=32*(zone.ice.length+zone.wood.length-next.ice.length-next.wood.length)
+  zone.mission.bags.forEach((p,k)=>{
+   if(p>=0)score+=26*((next.mission.bags[k]<0?20+p%5:next.mission.bags[k])-p)/5
+  })
+  return score
+ }
+ function paint(root,m,old){
+  root.querySelectorAll('.riverMark').forEach(e=>e.remove())
+  if(!m)return
+  const cells=root.querySelectorAll('.mb-tile')
+  if(!cells.length)return
+  function pin(i,kind,name,html){
+   const el=document.createElement('span')
+   el.className='riverMark '+kind
+   el.setAttribute('aria-label',name)
+   el.innerHTML=html;cells[i].appendChild(el)
+   return el
+  }
+  m.bags.forEach((p,k)=>{
+   const src=old?.bags[k]??p
+   if(src<0)return
+   const landing=20+src%5
+   if(p>=0)pin(landing,'riverDock','送米到这里','<svg viewBox="0 0 44 17"><path d="M2 4Q18 9 42 4L34 13H11Z" fill="#cb7b3b" stroke="#763a20" stroke-width="2"/><path d="M1 15Q6 11 11 15T21 15T31 15T43 15" stroke="#286e71" stroke-width="3" fill="none"/></svg>')
+   const dest=p<0?landing:p
+   const bag=pin(dest,'riverBag','米袋，消除下方食材','<img alt="" src="'+ART.bag+'">')
+   if(dest>src&&bag.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    bag.animate([{transform:'translateY('+(cells[src].offsetTop-cells[dest].offsetTop)+'px)'},{transform:'translateY(0)'},{transform:p<0?'scale(.5)':'translateY(-10%)'}],{duration:235,easing:'ease-out'})
+   }
+  })
+ }
+ // 练习只借用棋盘引擎，真实的订单、米兜蓄力、菜篮与花炮均不接入。
+ function practice({idx,demo,onBack,popup,hide,sfx,route,entries,art,shot,save,budgets,barriers,petals,layers,boosts,decorateBoard}){
+  const [dish,goal]=entries[idx]
+  const $=id=>document.getElementById(id)
+  const max=demo?6:budgets[idx]
+  let game,run,zone,state,progress,finished,exited
+  popup('<h2 id="dtitle">'+(demo?'米袋上船 · 试一手':'第 '+(idx+1)+' 关 · 补星')+'</h2><div class="rTip" id="rTip"></div><div class="rBoard" id="rBoard"></div><div id="rScore" class="rScore" aria-live="polite"></div><div class="buttons"><button class="soft" id="rHint">提示</button><button class="soft" id="rRetry">再来</button><button class="primary" id="rBack">'+(demo?'返回':'关卡图')+'</button></div>',()=>{
+   exited=true;game?.destroy()
+   if(typeof onBack==='function')onBack()
+  })
+  const board=$('rBoard')
+  $('rBack').onclick=hide
+  $('rHint').onclick=()=>game.hint()
+  $('rRetry').onclick=()=>{if(!board.querySelector('[aria-busy=true]'))start()}
+  const left=()=>max-state.challenge.used
+  const targets=()=>demo?[]:Object.keys(goal).filter(k=>(progress[k]||0)<goal[k])
+  const note=t=>{$('rTip').textContent=t}
+  function draw(){
+   const flowers=demo?[]:petals[idx]
+   decorateBoard(board,zone,idx,run)
+   const counts=Object.keys(goal).map(k=>shot(k)+Math.min(goal[k],progress[k]||0)+'/'+goal[k]).join(' ')
+   $('rScore').innerHTML=(demo?'试学不扣库存、不记成绩':counts+'　✿ '+run.picked.length+'/'+flowers.length)+'　剩 '+left()+' 步'
+  }
+  function end(win){
+   if(exited||finished)return
+   finished=true
+   note(win?(demo?'米袋到了船舱，随时可以再练。':'本次回玩已完成。'):'重来不会影响原单。')
+   let msg=win?'送到啦！':'步数用完啦',detail=win?'这份试学不会改变原来的订单。':'可以免费重试，原单不会变。'
+   if(win&&!demo){
+    const stars=1+Number(left()>=Math.ceil(max/3))+Number(petals[idx].length===run.picked.length)
+    const prior=route.best[idx]||0
+    route.best[idx]=Math.max(prior,stars);save()
+    msg='★'.repeat(stars)+'☆'.repeat(3-stars)
+    detail=(prior<stars?'补星成功':'已保留最好成绩')+' · 最高 '+route.best[idx]+' 星'
+   }
+   if(win)sfx('win')
+   board.insertAdjacentHTML('beforeend','<div class="rResult" role="status">'+msg+'<small>'+detail+'</small></div>')
+   board.firstElementChild.inert=true
+   $('rHint').disabled=true
+  }
+  function collect(counts,combo,hits,after){
+   if(exited||finished)return
+   zone=after||advance(zone,hits)
+   for(const k of Object.keys(counts))progress[k]=(progress[k]||0)+counts[k]
+   for(const i of hits)if(!run.picked.includes(i)&&petals[idx].includes(i)){
+    if(layers[idx]?.includes(i)&&!run.touched.includes(i))run.touched.push(i)
+    else run.picked.push(i)
+   }
+   draw()
+   if(!targets().length&&!zone.wood.length&&!zone.ice.length&&!label(zone.mission))end(true)
+   else if(!left())end(false)
+   else note(label(zone.mission)?describe(idx):'按单收集食材，清完冰块与木箱。')
+  }
+  function start(){
+   if(game)game.destroy()
+   finished=false;progress={}
+   run={picked:demo?[...petals[idx]]:[],touched:[]}
+   zone={ice:[],wood:[],...barriers[idx],mission:restore(idx)}
+   const powers=Array(25).fill('')
+   if(!demo&&boosts[idx])powers[12]=boosts[idx]
+   state={match:{},orders:1,challenge:{used:0,powers}}
+   game=window.mountMatch(board,{state,targets,art,sfx,note,obstacles:()=>zone,save(){},head:draw,left,out:()=>end(false),collect})
+   $('rHint').disabled=false
+   draw()
+   note(demo?'交换亮起的两格，把米袋送入船舱。':dish+' · '+(describe(idx)||'回玩只补星，采齐桃花和节省步数各加一星。'))
+   if(demo)for(const i of [17,22])board.querySelector('[data-i="'+i+'"]').dataset.move=i===17?'down':'up'
+  }
+  start()
+ }
+ function request(i,alley,dish){
+  const id=[2,1,0,3][i%4]
+  const guest={...alley.order(id)}
+  if(i===100)return {...guest,wish:'我去捎最后一船客人，还能给我留一笼青团吗？',reply:'是热的！掰一半给在岸边等我的浮浮。'}
+  return {...guest,wish:['绣坊的姑娘们想尝','替花铺的客人捎一份','今晚靠岸，我来领','送完信想吃'][id]+dish+'。',reply:['把空盒留下，下次给你带绣样。','明早我把花送到窗前。','浮浮已经把空盘子洗好啦！','这次我把信送到船上了！'][id]}
+ }
+ return {request,practice,install,restore,describe,label,advance,value,paint}
+})()

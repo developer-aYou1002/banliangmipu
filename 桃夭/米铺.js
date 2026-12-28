@@ -151,7 +151,7 @@ chapter('百味春宴',
  ['报喜桃羹','77000',[-11,-13],'col',[2,7,12,17,22],[0,4,10,14,20,24]],
  ['满堂红','50045',[7,-12,17],null,[1,9,15,23],[0,4,11,13,20,24]],
  ['百味春宴','55500',[-7,-11,-13,-17],'cross',[2,6,8,16,18,22],[0,4,10,14,20,24]])
-const total=entries.length
+const trail=window.riverTrail
 const emptyZone={ice:[],wood:[]}
 function remaining(zone,cleared){
  return {ice:zone.ice.filter(i=>!cleared.includes(i)),wood:zone.wood.filter(i=>!cleared.includes(i))}
@@ -164,6 +164,8 @@ const budgets=[
  12,11,11,11,  13,12,14,11,  13,12,13,12,  14,13,14,11,  14,13,12,13,
  14,13,14,12,  15,13,14,14,  14,15,14,14,  16,14,15,13,  16,15,16,12
 ]
+trail.install(chapter,budgets)
+const total=entries.length
 function stepBudget(i,need){
  const base=Object.values(entries[i][1]).reduce((a,b)=>a+b,0)
  return budgets[i]+Math.ceil((need-base)*.3)
@@ -172,15 +174,26 @@ function stepBudget(i,need){
 const legacy=s.orders>=12 && (s.route?.legacy??(!s.route?.edition&&(challenge.used>0||Object.keys(s.progress).length>0)))
 const continuing=challenge.used>0||Object.keys(s.progress).length>0
 const oldRound=s.route?.span===60||(s.route?.edition===2&&s.orders>=60&&continuing)
-const span=legacy?12:oldRound?60:total
-const stage=()=>s.orders%route.span
-const obstacles=()=>remaining(barriers[stage()]||emptyZone,route.cleared)
+// 累计交单号、已走完的主线关数与当前关卡分开记。保留旧循环的未完单，交付后接首个未玩新关。
+const oldPath=s.route||{}
+const former=legacy?12:oldRound?60:[100,120,140,160,180,200].includes(oldPath.span)?Math.min(oldPath.span,total):100
+const frontier=Math.min(s.orders,former,oldPath.edition===4&&oldPath.frontier?nat(oldPath.frontier):s.orders)
+const previous=oldPath.edition===4&&oldPath.cursor?Math.min(s.orders,nat(oldPath.cursor)):s.orders
+const hold=former<total&&previous>=former&&(continuing||s.dispatch.pick!==0||!!s.mido?.used)
+const span=hold?former:total,cursor=hold||former===total?previous:frontier
+const stage=()=>route.cursor%route.span
+const obstacles=()=>({...remaining(barriers[stage()]||emptyZone,route.cleared),mission:route.mission})
 function obstacleText(){
  const {ice,wood}=obstacles()
- return [ice.length?'冰 '+ice.length:'',wood.length?'箱 '+wood.length:''].filter(Boolean).join(' · ')
+ return [trail.label(route.mission),ice.length?'冰 '+ice.length:'',wood.length?'箱 '+wood.length:''].filter(Boolean).join(' · ')
+}
+function shortGoal(){
+ const todo=obstacleText()
+ return todo.length>8?todo.replace(/ · /g,'').replace('送米','米').replaceAll(' ',''):todo||'花炮规则'
 }
 function rules(i){
- const z=barriers[i]
+ const z=barriers[i],rule=trail.describe(i)
+ if(rule)return '<p class="zoneRule">'+rule+'</p>'
  if(!z||!z.ice.length&&!z.wood.length)return ''
  return '<p class="zoneRule">交单前清完障碍。'+(z.ice.length?'消除冰格内的食材破冰。':'')+(z.wood.length?'消除木箱格内或上下左右的食材拆箱。':'')+'花炮也有效。</p>'
 }
@@ -192,13 +205,14 @@ function supplyPower(){
  const pos=[12,11,13,7,17,...challenge.powers.keys()].find(i=>!challenge.powers[i])
  if(pos!==undefined)challenge.powers[pos]=type
 }
-const route=s.route={edition:3,legacy,span,keepBudget:s.route?.keepBudget??(s.route?.edition===2&&continuing&&s.orders>=12),cleared:Array.isArray(s.route?.cleared)?s.route.cleared:[],help:Math.min(2,nat(s.route?.help)),touched:Array.isArray(s.route?.touched)?s.route.touched:[],start:Math.min(s.orders,nat(s.route?.start??s.orders)),stars:Array.isArray(s.route?.stars)?s.route.stars.filter(n=>[1,2,3].includes(n)).slice(0,s.orders):[],
- picked:petals[s.orders%span].filter(i=>s.route?.picked?.includes?.(i))}
+const route=s.route={edition:4,legacy,span,cursor,frontier,mission:trail.restore(cursor%span,oldPath.mission),keepBudget:s.route?.keepBudget??(s.route?.edition===2&&continuing&&s.orders>=12),cleared:Array.isArray(s.route?.cleared)?s.route.cleared:[],help:Math.min(2,nat(s.route?.help)),touched:Array.isArray(s.route?.touched)?s.route.touched:[],start:Math.min(s.orders,nat(s.route?.start??s.orders)),stars:Array.isArray(s.route?.stars)?s.route.stars.filter(n=>[1,2,3].includes(n)).slice(0,s.orders):[],
+ picked:petals[cursor%span].filter(i=>s.route?.picked?.includes?.(i))}
+route.best=Array.from({length:frontier},(_,i)=>Math.min(3,nat(oldPath.best?.[i])||route.stars[i-route.start]||0))
 if(!legacy&&!challenge.used&&!route.picked.length&&!challenge.powers.some(Boolean))supplyPower()
 const flowerText=()=> '✿ '+route.picked.length+'/'+flowers().length
-function markFlowers(){
- const {ice,wood}=obstacles()
- document.querySelectorAll('.mb-tile').forEach((el,i)=>{
+function decorateBoard(board,{ice,wood,mission},idx,run){
+ trail.paint(board,mission)
+ board.querySelectorAll('.mb-tile').forEach((el,i)=>{
   const kind=ice.includes(i)?'ice':wood.includes(i)?'wood':''
   if((el.dataset.barrier||'')!==kind){
    el.querySelector('.barrier')?.remove()
@@ -208,32 +222,44 @@ function markFlowers(){
    if(label)el.setAttribute('aria-description',label)
    else el.removeAttribute('aria-description')
   }
-  const need=flowers().includes(i)&&!route.picked.includes(i)
+  const need=petals[idx].includes(i)&&!run.picked.includes(i)
   if(need&&!el.querySelector('.bud'))el.insertAdjacentHTML('beforeend','<span class="bud">✿</span>')
-  if(need)el.querySelector('.bud').textContent=double(i)&&!route.touched.includes(i)?'✿²':'✿'
+  if(need)el.querySelector('.bud').textContent=layers[idx]?.includes(i)&&!run.touched.includes(i)?'✿²':'✿'
   if(!need)el.querySelector('.bud')?.remove()
  })
- if($('#route'))$('#route').textContent='第'+(s.orders+1)+'关 '+flowerText()+' ›'
 }
-function showRoute(page=Math.floor(s.orders/4)){
+function markFlowers(){
+ decorateBoard(tray,obstacles(),stage(),route)
+ if($('#route'))$('#route').textContent='第'+(route.cursor+1)+'关 '+flowerText()+' ›'
+}
+function showRoute(page=Math.floor(route.cursor/4)){
  if($('.mb-grid[aria-busy=true]'))return
- const last=Math.floor(s.orders/4),base=page*4
- const stops=entries.slice(base%total,base%total+4).map(([dish],i)=>{
-  const n=base+i,score=route.stars[n-route.start]
-  return '<div class="'+(n===s.orders?'here':'')+'"><b>'+(n+1)+'</b>'+(n===s.orders?current().name:dish)+'<em>'+(n>s.orders?'未开启':n===s.orders?'挑战中':score?'★'.repeat(score):'已通过')+'</em></div>'
+ const last=Math.floor(route.cursor/4),base=page*4,range=route.span
+ const stops=entries.slice(base%range,base%range+4).map(([dish],i)=>{
+  const n=base+i,id=n%range,score=route.best[id]||0
+  const action=n<route.cursor?'<button class="rReplay" data-replay="'+id+'">'+('★'.repeat(score)+'☆'.repeat(3-score))+' 回玩</button>':'<em>'+(n===route.cursor?'挑战中':'未开启')+'</em>'
+  return '<div class="'+(n===route.cursor?'here':'')+'"><b>'+(n+1)+'</b>'+(n===route.cursor?current().name:dish)+action+'</div>'
  }).join('')
- popup(heading('第 '+(page+1)+' 章 · '+chapters[page%chapters.length])+shot('route','桃夭和街坊')+
-  '<section class="stops">'+stops+'</section><p class="routeGift">'+(page<last?'本章已完成':page>last?'完成前一章解锁':'过第 '+(base+4)+' 关额外得 20 文')+'</p>'+
-  rules(base%total)+'<p>共 '+total+' 关 · 第 '+(Math.floor(page/chapters.length)+1)+' 轮　✿² 要消两次</p><p>交单得一星，本关剩 '+par()+' 步再得一星。采齐桃花加一星和 5 文。</p>'+
-  '<div class="buttons">'+(page?tool('prevPage','上一章'):'')+main('resumeRoute','回第 '+(s.orders+1)+' 关')+(page<(Math.floor(last/chapters.length)+1)*chapters.length-1?tool('nextPage','下一章'):'')+'</div>')
+ popup(heading('第 '+(page+1)+' 章 · '+chapters[page%(range/4)])+shot('route','桃夭和街坊')+
+  '<section class="stops">'+stops+'</section><p class="routeGift">'+(page<last?'回玩只补星，原单保留':page>last?'完成前一章解锁':'过第 '+(base+4)+' 关额外得 20 文')+'</p>'+
+  rules(base%range)+'<p>'+(range<total?'旧单完成后进入第 '+(route.frontier+1)+' 关':'共 '+total+' 关 · 第 '+(Math.floor(page/(range/4))+1)+' 轮')+'　✿² 要消两次</p><p>交单得一星，剩至少三分之一步数再得一星。采齐桃花加一星和 5 文。</p>'+
+  '<div class="buttons">'+(page?tool('prevPage','上一章'):'')+main('resumeRoute','回第 '+(route.cursor+1)+' 关')+(page<(Math.floor(last/(range/4))+1)*(range/4)-1?tool('nextPage','下一章'):'')+'</div>'+
+  (page>1?'<p>'+tool('rFirst','回第一章')+'</p>':''))
  $('#page img[alt="桃夭和街坊"]').className='routeArt'
  $('#resumeRoute').onclick=()=>{hide();if(!left())out()}
  if(page)$('#prevPage').onclick=()=>showRoute(page-1)
+ if($('#rFirst'))$('#rFirst').onclick=()=>showRoute(0)
  if($('#nextPage'))$('#nextPage').onclick=()=>showRoute(page+1)
+ for(const b of $$('.rReplay'))b.onclick=()=>practice(+b.dataset.replay,false,()=>showRoute(page))
+}
+window.previewRoute=(onBack,level=101)=>practice(Number.isInteger(level)&&level>100&&level<=total?level-1:100,true,onBack)
+function practice(idx,demo,onBack){
+ if(!demo&&idx>=route.frontier)return
+ trail.practice({idx,demo,onBack,popup,hide,sfx,route,entries,art,shot,save,budgets,barriers,petals,layers,boosts,decorateBoard})
 }
 function limit(){
  const need=Object.values(current().goal).reduce((a,b)=>a+b,0)
- if(route.span!==total||route.keepBudget){
+ if(route.legacy||route.keepBudget){
   const old=route.legacy?Math.max(6,Math.ceil(need*.29)):Math.ceil(need*.34)+2+(layers[stage()]?.length?1:0)
   return Math.max(old,stepBudget(stage(),need))+route.help
  }
@@ -247,7 +273,7 @@ function out(){
  popup(heading('这单用完步数啦')+(obstacleText()?'<p>还剩 '+obstacleText()+'，先重试清障吧。</p>':'')+'<p>重试加步 · 本关累计 +'+Math.min(2,route.help+1)+' 步</p>'+'<p>免费重试会清空本单食材和花炮，已用的收成不返还。菜园能补食材，不能清障。</p><div class="buttons">'+tool('rescue','看订单')+main('retryOrder','重新挑战')+'</div>')
  $('#rescue').onclick=readOrder
  $('#retryOrder').onclick=()=>{
-  hide();mido.reset();route.help=Math.min(2,route.help+1);route.cleared=[];route.picked=[];route.touched=[];challenge.used=0;challenge.powers.fill('');supplyPower();s.progress={}
+  hide();mido.reset();route.help=Math.min(2,route.help+1);route.cleared=[];route.picked=[];route.touched=[];route.mission=trail.restore(stage());challenge.used=0;challenge.powers.fill('');supplyPower();s.progress={}
   head();engine.retry()
  }
 }
@@ -330,9 +356,9 @@ const feature=t=>'<div class="feature">'+t+'</div>'
 const prize=t=>'<div class="prize">'+t+'</div>'
 // 关卡固定障碍与星级，另一张单更换客人、食材和工钱。
 function current(choice=s.dispatch.pick){
- const [dish,recipe]=entries[stage()],batch=Math.floor(s.orders/route.span),goal={}
+ const [dish,recipe]=entries[stage()],batch=Math.floor(route.cursor/route.span),goal={}
  const staples=['rice','peach','leaf','yam','berry']
- const first=alley.order(s.orders)
+ const first=stage()<100?alley.order(s.orders):trail.request(stage(),alley,dish)
  const id=(first.id+choice)%4
  const guest=choice?{id,name:alley.neighbors[id][0],face:window.portraits[id],
   wish:['绣坊刚收工，给姑娘们包一盒带回家吧。','想在花架下招待客人，帮我备份茶点吧。','要赶一趟夜船，帮我把点心包严实些。','这一趟要翻山，带些点心分给乡亲们。'][id],
@@ -356,7 +382,7 @@ function head(){
  if(mode===6){engine?.redraw?.();showMoney();return}
  if(mode===0){
   const {name,goal,fee}=current()
-  html=alley.badge(current().guest,'第 '+(s.orders+1)+' 关')+'<h2>'+name+'</h2><div class="needs">'+Object.entries(goal).map(([k,n])=>{
+  html=alley.badge(current().guest,'第 '+(route.cursor+1)+' 关')+'<h2>'+name+'</h2><div class="needs">'+Object.entries(goal).map(([k,n])=>{
    const have=s.progress[k]||0
    return '<div class="need">'+shot(k,names[k])+'<b class="'+(have>=n?'done':'')+'">'+(have>=n?icon('tick'):'')+have+'/'+n+'</b></div>'
   }).join('')+'</div>'+prize('<button id="moveMeter" class="'+(left()<=3?'lastMoves':'')+'"><i style="width:'+left()/limit()*100+'%"></i><b>剩 '+left()+'/'+limit()+' 步 ›</b></button>'+icon('coin')+fee)
@@ -372,7 +398,7 @@ function head(){
  }
  if(mode===0)markFlowers()
  row('#order',html);showMoney()
- if(mode===0&&$('#learn'))$('#learn').textContent=(obstacleText()||'花炮规则')+' ›'
+ if(mode===0&&$('#learn'))$('#learn').textContent=shortGoal()+' ›'
  if(mode===0)$('#moveMeter').onclick=()=>{
   if($('.mb-grid[aria-busy=true]'))return
   if(!left())return out()
@@ -425,10 +451,12 @@ dialog.addEventListener('cancel',e=>{e.preventDefault();hide()})
 dialog.querySelector('form').onsubmit=e=>{e.preventDefault();hide()}
 dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))hide()})
 const heading=t=>'<h2 id="dtitle">'+t+'</h2>'
-function collectOrder(counts,combo,hits=[]){
+function collectOrder(counts,combo,hits=[],after){
  mido.turn(combo,hits)
  const zone=obstacles()
- const broken=window.breakTiles(zone,hits)
+ const broken=after?[...zone.ice.filter(i=>!after.ice.includes(i)),...zone.wood.filter(i=>!after.wood.includes(i))]:window.breakTiles(zone,hits)
+ const delivered=after&&zone.mission.bags.filter(p=>p>=0).length-after.mission.bags.filter(p=>p>=0).length
+ if(after)route.mission=after.mission
  route.cleared.push(...broken)
  for(const i of hits){
   if(!flowers().includes(i)||route.picked.includes(i))continue
@@ -447,7 +475,8 @@ function collectOrder(counts,combo,hits=[]){
  }
  if(targets().length||obstacleText()){
   head();save()
-  if(!targets().length)note('食材已齐，还需清障 · '+obstacleText())
+  if(!targets().length)note('食材已齐，还需'+obstacleText())
+  else if(delivered)note('米袋上船 ×'+delivered+'　'+goods.join(' '))
   else if(broken.length)note('清障 ×'+broken.length+'　'+goods.join(' '))
   else if(goods.length){if(combo>1)react('happy');note((combo>1?combo+' 连消！':'')+goods.join('　'));animate(ham,'nod')}
   else note('消掉订单里的食材就能交单啦')
@@ -455,10 +484,14 @@ function collectOrder(counts,combo,hits=[]){
  }
  const stamps=left()>=par()?2:1
  const bloom=route.picked.length===flowers().length
- const stars=stamps+Number(bloom),chest=(s.orders+1)%4===0
+ const continued=route.span<total,cleared=route.cursor+1,stars=stamps+Number(bloom),chest=cleared%4===0
  const shift=mido.finish(bloom,stamps===2)
  const bonus=shift.coins+(bloom?5:0)+(chest?20:0)
  const result=shift.html+'<div class="stars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div><small>'+(bloom?'采齐桃花 +5 文':'桃花 '+route.picked.length+'/'+flowers().length)+(chest?' · 章末礼 +20 文':'')+'</small>'
+ route.best[stage()]=Math.max(stars,route.best[stage()]||0)
+ route.frontier=Math.max(route.frontier,stage()+1)
+ route.cursor=route.span<total?route.frontier:cleared
+ route.mission=trail.restore(route.cursor%total)
  route.stars.push(stars);route.picked=[];route.touched=[];route.legacy=false;route.span=total;route.cleared=[];route.help=0;route.keepBudget=false
  challenge.stamps+=stamps;challenge.used=0
  s.dispatch.sent[guest.id]++;s.dispatch.pick=0
@@ -469,10 +502,10 @@ function collectOrder(counts,combo,hits=[]){
  if(leaving){return}
  sfx('win')
  if(s.orders===12){ending(fee+extra+bonus,guest,stamps,result);mido.after();return}
- const title=s.orders%total===0?'百味春宴 · 全程通关':s.orders%4===0&&s.orders<=12?tales[s.orders/4][0]:'第 '+s.orders+' 关通过'
- const story=([60,68,76].includes(stage())?rules(stage()):'')+(s.orders%4===0&&s.orders<=12?'<p>'+tales[s.orders/4][1]+'</p>':'')
+ const title=continued?'旧单送达 · 新章开启':route.cursor%total===0?chapters.at(-1)+' · 全程通关':s.orders%4===0&&s.orders<=12?tales[s.orders/4][0]:'第 '+cleared+' 关通过'
+ const story=([60,68,76].includes(stage())||stage()>=100&&stage()%20===0?rules(stage()):'')+(s.orders%4===0&&s.orders<=12?'<p>'+tales[s.orders/4][1]+'</p>':'')
  const lead=(!s.home.level&&s.orders===1)?'<div class="houseLead">'+alley.houseIcon+' 攒够 20 文啦，点左上「小家」能盖房。</div>':''
- popup(alley.face(guest)+heading(title)+result+'<br><b>'+name+'送到了'+guest.name+'手上</b><p class="quote">「'+guest.reply+'」</p><div class="g-line">花印 +'+stamps+' · 好感 +1　'+farmstead.friendship(s,guest.id)+'</div><div class="reward">'+icon('coin')+' +'+(fee+extra+bonus)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+lead+'<p>'+tool('nextPick','自选下一单 ›')+'</p>'+main('more',(s.orders%total===0?'新一轮':'下一关')+' · '+current().name))
+ popup(alley.face(guest)+heading(title)+result+'<br><b>'+name+'送到了'+guest.name+'手上</b><p class="quote">「'+guest.reply+'」</p><div class="g-line">花印 +'+stamps+' · 好感 +1　'+farmstead.friendship(s,guest.id)+'</div><div class="reward">'+icon('coin')+' +'+(fee+extra+bonus)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+lead+'<p>'+tool('nextPick','自选下一单 ›')+'</p>'+main('more',(route.cursor%total===0?'新一轮':'下一关')+' · '+current().name))
  $('#nextPick').onclick=mido.choose
  mido.after()
  $('#more').onclick=hide
@@ -566,7 +599,7 @@ function go(index,route={}){
   tools.innerHTML='<button class="tip" id="route"></button>'+'<button class="tip" id="learn">花炮规则 ›</button>'+tool('hint','提示','bulb')+tool('swap','重排 −1','shuffle')
   $('#learn').onclick=()=>$('#moveMeter').click()
   engine=window.mountMatch(tray,{...base,head,left,out,obstacles,collect:collectOrder})
-  markFlowers();$('#learn').textContent=(obstacleText()||'花炮规则')+' ›';$('#route').onclick=()=>showRoute()
+  markFlowers();$('#learn').textContent=shortGoal()+' ›';$('#route').onclick=()=>showRoute()
   $('#hint').onclick=()=>engine.hint();$('#swap').onclick=()=>engine.shuffle()
  }else if(mode===1){
   mergeTools()
@@ -801,6 +834,7 @@ const mido=window.midoShop({go,
  refreshLook(){if(mode===3){category='全';selected=s.suit;closet(true)}else head()},
  findLook(id){hide();if(mode!==3)go(3);category='全';selected=id;closet(true)},
  icon,s,nat,save,head,popup,heading,main,tool,hide,react,sfx,note,obstacles,current,targets,names,left,collectOrder,route,challenge,shot,out,mode:()=>mode,refresh:()=>engine.refreshLesson()})
+window.alleyBook=window.mountLetters({s,save,sfx,shot,art,icon,go,hide,popup,heading,note,pay,alley,mido,mode:()=>mode})
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:8)
 window.addEventListener('hashchange',()=>{

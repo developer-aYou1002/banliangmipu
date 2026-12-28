@@ -1,0 +1,16 @@
+/* 米袋放在左下方，保留左上花瓣和右上花炮。 */
+.riverMark{position:absolute;z-index:3;display:grid;place-items:center;pointer-events:none}
+.riverBag{left:-1%;bottom:0;width:54%;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 .5cqw #137371,0 .5cqw .75cqw #6e29144d;background:linear-gradient(#edfff8,#9ee7d5)}
+.riverBag img{width:90%;height:90%;object-fit:contain}
+.riverDock{bottom:0;width:70%;border-radius:100% 100% 0 0;background:#a9ebe1bf}
+.riverDock svg{width:100%}
+#page .stops .rReplay{margin-left:auto;border-radius:6cqw;min-height:9.5cqw;min-width:28cqw;font-size:3.35cqw;padding:0 1.8cqw;background:#fffae6;color:#884112;border:.35cqw solid #c79457}
+#page .rBoard{width:100%;aspect-ratio:1;border:.9cqw solid #995027;border-radius:3.8cqw;overflow:hidden;background:#995027;position:relative}
+#page .rScore{font-size:3.8cqw;color:#7a3e1d;font-weight:bold;margin:1.5cqw 0}
+#page .rTip{font-size:3.45cqw;color:#28584c;font-weight:700;background:#ddf2da;border-radius:2cqw;padding:.7cqw 1cqw;margin-bottom:1.5cqw}
+#page #rBack,#page #rRetry,#page #rHint{padding:0 1.7cqw;min-width:0;font-size:3.9cqw}
+#page .rResult{position:absolute;inset:0;display:grid;place-content:center;gap:2cqw;background:#fff8dfeb;color:#873a24;font-size:5cqw;font-weight:800}
+#page .rResult small{font-size:3.6cqw}
+#page .rScore img{display:inline-block;width:5cqw;height:5cqw;object-fit:contain;vertical-align:middle}
+#counter[data-mode="0"] #tools #route{font-size:3cqw}
+#counter[data-mode="0"] #tools #learn{font-size:3.05cqw}

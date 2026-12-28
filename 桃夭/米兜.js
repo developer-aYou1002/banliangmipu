@@ -337,7 +337,7 @@ window.midoShop=api=>{
     Object.entries(goal).map(([key,n])=>shot(key,names[key])+'×'+n).join(' ')+'</small></span>'+
     '<span><b>'+fee+' 文</b><small>'+(k===s.dispatch.pick?'已接单':'接这单 ›')+'</small></span></button>'
   }).join('')
-  panel(heading('第 '+(s.orders+1)+' 关 · 接订单')+
+  panel(heading('第 '+(route.cursor+1)+' 关 · 接订单')+
    '<p>'+(!s.orders?'先给桥头阿婆做一份春日桃糕吧。':frozen?'这单已经开工，交付后可选下一单。':'选一位街坊，交付后对方好感 +1')+'</p>'+cards+
    '<p class="muted">'+(frozen?current().guest.wish:'每多做 3 份食材，多给 1 步，多赚 9 文。开工前可改选，冰块、木箱和桃花不变。')+'</p>'+
    buttons(tool('toShop','回铺务')+main('toMatch','开工')))
@@ -426,7 +426,7 @@ window.midoShop=api=>{
   panel(heading('米兜来搬货')+'<small>每关一次，不消耗步数</small>'+
    (boxes.length?'<p>选中棋盘上对应的木箱拆除</p><div class="mdMap">'+Array.from({length:25},(_,k)=>boxes.includes(k)?'<button data-box="'+k+'" aria-label="拆第 '+(k+1)+' 格">箱</button>':'<i></i>').join('')+'</div>':'')+
    (goods.length?'<p>补一份食材</p>'+goods.map(k=>tool('mdGive'+k,names[k]+' +1')).join(' '):'')+
-   (!boxes.length&&!goods.length?'<p>只剩冰块啦，米兜帮你多争取一步。</p>'+main('mdStep','补一步'):''))
+   (!boxes.length&&!goods.length?'<p>还差最后一点，米兜帮你多争取一步。</p>'+main('mdStep','补一步'):''))
   function use(k,box){
    if(m.used||m.charge<3)return
    m.used=true;m.charge=0;hide();sfx('pop')
