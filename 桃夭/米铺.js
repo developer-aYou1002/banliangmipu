@@ -51,6 +51,7 @@ s.dispatch={
  pick:s.orders&&[1,2].includes(priorBook?.pick)&&(priorBook.pick===1||s.mido?.level===2)?priorBook.pick:0
 }
 specials.init(s)
+window.neighborBonds.init(s)
 farmstead.init(s)
 freshKitchen.init(s)
 nightMarket.init(s)

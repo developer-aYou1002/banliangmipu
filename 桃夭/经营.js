@@ -35,9 +35,10 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   if(old.step){d.seats.push(ticket((d.served+1)%4,old.recipe,old));d.next++}
  }
  if(d.active>=d.seats.length)d.active=0
+ const bonds=window.neighborBonds.mount({s,root,art,save,heading,popup,hide,sfx})
  function waiting(){
   // 哪一桌先空出来，就把这份候位单交给它。避开在座的街坊和菜品。
-  let guest=(d.next+1)%4,recipe=(d.next+3*m.level)%(3+3*m.level)
+  let guest=bonds.waiting()??(d.next+1)%4,recipe=(d.next+3*m.level)%(3+3*m.level)
   while(d.seats.some(t=>t.guest===guest))guest=(guest+1)%4
   while(d.seats.some(t=>t.recipe===recipe))recipe=(recipe+1)%(3+3*m.level)
   return ticket(guest,recipe)
@@ -68,6 +69,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   const bind=(id,fn)=>{document.getElementById(id).onclick=fn}
   document.getElementById('dnMarket').style.setProperty('--nmPoster','url("'+art.dining2+'")')
   identity.bind()
+  bonds.menu(document.getElementById('dnMenu'))
   window.kiosk.menu(document.getElementById("dnMenu"),events)
   window.bazaar.menu(document.getElementById("dnMenu"),events)
   if(d.served)window.longTable.link(document.getElementById('dnMenu'),events)
@@ -106,6 +108,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    '<div class="dnTables"></div><div id="dnPrep"></div><div id="dnHint" aria-live="polite"></div></div>'+
    '<div class="dnDock"><button id="dnHome">'+alley.houseIcon+'小家</button><button id="dnSuit">'+shot('dress')+'衣橱</button><button id="dnAct"></button><button id="dnPlay">'+shot('basket')+'闯关</button><button id="dnShop">'+shot('book')+'铺务</button></div>'
   const room=find('.dnRoom')
+  bonds.connect(room)
   window.alleyBook.mount(room)
   window.kiosk.mount(room)
   window.loft.shop(room)
@@ -163,7 +166,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    }
    fill(v)
   })
-  friends=window.tableFriends({root,views,guestName,visits:s.regulars.visits,reduced,
+  friends=window.tableFriends({root,bonds,views,guestName,visits:s.regulars.visits,reduced,
    waiting:()=>views[0].phase==='leave'?d.seats[0]:waiting()})
  }
  function fill(v){
@@ -383,10 +386,11 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    v.paid=charge(t)
    const message=regular.record(t)
    v.review=identity.record(t)||message
+   const nextSeat=waiting()
    d.served++;d.today++;d.income+=v.paid;d.stars+=3-t.miss
    if(!t.miss)d.perfect++
    // 收款和换单在同一次存档完成，离店动画仅展示上一位客人。
-   d.seats[i]=waiting();d.next++
+   d.seats[i]=nextSeat;d.next++
    total+=v.paid
    v.phase='leave'
    v.timer=setTimeout(()=>arrive(v),reduced.matches?240:1700)
@@ -408,5 +412,5 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   draw()
  }
  redraw()
- return {redraw,addSide:fresh.open,destroy(){friends?.destroy();welcome?.destroy();clearTimeout(tipTimer);for(const v of views)clearTimeout(v.timer);root.remove()}}
+ return {redraw,addSide:fresh.open,destroy(){friends?.destroy();bonds.destroy();welcome?.destroy();clearTimeout(tipTimer);for(const v of views)clearTimeout(v.timer);root.remove()}}
 }

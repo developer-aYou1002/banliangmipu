@@ -36,7 +36,7 @@
   ['来，分你一大口！','唔！再划十里也行！'],
   ['特快送达，接好！','好吃得想飞一圈！']
  ]
- window.tableFriends=({root,views,waiting,guestName,visits,reduced})=>{
+ window.tableFriends=({root,bonds,views,waiting,guestName,visits,reduced})=>{
   const room=root.querySelector('.dnRoom'),stage=Number(root.dataset.stage)
   const line=document.createElement('div')
   line.className='dnChat'
@@ -72,6 +72,7 @@
   }
   function stop(){
    clearTimeout(timer)
+   room.querySelector('.bondToken')?.remove()
    scene=''
    delete root.dataset.friends
    line.removeAttribute('data-side')
@@ -96,7 +97,16 @@
    stop()
    const familiar=Math.min(...ids.map(i=>visits[i]))
    const topics=familiar>=2?[...lines,reunions[key]]:lines
-   const [lead,...script]=topics[(round+familiar)%topics.length]
+   const special=bonds.conversation(pair,round)
+   if(special&&root.dataset.date){
+    const token=document.createElement('span')
+    token.className='bondToken'
+    token.dataset.item=key
+    token.innerHTML=window.friendKeepsake(key)
+    room.append(token)
+   }
+   let spoken=0
+   const [lead,...script]=special||topics[(round+familiar)%topics.length]
    let who=pair.find(v=>v.t.guest===lead)
    if(prefer&&prefer!==who){
     script.unshift(['来，挨着我暖和些。','我正要去找你呢！','往里挪挪，一起坐！','我歇会儿，听你说！'][prefer.t.guest])
@@ -114,6 +124,7 @@
     who.node.dataset.social='tell'
     answer.node.dataset.social='listen'
     say(who,script.shift())
+    if(++spoken===2)bonds.earn(pair,'talk')
     who=answer
     later(2120,next)
    }
@@ -129,6 +140,7 @@
    const friend=mate(giver)
    if(['serve','enter','leave'].includes(friend.phase)||friend.node.dataset.welcome==='thanks')return
    const toast=friend.phase==='eat'
+   const planned=bonds.earn(pair,'share',toast)
    stop()
    root.dataset.friends=scene=toast?'toast':'share'
    giver.node.dataset.social='offer'
@@ -148,7 +160,7 @@
    say(giver,toast?'碰个爪，开动啦！':traits[giver.t.guest][0])
    const like=specials.likes(friend.t.guest,recipe)
    later(1250,()=>{
-    say(friend,toast?'下回还坐一块儿！':like?food+'，我最爱啦！':traits[friend.t.guest][1])
+    say(friend,planned?['下回我带糖，等你呀！','下回一起吃，带花来！','下回我划船来接你！','下回约这儿，我先飞来！'][friend.t.guest]:toast?'下回还坐一块儿！':like?food+'，我最爱啦！':traits[friend.t.guest][1])
     later(1560,stop)
    })
   }
@@ -170,6 +182,8 @@
      if(turn++)views[0].node.dataset.fromLine=''
     }
    }
+   if(views.some(v=>v.phase==='leave'))bonds.leave()
+   else if((arrived||changed)&&views.every(v=>v.phase!=='enter'))bonds.meet(pair)
    if(serving){
     stop()
     return

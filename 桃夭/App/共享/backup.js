@@ -216,6 +216,7 @@
       if(m.lili!==undefined){check(['pick','guard','rest'].includes(m.lili));result.mido.lili=m.lili}
     }
     if (v.dining !== undefined) result.dining = diningData(v.dining, result.mido?.level)
+    if (window.neighborBonds) result.friendships = window.neighborBonds.read(v.friendships)
     if(v.market!==undefined)result.market=nightMarket.read(v.market,result.mido?.level)
     if(window.tableLog)result.dinner=window.tableLog.read(v)
     if(window.cleanCook)result.cook=window.cleanCook(v.cook)

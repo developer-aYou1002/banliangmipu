@@ -3233,6 +3233,77 @@ svg.iceCup{display:block;width:12cqw;height:12cqw;margin:auto;flex:none}
  #dining [data-social=taste] .peJoy{opacity:1}
 }
 
+/* 把两位客人的心意挂在柜边。只在变化时冒出提示，不抢点单焦点。 */
+.bondHeart{width:1.23em;height:1.2em;vertical-align:-.21em;margin-right:.3em}
+#bondLink{
+ position:absolute;top:26%;right:3%;z-index:5;display:flex;gap:.7cqw;align-items:center;justify-content:center;
+ border:.6cqw solid #833d21;border-radius:5cqw;padding:0 2.1cqw;height:9.6cqw;
+ font-size:3.5cqw;background:linear-gradient(#fffce8,#ffdfaa);color:#7a351e;
+ box-shadow:inset 0 0 0 .48cqw #fffad9,0 .65cqw 0 #7c381d99
+}
+#dining[data-stage="0"] #bondLink{top:24%}
+#bondLink .bondHeart{margin:0}
+#bondLink small{font-size:3.4cqw;color:#a33e2b}
+#bondLink.hasPlans:after{content:"";position:absolute;width:2.7cqw;height:2.7cqw;right:0;top:-.4cqw;background:#ff6041;border:.43cqw solid #fff3ba;border-radius:100%}
+#bondLink i:not(:empty){position:absolute;top:110%;right:0;background:#7a331bf5;color:#fff8d8;border:.4cqw solid #ffcf83;border-radius:3cqw;white-space:nowrap;padding:1cqw 2.2cqw;font:700 3.3cqw/1.4 sans-serif;pointer-events:none}
+#dnBonds{justify-content:start;width:100%;margin:1cqw auto 2cqw;padding:2.6cqw 3.2cqw;background:#fff9df;border:.45cqw solid #e5a766;border-radius:3cqw;text-align:left;font-size:4cqw;color:#81401d}
+#dnBonds small{margin-left:auto;color:var(--tea);font-size:3.6cqw}
+#bondBook,#bondPage{font-size:3.55cqw}
+.bondPairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.7cqw;margin-top:2.6cqw}
+.bondPairs button{
+ display:block;padding:1.3cqw .3cqw 1.6cqw;background:linear-gradient(#ffe4bf,#fff9e6 60%);color:var(--ink);border:.45cqw solid #d89454;
+ border-radius:3.5cqw;box-shadow:inset 0 0 0 .6cqw #fff7d4,0 .58cqw #ca8644
+}
+.bondPairs .here{background:linear-gradient(#b9e3cd,#f6ffe8 72%);border-color:#42846d;box-shadow:inset 0 0 0 .6cqw #fffcda,0 .58cqw var(--tea)}
+.bondPairs span{display:flex;position:relative;justify-content:center;align-items:center;height:14.7cqw}
+.bondPairs span svg{width:15cqw;height:100%}
+.bondPairs span .bondArt{position:absolute;right:.3cqw;bottom:0;width:7.5cqw;height:7.5cqw;filter:drop-shadow(0 0 .45cqw ivory)}
+.bondPairs strong,.bondPairs small{display:block;font-size:3.65cqw;line-height:1.5}
+.bondPairs small{font-size:3.25cqw;color:#8e4028}
+.bondNote{background:#ffe0ac;padding:1.55cqw;border-radius:2cqw;color:#863414}
+.bondNote button{display:inline-block;font-size:inherit;text-decoration:underline;color:var(--tea);background:transparent;padding:1.2cqw 0}
+.bondFacts{font-size:3.4cqw;color:#7a351e;margin-bottom:2cqw}
+.bondScene{position:relative;display:flex;justify-content:center;align-items:flex-end;isolation:isolate;height:47cqw;border:.6cqw solid #ab5e35;background-size:cover;background-position:50% 62%;border-radius:4cqw;overflow:hidden}
+.bondScene:before{content:"";position:absolute;inset:auto 0 0;height:12cqw;z-index:-1;background:repeating-linear-gradient(0deg,#da8749,#ffc37c 2.9cqw,#965029 3cqw);border-top:.6cqw solid #7e391e}
+.bondScene span{width:46%;height:90%;--pe-side:1;filter:drop-shadow(0 1cqw .6cqw #6726078c)}
+.bondScene span+span{--pe-side:-1}
+.bondScene .peActor{width:100%;height:100%}
+#bondText{margin:2.1cqw 0;padding:2.3cqw;border-radius:3cqw;background:#fffbea;border:.4cqw solid #e5ac75;font-size:3.85cqw}
+#bondText b{color:var(--tea);font-size:4.2cqw}
+#bondText small{font-size:3.25cqw}
+#page #bondText p{margin:1cqw auto 0}
+#bondPage .buttons button{padding:0;font-size:4.1cqw}
+.bondProp,.bondToken{position:absolute;pointer-events:none;z-index:3;left:50%;width:18cqw;margin-left:-9cqw;bottom:.8cqw;filter:drop-shadow(0 .7cqw .4cqw #652c1f70)}
+.bondProp svg,.bondToken svg{display:block;width:100%;height:auto}
+.bondToken{width:11cqw;top:calc(var(--gy) - 14cqw);margin-left:-5.5cqw;bottom:auto}
+#dining[data-stage="0"] .bondToken{left:53%;top:calc(var(--gy) - 17cqw)}
+@media(prefers-reduced-motion:no-preference){
+ #bondLink i:not(:empty){animation:bondNote .35s ease-out}
+ .bondScene [data-social=tell] .peHead{animation:dnTell 1.8s ease-in-out}
+ .bondScene [data-social=listen] .peHead{animation:dnListen 1.8s ease-in-out}
+ .bondScene[data-play] .bondProp,.bondToken{animation:var(--gesture) 1.8s ease-in-out}
+ .bondToken{animation-delay:2.1s;animation-iteration-count:2}
+ [data-item="01"]{--gesture:bondCloth}
+ [data-item="02"]{--gesture:bondSweet}
+ [data-item="03"]{--gesture:bondHoop}
+ [data-item="12"]{--gesture:bondSail}
+ [data-item="13"]{--gesture:bondLetter}
+ [data-item="23"]{--gesture:bondRow}
+}
+@keyframes bondNote{from{translate:0 -22%;opacity:0}}
+@keyframes bondCloth{20%,55%{transform:translate(-15%,-40%) rotate(-25deg)}38%,72%{transform:translate(10%,-43%) rotate(22deg)}}
+@keyframes bondSweet{25%{transform:scale(.82) rotate(-9deg)}40%,65%{transform:translateY(-35%) scale(1.21) rotate(8deg)}}
+@keyframes bondHoop{45%{transform:translateY(-33%) rotateY(180deg)}80%{transform:rotateY(360deg)}to{transform:rotateY(360deg)}}
+@keyframes bondSail{18%{transform:translate(36%,-20%) rotate(8deg)}43%{transform:translate(2%,0) rotate(-6deg)}68%{transform:translate(-34%,-15%) rotate(9deg)}}
+@keyframes bondLetter{22%{transform:translate(32%,-4%) rotate(-14deg)}50%{transform:translate(0,-44%) rotate(5deg)}79%{transform:translate(-33%,-5%) rotate(16deg)}}
+@keyframes bondRow{20%,64%{transform:translate(12%,-15%) rotate(-38deg)}42%,86%{transform:translate(-20%,-6%) rotate(8deg)}}
+#dining.sdEditing #bondLink{display:none}
+#dining:not([data-stage="0"]) .dnRoom .wallPic{top:34%}
+#dining[data-stage="0"] .dnRoom:has(.wallPic) #bondLink{top:26.4%}
+.bondPairs .bondProgress{height:1.2cqw;background:#eed8b3;width:65%;margin:.7cqw auto 0;border-radius:2cqw;overflow:hidden;display:block}
+.bondProgress i{display:block;height:100%;background:#eb8161;border-radius:2cqw}
+.bondNote .bondMore{display:block;font-size:3.2cqw;font-weight:600}
+
 #page #openBackup {
   display:flex; align-items:center; width:100%; gap:2.7cqw;
   margin-top:2cqw; padding:1.5cqw 4cqw; min-height:max(42px,11cqw);
@@ -3567,6 +3638,7 @@ window.mipuPicture=(name,data,share)=>{
       if(m.lili!==undefined){check(['pick','guard','rest'].includes(m.lili));result.mido.lili=m.lili}
     }
     if (v.dining !== undefined) result.dining = diningData(v.dining, result.mido?.level)
+    if (window.neighborBonds) result.friendships = window.neighborBonds.read(v.friendships)
     if(v.market!==undefined)result.market=nightMarket.read(v.market,result.mido?.level)
     if(window.tableLog)result.dinner=window.tableLog.read(v)
     if(window.cleanCook)result.cook=window.cleanCook(v.cook)
@@ -15314,7 +15386,7 @@ window.counterGreeting=stage=>{
   ['来，分你一大口！','唔！再划十里也行！'],
   ['特快送达，接好！','好吃得想飞一圈！']
  ]
- window.tableFriends=({root,views,waiting,guestName,visits,reduced})=>{
+ window.tableFriends=({root,bonds,views,waiting,guestName,visits,reduced})=>{
   const room=root.querySelector('.dnRoom'),stage=Number(root.dataset.stage)
   const line=document.createElement('div')
   line.className='dnChat'
@@ -15350,6 +15422,7 @@ window.counterGreeting=stage=>{
   }
   function stop(){
    clearTimeout(timer)
+   room.querySelector('.bondToken')?.remove()
    scene=''
    delete root.dataset.friends
    line.removeAttribute('data-side')
@@ -15374,7 +15447,16 @@ window.counterGreeting=stage=>{
    stop()
    const familiar=Math.min(...ids.map(i=>visits[i]))
    const topics=familiar>=2?[...lines,reunions[key]]:lines
-   const [lead,...script]=topics[(round+familiar)%topics.length]
+   const special=bonds.conversation(pair,round)
+   if(special&&root.dataset.date){
+    const token=document.createElement('span')
+    token.className='bondToken'
+    token.dataset.item=key
+    token.innerHTML=window.friendKeepsake(key)
+    room.append(token)
+   }
+   let spoken=0
+   const [lead,...script]=special||topics[(round+familiar)%topics.length]
    let who=pair.find(v=>v.t.guest===lead)
    if(prefer&&prefer!==who){
     script.unshift(['来，挨着我暖和些。','我正要去找你呢！','往里挪挪，一起坐！','我歇会儿，听你说！'][prefer.t.guest])
@@ -15392,6 +15474,7 @@ window.counterGreeting=stage=>{
     who.node.dataset.social='tell'
     answer.node.dataset.social='listen'
     say(who,script.shift())
+    if(++spoken===2)bonds.earn(pair,'talk')
     who=answer
     later(2120,next)
    }
@@ -15407,6 +15490,7 @@ window.counterGreeting=stage=>{
    const friend=mate(giver)
    if(['serve','enter','leave'].includes(friend.phase)||friend.node.dataset.welcome==='thanks')return
    const toast=friend.phase==='eat'
+   const planned=bonds.earn(pair,'share',toast)
    stop()
    root.dataset.friends=scene=toast?'toast':'share'
    giver.node.dataset.social='offer'
@@ -15426,7 +15510,7 @@ window.counterGreeting=stage=>{
    say(giver,toast?'碰个爪，开动啦！':traits[giver.t.guest][0])
    const like=specials.likes(friend.t.guest,recipe)
    later(1250,()=>{
-    say(friend,toast?'下回还坐一块儿！':like?food+'，我最爱啦！':traits[friend.t.guest][1])
+    say(friend,planned?['下回我带糖，等你呀！','下回一起吃，带花来！','下回我划船来接你！','下回约这儿，我先飞来！'][friend.t.guest]:toast?'下回还坐一块儿！':like?food+'，我最爱啦！':traits[friend.t.guest][1])
     later(1560,stop)
    })
   }
@@ -15448,6 +15532,8 @@ window.counterGreeting=stage=>{
      if(turn++)views[0].node.dataset.fromLine=''
     }
    }
+   if(views.some(v=>v.phase==='leave'))bonds.leave()
+   else if((arrived||changed)&&views.every(v=>v.phase!=='enter'))bonds.meet(pair)
    if(serving){
     stop()
     return
@@ -15507,6 +15593,313 @@ function teaSet(stage){
 }
 })()
 
+// 同一信物可同时出现在桌边与小册里。只使用图形自身的颜色，避免不同实例共用 SVG 引用。
+window.friendKeepsake=(()=>{
+ const edge='#753c24',light='#fff9da'
+ const shape=(d,c,b=edge,w=3.6)=>`<path d="${d}" fill="${c}" stroke="${b}" stroke-width="${w}"/>`
+ const tint=(d,c)=>shape(d,c,'none')
+ const line=(d,c=edge,w=2.8)=>shape(d,'none',c,w)
+ const oval=(x,y,rx,ry,c,b='none',w=3)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" stroke="${b}" stroke-width="${w}"/>`
+ const put=(x,y,r,s,p)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${p}</g>`
+ const pink=shape('M-8-10C-8-24 9-24 8-10C22-16 25 2 12 4C21 17 4 23 0 12C-8 23-22 14-12 4C-26 0-19-17-8-10Z','#ffadb3','#9b4333',2.7)+
+  tint('M-15 9Q-3 8 0 2Q4 9 15 6Q16 16 8 16L0 10Q-12 22-15 9','#fa8186')+
+  line('M-14-4L-12-5M-3-13L-1-15',light,3.3)+oval(0,0,5,5,'#ffc038','#ac522d',2.1)
+ const leaf=shape('M0 0C-7-16 4-30 23-25Q25-3 0 0Z','#9ed562','#604b28',2.7)+
+  tint('M1-1L21-23Q24-6 1-1','#45a378')+line('M1-1L14-15','#3d7652',2.2)
+ const foam=tint('M7 77Q18 72 29 76Q45 82 61 76Q73 70 89 77Q73 87 56 85C33 93 21 84 7 77','#78cfc6')+
+  line('M10 78Q23 85 34 82T57 82Q73 85 85 78','#387e85',3.5)
+ const art={
+  // 小满送的花上还停着只小蜜蜂。
+  '01': put(48,49,-10,1,
+   shape('M-33-35Q-7-31 30-35Q38-35 35-26L34 27Q35 36 25 35L-32 35Q-38 34-35 26Q-29 7-35-25Q-37-33-33-35Z','#ffb6a3')+
+   shape('M-28-28Q-1-25 29-29L27 27Q4 25-27 28Q-23 2-28-28Z','#fff6ce','#ba654e',2)+
+   tint('M26-19L27 26L-18 26Q21 20 26-19','#efcf90')+
+   shape('M17 34Q28 26 27 17L34 11Q38 23 34 31Q31 35 17 34Z','#ffe8b8','#a55a34',2)+
+   line('M-21-19H-16M-11-19H-7M-21-13V-8','#df8d64',2.1)+
+   put(-4,20,34,.75,leaf)+put(-10,8,-5,.94,pink))+
+   put(61,32,23,1,
+    shape('M-10-3C-26-18-6-25 0-10C8-24 24-10 9-3Z','#dcffff',edge,2.8)+
+    oval(0,1,16,11,'#ffcc3e',edge,3.2)+tint('M-3-9Q-7-1-3 11L3 11Q-1 1 3-9M6-8Q3 0 7 10L12 7Q10 2 12-5',edge)+
+    oval(-10,0,2.4,2.9,edge)+oval(-10,5,3,1.6,'#ff8667')),
+  // 两端糖纸还在，断面刚好能拼回一颗糖。
+  '02': put(48,49,-14,.92,
+   shape('M-20 1Q-30-15-42-15L-40-4L-44 3L-39 8L-40 17Q-30 16-20 1Z','#ffce5f')+
+   shape('M20 0Q30-15 42-15L40-5L44 2L39 8L40 16Q30 16 20 0Z','#ffce5f')+
+   line('M-28 2L-36-3M-28 4L-36 9M29 0L36-6M29 3L36 8','#d57a31',3.1)+
+   shape('M-3-25C-35-28-41 20-9 24L-3 11L-10 3L-2-6L-8-14Z','#ff737b')+
+   tint('M-24-14Q-21-3-7-3L-15 5Q-24 3-28-5ZM-11-22L-8-19Q-14-10-6-8L-9-5Q-21-12-11-22',light)+
+   tint('M-27 7Q-18 15-8 11L-10 22Q-21 20-27 7','#de4545')+
+   shape('M10 25C42 21 39-22 10-24L5-14L11-6L3 3L10 11Z','#f95e71')+
+   tint('M12-17Q25-10 29 1L27 10Q21-2 13-6ZM6 2Q18 3 19 20L13 22Q13 8 6 6Z',light)+
+   line('M-22-13L-19-16M17-16L21-13',light,4))+
+   line('M34 9L39 16M46 7L46 12M49 85L53 90M60 80L65 82','#d58323',3.5),
+  // 竹绷上的燕子带着阿翎的红围巾。
+  '03': shape('M36 21V8Q40 4 44 8V13H53V8Q57 4 61 8V22','#ef9950')+
+   line('M33 10H64','#ab552b',4)+oval(48,53,38,37,'#dd8042',edge,3.6)+
+   line('M15 45Q22 20 48 20Q67 20 76 36','#ffd97d',4.6)+
+   oval(48,53,29.6,29,'#fff4ca','#994e26',2.7)+
+   tint('M20 55Q21 22 55 26Q27 29 20 55','#efc991')+
+   shape('M38 59L24 64L35 53Q35 38 47 30L46 47Q51 35 63 44L68 44L62 50Q61 59 52 60Q55 67 66 66Q54 76 41 63L31 73Z','#465785','#59362b',2.8)+
+   tint('M42 57Q55 58 59 48Q60 63 42 57','#fff7da')+
+   line('M48 47L55 53L61 53','#ff7861',3.8)+oval(56,45,1.9,2,light)+
+   line('M26 49L28 44M31 39L34 36M65 68L69 63','#ca8641',2.4),
+  // 木船上，三片薄荷像一面小帆。
+  '12': foam+
+   line('M48 60Q48 31 54 15',edge,6)+
+   put(48,40,-82,1.07,leaf)+put(48,48,14,1.13,leaf)+put(50,30,-14,.77,leaf)+
+   shape('M7 46Q44 62 89 45Q81 72 61 77H32Q14 70 7 46Z','#d8833d')+
+   tint('M15 56Q43 68 79 56Q60 69 27 69Q19 65 15 56','#ffd37b')+
+   shape('M6 43Q45 59 89 41L87 50Q44 67 9 52Z','#ffc558',edge,3)+
+   line('M14 49Q32 55 40 55',light,3.4)+line('M22 62Q44 69 74 60','#a2502e',2.8)+
+   line('M35 60L38 74M66 58L61 74','#834528',2.9)+
+   line('M14 78L20 80M39 82L45 81M71 78L76 77',light,3.1),
+  // 打开的小信封，压进信纸的花。
+  '13': put(47,50,-9,.95,
+   shape('M-39-5L-8-32Q-2-38 6-33L39-6V26Q40 32 33 32H-33Q-40 32-39 25Z','#de9364')+
+   shape('M-28 11V-16Q-29-20-23-20H23Q28-20 28-16V13Z','#fff3cc',edge,2.8)+
+   line('M-20-10H-8M-20-3H-13','#e5b570',2.7)+
+   put(17,3,31,.77,leaf)+put(10,-14,-12,1.01,pink)+
+   shape('M-39-5L0 12L39-6V26Q40 32 33 32H-33Q-40 32-39 25Z','#ffbe99')+
+   shape('M-37 28L-5 7Q-1 4 5 7L37 28Q36 32 32 32H-33Q-38 32-37 28Z','#ffe3af','#9f512e',2.5)+
+   shape('M0 6C7-5 17 8 0 17C-18 8-7-5 0 6Z','#ec6152','#954235',2.2)+
+   line('M-32 2L-25 5',light,3.2)),
+  // 船桨系着阿翎的蓝羽和一小截红绳。
+  '23': foam+
+   shape('M44 54L71 18L68 14Q65 10 70 7Q75 4 87 16Q92 21 86 25Q83 27 78 24L54 61Z','#f5ae50')+
+   line('M75 11L81 16M52 48L67 28','#ffedac',3.1)+
+   shape('M10 65Q16 52 33 45Q46 41 56 56Q59 61 52 69Q42 81 29 85Q21 87 10 73Q8 69 10 65Z','#ee9d46')+
+   tint('M15 75Q28 84 53 57Q55 72 30 83Q25 85 15 75','#b25d30')+
+   line('M17 66Q28 56 35 54','#ffdf84',4.2)+line('M22 71L40 59','#bc662e',2.8)+
+   shape('M50 48Q23 47 13 14Q29 10 44 19L40 26L48 24Q57 32 50 48Z','#8bb9ed')+
+   tint('M16 16L50 47Q26 43 16 16','#5574ae')+line('M25 22L50 47','#fff1c3',2.7)+
+   shape('M54 44Q66 38 82 49L75 51L76 59Q61 47 55 54Z','#ff8672',edge,3)+
+   oval(50,48,8,7,'#f15a42',edge,3)+oval(48,46,3,2,'#ffd79c')
+ }
+ const icons=new Map(Object.entries(art).map(([k,body])=>[k,
+  '<svg xmlns="http://www.w3.org/2000/svg" class="bondArt" viewBox="0 0 96 96" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">'+body+'</svg>']))
+ return key=>icons.get(key)||''
+})()
+
+// 关系只属于这两位街坊。按来客编号排序，换桌也不会变成另一段交情。
+;window.neighborBonds=(()=>{
+ const tales={
+  '01':{title:'会飞的花样',keepsake:'蜂花手帕',act:'轻抖手帕',chapters:[
+   [1,'阿婆，花样借您啦。','这小蜜蜂也借我？','嘘，它在花里打盹呢。','那我把它也绣上。'],
+   [0,'小满，拿好这方帕子。','呀，小蜜蜂飞起来啦！','金线只缝了半边翅膀。','等花谢了，它还在呢。']]},
+  '02':{title:'一颗糖的船票',keepsake:'两半糖',act:'掰开糖块',chapters:[
+   [2,'阿婆，今天免船钱！','我可带了糖。','那就收半颗吧！','剩下半颗呢？'],
+   [0,'喏，左边这半给你。','阿婆，右边那半呢？','留给送我回家的船夫。','嘿，那还是我呀！']]},
+  '03':{title:'捎一只春燕',keepsake:'春燕绣绷',act:'翻看绣绷',chapters:[
+   [3,'小孙女问您想她没。','想呀，替我捎句话？','多长都行，我记得住！','这回得用翅膀拿。'],
+   [0,'替我捎去这只春燕。','它也背着小邮包！','里头有一根红丝线。','我懂，牵着你们俩。']]},
+  '12':{title:'摇一桨，香一路',keepsake:'薄荷小舟',act:'推小船下水',chapters:[
+   [2,'小满，船头空落落的。','种盆薄荷试试？','船晃，怕它晕船。','每天带它划一小圈！'],
+   [2,'小满，薄荷坐稳啦！','怎么还多了个小船盆？','木头是修船剩下的。','留在这儿，陪我等你。']]},
+  '13':{title:'没有门牌的信',keepsake:'压花信',act:'递出花信',chapters:[
+   [1,'阿翎，帮我寄封信。','咦，忘了写门牌？','收信的每天都在飞。','那得追到天上去！'],
+   [3,'跑了一圈，没人认领。','看看信里夹的花？','跟我头上这朵一样！','嗯，辛苦啦，收信人。']]},
+  '23':{title:'水上的翅膀',keepsake:'羽毛船桨',act:'合力划一桨',chapters:[
+   [2,'我要是有翅膀就好啦。','想和我比谁先到？','是想下雨时给你撑伞。','那我借你一根羽毛！'],
+   [3,'我的羽毛怎么在桨上？','你看水里，有两只翅膀！','一只在天上，一只在水里。','走，咱俩送信去！']]}
+ }
+ const keys=Object.keys(tales).sort()
+ const points=p=>p.talk+2*p.share
+ const name=id=>window.alley.neighbors[id][0]
+ const duo=k=>k.split('').map(name).join('和')
+ const keyOf=pair=>pair.map(v=>v.t.guest).sort().join('')
+ const level=p=>p.dates?'饭搭子':points(p)>=6?'相约':points(p)>=3?'熟络':points(p)?'相识':'未遇见'
+ const fresh=()=>({pairs:Object.fromEntries(keys.map(k=>[k,{talk:0,share:0,dates:0}])),line:[],meeting:null})
+ // 恢复时不根据个人到店次数推断相遇。旧版、重开半单、备份迁移均沿用原来的排队序号。
+ function read(value){
+  if(value===undefined)return fresh()
+  const ok=x=>{if(!x)throw Error('街坊同桌记录不完整')}
+  const nat=n=>Number.isSafeInteger(n)&&n>=0
+  const data=fresh()
+  for(const k of keys){
+   const {talk,share,dates}=value.pairs[k]
+   ok([talk,share,dates,talk+2*share].every(nat)&&dates<=Math.floor((talk+2*share)/6))
+   data.pairs[k]={talk,share,dates}
+  }
+  ok(Array.isArray(value.line)&&value.line.length<=keys.length)
+  for(const {key,due} of value.line){
+   ok(keys.includes(key)&&nat(due)&&!data.line.some(r=>r.key===key))
+   const p=data.pairs[key]
+   ok(points(p)>=(p.dates+1)*6)
+   data.line.push({key,due})
+  }
+  if(value.meeting!==null){
+   const {key,served,talk,share,date}=value.meeting
+   ok(keys.includes(key)&&nat(served)&&[talk,share,date].every(v=>typeof v==='boolean'))
+   const p=data.pairs[key]
+   ok((!talk||p.talk>0)&&(!share||p.share>0)&&(!date||p.dates>0))
+   data.meeting={key,served,talk,share,date}
+  }
+  return data
+ }
+ function init(s){
+  try{s.friendships=read(s.friendships)}catch{s.friendships=fresh()}
+ }
+ function mount({s,root,art,save,heading,popup,hide,sfx}){
+  const {pairs,line}=s.friendships,d=s.dining
+  const current=()=>s.friendships.meeting
+  let link,timer
+  // 候位预览是纯查询，只有真的相遇才销约。早铺在同一单内必须保留已现身的候位者。
+  function waiting(){
+   const m=current()
+   if(m?.date&&m.served===d.served&&d.seats.length===1&&m.key.includes(d.seats[0].guest))
+    return Number(m.key.split('').find(i=>+i!==d.seats[0].guest))
+   const plan=line[0]
+   if(!plan||d.served<plan.due)return
+   return plan.key.split('').map(Number).find(id=>!d.seats.some(t=>t.guest===id))
+  }
+  const dueText=item=>{
+   const n=item.due-d.served
+   if(n>0)return '再结 '+n+' 单后留座'
+   const free=d.seats.map(t=>!item.key.includes(t.guest))
+   if(free.length===2&&free[0]!==free[1])return '等'+(free[0]?'左':'右')+'桌结账'
+   return '等空位'
+  }
+  function connect(room){
+   clearTimeout(timer)
+   link=document.createElement('button')
+   link.id='bondLink'
+   link.setAttribute('aria-haspopup','dialog')
+   link.innerHTML=heart+'<b>同桌簿</b><small></small><i role="status"></i>'
+   link.onclick=book
+   room.append(link)
+   paint()
+  }
+  function paint(feedback){
+   const m=current(),active=m?.served===d.served
+   const p=active?pairs[m.key]:null
+   const title=m?.date&&active?'赴约中':'同桌簿'
+   link.querySelector('b').textContent=title
+   link.querySelector('small').textContent=p?points(p):''
+   link.setAttribute('aria-label','同桌簿'+(p?'，'+duo(m.key)+'，好感 '+points(p)+'，'+level(p):''))
+   link.classList.toggle('hasPlans',line.length>0)
+   if(feedback){
+    const badge=link.querySelector('i')
+    clearTimeout(timer)
+    badge.textContent=feedback
+    timer=setTimeout(()=>{badge.textContent=''},2200)
+   }
+  }
+  function meet(pair){
+   const key=keyOf(pair),m=current()
+   if(!keys.includes(key))return
+   if(m?.key===key&&m.served===d.served){
+    if(m.date)root.dataset.date=key
+    paint()
+    return
+   }
+   const date=line[0]?.key===key&&d.served>=line[0].due
+   s.friendships.meeting={key,served:d.served,talk:false,share:false,date}
+   if(date){
+    pairs[key].dates++
+    line.shift()
+    root.dataset.date=key
+   }else delete root.dataset.date
+   save()
+   paint(date?'相约而来':null)
+  }
+  function earn(pair,kind,toast){
+   const m=current()
+   if(!m||m.key!==keyOf(pair)||m.served!==d.served||m[kind])return
+   const p=pairs[m.key],before=points(p)
+   m[kind]=true
+   p[kind]++
+   const now=points(p)
+   const planned=now>=(p.dates+1)*6&&!line.some(a=>a.key===m.key)
+   if(planned)line.push({key:m.key,due:d.served+2})
+   const gain=kind==='talk'?'聊天 +1':toast?'碰爪 +2':'分食 +2'
+   save()
+   paint(gain+(planned?' · 约好啦':before<3&&now>=3?' · 新故事':''))
+   return planned
+  }
+  function conversation(pair,round){
+   const m=current()
+   if(!m||m.key!==keyOf(pair)||m.served!==d.served||round!==0)return
+   const p=pairs[m.key]
+   if(m.date)return tales[m.key].chapters[1]
+   if(!p.dates&&points(p)>=3)return tales[m.key].chapters[0]
+  }
+  function leave(){
+   delete root.dataset.date
+   clearTimeout(timer)
+   link.querySelector('i').textContent=''
+   paint()
+  }
+  function menu(node){
+   const btn=document.createElement('button')
+   btn.id='dnBonds'
+   btn.innerHTML=heart+'同桌簿<small>'+(line.length?line.length+' 对等赴约':'已赴约 '+keys.filter(k=>pairs[k].dates).length+' / 6')+' ›</small>'
+   btn.onclick=book
+   node.prepend(btn)
+  }
+  const el=id=>document.getElementById(id)
+  function book(){
+   const m=current()
+   const first=m?.served===d.served?m.key:''
+   const list=keys.slice().sort((a,b)=>Number(b===first)-Number(a===first))
+   const cards=list.map(k=>{
+    const p=pairs[k],plan=line.find(r=>r.key===k)
+    const state=plan?'已约好':k===first?(m.date?'赴约中':'同桌中'):level(p)
+    const fill=plan?100:Math.round(points(p)%6*100/6)
+    return '<button data-bond="'+k+'" '+(k===first?'class="here"':'')+'><span>'+
+     k.split('').map(id=>window.portraits[id]).join('')+(p.dates?window.friendKeepsake(k):'')+
+     '</span><strong>'+duo(k)+'</strong><small>'+heart+points(p)+' · '+state+'</small><span class="bondProgress"><i style="width:'+fill+'%"></i></span></button>'
+   }).join('')
+   const note=line.length?'<p class="bondNote">'+duo(line[0].key)+'约好啦 · '+dueText(line[0])+(line.length>1?'<span class="bondMore">随后还有 '+(line.length-1)+' 对街坊</span>':'')+'</p>':''
+   popup(heading('同桌簿')+'<div id="bondBook"><p>接话 +1，分食或碰爪 +2，每次各记一回。<br>好感满 3 听故事，每满 6 点约一次饭。</p>'+note+
+    '<div class="bondPairs">'+cards+'</div></div><button class="primary" id="bondClose">回去招待</button>')
+   for(const btn of el('bondBook').querySelectorAll('button'))btn.onclick=()=>detail(btn.dataset.bond)
+   el('bondClose').onclick=hide
+  }
+  function detail(k){
+   const p=pairs[k],story=tales[k],n=points(p),plan=line.find(r=>r.key===k)
+   const progress=plan?(line[0]===plan?dueText(plan)+'，两人到齐就开席':'已经约好，前面还有 '+line.indexOf(plan)+' 对街坊'):n<3?'再得 '+(3-n)+' 点好感，听上篇':'再得 '+(6-n%6)+' 点好感，'+(p.dates?'再约一次':'解锁约饭')
+   const stage=k.split('').map(id=>'<span data-person="'+id+'">'+window.visitorSprites[id]+'</span>').join('')
+   popup(heading(duo(k))+'<div id="bondPage"><div class="bondFacts">'+heart+n+' · '+(n?level(p):'初见')+'　聊天 '+p.talk+' · 分享 '+p.share+' · 赴约 '+p.dates+'</div>'+
+    '<div class="bondScene">'+stage+'<div class="bondProp" data-item="'+k+'">'+(p.dates?window.friendKeepsake(k):'')+'</div></div>'+
+    '<div id="bondText" aria-live="polite"><b>'+story.title+'</b><p>'+progress+'</p></div>'+
+    (p.dates?'<div class="bondNote">已珍藏 · '+story.keepsake+'　<button id="bondEarlier">重温上篇</button></div>':'')+
+    '<div class="buttons"><button class="soft" id="bondBack">同桌簿</button><button class="primary" id="bondRead" '+(n<3?'disabled':'')+'>'+(p.dates?'听下篇':n<3?'未解锁':'听上篇')+'</button></div></div>')
+   const scene=el('bondPage').querySelector('.bondScene')
+   scene.style.backgroundImage='linear-gradient(#ffeab633,#ffdc9e2e),url("'+art['dining'+s.mido.level]+'")'
+   el('bondBack').onclick=book
+   el('bondRead').onclick=()=>readChapter(p.dates?1:0)
+   if(p.dates)el('bondEarlier').onclick=()=>readChapter(0)
+   function readChapter(chapter){
+    const [lead,...lines]=story.chapters[chapter]
+    const actors=[...scene.querySelectorAll('[data-person]')]
+    const leadIndex=actors.findIndex(a=>+a.dataset.person===lead)
+    const next=el('bondRead')||el('bondNext')
+    next.id='bondNext'
+    const other=el('bondEarlier')
+    if(other)other.parentNode.hidden=true
+    let at=0
+    function step(){
+     if(at===lines.length){detail(k);return}
+     const speaker=(leadIndex+at)%2
+     actors.forEach((a,i)=>{a.dataset.social=i===speaker?'tell':'listen'})
+     if(chapter&&at===2){
+      scene.dataset.play=k
+      sfx('pop')
+     }
+     el('bondText').innerHTML='<b>'+name(actors[speaker].dataset.person)+' <small>· '+(chapter?'下':'上')+'篇 '+(at+1)+' / 4</small></b><p>'+lines[at]+'</p>'
+     at++
+     next.textContent=at===4?'听完啦':chapter&&at===2?story.act:'下一句'
+    }
+    next.onclick=step
+    step()
+   }
+  }
+  return {connect,meet,earn,conversation,leave,menu,waiting,destroy(){clearTimeout(timer)}}
+ }
+ const heart='<svg class="bondHeart" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 27C-13 10 8 -6 16 7C24 -6 45 10 16 27Z" fill="#f77268" stroke="#9d412e" stroke-width="2"/><path d="M7 11Q8 7 11 8" fill="none" stroke="#fff8dd" stroke-width="3" stroke-linecap="round"/></svg>'
+ return {init,read,mount}
+})()
+
 // 堂食每桌单独存单据。动画只占用当前桌，上菜时才需要共用桃夭。
 window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hide,alley,nat})=>{
  const root=document.createElement('section')
@@ -15544,9 +15937,10 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   if(old.step){d.seats.push(ticket((d.served+1)%4,old.recipe,old));d.next++}
  }
  if(d.active>=d.seats.length)d.active=0
+ const bonds=window.neighborBonds.mount({s,root,art,save,heading,popup,hide,sfx})
  function waiting(){
   // 哪一桌先空出来，就把这份候位单交给它。避开在座的街坊和菜品。
-  let guest=(d.next+1)%4,recipe=(d.next+3*m.level)%(3+3*m.level)
+  let guest=bonds.waiting()??(d.next+1)%4,recipe=(d.next+3*m.level)%(3+3*m.level)
   while(d.seats.some(t=>t.guest===guest))guest=(guest+1)%4
   while(d.seats.some(t=>t.recipe===recipe))recipe=(recipe+1)%(3+3*m.level)
   return ticket(guest,recipe)
@@ -15577,6 +15971,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   const bind=(id,fn)=>{document.getElementById(id).onclick=fn}
   document.getElementById('dnMarket').style.setProperty('--nmPoster','url("'+art.dining2+'")')
   identity.bind()
+  bonds.menu(document.getElementById('dnMenu'))
   window.kiosk.menu(document.getElementById("dnMenu"),events)
   window.bazaar.menu(document.getElementById("dnMenu"),events)
   if(d.served)window.longTable.link(document.getElementById('dnMenu'),events)
@@ -15615,6 +16010,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    '<div class="dnTables"></div><div id="dnPrep"></div><div id="dnHint" aria-live="polite"></div></div>'+
    '<div class="dnDock"><button id="dnHome">'+alley.houseIcon+'小家</button><button id="dnSuit">'+shot('dress')+'衣橱</button><button id="dnAct"></button><button id="dnPlay">'+shot('basket')+'闯关</button><button id="dnShop">'+shot('book')+'铺务</button></div>'
   const room=find('.dnRoom')
+  bonds.connect(room)
   window.alleyBook.mount(room)
   window.kiosk.mount(room)
   window.loft.shop(room)
@@ -15672,7 +16068,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    }
    fill(v)
   })
-  friends=window.tableFriends({root,views,guestName,visits:s.regulars.visits,reduced,
+  friends=window.tableFriends({root,bonds,views,guestName,visits:s.regulars.visits,reduced,
    waiting:()=>views[0].phase==='leave'?d.seats[0]:waiting()})
  }
  function fill(v){
@@ -15892,10 +16288,11 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    v.paid=charge(t)
    const message=regular.record(t)
    v.review=identity.record(t)||message
+   const nextSeat=waiting()
    d.served++;d.today++;d.income+=v.paid;d.stars+=3-t.miss
    if(!t.miss)d.perfect++
    // 收款和换单在同一次存档完成，离店动画仅展示上一位客人。
-   d.seats[i]=waiting();d.next++
+   d.seats[i]=nextSeat;d.next++
    total+=v.paid
    v.phase='leave'
    v.timer=setTimeout(()=>arrive(v),reduced.matches?240:1700)
@@ -15917,7 +16314,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   draw()
  }
  redraw()
- return {redraw,addSide:fresh.open,destroy(){friends?.destroy();welcome?.destroy();clearTimeout(tipTimer);for(const v of views)clearTimeout(v.timer);root.remove()}}
+ return {redraw,addSide:fresh.open,destroy(){friends?.destroy();bonds.destroy();welcome?.destroy();clearTimeout(tipTimer);for(const v of views)clearTimeout(v.timer);root.remove()}}
 }
 
 ;(function(){
@@ -15973,6 +16370,7 @@ s.dispatch={
  pick:s.orders&&[1,2].includes(priorBook?.pick)&&(priorBook.pick===1||s.mido?.level===2)?priorBook.pick:0
 }
 specials.init(s)
+window.neighborBonds.init(s)
 farmstead.init(s)
 freshKitchen.init(s)
 nightMarket.init(s)

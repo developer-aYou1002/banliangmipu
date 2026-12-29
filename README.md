@@ -1,5 +1,15 @@
 # 半两米铺
 
+## 1.45.0 留两双筷子
+
+「小满，薄荷坐稳啦！」阿笼真的给那盆怕晕船的薄荷做了一只小船。
+
+点米铺右上角的爱心，翻翻「同桌簿」。桥头阿婆、小满、阿笼和阿翎，两两之间都有自己的好感。听到朋友接话加 1 点，分食或碰爪加 2 点，每次见面各算一回。想再听几句，点点桌边的街坊。
+
+攒到 3 点可以听上篇。每满 6 点，两人就约好再来。先招待手里的客人，簿里会告诉你还得等几单，或者哪桌结完账能腾出位子。早铺的朋友在柜台边一起吃，扩建后两人可以各点一道菜。赴约后再翻同桌簿，听下篇，试试推小船下水、递出花信。六对朋友各有一件信物，故事随时可以重温。
+
+[游戏实录](桃夭/美术/约饭/留两双筷子.mp4) · [下回我划船来接你](桃夭/美术/约饭/下回我划船来接你.png) · [一起赴约](桃夭/美术/约饭/一起赴约.png) · [同桌簿](桃夭/美术/约饭/同桌簿.png) · [薄荷小舟](桃夭/美术/约饭/薄荷小舟.png)
+
 ## 1.44.0 一起坐吧
 
 「阿笼，靠岸啦！」「嗯，捎了朵河里的花。」「呀，花心里睡着只蜂！」
@@ -258,12 +268,12 @@
 
 | 版本 | 文件 | 使用方法 |
 | --- | --- | --- |
-| Android 1.44.0 | [下载 APK](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-1.44.0.apk) | 安卓 10 及以上，使用新版系统 WebView。安装后可离线游玩。 |
-| iPhone 1.44.0 | [下载 Xcode 工程](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-iPhone%E5%B7%A5%E7%A8%8B-1.44.0.zip) | iOS 16.4 及以上。解压后在 Mac 上用 Xcode 选择自己的团队和设备运行。[签名步骤](桃夭/App/iOS/README.md) |
-| 网页 1.44.0 | [下载离线单文件](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA.html) | 下载后用浏览器打开。原版文档和二维码中的私人试玩页需要访问权限。 |
+| Android 1.45.0 | [下载 APK](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-1.45.0.apk) | 安卓 10 及以上，使用新版系统 WebView。安装后可离线游玩。 |
+| iPhone 1.45.0 | [下载 Xcode 工程](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-iPhone%E5%B7%A5%E7%A8%8B-1.45.0.zip) | iOS 16.4 及以上。解压后在 Mac 上用 Xcode 选择自己的团队和设备运行。[签名步骤](桃夭/App/iOS/README.md) |
+| 网页 1.45.0 | [下载离线单文件](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA.html) | 下载后用浏览器打开。原版文档和二维码中的私人试玩页需要访问权限。 |
 | 仓鼠原版 1.0 | [米半两](米半两/游戏/说明.md) | 保留初版角色、玩法、源码和美术。 |
 
-安卓包已在断网的 Android 16 模拟器上从 1.43.0 覆盖升级，保留原订单、铜钱和口碑。iPhone 工程尚待签名与真机验证，仓库不提供签名 IPA。可用 [SHA-256 校验清单](桃夭/App/SHA256.txt) 核对四个 App 交付文件。
+安卓包已在断网的 Android 16 模拟器上从 1.44.0 覆盖升级，保留原订单、铜钱和口碑。iPhone 工程尚待签名与真机验证，仓库不提供签名 IPA。可用 [SHA-256 校验清单](桃夭/App/SHA256.txt) 核对四个 App 交付文件。
 
 ## 存档与换装
 
