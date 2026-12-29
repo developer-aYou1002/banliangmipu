@@ -159,6 +159,17 @@ function simulation(){
  const both=trail.advance(mail,[17,2]);assert.deepEqual(both.mission.mailed,[true])
  assert.deepEqual(pairStep.zone.mission.postmark,[17])
  assert.deepEqual(trail.advance(mail,[2,17]).mission.postmark,[2])
+ const basket={ice:[],wood:[],mission:trail.restore(360)}
+ const load=turn(first,17,22,[],unlit,basket).waves.at(-1).zone.mission
+ assert.deepEqual(load.packed,[3,0])
+ assert.equal(load.basket,1)
+ assert.deepEqual(trail.restore(360,load),load)
+ const binChain={ice:[],wood:[],mission:trail.restore(368)}
+ const before=trail.advance(binChain,[0,1,2],false,[],Array(25).fill('rice'))
+ const after=trail.advance(before,[3,4,5],true,[],Array(25).fill('rice'))
+ assert.equal(after.mission.packed[0],3)
+ assert(!('loading' in after.mission))
+ assert.deepEqual(trail.restore(360,{stage:360,basket:5,packed:[-1,9]}),basket.mission)
  const rates=[]
  const start=Math.max(1,Number(process.env.FROM||1))
  let worst=36
@@ -249,7 +260,16 @@ async function ui(){
  // 试学每种已上线的新机制，不改动主盘或任何真实库存。
  for(let level=101;level<=total;level+=20){
   await page.evaluate(level=>window.previewRoute(null,level),level)
-  if(level===341){
+  if(level===361){
+   const before=await page.innerText('#rScore')
+   await tap('#rBoard .rainBins button:nth-child(2)')
+   assert.equal(await page.innerText('#rScore'),before)
+   await shot('装笼')
+   await tap('#rBoard [data-i="17"]');await tap('#rBoard [data-i="22"]')
+   await page.waitForSelector('.rResult')
+   assert.match(await page.innerText('#rBoard .rainBins button:nth-child(2)'),/3\/3/)
+   assert.match(await page.innerText('#rBoard .rainBins button:nth-child(1)'),/0\/3/)
+  }else if(level===341){
    assert.equal(await page.locator('#rBoard .rainSeal').count(),2)
    await shot('对印')
    await tap('#rBoard [data-i="17"]');await tap('#rBoard [data-i="22"]')
@@ -303,6 +323,16 @@ async function ui(){
   else await restore(old(i,total))
   const prior=await read()
   assert.equal(prior.route.cursor,i)
+  if(i===360){
+   const choice='#square .rainBins button:nth-child(2)'
+   await tap(choice)
+   const chosen=await read()
+   assert.equal(chosen.challenge.used,prior.challenge.used)
+   assert.equal(chosen.route.mission.basket,1)
+   await page.reload();await tap('#dnPlay')
+   assert.equal(await page.locator(choice).getAttribute('aria-pressed'),'true')
+   await tap('#square .rainBins button:nth-child(1)')
+  }
   assert(await page.locator('#learn').evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1),'关卡目标溢出 '+(i+1))
   if(i===total-1||i===start)await shot('第'+(i+1)+'关')
   for(let tryNo=0;tryNo<14;tryNo++){

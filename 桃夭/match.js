@@ -42,7 +42,7 @@
       }
       if(!hits.length)continue
       const {blast,axes}=powers?resolve(next,hits,swap(powers,i,j),[j,i],zone?.mission):{blast:hits}
-      const cleared=zone?window.riverTrail.value(zone,blast,axes):0
+      const cleared=zone?window.riverTrail.value(zone,blast,axes,next):0
       const score=blast.length+10*blast.filter(x=>wanted.includes(next[x])).length+cleared
       if(!best || best.score<score) best={i,j,score}
     }
@@ -134,7 +134,7 @@
       const {born,blast,axes}=resolve(grid,hits,powers,waves.length?[]:[j,i],zone?.mission)
       const fired=blast.some(pos=>powers[pos])
       for(const pos of blast)counts[grid[pos]]=(counts[grid[pos]]||0)+1
-      const fall=collapse(grid,blast,bag)
+      const ingredients=grid,fall=collapse(grid,blast,bag)
       powers=fall.origin.map(src=>src<0?'':powers[src])
       // 在消除中心的补位食材上附加花炮，原食材仍然计入订单。
       for(const x in born){
@@ -147,7 +147,7 @@
       if(zone?.mission){
         const wave=waves.at(-1)
         wave.from=zone.mission
-        zone=wave.zone=window.riverTrail.advance(zone,blast,!hits.length||waves.length===12,axes)
+        zone=wave.zone=window.riverTrail.advance(zone,blast,!hits.length||waves.length===12,axes,ingredients)
       }
     }
     const reset=hits.length>0||!bestMove(grid,wanted)
@@ -182,7 +182,41 @@
     let busy=false,disposed=false,selected=-1,pointer=null,idle=0,pending=null
 
     const challenge=api.state.challenge
+    const rack=document.createElement('div')
+    rack.className='rainBins'
+    function drawBins(){
+      const m=api.obstacles().mission,bins=window.riverTrail.bins(m)
+      if(!bins){rack.remove();return}
+      if(!rack.isConnected)grid.after(rack)
+      bins.forEach(([food,limit],k)=>{
+        let b=rack.children[k]
+        if(!b){
+          b=document.createElement('button')
+          b.type='button'
+          rack.append(b)
+          b.onclick=()=>{
+            const cur=api.obstacles().mission
+            if(disposed||busy||!cur?.packed||cur.basket===k||b.disabled||grid.inert)return
+            cur.basket=k
+            if(root.id!=='rBoard')clearHint()
+            drawBins()
+            const msg='这步装'+labels[window.riverTrail.bins(cur)[k][0]]+(root.id==='rBoard'&&grid.querySelector('[data-move]')?'，交换亮格试试':'，最多三份')
+            announce.textContent=msg;api.sfx('tap');api.save();api.note(msg)
+          }
+        }
+        const key=[food,k,limit,m.packed[k],m.basket].join('-')
+        if(b.dataset.portion===key)return
+        b.dataset.portion=key
+        b.disabled=m.packed[k]>=limit
+        const active=m.basket===k&&!b.disabled
+        b.setAttribute('aria-pressed',active)
+        const item=document.createElement('img')
+        item.alt=labels[food];item.src=api.art[food]
+        b.replaceChildren(b.disabled?'✓':active?'本步':'选笼',item,m.packed[k]+'/'+limit)
+      })
+    }
     function draw(board,powers=challenge.powers){
+      drawBins()
       cells.forEach((el,i)=>{
         const type=powers[i]
         if(el.dataset.key===board[i]&&el.dataset.power===type)return
@@ -501,7 +535,7 @@
         for(const entry of timers){clearTimeout(entry.id);entry.resolve()}
         timers.clear()
         grid.getAnimations?.({subtree:true}).forEach(a=>a.cancel())
-        grid.remove()
+        grid.remove();rack.remove()
         settle()
       }
     }

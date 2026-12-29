@@ -193,3 +193,12 @@
 .mb-tile:has(.rainSeal) .rainPaddle:is(.p2,.p3){top:0;bottom:auto;right:0;left:auto}
 .mb-grid .mb-tile:has(.rainLetter){z-index:9;overflow:visible}
 .mb-tile .rainLetter{font:bold 7cqw/1 sans-serif;color:#964229;text-shadow:0 .5cqw .3cqw #d89232;left:0;bottom:0;background:#fff0c2;border-radius:15%}
+
+.mb-grid:has(+ .rainBins){height:86%;width:86%;margin:0 auto}
+.rainBins{height:14%;width:100%;display:flex;align-items:center;justify-content:center;gap:1.4cqw}
+#square .rainBins button,#page .rainBins button{width:47%;height:92%;padding:0;margin:0;display:flex;align-items:center;justify-content:center;gap:.8cqw;white-space:nowrap;background:#ffebc9;color:#82431d;border:0;border-radius:2cqw;font:bold 3.75cqw/1 sans-serif;box-shadow:inset 0 -1cqw 0 #bc68322e}
+#square .rainBins [aria-pressed=true],#page .rainBins [aria-pressed=true]{background:#176459;color:#fff6cd;outline:.45cqw solid #fff2ad;outline-offset:-.45cqw}
+.rainBins button img{height:80%;width:auto;aspect-ratio:1;object-fit:contain}
+
+#page .rainBins + .rResult{bottom:14%}
+#page .rainBins:has(+ .rResult){pointer-events:none}

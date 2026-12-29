@@ -183,7 +183,7 @@
     const title=['进货','带徒','升级']
     const tabs='<div class="mcRow mcTabs">'+title.map((t,i)=>btn('Tab'+i,t,i===tab?'mcPick':'')).join('')+'</div>'
     const banner='<div class="mcScene" data-up="'+m.rank+'"><span class="mcFace">'+face(m.who)+'</span><div class="mcStore"><b>'+ranks[m.rank]+' · '+crew[m.who]+'</b><span>'+s.coins+' 文　存货 '+used(m)+' / '+space[m.rank]+'</span></div></div>'
-    const html=heading('米铺大掌柜')+'<section id="mc">'+banner+(task?ask():tabs+[stock,train,upgrade][tab]())+
+    const html=heading('米铺大掌柜')+'<section id="mc">'+banner+(task?ask():tabs+(tab===2?'<div class="mcRow">'+btn('Stall','雨棚小摊 · '+(s.rainStall.open?'接着摆':'多蒸两份吗')+' ›','mcGreen')+'</div>':'')+[stock,train,upgrade][tab]())+
      '<div role="status">'+msg+'</div>'+(task?'':'<div class="mcRow">'+btn('Back','回桃花巷')+btn('Exit','回去招待','mcGreen')+'</div>')+'</section>'
     if(el('mc'))el('page').innerHTML=html
     else popup(html)
@@ -193,6 +193,7 @@
     title.forEach((t,i)=>on('Tab'+i,()=>{tab=i;show()}))
     goods.forEach((g,i)=>on('Kind'+i,()=>{sel=i;show()}))
     crew.forEach((h,i)=>on('Who'+i,()=>{m.who=i;done();show(h+'跟下一份添香单。')}))
+    on('Stall',()=>window.rainDesk.enter('rainStall',()=>show()))
     on('Auto',()=>{m.auto=!m.auto;done();show(m.auto?'已恢复添香':'新单先不用货')})
     for(const key of ['Buy','Multi','Return','Build'])on(key,()=>{task=key;show()})
     on('Cancel',()=>{task='';show()})
