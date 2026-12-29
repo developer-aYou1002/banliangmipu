@@ -1,0 +1,71 @@
+/* 同一件节物在故事、匣子和经营现场保持相同轮廓。 */
+.fcPiece{display:block;width:16cqw;height:16cqw;filter:drop-shadow(0 .55cqw .3cqw #59270652)}
+.fcCharm{position:absolute;left:1%;top:41%;height:13cqw;width:13cqw;pointer-events:none;transform-origin:50% -8%;z-index:1}
+.fcCharm .fcPiece{width:100%;height:100%}
+.fcCharm:before{content:'';position:absolute;left:48%;top:-4cqw;width:.52cqw;height:6cqw;background:#8b3a23}
+#dining:not([data-stage="0"]) .fcCharm{left:87%;top:40%;width:10cqw;height:10cqw}
+[data-season="0"] .tcAir:before,[data-season="1"] .tcAir:before,[data-season="2"] .tcAir:before,[data-season="3"] .tcAir:before{content:'';position:absolute;inset:0;opacity:.78}
+[data-season="0"] .tcAir:before{background:radial-gradient(ellipse at 0% 0%,#ffb3c69e,transparent 64%)}
+[data-season="1"] .tcAir:before{background:linear-gradient(160deg,#64d9b964,transparent,#84c76d88)}
+[data-season="2"] .tcAir:before{background:linear-gradient(140deg,#ed932ebd,transparent,#ed771887)}
+[data-season="3"] .tcAir:before{background:linear-gradient(#d5edffbd,#d6f0ff33,#fcfffdc4)}
+@media(prefers-reduced-motion:no-preference){
+ .fcCharm{animation:fcSway 3.1s ease-in-out alternate infinite}
+ .fcStage>.fcPiece{animation:fcBob 2.3s ease-in-out alternate infinite}
+}
+@keyframes fcSway{from{transform:rotate(-6deg)}to{transform:rotate(5deg)}}
+@keyframes fcBob{to{translate:0 -1.5cqw;rotate:-5deg}}
+#fcPage{font-size:3.84cqw}
+#fcPage .buttons{gap:2cqw}
+#fcPage .buttons button{font-size:3.9cqw;min-width:0;white-space:normal;min-height:11.8cqw;padding:1.3cqw}
+#fcTabs{display:flex;gap:1.5cqw;margin:1cqw 0 2.6cqw}
+#fcTabs button{flex:1;min-height:10cqw;border-radius:4cqw;color:#7c3b1b;background:#f5cf94;font-size:3.9cqw}
+#fcTabs button[aria-pressed=true]{background:var(--fest);color:#fffbd6}
+.fcStage{border:.6cqw solid #8b461d;position:relative;height:45cqw;background-size:cover;background-position:50% 69%;overflow:hidden;border-radius:4cqw;isolation:isolate}
+.fcStage:before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--wash),transparent 83%)}
+.fcS0{--wash:#ff9ac2ac}
+.fcS1{--wash:#2c6486ce}
+.fcS2{--wash:#ff9f32bd}
+.fcS3{--wash:#d0f5ffcf}
+.fcStage .fcFigure{position:absolute;left:5%;width:46%;height:82%;bottom:14%}
+.fcStage .peActor{width:100%;height:100%}
+.fcStage>.fcPiece{position:absolute;width:34%;height:66%;bottom:17%;right:11%;filter:drop-shadow(0 0 1.5cqw #ffdb77)}
+.fcStage span{position:absolute;bottom:0;left:0;right:0;background:#5d2e18dc;color:#ffedc4;padding:1.3cqw;line-height:1.26}
+.fcTag,#fcTip,.fcHelp{font-size:3.4cqw;line-height:1.5}
+.fcTag{color:var(--tea);background:#fff9df;border-radius:2.8cqw;padding:1.5cqw}
+.fcHelp{margin:2cqw auto}
+.fcReward{display:flex;align-items:center;gap:3cqw;padding:2.5cqw;background:#fffbea;text-align:left;border-radius:3cqw;line-height:1.55}
+.fcReward svg{flex:none;width:19cqw;height:19cqw}
+#fcPuzzle,#fcCards{display:grid;gap:1.6cqw}
+#fcCards{grid-template-columns:repeat(2,1fr)}
+#fcCards button,#fcPuzzle button{background:linear-gradient(#ffffe7,#ffdb9c);border:.45cqw solid #bb6b37;box-shadow:0 .7cqw #814120;min-height:12.7cqw;border-radius:3cqw;flex-direction:column;color:#783614;font-size:3.7cqw;padding:1.5cqw 0}
+#fcCards button span{font-size:3.3cqw;color:var(--tea)}
+#fcCards button:disabled svg{filter:grayscale(.8);opacity:.55}
+#fcCards svg{width:21cqw;height:21cqw}
+#fcPuzzle button[aria-pressed=true]{background:linear-gradient(#dbf5ce,#94d4c1);border-color:#378475;box-shadow:0 .7cqw #296754}
+#fcTip{min-height:10.2cqw;margin-top:2.5cqw;color:var(--fest)}
+.fcGame0{grid-template-columns:repeat(3,1fr)}
+.fcGame0 svg{width:19cqw;height:19cqw}
+.fcGame1{grid-template-columns:repeat(4,1fr)}
+#fcPuzzle.fcGame1 button{background:#b1e4dd;border-color:#438275;box-shadow:0 .6cqw #2a6c61;font-size:4.3cqw}
+#fcPuzzle.fcGame1 button:disabled{background:#efc780;border-color:#9e6f39}
+.fcGame1 svg{width:10cqw;height:10cqw}
+.fcGame2,.fcGame3{grid-template-columns:repeat(5,1fr)}
+#fcPuzzle.fcGame2 button{width:13cqw;height:13cqw;border-radius:50%;border:1cqw double #bd7031}
+.fcGame3 svg{height:15cqw;width:100%}
+.fcGame3 [aria-pressed=false] svg{filter:grayscale(1)}
+#fcTasks>div{display:grid;grid-template-columns:1fr auto;text-align:left;margin:3.2cqw 0;gap:1cqw}
+#fcTasks progress{width:100%;height:3cqw;grid-column:1/-1;accent-color:var(--tea)}
+#fcTasks span{color:var(--tea)}
+#townHall .tcScene{height:30cqw}
+#townHall .tcScene>div:not(.tcSky){width:36%;right:1.5cqw}
+#townHall .tcScene>strong{font-size:3.05cqw;top:1.3cqw}
+#townHall .tcScene>span{padding:1cqw 1.5cqw;bottom:1.2cqw;font-size:3.15cqw;width:57%}
+#townHall .tcScene>span b{display:inline;margin-right:1.2cqw}
+#townHall .tcExtras button{min-height:12cqw;padding:.8cqw .4cqw}
+#townHall .tcHours svg{height:11.4cqw}
+#townHall .tcPaper{margin:1.6cqw auto;font-size:3.35cqw}
+#townHall .tcInfo{font-size:3.3cqw;min-height:9.4cqw}
+/* 余额超过三位后留出数字的空间，点账本可查看完整数额。 */
+#dining .dnTop #dnLedger[data-long] svg{display:none}
+#dining .dnTop #dnLedger[data-long]{padding-inline:1cqw;font-size:3.05cqw;font-variant-numeric:tabular-nums}

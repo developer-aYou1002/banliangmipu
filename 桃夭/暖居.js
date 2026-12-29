@@ -79,7 +79,7 @@
   const pet=()=>s.farm.pet
   const petName=()=>pet()==='cat'?'橘饼':'芝麻'
   const increment=v=>Math.min(Number.MAX_SAFE_INTEGER,v+1)
-  const summary=()=>r.guest?hosts[r.guest.id][0]+'在等你':'暖阁 · 收到 '+r.visits.filter(Boolean).length+'/4 份伴手礼'
+  const summary=()=>r.guest?hosts[r.guest.id][0]+'在等你':'已收 '+r.visits.filter(Boolean).length+'/4 份伴手礼'
   let back,mode,chosen,draft,undo,offset,petX,petY
   const btn=(id,text,style='')=>'<button id="cz'+id+'" class="'+style+'">'+text+'</button>'
   const bind=(id,handler)=>{$('cz'+id).onclick=handler}
@@ -345,7 +345,7 @@
    bind('Back',()=>show('home','下个时段还能再约，也可以请别的街坊。'))
    bind('Gift',()=>{if(!first)return show('album');edit();select(i+4)})
   }
-  return {open,summary}
+  return {open,summary:()=>r.guest||count(s)?summary():'布置家，邀街坊'}
  }
  return {init,read,count,mount,yard}
 })()

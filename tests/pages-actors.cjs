@@ -1,4 +1,4 @@
-// 在本地重现 1.44.0 → 1.45.0 的 Pages 更新。FROM=1.40.0 至 1.43.0 复测旧档。
+// 在本地重现 1.45.0 → 1.50.0 的 Pages 更新。FROM=1.40.0 至 1.44.0 复测旧档。
 // BROWSER=chrome 或 webkit，EVIDENCE 可选。外部运行时用 MIPU_REPO 指定仓库，MIPU_DOCS 指定待测站点目录。
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict')
@@ -14,9 +14,10 @@ const builds=new Map([
  ['1.41.0',['0f0c3255abd38b99e8cae9432aadddc3db428017','f1106480f8567ecd']],
  ['1.42.0',['cbc749ccc9c3559c28ed57319cca80b980733269','98c0589d023f803b']],
  ['1.43.0',['b341a4adf1e3e1ea4d897a39daf7a945050db72a','9224360c3af3b0f9']],
- ['1.44.0',['e76131ca338716ca058d447aee859036e6ed5990','9ac3eb50ca1fcf87']]
+ ['1.44.0',['e76131ca338716ca058d447aee859036e6ed5990','9ac3eb50ca1fcf87']],
+ ['1.45.0',['93d7bb50440b8797c2aec30fbcf1926f561cd466','4405629c46903826']]
 ])
-const release=process.env.FROM||'1.44.0'
+const release=process.env.FROM||'1.45.0'
 assert(builds.has(release),'不支持的旧版 '+release)
 const [oldRef,oldId]=builds.get(release)
 const minor=Number(release.split('.')[1])
@@ -31,7 +32,7 @@ assert.equal(old.get('index.html').includes('peActor'),!legacy)
 assert.equal(old.get('index.html').includes('miPaint'),painted)
 assert.equal(old.get('index.html').includes('data-welcome'),welcome)
 assert.equal(old.get('index.html').includes('tableFriends'),minor>=44)
-assert(!old.get('index.html').includes('window.neighborBonds'))
+assert.equal(old.get('index.html').includes('window.neighborBonds'),minor>=45)
 assert(next.get('index.html').includes('window.neighborBonds'),'本版站点缺少同桌好感')
 assert(next.get('index.html').includes('tableFriends'))
 assert(next.get('index.html').includes('miPaint'),'本版站点缺少 miPaint')
@@ -124,7 +125,8 @@ async function run(){
   assert.equal(before.dining.seats[0].picked,1)
   assert.equal(before.dining.served,3)
   assert.deepEqual(before.regulars.visits,[0,1,1,1])
-  assert.equal(before.friendships,undefined)
+  if(minor<45)assert.equal(before.friendships,undefined)
+  else assert(before.friendships.pairs)
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller)
   await page.evaluate(async key=>{await (await caches.open(key)).put('/another-project/data',new Response('保留'))},other)
   assert((await ids()).includes(own(from)))
@@ -160,8 +162,12 @@ async function run(){
   assert.deepEqual(after.regulars,before.regulars,'保留街坊到访次数、招牌菜与印章')
   assert(await page.evaluate(()=>!!window.neighborBonds),'断网重开未加载同桌好感模块')
   const emptyPairs=Object.fromEntries(['01','02','03','12','13','23'].map(k=>[k,{talk:0,share:0,dates:0}]))
-  assert.deepEqual(after.friendships.pairs,emptyPairs,'不能把个人到访折算成两位街坊的交情')
-  assert.deepEqual(after.friendships.line,[])
+  assert.deepEqual(after.friendships.pairs,before.friendships?.pairs||emptyPairs,'升级不能多算或清空同桌好感')
+  assert.deepEqual(after.friendships.line,before.friendships?.line||[])
+  await page.locator('#townEntry').tap()
+  await page.locator('#townSeasons').tap()
+  await page.locator('#fcStart').waitFor()
+  await page.locator('#fcExit').tap()
   assert.equal(after.coins,before.coins)
   assert.equal(after.suit,before.suit)
   assert.equal(after.mido.wear,before.mido.wear)
@@ -208,7 +214,7 @@ async function run(){
   await shot('离线新客互答')
   assert.deepEqual((await data()).dining,paid.dining)
   assert.deepEqual(errors,[])
-  console.log('PASS',wk?'WebKit':'Chrome',oldRef.slice(0,7),from,'→',to,'旧页拒绝混装，重试切换，300 关，保留旧版三次到访，六对好感从零起步，原址断网桃花糕续单，分食、道谢、结账 18 文、再次离线重开和新客互答，保留其他应用缓存')
+  console.log('PASS',wk?'WebKit':'Chrome',oldRef.slice(0,7),from,'→',to,'旧页拒绝混装，重试切换，300 关，保留旧版三次到访，六对好感正确迁移，离线过节入口，原址断网桃花糕续单，分食、道谢、结账 18 文、再次离线重开和新客互答，保留其他应用缓存')
  }finally{await browser?.close();server.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

@@ -264,7 +264,7 @@
    view.onpointercancel=()=>{start=undefined}
    update();atShop()
   }
-  return {open,summary}
+  return {open,summary:()=>all()?summary():'逛四家小铺'}
  }
  return {read,init,mount,count}
 })()

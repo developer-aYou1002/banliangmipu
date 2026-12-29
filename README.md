@@ -1,5 +1,9 @@
 # 半两米铺
 
+## 1.50.0 四季桃花巷
+
+点米铺顶端的「桃花巷」，进入「四季桃花巷」过节、看珍藏和手账。每三个游戏日换季，也能直接歇到下一季。春天扎花环，夏天放荷灯，秋天分月饼，冬天点灯笼。四件节物能挂在米铺，八篇故事可以补收。集齐四件节物和手账四枚章还有一只四季风铃。
+
 ## 1.49.0 米铺大掌柜
 
 在桃花巷点「米铺大掌柜」看时价、买货、选当班帮手。新接单可自动添香，已接的菜不改价。未使用的货能按买价退回。帮手练熟后更会搭配，累计添香 3、10、24 单后可花铜钱升级货架，最后挂上金穗老字号。
@@ -284,16 +288,16 @@
 
 | 版本 | 文件 | 使用方法 |
 | --- | --- | --- |
-| Android 1.45.0 | [下载 APK](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-1.45.0.apk) | 安卓 10 及以上，使用新版系统 WebView。安装后可离线游玩。 |
-| iPhone 1.45.0 | [下载 Xcode 工程](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-iPhone%E5%B7%A5%E7%A8%8B-1.45.0.zip) | iOS 16.4 及以上。解压后在 Mac 上用 Xcode 选择自己的团队和设备运行。[签名步骤](桃夭/App/iOS/README.md) |
-| 网页 1.45.0 | [下载离线单文件](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA.html) | 下载后用浏览器打开。原版文档和二维码中的私人试玩页需要访问权限。 |
+| Android 1.50.0 | [下载 APK](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-1.50.0.apk) | 安卓 10 及以上，使用新版系统 WebView。安装后可离线游玩。 |
+| iPhone 1.50.0 | [下载 Xcode 工程](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-iPhone%E5%B7%A5%E7%A8%8B-1.50.0.zip) | iOS 16.4 及以上。解压后在 Mac 上用 Xcode 选择自己的团队和设备运行。[签名步骤](桃夭/App/iOS/README.md) |
+| 网页 1.50.0 | [下载离线单文件](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA.html) | 下载后用浏览器打开。原版文档和二维码中的私人试玩页需要访问权限。 |
 | 仓鼠原版 1.0 | [米半两](米半两/游戏/说明.md) | 保留初版角色、玩法、源码和美术。 |
 
-安卓包已在断网的 Android 16 模拟器上从 1.44.0 覆盖升级，保留原订单、铜钱和口碑。iPhone 工程尚待签名与真机验证，仓库不提供签名 IPA。可用 [SHA-256 校验清单](桃夭/App/SHA256.txt) 核对四个 App 交付文件。
+安卓包已在断网的 Android 16 模拟器上从 1.45.0 覆盖升级到 1.50.0。正在备料的紫薯糕、铜钱、口碑和同桌好感都保留了。iPhone 工程尚待签名与真机验证，仓库不提供签名 IPA。可用 [SHA-256 校验清单](桃夭/App/SHA256.txt) 核对四个 App 交付文件。
 
 ## 存档与换装
 
-在 App 里点左上角齿轮进入「存档管理」，导出 JSON 并传到另一台手机，导入时先核对两份进度。网页和 App 各自保存进度。卸载、清除数据或更换应用签名前请先备份。
+在米铺点右上角齿轮，选择「存档管理」，导出 JSON 并传到另一台手机，导入时先核对两份进度。网页和 App 各自保存进度。卸载、清除数据或更换应用签名前请先备份。
 
 [游戏玩法和 30 套衣装](桃夭/说明.md) · [App 操作与验收](桃夭/App/说明.md) · [桃夭 1.5.0 归档](桃夭/历史版本/1.5.0) · [桃夭 1.4.1 归档](桃夭/历史版本/1.4.1) · [桃夭 1.4 归档](桃夭/历史版本/1.4) · [桃夭 1.3 归档](桃夭/历史版本/1.3) · [桃夭 1.2 归档](桃夭/历史版本/1.2) · [桃夭 1.1 归档](桃夭/历史版本/1.1) · [米半两 1.0 归档](米半两/游戏/历史版本/1.0)
 

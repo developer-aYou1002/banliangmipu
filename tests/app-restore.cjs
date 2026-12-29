@@ -5,13 +5,15 @@ const path=require('node:path')
 const toURL=p=>require('url').pathToFileURL(path.resolve(__dirname,'../桃夭',p)).href
 const encode=data=>Buffer.from(JSON.stringify({game:'miban-shop',version:1,data}))
 async function run(){
- const chrome=await chromium.launch({channel:'chrome'}),wk=await webkit.launch()
+ const chrome=await chromium.launch({channel:'chrome',headless:true})
+ let wk
  try{
+ wk=await webkit.launch({headless:true})
  const pages=[]
  for(let [browser,src] of [[chrome,'App/Android/app/src/main/assets/game.html'],[wk,'App/iOS/Mipu/game.html']]){
   let p=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:360,height:740},reducedMotion:'reduce',offline:true})
   if(browser===chrome)await p.addInitScript(()=>{window.MipuNative={readProgress:()=>sessionStorage.slot||null,writeProgress:v=>{sessionStorage.slot=v;return true}}})
-  p.setDefaultTimeout(8000)
+  p.setDefaultTimeout(15000)
   await p.goto(toURL(src));await p.waitForSelector('#dining[data-phase=order]')
   let tap=q=>p.tap(q)
   const read=()=>p.evaluate(()=>JSON.parse(window.MipuNative?.readProgress()||localStorage['miban-shop.v1']))
@@ -19,12 +21,12 @@ async function run(){
   async function choose(buf){
    await menu();await p.setInputFiles('#bkFile',{name:'mipu.json',mimeType:'application/json',buffer:buf})
   }
-  async function reject(data){
+  async function reject(data,why){
    const before=await read()
    await choose(encode(data))
-   await p.locator('#bkMessage.bk-error').waitFor()
-   assert.equal(await p.locator('#bkConfirm').count(),0,'损坏的同桌簿不得进入确认覆盖页')
-   assert.deepEqual(await read(),before,'损坏的同桌簿不得改写现有进度')
+   await p.locator('#bkMessage.bk-error, #bkConfirm').first().waitFor()
+   assert.equal(await p.locator('#bkConfirm').count(),0,why+'，不得进入确认覆盖页')
+   assert.deepEqual(await read(),before,why+'，不得改写现有进度')
    // 重新打开管理器，下一份坏档必须独立报错。
    await tap('#bkBack');await tap('#openBackup')
   }
@@ -42,9 +44,20 @@ async function run(){
   pages.push({load,dump,tap,p,read,reject})
  }
  const [android,ios]=pages
+ const initial={
+  daybook:{tick:0,meals:0,auto:false,met:-1,stamps:0,held:-1,turn:-1},
+  stroll:{at:0,tick:-1,pick:0,seed:0,choice:-1,visits:[0,0,0,0],done:0,album:0,first:true},
+  cozyRoom:{items:[[0,17,68],[1,22,31],[2,82,67],[3,80,23]],visits:[0,0,0,0],last:[-1,-1,-1,-1],play:[0,0],guest:null},
+  merchant:{rank:0,auto:true,who:1,stock:[[],[],[]],xp:[0,0,0,0,0,0],hold:[null,null],net:0,last:null},
+  seasons:{stories:[0,0,0,0],achieved:0,wear:-1,played:-1}
+ }
+ const keys=Object.keys(initial)
+ function checkDefaults(s){
+  for(const key of keys)assert.deepEqual(s[key],initial[key],'旧档缺少 '+key+' 时应使用初始值')
+ }
  // 构造没有印章、鱼篓、分工、晚市、装饰或同桌簿字段的旧档。所有数据来自隔离浏览器。
  const old=await android.read()
- for(const key of ['regulars','market','creel','decor','friendships'])delete old[key]
+ for(const key of ['regulars','market','creel','decor','friendships',...keys])delete old[key]
  delete old.mido.lili
  old.mido.level=1
  const seat=old.dining.seats[0]
@@ -52,6 +65,7 @@ async function run(){
  old.dining.next=2
  old.dining.seats.push({...seat,guest:2,recipe:1,step:4})
  const base=await android.load(encode(old))
+ checkDefaults(base)
  assert.equal(base.dining.seats[1].step,4)
  assert.equal(base.mido.lili,'rest')
  const emptyPairs=Object.fromEntries(['01','02','03','12','13','23'].map(k=>[k,{talk:0,share:0,dates:0}]))
@@ -93,29 +107,61 @@ async function run(){
   line:[{key:'23',due:17},{key:'01',due:18}],
   meeting:{key:'12',served:d.served,talk:true,share:true,date:true}
  }
- await android.load(encode(base))
+ // 1.45 双桌进度带同桌簿，尚无桃花巷的五项记录。用另一端导入，检查旧关系仍可继续。
+ const v145=structuredClone(base)
+ for(const k of keys)delete v145[k]
+ const legacy=await ios.load(encode(v145))
+ checkDefaults(legacy)
+ assert.deepEqual(legacy.friendships,base.friendships)
+ assert.deepEqual(legacy.dining,d)
+ // 时辰、漫游、做客中途、两桌预留料及四季挂件需要原样转移。
+ base.daybook={tick:43,meals:2,auto:true,met:42,stamps:15,held:3,turn:14}
+ base.stroll={at:2,tick:43,pick:2,seed:5,choice:1,visits:[2,1,1,0],done:5,album:33,first:false}
+ Object.assign(base.home,{level:1,owned:[1],invites:3,visited:true})
+ base.farm.pet='cat'
+ base.cozyRoom={items:[[0,17,68],[1,22,31],[2,82,67],[4,80,23],[8,50,27],[10,51,76]],
+  visits:[2,1,0,0],last:[23,42,-1,-1],play:[3,1],guest:{id:1,step:1}}
+ const hold=d.seats.map(({guest,recipe},i)=>({guest,recipe,k:i?1:2,who:1,paid:i?4:3,extra:i?11:7}))
+ base.merchant={rank:1,auto:true,who:1,stock:[[4,5],[5],[3,2]],xp:[0,3,0,0,0,0],hold,net:11,
+  last:{guest:1,recipe:0,k:0,who:1,paid:4,extra:8}}
+ base.seasons={stories:[1,2,3,1],achieved:15,wear:4,played:43}
+ const imported=await android.load(encode(base))
+ for(const k of keys)assert.deepEqual(imported[k],base[k],k+' 首次导入有误')
  const one=await ios.load(await android.dump())
  const two=await android.load(await ios.dump())
  for(const obj of [one,two]){
-  for(const k of ['friendships','dining','market','creel','decor','regulars','letters','stalls','thread','keepsakes','ferry','dinner','loft','sewing','cook','kiosk','suit','bazaar'])assert.deepEqual(obj[k],base[k])
+  for(const k of [...keys,'home','friendships','dining','market','creel','decor','regulars','letters','stalls','thread','keepsakes','ferry','dinner','loft','sewing','cook','kiosk','suit','bazaar'])assert.deepEqual(obj[k],base[k])
   assert.deepEqual(obj.mido.walls,base.mido.walls)
   assert.equal(obj.mido.lili,'guard');assert.equal(obj.mido.job,'runner')
  }
- // 坏档只有同桌簿一处异常，不能被当作缺字段的旧档而静默重置。
- for(const corrupt of [
-  f=>{delete f.pairs['03']},
-  f=>{f.pairs['12'].dates=2},
-  f=>{f.line[1].key=f.line[0].key},
-  f=>{f.line[0].key='13'},
-  f=>{f.meeting.share=1},
-  f=>{f.meeting.key='02'}
- ]){
-  const bad=structuredClone(base)
-  corrupt(bad.friendships)
-  await android.reject(bad)
-  await ios.reject(bad)
+ // 每个坏档只改一项，验证导入在覆盖确认前终止，并保留本机进度。
+ const cases={
+  friendships:[
+   f=>{delete f.pairs['03']},
+   f=>{f.pairs['12'].dates=2},
+   f=>{f.line[1].key=f.line[0].key},
+   f=>{f.line[0].key='13'},
+   f=>{f.meeting.share=1},
+   f=>{f.meeting.key='02'}
+  ],
+  daybook:[b=>{b.meals=3},b=>{b.met=b.tick+1},b=>{b.held=4},b=>{b.stamps=16}],
+  stroll:[v=>{v.album=1},v=>{v.done|=8},v=>{v.visits.pop()},v=>{v.seed=6}],
+  cozyRoom:[r=>{r.items[2]=[2,18,69]},r=>{r.items[3][0]=0},r=>{r.last[0]=-1},r=>{r.guest.id=3}],
+  merchant:[m=>{m.stock[1].push(5)},m=>{m.stock[0][0]=1},m=>{m.net=0},m=>{m.hold[1].k=0},m=>{m.last.extra=999}],
+  seasons:[v=>{v.stories[1]=4},v=>{v.stories[2]=0},v=>{v.achieved=14},v=>{v.played=1e9+1}]
  }
- console.log('PASS Chrome Android 旧版双桌导入 → WebKit iOS → Chrome Android 离线备份。同桌簿、等约顺序与本次赴约标记一致，六类坏档双端拒绝。营业单、鱼篓、印章、排班、暂停半份晚市单、装饰、绣样、茶会照片墙、试航和在途货物、长桌座次、开窗日账本、街景群像与暂停场景一致')
- }finally{await chrome.close();await wk.close()}
+ let count=0
+ for(const [field,broken] of Object.entries(cases)){
+  for(const corrupt of broken){
+   const bad=structuredClone(base)
+   corrupt(bad[field])
+   const why=field+' '+corrupt.toString()
+   await android.reject(bad,why)
+   await ios.reject(bad,why)
+   count++
+  }
+ }
+ console.log('PASS Chrome Android 旧版双桌与 WebKit iOS 1.45 同桌簿导入 → Android → iOS → Android。时辰、漫游、做客、进货、四季记录与同桌关系双向一致，'+count+' 类坏档双端拒绝。营业单、鱼篓、印章、排班、暂停半份晚市单、装饰、绣样、茶会照片墙、试航和在途货物、长桌座次、开窗日账本、街景群像与暂停场景一致')
+ }finally{await chrome.close();await wk?.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

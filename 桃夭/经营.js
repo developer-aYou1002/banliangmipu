@@ -86,7 +86,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    '<div class="dnDaily"><div>今日三星单　'+Math.min(3,d.perfect)+' / 3<small>每日刷新，奖励另计</small></div><button id="dnBonus" '+(readyGift()?'':'disabled')+'>'+icon('coin')+reward+'</button></div>'+
    '<div class="dnWaiting">'+window.portraits[next.guest]+'<div>下一位 · '+guestName(next)+'<small>想吃'+menu[next.recipe][0]+' · 候位中</small></div>'+plate(next.recipe)+'</div>'+
    '<p>'+(n?'点桌牌切换，趁一桌烹饪时招呼另一桌。':'扩建到水巷食堂，就能同时招待两桌。')+'<br>按提示各选一份食材。每错一次少一星，保底一星，每星多得 2 文。客人会等你回来。</p>'+
-   '<div class="dnProgress">累计堂食 '+d.served+' 单 · 闯关 '+s.orders+' 单<br>'+(n===2?'月下庭院已开张，九道菜全解锁':('合计满 '+[5,15][n]+' 单，花 '+[90,200][n]+' 文开'+stages[n+1]))+'</div>'+
+   '<div class="dnProgress">现有 '+s.coins+' 文 · 累计堂食 '+d.served+' 单 · 闯关 '+s.orders+' 单<br>'+(n===2?'月下庭院已开张，九道菜全解锁':('合计满 '+[5,15][n]+' 单，花 '+[90,200][n]+' 文开'+stages[n+1]))+'</div>'+
    '<div class="buttons"><button class="soft" id="dnReturn">回去招待</button><button id="dnManage" class="primary">'+(n===2?'安排铺务':'去铺务扩建')+'</button></div></section>')
   document.querySelector('#dnReturn').onclick=hide
   document.querySelector('#dnManage').onclick=()=>{hide();mido.shop()}
@@ -192,7 +192,10 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   window.townDay.paint(root)
   window.alleyBook.hud()
   window.kiosk.hud()
-  find('#dnLedger span').textContent=s.coins
+  const balance=find('#dnLedger')
+  balance.querySelector('span').textContent=s.coins>=1e8?Math.floor(s.coins/1e7)/10+'亿':s.coins>=1e6?Math.floor(s.coins/1e4)+'万':s.coins
+  balance.toggleAttribute('data-long',s.coins>=1000)
+  balance.setAttribute('aria-label','余额 '+s.coins+' 文，查看今日堂食账本')
   const quick=find('#dnNight')
   if(quick){
    quick.textContent=s.market.run?'续摊':'晚市'

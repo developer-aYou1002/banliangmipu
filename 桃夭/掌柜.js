@@ -213,7 +213,7 @@
    }
    show()
   }
-  return {open,summary:()=>ranks[m.rank]+' · '+used(m)+'/'+space[m.rank]+' 格'}
+  return {open,summary:()=>!total(m)&&!used(m)&&!m.hold.some(Boolean)?'进货，带徒弟':ranks[m.rank]+' · '+used(m)+'/'+space[m.rank]+' 格'}
  }
  return {init,read,count,mount,reserve,bonus,finish,paint}
 })()

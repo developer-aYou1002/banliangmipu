@@ -41,7 +41,7 @@
    if(!(b.stamps>>c.phase&1)){
     const e=document.getElementById('townEntry')
     if(e){
-     e.dataset.gift=notes[c.phase][2]+' +1'
+     e.dataset.gift=notes[c.phase][2]+' +1'+(b.stamps?'':' · 点这里逛巷')
      setTimeout(()=>{delete e.dataset.gift},2250)
     }
    }
@@ -82,7 +82,9 @@
   }
   function paint(root){
    const e=root.querySelector('#townEntry')
-   if(!e||e.dataset.tick===String(b.tick))return
+   if(!e)return
+   window.seasons.paint(root,s)
+   if(e.dataset.tick===String(b.tick))return
    const c=now(s)
    e.dataset.tick=c.tick
    e.setAttribute('aria-label','桃花巷 · 第 '+c.day+' 天 · '+c.period+' · '+c.weather)
@@ -105,7 +107,7 @@
    const plan=hosts.map((id,i)=>'<button data-hour="'+i+'" aria-pressed="'+(i===n)+'">'+window.portraits[id]+'<span>'+periods[i]+'</span><b>'+name(id)+'</b>'+(b.stamps>>i&1?'<em>✓</em>':'')+'</button>').join('')
    const links=extras.map(x=>'<button id="'+x.id+'"><strong>'+x.title+'</strong><small>'+(x.view.summary()||x.label)+' ›</small></button>').join('')
    popup(heading('桃花巷')+'<section id="townHall">'+
-    '<div class="tcScene">'+atmosphere(c)+'<strong>'+skyIcon(c)+'第 '+c.day+' 天 · '+c.period+' · '+c.weather+'</strong><div>'+window.visitorSprites[g]+'</div><span><b>'+name(g)+'</b>'+line+'</span></div>'+
+    '<div class="tcScene">'+atmosphere(c)+'<strong>'+skyIcon(c)+'春夏秋冬'[c.season]+' · 第 '+c.day+' 天 · '+c.period+' · '+c.weather+'</strong><div>'+window.visitorSprites[g]+'</div><span><b>'+name(g)+'</b>'+line+'</span></div>'+
     '<div class="tcExtras">'+links+'</div><div class="tcLine">街坊作息<span>时辰笺 '+count()+' / 4</span></div><div class="tcHours">'+plan+'</div>'+
     '<div class="tcPaper" id="townStory" aria-live="polite"></div>'+
     '<div class="tcInfo" role="status">'+(message||'再结 '+(3-b.meals)+' 单到'+periods[(n+1)%4]+'。歇一歇也能换时辰，手里的单会保留。')+'</div>'+
@@ -126,14 +128,17 @@
    preview(n)
    for(const btn of hall.querySelectorAll('[data-hour]'))btn.onclick=()=>preview(+btn.dataset.hour)
    $('townRest').onclick=()=>{
-    keepQueue();b.tick++;b.meals=0;save();sfx('tap');refresh()
+    advance(b.tick+1)
     const after=now(s)
     open(weatherLines[skies.indexOf(after.weather)]+' 再结 3 单到'+periods[(after.phase+1)%4]+'。')
    }
    $('townExit').onclick=()=>{hide();refresh()}
    for(const x of extras)$(x.id).onclick=()=>x.view.open(()=>open())
   }
-  return {bind,paint,open}
+  function advance(tick){
+   keepQueue();b.tick=tick;b.meals=0;save();sfx('tap');refresh()
+  }
+  return {bind,paint,open,advance}
  }
  return {now,init,prefer,read,settle,mount,slots,skyIcon}
 })()
