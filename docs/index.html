@@ -1171,6 +1171,15 @@ svg.swSheep{display:block;width:100%;height:100%;overflow:visible;pointer-events
  #page:has(.rNav)>p{font-size:3.5cqw;line-height:1.35;margin:1cqw 0}
 }
 
+.mb-tile .rainSeal{width:44%;height:43%;font:900 4.9cqw/1 sans-serif;color:#fffce1;left:0;bottom:0;border-radius:30%;border:.5cqw solid #fff2d7;outline:.3cqw dashed currentColor;outline-offset:-.66cqw;box-shadow:0 .3cqw .25cqw #672f1e}
+.rainSeal.ink0{background:#ba3b45}
+.rainSeal.ink1{background:#185f7a}
+.rainSeal.ink2{background:#7b4584}
+.rainSeal.ink3{background:#2d6e39}
+.mb-tile:has(.rainSeal) .rainPaddle:is(.p2,.p3){top:0;bottom:auto;right:0;left:auto}
+.mb-grid .mb-tile:has(.rainLetter){z-index:9;overflow:visible}
+.mb-tile .rainLetter{font:bold 7cqw/1 sans-serif;color:#964229;text-shadow:0 .5cqw .3cqw #d89232;left:0;bottom:0;background:#fff0c2;border-radius:15%}
+
 /* 玉瓷盘，空格压一朵浅色五瓣梅。 */
 .mg-board {
   width:100%;
@@ -3793,6 +3802,43 @@ svg.iceCup{display:block;width:12cqw;height:12cqw;margin:auto;flex:none}
 @keyframes pdTie{24%,73%{transform:translateY(-15px) rotate(-3deg)}45%{transform:translateY(2px)}}
 @keyframes pdWave{24%,73%{transform:translateY(-15px) rotate(6deg)}45%{transform:translateY(2px)}}
 @keyframes pdLight{50%{transform:scaleY(.38)}}
+
+#ryPage{font-size:3.9cqw;line-height:1.48}
+.ryHint{border:.35cqw solid #e8bd79;background:#fff9e1;color:#74371e;border-radius:2.6cqw;font-size:3.6cqw;margin:1.8cqw 0;padding:1.8cqw 2cqw;text-align:left}
+#ryStops{display:grid;gap:2cqw;margin:2.5cqw auto}
+#ryStops button,#ryBond{display:grid;grid-template-columns:18% 1fr 23%;font-size:3.9cqw;align-items:center;gap:1cqw;background:#ffedbe;color:#793917;border-radius:2.6cqw;border:.4cqw solid #a86331;padding:3.1cqw 1cqw;box-shadow:0 .55cqw #b46b3d}
+#ryStops i{font:800 3.35cqw var(--kai);color:var(--tea)}
+#ryStops button:not(:disabled) i{background:var(--tea);border-radius:2cqw;padding:1.5cqw .25cqw;color:#fffbde}
+#ryPlace{background-size:cover;background-position:50% 42%;border-radius:3.2cqw;min-height:37cqw;position:relative;isolation:isolate;overflow:hidden;border:.4cqw solid #bf834d}
+#ryPlace:after{position:absolute;content:'';bottom:0;left:0;right:0;height:22%;background:linear-gradient(#fbca84,#e5a567);z-index:-1}
+#ryPlace .ysSun{position:absolute;width:60%;left:20%;top:-4%;height:84%;transform-origin:50% 80%;transform:rotate(-8deg)}
+.ryWho{position:absolute;display:block;bottom:0;width:36%;height:78%;left:3%;cursor:pointer;transform-origin:bottom}
+.ryWho+.ryWho{left:61%}
+.ryWho svg{display:block;overflow:visible;width:100%;height:84%}
+.ryWho b{position:absolute;bottom:2%;left:18%;width:64%;border-radius:3cqw;color:#fff4c4;background:#763514;font-size:3.1cqw;line-height:1.44}
+.ryItem{position:absolute;left:40%;bottom:8%;width:20%;filter:drop-shadow(0 .5cqw .4cqw #51270966)}
+#ryText{font-size:3.8cqw;margin:2cqw auto;text-align:left}
+.rySend,.ryReview{display:grid;gap:1.6cqw;margin:2.5cqw auto}
+.ryReview{grid-template-columns:1fr 1fr}
+#page #ryPage button{font-size:3.8cqw;min-height:11cqw;padding:1.4cqw .4cqw}
+#page #ryPage .buttons{margin:1.8cqw auto .5cqw}
+#ryBond{width:100%;display:flex;justify-content:center;margin:1.9cqw auto;font-size:3.4cqw;padding:1.3cqw;color:#894121}
+#ryPage .ryFriend{font-size:3.55cqw;color:var(--tea)}
+@media(prefers-reduced-motion:no-preference){
+.ryAct .ryItem{animation:ryGive 1.8s ease-in-out both}
+.ryAct[data-k="1"] .ryItem{animation-direction:reverse}
+.ryAct .ysSun{animation:ryTilt 2s ease-in-out both}
+.ryAct .ryWho:first-of-type{animation:ryLean 1.8s ease}
+.ryAct .ryWho+.ryWho{animation:ryTake 1.8s ease .3s}
+}
+@keyframes ryGive{0%{transform:translate(-79%,-10%) rotate(-9deg)}48%{transform:translate(0,-45%)}80%{transform:translate(70%,-10%)}}
+@keyframes ryTilt{0%{transform:rotate(-14deg)}50%{transform:rotate(12deg)}}
+@keyframes ryLean{45%{transform:rotate(5deg) translateX(10%)}}
+@keyframes ryTake{50%{transform:rotate(-5deg) translateX(-10%)}}
+#ryStops button.ryNext:not(:disabled){background:#e0f0d2;border-color:#277058;box-shadow:0 .55cqw #306049}
+#ryStops button:not(.ryNext) i{background:#fffae9;color:#935336}
+#ryStops button:disabled{opacity:.65}
+.ryWho:focus-visible{outline:.6cqw solid #ffefaa}
 </style>
 </head>
 <body>
@@ -6421,6 +6467,31 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
    ['跟着水流走','43003',14,[-6,12,18],'row',{wheels:[8],canopies:[13,18]},[3,7,9]],
    ['水光映桃花','50304',14,[7,11,-13,17],'col',{wheels:[16,8],canopies:[12]},[5,9,15,19],[2,22]],
    ['卷袖迎客','44004',16,[-6,8,16,-18],'cross',{wheels:[7,18],canopies:[11,13]},[0,4,6,8,17,20,23],[10,14]])
+  add('双印传话',
+   ['信封里的花','33000',12,[11,13],null,{seals:[[17,2]]}],
+   ['雨声寄语','03003',12,[8,16],null,{seals:[[6,18]]}],
+   ['招呼桥头','30300',12,[11,12,13],null,{seals:[[4,16],[0,18]]}],
+   ['歪歪邮票','40003',12,[7,10,17],'row',{seals:[[1,22],[14,16]]}])
+  add('隔箱敲印',
+   ['渡口报信','34000',12,[6,12,18],null,{seals:[[7,17]]},[],[16,18,22]],
+   ['船篷下的甜果','04004',12,[11,-13,17],null,{seals:[[6,14],[18,10]]},[],[5,9,15,19]],
+   ['打个平安结','30303',13,[7,11,13,17],'row',{seals:[[5,18],[9,16]]},[],[11,13,21,23]],
+   ['走街串巷','40303',13,[-6,12,18],'col',{seals:[[0,22],[4,20],[2,24]]},[],[1,3,5,9,21,23]])
+  add('两对辨纹',
+   ['猫爪小笺','44000',12,[7,12,17],null,{seals:[[6,13],[11,18]]}],
+   ['一张一张看','03034',12,[11,12,13],'col',{seals:[[10,19],[9,15],[2,22]]}],
+   ['邮包的角','44300',13,[-6,8,16,18],null,{seals:[[4,11],[10,24],[14,20]]},[],[5,9,15,19]],
+   ['四面来信','30304',13,[-7,11,13,-17],'row',{seals:[[1,19],[3,21],[5,23],[9,15]]},[],[0,4,20,24]])
+  add('隔岸破冰',
+   ['小手套','44000',12,[7,11,17],null,{seals:[[16,3],[18,1]]},[1,3]],
+   ['印泥暖一暖','03403',13,[6,-8,12,17],'col',{seals:[[20,4],[24,0],[2,18]]},[0,2,4,20,24]],
+   ['融掉白霜','30044',14,[7,11,13,17],null,{seals:[[0,12],[5,14],[10,19]]},[0,5,10,12,14,19],[3,21]],
+   ['踏雪归家','50303',14,[-6,8,16,-18],'cross',{seals:[[0,18],[4,16],[20,8],[24,6]]},[0,4,20,24],[2,10,14,22]])
+  add('借风送信',
+   ['橘色回信','44000',13,[11,13,17],null,{seals:[[12,2]],canopies:[17]}],
+   ['伞尖邮戳','04303',14,[6,-8,12,18],'row',{seals:[[2,22],[5,19]],canopies:[7,16]},[2,5,19,22]],
+   ['风吹桂花','33005',14,[7,-11,13,17],'col',{seals:[[3,11],[10,24],[13,21]],canopies:[6,18]},[3,10,21,24],[5,19]],
+   ['巷口邮差','54004',15,[-6,8,12,16,-18],'cross',{seals:[[5,13],[11,9],[0,22],[4,20]],canopies:[7,17]},[0,4,20,22,24],[1,3,15,19]])
   // 新章接在这里。
  }
  const task=i=>stages[i-100]
@@ -6461,6 +6532,9 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
  function spill(m,p,marked){
   if(!m)return
   const def=task(m.stage)
+  if(m.mailed)def.seals.forEach(([a,b],k)=>{
+   if(!m.mailed[k]&&(p===a||p===b))marked.add(p===a?b:a)
+  })
   if(m.umb){
    const k=def.canopies.indexOf(p)
    if(k>=0&&m.umb[k]>=0)for(const n of brim(p,m.umb[k]))marked.add(n)
@@ -6501,6 +6575,7 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
    return Number.isInteger(d)&&d>=-1&&d<4?d:0
   })
   if(def.wheels)result.spun=def.wheels.filter(p=>Array.isArray(prior.spun)&&prior.spun.includes(p))
+  if(def.seals)result.mailed=def.seals.map((_,k)=>prior.mailed?.[k]===true)
   return result
  }
  function describe(i){
@@ -6517,6 +6592,7 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
   if(t.loom)rules.push('在实线高亮行或列消除就能织布，每步最多一段。有效交换后布梭移向虚线，错过可等它回来。')
   if(t.canopies)rules.push('点黄伞转向，不扣步。消掉伞扣上的食材，扫开虚线内三格。每把伞只开一次。')
   if(t.wheels)rules.push('消到水车中心，补齐后周围四格顺时针换位。每台至少转一次，点圆轮看去向。')
+  if(t.seals)rules.push('消除一枚邮戳所在格，另一枚同图邮戳也会命中。每对只传一次。')
   return rules.join('')
  }
  const flips=m=>m.faces.reduce((n,x)=>n+(x&1)+(x>>1),0)
@@ -6539,6 +6615,7 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
    const left=task(m.stage).wheels.length-m.spun.length
    if(left)todo.push('车'+left)
   }
+  if(m.mailed?.includes(false))todo.push('印'+m.mailed.filter(v=>!v).length)
   return todo.join(' · ')
  }
  // 一次消除与每一轮连消都各自推进。木箱被拆后，从这一轮起就可通过。
@@ -6601,6 +6678,11 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
   }
   if(m.umb)next.umb=m.umb.map((d,k)=>hits.includes(def.canopies[k])?-1:d)
   if(m.spun)next.spun=def.wheels.filter(p=>m.spun.includes(p)||hits.includes(p))
+  if(m.mailed){
+   const from=def.seals.map(pair=>hits.find(p=>pair.includes(p)))
+   next.mailed=from.map((p,k)=>m.mailed[k]||p!==undefined)
+   Object.defineProperty(next,'postmark',{value:from})
+  }
   return {ice,wood,mission:next}
  }
  function value(zone,hits,axes){
@@ -6624,6 +6706,7 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
   if(m.woven<n.woven)score+=63
   if(m.umb)score+=81*m.umb.filter((d,k)=>d>=0&&n.umb[k]<0).length
   if(m.spun)score+=80*(n.spun.length-m.spun.length)
+  if(m.mailed)score+=62*n.mailed.filter((v,k)=>v&&!m.mailed[k]).length
   return score
  }
  function paint(root,m,old){
@@ -6652,6 +6735,24 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
    wheel.dataset.rain='wheel';wheel.dataset.k=p
    wheelLanes(p).forEach((q,k)=>pin(q,'rainPaddle p'+k,'顺时针下一格','↘↙↖↗'[k]))
   }
+  if(m.mailed)def.seals.forEach(([a,b],k)=>{
+   if(m.mailed[k]){
+    // 箱子和冰格之间只飞一封信，双端同一手命中也只结一次。
+    if(old?.mailed?.[k]===false&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+     const [start,end]=m.postmark?.[k]===b?[b,a]:[a,b]
+     const dest=pin(end,'rainLetter','送到了','✉')
+     const x=cells[start].offsetLeft-cells[end].offsetLeft,y=cells[start].offsetTop-cells[end].offsetTop
+     const fly=dest.animate?.([{transform:'translate('+x+'px,'+y+'px)'},{transform:'translate('+(x*.5)+'px,'+(y*.5-16)+'px) rotate(-22deg)'},{transform:'translate(0,0)'}],{duration:230,easing:'ease-out'})
+     if(fly)fly.onfinish=()=>dest.remove()
+    }
+    return
+   }
+   for(const p of [a,b]){
+    const other=p===a?b:a
+    const pos='第'+(Math.floor(other/5)+1)+'行第'+(other%5+1)+'列'
+    pin(p,'rainSeal ink'+k,'同纹邮戳在'+pos,['✿','◆','★','♥︎'][k])
+   }
+  })
   if(def.bowls&&!m.served)for(const i of def.bowls){
    const hot=i===m.hot
    pin(i,'riverBowl'+(hot?' hot':m.hot>=0?' target':''),hot?'热碗，剩 '+m.heat+' 步':'在这里消除热一碗',
@@ -6746,7 +6847,7 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
  // 练习只借用棋盘引擎，真实的订单、米兜蓄力、菜篮与花炮均不接入。
  function practice({idx,demo,onBack,popup,hide,sfx,route,entries,art,shot,save,budgets,barriers,petals,layers,boosts,decorateBoard}){
   const [dish,goal]=entries[idx]
-  const lesson=idx>=320?['四叶水车','点圆轮预看去向。交换亮格，让米兜的水车走一格。','水车转动啦！花炮和食材一起转，桃花留在原格。']:idx>=300?['小黄伞','点伞转向，虚线三格会一起消。交换亮起的两格开伞。','伞开啦！换个方向能帮你拆箱、碎冰或开别的伞。']:idx>=280?['热碗送米','交换亮起的两格，一起热两碗，还能送米上船。','米袋上船、两碗趁热！两项任务都做好才算送达。']:idx>=260?['穿梭送布','交换亮起的两格，在实线带里织一段布。','织好啦！每次成功交换后，虚线变实线。']:idx>=240?['引水过花畦','交换亮起的两格，凿开一条水道。','泉眼通到花畦啦！岔路任选，浇到花就好。']:idx>=220?['翻面竹筛','把十字花炮移到竹筛上，横竖各翻一面。','翻好两面啦！平常也可以分两次消。']:idx>=200?['两碗趁热','交换亮起的两格，一起点亮两只碗。','两碗都热啦！分开点亮时，第二碗要在三步内赶上。']:idx>=180?['渡口送香','交换亮起的两格，一次送米又添香。','两笼沾桂香，米袋也装船啦！']:idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
+  const lesson=idx>=340?['双生邮戳','交换亮格，碰一下花戳，看看信会飞到哪一枚。','两枚一起送达！邮戳能隔着木箱传信。']:idx>=320?['四叶水车','点圆轮预看去向。交换亮格，让米兜的水车走一格。','水车转动啦！花炮和食材一起转，桃花留在原格。']:idx>=300?['小黄伞','点伞转向，虚线三格会一起消。交换亮起的两格开伞。','伞开啦！换个方向能帮你拆箱、碎冰或开别的伞。']:idx>=280?['热碗送米','交换亮起的两格，一起热两碗，还能送米上船。','米袋上船、两碗趁热！两项任务都做好才算送达。']:idx>=260?['穿梭送布','交换亮起的两格，在实线带里织一段布。','织好啦！每次成功交换后，虚线变实线。']:idx>=240?['引水过花畦','交换亮起的两格，凿开一条水道。','泉眼通到花畦啦！岔路任选，浇到花就好。']:idx>=220?['翻面竹筛','把十字花炮移到竹筛上，横竖各翻一面。','翻好两面啦！平常也可以分两次消。']:idx>=200?['两碗趁热','交换亮起的两格，一起点亮两只碗。','两碗都热啦！分开点亮时，第二碗要在三步内赶上。']:idx>=180?['渡口送香','交换亮起的两格，一次送米又添香。','两笼沾桂香，米袋也装船啦！']:idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
   const $=id=>document.getElementById(id)
   const max=demo?6:budgets[idx]
   let game,run,zone,state,progress,finished,exited
@@ -6836,6 +6937,7 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
   if(next.woven>before.woven)effects.push(next.woven===task(next.stage).loom.count?'织好整匹布啦':'织布 +1')
   if(before.umb?.some((d,k)=>d>=0&&next.umb[k]<0))effects.push('黄伞撑开啦')
   if(next.spun?.length>before.spun?.length)effects.push('水车转了一格')
+  if(next.mailed?.some((v,k)=>v&&!before.mailed[k]))effects.push('双印捎信')
   return effects.join(' · ')
  }
  function request(i,alley,dish){
@@ -6845,6 +6947,8 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
   if(i===319)return {...alley.order(2),wish:'替我撑伞挡一挡，船上的米可不能淋湿。',reply:'等雨停了，我也去送两个人回家。'}
   if(i===320)return {...alley.order(0),wish:'水车慢慢转，刚磨好的米浆更细腻。',reply:'你看，米兜把两边袖口都卷好啦。'}
   if(i===339)return {...alley.order(1),wish:'从水车底下过来，手里的伞还滴着水呢。',reply:'米兜那份，帮我多滚两圈花生碎。'}
+  if(i===340)return {...alley.order(3),wish:'送去花铺的这封信，记得盖上桃花戳。',reply:'回来路上，小满把花托给我啦。'}
+  if(i===359)return {...alley.order(3),wish:'最后四封信寄给四个老朋友，一起送到吧。',reply:'信都到了，还有一封专程来找掌柜呢。'}
   if(i===200)return {...alley.order(0),wish:'月牙今天自己去挑糕。劳你把盘子端低些呀。',reply:'她自己付的钱，回来一路都在笑。'}
   if(i===219)return {...alley.order(0),wish:'今天她说要请我一起吃，两只碗都得是热的。',reply:'这块价牌是月牙写的，挂在小窗正合适。'}
   if(i===220)return {...alley.order(1),wish:'我从笼仔那儿借了个筛子，横竖都得过一次。',reply:'细细的米粉，刚好做个花样子。'}
@@ -16036,6 +16140,11 @@ window.friendKeepsake=(()=>{
    popup(heading('同桌簿')+'<div id="bondBook"><p>接话 +1，分食或碰爪 +2，每次各记一回。<br>好感满 3 听故事，每满 6 点约一次饭。</p>'+note+
     '<div class="bondPairs">'+cards+'</div></div><button class="primary" id="bondClose">回去招待</button>')
    for(const btn of el('bondBook').querySelectorAll('button'))btn.onclick=()=>detail(btn.dataset.bond)
+   if(s.umbrella.seen){
+    const link=document.createElement('button')
+    link.id='ryBond';link.textContent='借伞记 · '+(s.relay.finished+s.relay.path.length)+' / 6  ›'
+    el('bondBook').appendChild(link);link.onclick=()=>window.rainDesk.enter('rainRelay',book)
+   }
    el('bondClose').onclick=hide
   }
   function detail(k){
@@ -17332,14 +17441,14 @@ window.friendKeepsake=(()=>{
  function init(s){
   try{s.umbrella=read(s.umbrella)}catch{s.umbrella=empty()}
  }
- const parasol=(i=-1)=>`<svg viewBox="0 0 260 172" class="ysSun" aria-hidden="true" stroke="#80411e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+ const parasol=(i=-1,stops=0)=>`<svg viewBox="0 0 260 172" class="ysSun" aria-hidden="true" stroke="#80411e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
   <path d="M131 38V152Q126 176 110 158V151" fill="none" stroke-width="11"/><path d="M131 86V152Q126 176 110 158V151" stroke="#ffbf71" fill="none" stroke-width="5"/>
   <path d="M122 24V13Q130 0 138 13V24Z" fill="#d9662b"/>
   <path d="M7 104Q20 26 130 20Q237 25 253 104Q224 86 195 104Q162 83 130 104Q98 83 65 104Q35 86 7 104Z" fill="#ffb33f"/>
   <path d="M65 103Q72 43 130 20Q187 40 195 103Q160 84 130 104Q99 84 65 103Z" fill="#ffdc64" stroke="#c77824" stroke-width="3"/>
   <path d="M130 21V101" stroke-width="3" stroke="#d88e2d"/><path d="M16 92Q39 79 65 92Q99 75 130 92Q164 75 195 92Q221 79 245 92" stroke="#ffefb2" fill="none" stroke-dasharray="6 6" stroke-width="4"/>
   <path d="M42 62Q62 42 99 35" stroke="#ffe498" stroke-width="8" fill="none"/>
-  ${i===1?'<path fill="#ffa195" stroke-width="3" d="M200 63C187 35 174 55 183 64C158 59 167 84 181 78C170 97 195 98 193 82C207 99 223 80 206 75Q222 55 200 63Z"/><circle fill="#fff59a" stroke-width="3" cx="193" cy="71" r="8"/>':i===3?'<path stroke="#2a6885" fill="#68caca" stroke-width="3" d="M191 85Q151 55 160 84L189 91L174 115L193 99L199 119L205 91Q250 73 215 69Z"/><circle cx="195" cy="86" r="8" stroke-width="3" fill="#fef4b3"/>':''}</svg>`
+  ${i===1?'<path fill="#ffa195" stroke-width="3" d="M200 63C187 35 174 55 183 64C158 59 167 84 181 78C170 97 195 98 193 82C207 99 223 80 206 75Q222 55 200 63Z"/><circle fill="#fff59a" stroke-width="3" cx="193" cy="71" r="8"/>':i===3?'<path stroke="#2a6885" fill="#68caca" stroke-width="3" d="M191 85Q151 55 160 84L189 91L174 115L193 99L199 119L205 91Q250 73 215 69Z"/><circle cx="195" cy="86" r="8" stroke-width="3" fill="#fef4b3"/>':''}${[0,1,2].slice(0,stops).map((n)=>'<path d="M125 '+(115+n*11)+'l10 -3" stroke="#8f491c" stroke-width="4"/>').join('')}</svg>`
  const slots=[]
  function canEnd(s){return !!(s.relay?.finished===3&&s.pound?.done&&s.rainStall?.practiced)}
  function mount(api){
@@ -17351,7 +17460,7 @@ window.friendKeepsake=(()=>{
   const gift=()=>window.rainHome?.seen(s)
   const actor=(i,cls='')=>'<div class="ysActor '+cls+'">'+face(i)+'</div>'
   function scene(i=-1,who=i){
-   return '<div class="ysStage" data-owner="'+i+'"><div class="ysDrizzle"></div>'+parasol(i)+(i<0?actor(1,'ysLeft')+actor(3,'ysRight'):actor(who,'ysSolo'))+'</div>'
+   return '<div class="ysStage" data-owner="'+i+'"><div class="ysDrizzle"></div>'+parasol(i,s.relay.finished)+(i<0?actor(1,'ysLeft')+actor(3,'ysRight'):actor(who,'ysSolo'))+'</div>'
   }
   function paint(root){
    const room=root.querySelector('.dnRoom')
@@ -17369,11 +17478,11 @@ window.friendKeepsake=(()=>{
     room.appendChild(mortar)
    }
    const message=notice()?'回信':!lent()&&s.dining.served?'借伞':'伞架'
-   const tag=message+u.first+!!gift()
+   const tag=message+u.first+!!gift()+s.relay.finished
    if(entry.dataset.tag===tag)return
    entry.dataset.tag=tag
    entry.classList.toggle('ysNews',message!=='伞架')
-   entry.innerHTML=parasol(u.first)+'<span>'+message+'</span>'
+   entry.innerHTML=parasol(u.first,s.relay.finished)+'<span>'+message+'</span>'
    entry.setAttribute('aria-label','门边的伞架 · '+message)
    if(notice()&&!room.querySelector('.ysPop')){
     const w=document.createElement('div')
@@ -17392,7 +17501,8 @@ window.friendKeepsake=(()=>{
   function finish(){hide();refresh()}
   function rack(){
    const title=!lent()?'最后一把小黄伞':gift()?'雨过桃花巷':'门边的伞架'
-   const msg=!lent()?s.dining.served?'小满拿爪子给花苗挡雨，阿翎把信藏进了翅膀底下。伞先借给谁？':'米兜在门边留了把伞。先结清一桌堂食，再来帮街坊挡雨吧。':
+   const msg=s.relay.finished===3?'伞柄上有三道刻痕。'+(gift()?'点听雨廊可以重温回家路。':'小黄伞又回到你手里了。'):
+    !lent()?s.dining.served?'小满拿爪子给花苗挡雨，阿翎把信藏进了翅膀底下。伞先借给谁？':'米兜在门边留了把伞。先结清一桌堂食，再来帮街坊挡雨吧。':
     !ready()?'伞在'+names[u.first]+'手里。再结清一桌，'+names[other(u.first)]+'会捎个口信来。':
     notice()?names[other(u.first)]+'捎来了'+names[u.first]+'的口信。':
     (gift()?'伞已回家。':'最先借给了'+names[u.first]+'。')+'伞上多了一枚'+mark(u.first)+'。'
@@ -17426,7 +17536,7 @@ window.friendKeepsake=(()=>{
    id('ysBack').onclick=rack;id('ysExit').onclick=finish
   }
   function open(){sfx('tap');rack()}
-  return {paint,open,rack,enter:key=>parts.find(x=>x.key===key)?.view.open(rack)}
+  return {paint,open,rack,enter:(key,back=rack)=>parts.find(x=>x.key===key)?.view.open(back)}
  }
  return {init,read,mount,parasol,slots,canEnd}
 })()
@@ -17695,6 +17805,109 @@ window.friendKeepsake=(()=>{
   return {open,summary}
  }
  return {init,read,mount,name,use,sweet}
+})()
+
+// 传伞不发好感点，不改来客表。只有读完回访后才能把同一把伞交到下一站。
+;window.relay=(()=>{
+ 'use strict'
+ const duos=[
+  ['小满','阿翎','花铺','小满托你把伞送到木伯门口，伞架有颗钉子松了。','花苗在渴，信也在等。先往哪边走？',
+    ['先救小花苗','小满扶住花盆，阿翎从伞沿接了几滴水，悄悄浇进土里。','小满用花手帕轻轻擦干阿翎的翅尖。“下回我替你拿信。”'],
+    ['先送最后一封信','阿翎护好信，往花圃跑。小满伸出一只爪子，把信封的角抹平。','阿翎把荷叶撑在花苗上。“这里也有一把小伞了。”']],
+  ['木伯','月牙','木作铺','月牙把伞挂上新钩。阿笼收船时会来取，送到渡口。','“木伯，平时要用两只爪子，今天还得踮脚！”',
+    ['把矮凳借给月牙','月牙扶着木伯的尺子爬上矮凳，把晃动的伞钩扶正。','月牙挂好伞，看见旁边的伞歪了，又偷偷踮了一次脚。'],
+    ['把伞钩再放低些','木伯蹲下来，请月牙用小爪子在墙上画个圈。','伞钩牢牢钉在圈里。月牙取下伞又挂回去，连试了三次。']],
+  ['阿笼','浮浮','渡口','小黄伞晾干了，已经送回米铺。伞柄上多了三道小刻痕。','船要开了。岸边的客人一手拎着食盒，一手抱着娃娃。',
+    ['请浮浮去叫船','浮浮跑到桥边招手。阿笼把桨往回一拨，又把船靠了岸。','阿笼接伞，浮浮接食盒，两人把干燥的一头留给抱娃的客人。'],
+    ['让船靠到屋檐下','阿笼把船挪到屋檐下。浮浮把湿漉漉的船板擦了一遍。','一人扶稳船，一人举高伞。小娃娃在伞下睡了一路。']]
+ ]
+ const empty=()=>({finished:0,path:[],sent:0})
+ function read(v){
+  if(v===undefined)return empty()
+  const {finished,path,sent}=v
+  if(!Number.isInteger(finished)||finished<0||finished>3||!Array.isArray(path)||path.length<finished||path.length>Math.min(3,finished+1)||
+    !path.every(n=>n===0||n===1)||!Number.isSafeInteger(sent)||sent<0||(path.length===finished)!==(sent===0))throw Error('借伞记有误')
+  return {finished,path:path.slice(),sent}
+ }
+ function init(s){try{s.relay=read(s.relay)}catch{s.relay=empty()}}
+ const face=(j,k)=>[
+  [()=>window.visitorSprites[1],()=>window.visitorSprites[3]],
+  [()=>window.windowActor('wood'),()=>window.windowActor('kid',false)],
+  [()=>window.visitorSprites[2],()=>window.alleyBook.avatar(0)]
+ ][j][k]()
+ const clue=(j,k)=>['<path d="M19 33H55L50 63H25Z" fill="#d4885c"/><path d="M37 33Q12 41 6 12Q34 9 37 33Q37 3 67 7Q65 35 37 33Z" fill="#a2bf58"/>',
+  '<rect x="6" y="14" width="62" height="42" rx="6" fill="#fff3cc"/><path d="M8 18L37 41L66 18" fill="#ffdc91"/><circle cx="37" cy="36" r="7" fill="#ec8662"/>',
+  '<path d="M18 29L13 61H23L30 29M43 29L50 61H60L56 29" fill="#a46139"/><rect x="7" y="18" width="60" height="14" rx="4" fill="#f7ba62"/>',
+  '<path d="M30 17V48C30 73 65 63 59 40" stroke-width="10" fill="none"/><circle cx="30" cy="17" r="12" fill="#ffc24a"/>',
+  '<path d="M5 39H69L56 57H20Z" fill="#ca7936"/><path d="M37 6L39 37H60Z" fill="#fff8df"/><path d="M9 65Q22 58 33 65T66 65" stroke="#418986" fill="none"/>',
+  '<rect x="10" y="24" width="54" height="34" rx="6" fill="#f7bf69"/><path d="M23 24V13H52V24M10 39H64M29 23V59M45 23V59" fill="none"/>'][2*j+k]
+ function mount({s,popup,heading,hide,save,sfx,refresh,art}){
+  const r=s.relay,$=id=>document.getElementById('ry'+id),pending=()=>r.path.length>r.finished
+  const ready=()=>pending()&&s.dining.served>r.sent
+  const summary=()=>!s.umbrella.seen?'先收借伞口信':ready()?'他们回来了':pending()?'再结一桌听下篇':r.finished===3?'三站齐了 · 6/6':duos[r.finished][2]+' · '+2*r.finished+'/6'
+  const btn=(id,title,style='soft')=>'<button id="ry'+id+'" class="'+style+'">'+title+'</button>'
+  function open(back){
+   function shell(title,body){
+    popup(heading(title)+'<section id="ryPage">'+body+'</section>')
+    if($('Place'))$('Place').style.backgroundImage='linear-gradient(#12636453,#ffdc9366),url("'+art['dining'+$('Place').dataset.n]+'")'
+    if($('Back'))$('Back').onclick=back
+    if($('List'))$('List').onclick=list
+    if($('Close'))$('Close').onclick=()=>{hide();refresh()}
+   }
+   function stage(j,k,act){
+    const item=k<0?'':'<svg viewBox="0 0 74 74" class="ryItem" stroke="#854925" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.4">'+clue(j,k)+'</svg>'
+    return '<div id="ryPlace" data-n="'+j+'" data-k="'+k+'" class="'+(act?'ryAct':'')+'">'+window.umbrella.parasol(s.umbrella.first,r.finished)+[0,1].map(n=>'<span role="button" tabindex="0" class="ryWho">'+face(j,n)+'<b>'+duos[j][n]+'</b></span>').join('')+item+'</div>'
+   }
+   function list(){
+    const seen=!!s.umbrella.seen
+    const j=Math.min(2,r.finished),num=r.finished+r.path.length
+    const place=!seen?'点伞架，先读完第一封口信。':r.finished===3?duos[2][3]:ready()?'等到他们了，点亮着的那一站听下篇。':pending()?'伞在'+duos[j][2]+'。结清一桌堂食，两位街坊就会捎回消息。':'伞到'+duos[j][2]+'了。点开这一站，看看谁需要搭把手。'
+    const rows=duos.map(([a,b,shop],i)=>'<button data-relay="'+i+'" class="'+(i===r.finished?'ryNext':'')+'" '+(!seen||i>r.finished?'disabled':'')+'><small>'+shop+'</small><b>'+a+'和'+b+'</b><i>'+(!seen||i>r.finished?'未到':i<r.finished?'回看':ready()?'听下篇':pending()?'已捎话':'看上篇')+'</i></button>').join('')
+    shell('借伞记 · '+num+'/6','<div class="ryHint">'+place+'</div><div id="ryStops">'+rows+'</div><div class="buttons">'+btn('Back','返回')+btn('Close','回米铺','primary')+'</div>')
+    $('Stops').onclick=e=>{
+     const b=e.target.closest('[data-relay]')
+     if(!b||b.disabled)return
+     const n=+b.dataset.relay
+     if(n<r.finished)return page(n,r.path[n],true)
+     if(!pending())return page(n,-1,false)
+     page(n,r.path[n],ready())
+    }
+   }
+   function page(j,k,last){
+    const d=duos[j],review=j<r.finished,alt=review&&k!==r.path[j]
+    const pair=s.friendships.pairs['13']
+    const aside=last?(j===2&&!review?'把伞带回米铺，看看伞柄上多了什么。':d[3]):k===-1?'选好就捎话，结清一桌后可看下篇。':'口信已捎到，先回店结一桌。'
+    let body=stage(j,k,last||k>=0)+'<p id="ryText">'+(k<0?d[4]:d[5+k][last?2:1])+'</p><div class="ryHint">'+aside+'</div>'
+    if(j===0&&last&&pair.talk+pair.share*2>=3)body+='<p class="ryFriend">“老位置还空着呢，回去分半块糕？”</p>'
+    if(k<0)body+='<div class="rySend">'+btn('A',d[5][0],'primary')+btn('B',d[6][0],'primary')+'</div>'
+    if(review)body+='<div class="ryReview">'+btn('Swap',alt?'回到我的选择':'如果选另一条？')+btn('Flip',last?'重温上篇':'重温下篇')+'</div>'
+    if(last&&!review)body+='<div class="buttons">'+btn('Done',j===2?'接伞回家':'交给下一站','primary')+'</div>'
+    body+='<div class="buttons">'+btn('List','看三站')+btn('Close','回米铺')+'</div>'
+    shell(d[2]+' · '+(alt?'另一种可能':last?'下篇':'上篇'),body)
+    for(const who of $('Place').querySelectorAll('.ryWho'))window.bindGreeting(who,()=>{
+     const side=who.previousElementSibling?.classList.contains('ryWho')?1:0
+     $('Text').textContent=d[side]+'　“'+[['这只耳朵还湿着呢。','信上一个字也没糊。'],['你比木尺高了一小指。','我够得着啦！'],['船都靠好啦。','食盒就交给我！']][j][side]+'”'
+    })
+    function send(choice){
+     if(pending()||r.finished!==j)return
+     r.path.push(choice);r.sent=s.dining.served;save();sfx('tap');refresh();page(j,choice,false)
+    }
+    if(k===-1){$('A').onclick=()=>send(0);$('B').onclick=()=>send(1)}
+    if(review){
+     $('Swap').onclick=()=>page(j,1-k,last)
+     $('Flip').onclick=()=>page(j,k,!last)
+    }
+    $('Place').onclick=e=>{if(!e.target.closest('.ryWho'))$('Text').textContent=k<0?d[4]:d[5+k][last?2:1]}
+    if($('Done'))$('Done').onclick=()=>{
+     if(!ready()||j!==r.finished)return
+     r.sent=0;r.finished++;save();sfx('win');refresh();list()
+    }
+   }
+   list()
+  }
+  return {open,summary}
+ }
+ return {init,read,mount}
 })()
 
 // 堂食每桌单独存单据。动画只占用当前桌，上菜时才需要共用桃夭。
@@ -18304,7 +18517,7 @@ const continuing=challenge.used>0||Object.keys(s.progress).length>0
 const oldRound=s.route?.span===60||(s.route?.edition===2&&s.orders>=60&&continuing)
 // 累计交单号、已走完的主线关数与当前关卡分开记。保留旧循环的未完单，交付后接首个未玩新关。
 const oldPath=s.route||{}
-const former=legacy?12:oldRound?60:[100,120,140,160,180,200,220,240,260,280,300,320,340].includes(oldPath.span)?Math.min(oldPath.span,total):100
+const former=legacy?12:oldRound?60:[100,120,140,160,180,200,220,240,260,280,300,320,340,360].includes(oldPath.span)?Math.min(oldPath.span,total):100
 const frontier=Math.min(s.orders,former,oldPath.edition===4&&oldPath.frontier?nat(oldPath.frontier):s.orders)
 const previous=oldPath.edition===4&&oldPath.cursor?Math.min(s.orders,nat(oldPath.cursor)):s.orders
 const hold=former<total&&previous>=former&&(continuing||s.dispatch.pick!==0||!!s.mido?.used)
@@ -18383,7 +18596,7 @@ function showRoute(page=Math.floor(route.cursor/4)){
  if(base%range>=200){
   const trial=201+20*Math.floor((base%range-200)/20)
   const b=document.createElement('button')
-  b.className='soft';b.id='kwTrial';b.textContent='免费试学 · '+['两碗趁热','翻面竹筛','引水过花畦','穿梭送布','全巷开张','小黄伞','四叶水车'][(trial-201)/20]
+  b.className='soft';b.id='kwTrial';b.textContent='免费试学 · '+['两碗趁热','翻面竹筛','引水过花畦','穿梭送布','全巷开张','小黄伞','四叶水车','双生邮戳'][(trial-201)/20]
   b.onclick=()=>window.previewRoute(()=>showRoute(page),trial)
   $('.routeGift').before(b)
  }
@@ -19014,8 +19227,10 @@ window.townClock.slots.push(['townBusiness','米铺大掌柜','进货与练手',
 window.townClock.slots.push(['townSeasons','四季桃花巷','过节与收藏',window.seasons])
 window.umbrella.init(s)
 window.pound.init(s)
+window.relay.init(s)
 window.townDay=window.townClock.mount({...windowApi,icon})
 window.umbrella.slots.push(['rainPound','米兜捣糍粑',window.pound])
+window.umbrella.slots.push(['rainRelay','街坊借伞记',window.relay])
 window.rainDesk=window.umbrella.mount({...windowApi,icon})
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:8)

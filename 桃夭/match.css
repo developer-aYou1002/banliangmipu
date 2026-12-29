@@ -184,3 +184,12 @@
  #page:has(.rNav) .routeArt{height:14cqw}
  #page:has(.rNav)>p{font-size:3.5cqw;line-height:1.35;margin:1cqw 0}
 }
+
+.mb-tile .rainSeal{width:44%;height:43%;font:900 4.9cqw/1 sans-serif;color:#fffce1;left:0;bottom:0;border-radius:30%;border:.5cqw solid #fff2d7;outline:.3cqw dashed currentColor;outline-offset:-.66cqw;box-shadow:0 .3cqw .25cqw #672f1e}
+.rainSeal.ink0{background:#ba3b45}
+.rainSeal.ink1{background:#185f7a}
+.rainSeal.ink2{background:#7b4584}
+.rainSeal.ink3{background:#2d6e39}
+.mb-tile:has(.rainSeal) .rainPaddle:is(.p2,.p3){top:0;bottom:auto;right:0;left:auto}
+.mb-grid .mb-tile:has(.rainLetter){z-index:9;overflow:visible}
+.mb-tile .rainLetter{font:bold 7cqw/1 sans-serif;color:#964229;text-shadow:0 .5cqw .3cqw #d89232;left:0;bottom:0;background:#fff0c2;border-radius:15%}

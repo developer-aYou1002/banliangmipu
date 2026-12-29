@@ -316,6 +316,31 @@
    ['跟着水流走','43003',14,[-6,12,18],'row',{wheels:[8],canopies:[13,18]},[3,7,9]],
    ['水光映桃花','50304',14,[7,11,-13,17],'col',{wheels:[16,8],canopies:[12]},[5,9,15,19],[2,22]],
    ['卷袖迎客','44004',16,[-6,8,16,-18],'cross',{wheels:[7,18],canopies:[11,13]},[0,4,6,8,17,20,23],[10,14]])
+  add('双印传话',
+   ['信封里的花','33000',12,[11,13],null,{seals:[[17,2]]}],
+   ['雨声寄语','03003',12,[8,16],null,{seals:[[6,18]]}],
+   ['招呼桥头','30300',12,[11,12,13],null,{seals:[[4,16],[0,18]]}],
+   ['歪歪邮票','40003',12,[7,10,17],'row',{seals:[[1,22],[14,16]]}])
+  add('隔箱敲印',
+   ['渡口报信','34000',12,[6,12,18],null,{seals:[[7,17]]},[],[16,18,22]],
+   ['船篷下的甜果','04004',12,[11,-13,17],null,{seals:[[6,14],[18,10]]},[],[5,9,15,19]],
+   ['打个平安结','30303',13,[7,11,13,17],'row',{seals:[[5,18],[9,16]]},[],[11,13,21,23]],
+   ['走街串巷','40303',13,[-6,12,18],'col',{seals:[[0,22],[4,20],[2,24]]},[],[1,3,5,9,21,23]])
+  add('两对辨纹',
+   ['猫爪小笺','44000',12,[7,12,17],null,{seals:[[6,13],[11,18]]}],
+   ['一张一张看','03034',12,[11,12,13],'col',{seals:[[10,19],[9,15],[2,22]]}],
+   ['邮包的角','44300',13,[-6,8,16,18],null,{seals:[[4,11],[10,24],[14,20]]},[],[5,9,15,19]],
+   ['四面来信','30304',13,[-7,11,13,-17],'row',{seals:[[1,19],[3,21],[5,23],[9,15]]},[],[0,4,20,24]])
+  add('隔岸破冰',
+   ['小手套','44000',12,[7,11,17],null,{seals:[[16,3],[18,1]]},[1,3]],
+   ['印泥暖一暖','03403',13,[6,-8,12,17],'col',{seals:[[20,4],[24,0],[2,18]]},[0,2,4,20,24]],
+   ['融掉白霜','30044',14,[7,11,13,17],null,{seals:[[0,12],[5,14],[10,19]]},[0,5,10,12,14,19],[3,21]],
+   ['踏雪归家','50303',14,[-6,8,16,-18],'cross',{seals:[[0,18],[4,16],[20,8],[24,6]]},[0,4,20,24],[2,10,14,22]])
+  add('借风送信',
+   ['橘色回信','44000',13,[11,13,17],null,{seals:[[12,2]],canopies:[17]}],
+   ['伞尖邮戳','04303',14,[6,-8,12,18],'row',{seals:[[2,22],[5,19]],canopies:[7,16]},[2,5,19,22]],
+   ['风吹桂花','33005',14,[7,-11,13,17],'col',{seals:[[3,11],[10,24],[13,21]],canopies:[6,18]},[3,10,21,24],[5,19]],
+   ['巷口邮差','54004',15,[-6,8,12,16,-18],'cross',{seals:[[5,13],[11,9],[0,22],[4,20]],canopies:[7,17]},[0,4,20,22,24],[1,3,15,19]])
   // 新章接在这里。
  }
  const task=i=>stages[i-100]
@@ -356,6 +381,9 @@
  function spill(m,p,marked){
   if(!m)return
   const def=task(m.stage)
+  if(m.mailed)def.seals.forEach(([a,b],k)=>{
+   if(!m.mailed[k]&&(p===a||p===b))marked.add(p===a?b:a)
+  })
   if(m.umb){
    const k=def.canopies.indexOf(p)
    if(k>=0&&m.umb[k]>=0)for(const n of brim(p,m.umb[k]))marked.add(n)
@@ -396,6 +424,7 @@
    return Number.isInteger(d)&&d>=-1&&d<4?d:0
   })
   if(def.wheels)result.spun=def.wheels.filter(p=>Array.isArray(prior.spun)&&prior.spun.includes(p))
+  if(def.seals)result.mailed=def.seals.map((_,k)=>prior.mailed?.[k]===true)
   return result
  }
  function describe(i){
@@ -412,6 +441,7 @@
   if(t.loom)rules.push('在实线高亮行或列消除就能织布，每步最多一段。有效交换后布梭移向虚线，错过可等它回来。')
   if(t.canopies)rules.push('点黄伞转向，不扣步。消掉伞扣上的食材，扫开虚线内三格。每把伞只开一次。')
   if(t.wheels)rules.push('消到水车中心，补齐后周围四格顺时针换位。每台至少转一次，点圆轮看去向。')
+  if(t.seals)rules.push('消除一枚邮戳所在格，另一枚同图邮戳也会命中。每对只传一次。')
   return rules.join('')
  }
  const flips=m=>m.faces.reduce((n,x)=>n+(x&1)+(x>>1),0)
@@ -434,6 +464,7 @@
    const left=task(m.stage).wheels.length-m.spun.length
    if(left)todo.push('车'+left)
   }
+  if(m.mailed?.includes(false))todo.push('印'+m.mailed.filter(v=>!v).length)
   return todo.join(' · ')
  }
  // 一次消除与每一轮连消都各自推进。木箱被拆后，从这一轮起就可通过。
@@ -496,6 +527,11 @@
   }
   if(m.umb)next.umb=m.umb.map((d,k)=>hits.includes(def.canopies[k])?-1:d)
   if(m.spun)next.spun=def.wheels.filter(p=>m.spun.includes(p)||hits.includes(p))
+  if(m.mailed){
+   const from=def.seals.map(pair=>hits.find(p=>pair.includes(p)))
+   next.mailed=from.map((p,k)=>m.mailed[k]||p!==undefined)
+   Object.defineProperty(next,'postmark',{value:from})
+  }
   return {ice,wood,mission:next}
  }
  function value(zone,hits,axes){
@@ -519,6 +555,7 @@
   if(m.woven<n.woven)score+=63
   if(m.umb)score+=81*m.umb.filter((d,k)=>d>=0&&n.umb[k]<0).length
   if(m.spun)score+=80*(n.spun.length-m.spun.length)
+  if(m.mailed)score+=62*n.mailed.filter((v,k)=>v&&!m.mailed[k]).length
   return score
  }
  function paint(root,m,old){
@@ -547,6 +584,24 @@
    wheel.dataset.rain='wheel';wheel.dataset.k=p
    wheelLanes(p).forEach((q,k)=>pin(q,'rainPaddle p'+k,'顺时针下一格','↘↙↖↗'[k]))
   }
+  if(m.mailed)def.seals.forEach(([a,b],k)=>{
+   if(m.mailed[k]){
+    // 箱子和冰格之间只飞一封信，双端同一手命中也只结一次。
+    if(old?.mailed?.[k]===false&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+     const [start,end]=m.postmark?.[k]===b?[b,a]:[a,b]
+     const dest=pin(end,'rainLetter','送到了','✉')
+     const x=cells[start].offsetLeft-cells[end].offsetLeft,y=cells[start].offsetTop-cells[end].offsetTop
+     const fly=dest.animate?.([{transform:'translate('+x+'px,'+y+'px)'},{transform:'translate('+(x*.5)+'px,'+(y*.5-16)+'px) rotate(-22deg)'},{transform:'translate(0,0)'}],{duration:230,easing:'ease-out'})
+     if(fly)fly.onfinish=()=>dest.remove()
+    }
+    return
+   }
+   for(const p of [a,b]){
+    const other=p===a?b:a
+    const pos='第'+(Math.floor(other/5)+1)+'行第'+(other%5+1)+'列'
+    pin(p,'rainSeal ink'+k,'同纹邮戳在'+pos,['✿','◆','★','♥︎'][k])
+   }
+  })
   if(def.bowls&&!m.served)for(const i of def.bowls){
    const hot=i===m.hot
    pin(i,'riverBowl'+(hot?' hot':m.hot>=0?' target':''),hot?'热碗，剩 '+m.heat+' 步':'在这里消除热一碗',
@@ -641,7 +696,7 @@
  // 练习只借用棋盘引擎，真实的订单、米兜蓄力、菜篮与花炮均不接入。
  function practice({idx,demo,onBack,popup,hide,sfx,route,entries,art,shot,save,budgets,barriers,petals,layers,boosts,decorateBoard}){
   const [dish,goal]=entries[idx]
-  const lesson=idx>=320?['四叶水车','点圆轮预看去向。交换亮格，让米兜的水车走一格。','水车转动啦！花炮和食材一起转，桃花留在原格。']:idx>=300?['小黄伞','点伞转向，虚线三格会一起消。交换亮起的两格开伞。','伞开啦！换个方向能帮你拆箱、碎冰或开别的伞。']:idx>=280?['热碗送米','交换亮起的两格，一起热两碗，还能送米上船。','米袋上船、两碗趁热！两项任务都做好才算送达。']:idx>=260?['穿梭送布','交换亮起的两格，在实线带里织一段布。','织好啦！每次成功交换后，虚线变实线。']:idx>=240?['引水过花畦','交换亮起的两格，凿开一条水道。','泉眼通到花畦啦！岔路任选，浇到花就好。']:idx>=220?['翻面竹筛','把十字花炮移到竹筛上，横竖各翻一面。','翻好两面啦！平常也可以分两次消。']:idx>=200?['两碗趁热','交换亮起的两格，一起点亮两只碗。','两碗都热啦！分开点亮时，第二碗要在三步内赶上。']:idx>=180?['渡口送香','交换亮起的两格，一次送米又添香。','两笼沾桂香，米袋也装船啦！']:idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
+  const lesson=idx>=340?['双生邮戳','交换亮格，碰一下花戳，看看信会飞到哪一枚。','两枚一起送达！邮戳能隔着木箱传信。']:idx>=320?['四叶水车','点圆轮预看去向。交换亮格，让米兜的水车走一格。','水车转动啦！花炮和食材一起转，桃花留在原格。']:idx>=300?['小黄伞','点伞转向，虚线三格会一起消。交换亮起的两格开伞。','伞开啦！换个方向能帮你拆箱、碎冰或开别的伞。']:idx>=280?['热碗送米','交换亮起的两格，一起热两碗，还能送米上船。','米袋上船、两碗趁热！两项任务都做好才算送达。']:idx>=260?['穿梭送布','交换亮起的两格，在实线带里织一段布。','织好啦！每次成功交换后，虚线变实线。']:idx>=240?['引水过花畦','交换亮起的两格，凿开一条水道。','泉眼通到花畦啦！岔路任选，浇到花就好。']:idx>=220?['翻面竹筛','把十字花炮移到竹筛上，横竖各翻一面。','翻好两面啦！平常也可以分两次消。']:idx>=200?['两碗趁热','交换亮起的两格，一起点亮两只碗。','两碗都热啦！分开点亮时，第二碗要在三步内赶上。']:idx>=180?['渡口送香','交换亮起的两格，一次送米又添香。','两笼沾桂香，米袋也装船啦！']:idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
   const $=id=>document.getElementById(id)
   const max=demo?6:budgets[idx]
   let game,run,zone,state,progress,finished,exited
@@ -731,6 +786,7 @@
   if(next.woven>before.woven)effects.push(next.woven===task(next.stage).loom.count?'织好整匹布啦':'织布 +1')
   if(before.umb?.some((d,k)=>d>=0&&next.umb[k]<0))effects.push('黄伞撑开啦')
   if(next.spun?.length>before.spun?.length)effects.push('水车转了一格')
+  if(next.mailed?.some((v,k)=>v&&!before.mailed[k]))effects.push('双印捎信')
   return effects.join(' · ')
  }
  function request(i,alley,dish){
@@ -740,6 +796,8 @@
   if(i===319)return {...alley.order(2),wish:'替我撑伞挡一挡，船上的米可不能淋湿。',reply:'等雨停了，我也去送两个人回家。'}
   if(i===320)return {...alley.order(0),wish:'水车慢慢转，刚磨好的米浆更细腻。',reply:'你看，米兜把两边袖口都卷好啦。'}
   if(i===339)return {...alley.order(1),wish:'从水车底下过来，手里的伞还滴着水呢。',reply:'米兜那份，帮我多滚两圈花生碎。'}
+  if(i===340)return {...alley.order(3),wish:'送去花铺的这封信，记得盖上桃花戳。',reply:'回来路上，小满把花托给我啦。'}
+  if(i===359)return {...alley.order(3),wish:'最后四封信寄给四个老朋友，一起送到吧。',reply:'信都到了，还有一封专程来找掌柜呢。'}
   if(i===200)return {...alley.order(0),wish:'月牙今天自己去挑糕。劳你把盘子端低些呀。',reply:'她自己付的钱，回来一路都在笑。'}
   if(i===219)return {...alley.order(0),wish:'今天她说要请我一起吃，两只碗都得是热的。',reply:'这块价牌是月牙写的，挂在小窗正合适。'}
   if(i===220)return {...alley.order(1),wish:'我从笼仔那儿借了个筛子，横竖都得过一次。',reply:'细细的米粉，刚好做个花样子。'}

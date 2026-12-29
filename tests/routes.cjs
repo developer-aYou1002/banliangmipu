@@ -147,6 +147,18 @@ function simulation(){
   assert.equal(new Set(sites).size,sites.length,'水车风斗重叠 '+(i+1))
   assert(!sites.some(p=>(stages[i-100][5]||[]).includes(p)),'木箱不可落在风斗 '+(i+1))
  }
+ const mail={ice:[2],wood:[1,3],mission:trail.restore(340)}
+ const pairStep=turn(first,17,22,[],unlit,mail).waves[0]
+ assert(pairStep.hits.includes(2))
+ assert.deepEqual(pairStep.zone.wood,[])
+ assert.deepEqual(pairStep.zone.ice,[])
+ assert.equal(trail.label(pairStep.zone.mission),'')
+ assert.deepEqual(trail.restore(340,pairStep.zone.mission),pairStep.zone.mission)
+ const end=new Set([17]);trail.spill(pairStep.zone.mission,17,end)
+ assert.equal(end.size,1)
+ const both=trail.advance(mail,[17,2]);assert.deepEqual(both.mission.mailed,[true])
+ assert.deepEqual(pairStep.zone.mission.postmark,[17])
+ assert.deepEqual(trail.advance(mail,[2,17]).mission.postmark,[2])
  const rates=[]
  const start=Math.max(1,Number(process.env.FROM||1))
  let worst=36
@@ -237,7 +249,11 @@ async function ui(){
  // 试学每种已上线的新机制，不改动主盘或任何真实库存。
  for(let level=101;level<=total;level+=20){
   await page.evaluate(level=>window.previewRoute(null,level),level)
-  if(level===321){
+  if(level===341){
+   assert.equal(await page.locator('#rBoard .rainSeal').count(),2)
+   await shot('对印')
+   await tap('#rBoard [data-i="17"]');await tap('#rBoard [data-i="22"]')
+  }else if(level===321){
    const before=await page.innerText('#rScore')
    await tap('#rBoard .rainWheel')
    assert.equal(await page.locator('.rainPreview').count(),4)

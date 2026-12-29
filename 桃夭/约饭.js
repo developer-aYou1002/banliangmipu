@@ -171,6 +171,11 @@
    popup(heading('同桌簿')+'<div id="bondBook"><p>接话 +1，分食或碰爪 +2，每次各记一回。<br>好感满 3 听故事，每满 6 点约一次饭。</p>'+note+
     '<div class="bondPairs">'+cards+'</div></div><button class="primary" id="bondClose">回去招待</button>')
    for(const btn of el('bondBook').querySelectorAll('button'))btn.onclick=()=>detail(btn.dataset.bond)
+   if(s.umbrella.seen){
+    const link=document.createElement('button')
+    link.id='ryBond';link.textContent='借伞记 · '+(s.relay.finished+s.relay.path.length)+' / 6  ›'
+    el('bondBook').appendChild(link);link.onclick=()=>window.rainDesk.enter('rainRelay',book)
+   }
    el('bondClose').onclick=hide
   }
   function detail(k){
