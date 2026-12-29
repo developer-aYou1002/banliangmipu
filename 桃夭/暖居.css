@@ -1,0 +1,76 @@
+/* 暖阁新页与原有院景分开，草稿期间可以随意挪动，人物给家具让路。 */
+#yardTabs #cozyDoor{color:#ffefcf;background:#ad4b27;box-shadow:inset 0 .5cqw #eea45c}
+#czRoom{font-size:3.8cqw}
+#czScene{height:61cqw;overflow:hidden;position:relative;isolation:isolate;background:
+ repeating-linear-gradient(90deg,transparent 0 6%,#cd73361a 6% 6.8%),
+ linear-gradient(#db8851,#ffe5aa 16%,#ffdfa5 47%,#d69452 47%);
+ border-radius:4cqw;border:.8cqw solid #8c4324;box-shadow:0 .8cqw #ca7d46,inset 0 0 4cqw #97421777}
+#czScene>*:not(button),#czScene svg,#czScene img{pointer-events:none}
+#czScene svg,#czScene img{width:100%;height:100%;display:block;object-fit:contain}
+#czScene .czMoon{position:absolute;top:1%;left:28%;width:44%;aspect-ratio:1;overflow:hidden;border-radius:50%;border:1.3cqw solid #a04a25;
+ box-shadow:0 0 0 .45cqw #783516,0 0 0 1cqw #f4ad5a,0 0 0 1.4cqw #954822;background:var(--yard) center/cover}
+#czScene .czMoon i{position:absolute;inset:0;background:linear-gradient(#ffe3a340,#d6fdf933)}
+#czScene[data-phase="2"] .czMoon i{background:linear-gradient(#f79168b5,#ffd17277)}
+#czScene[data-phase="3"] .czMoon i{background:radial-gradient(circle at 65% 30%,#fff8d0 0 8%,#6d7593c0 11%,#2f4155b8)}
+#czScene[data-weather="薄雾"] .czMoon{filter:saturate(.6) brightness(1.18)}
+#czScene[data-weather="小雨"] .czMoon i:after,#czScene[data-weather="落雪"] .czMoon i:after{content:"";position:absolute;inset:-6cqw 0;background:repeating-linear-gradient(110deg,#d1effebd 0 .4cqw,transparent .5cqw 3cqw);animation:czRain .55s linear infinite}
+#czScene[data-weather="落雪"] .czMoon i:after{background:radial-gradient(ellipse at 50% 30%,#ffffffde 0 .6cqw,transparent .7cqw) 0 0/6cqw 6cqw;animation-duration:2.1s}
+#czScene .czMoon:before,#czScene .czMoon:after{content:"";position:absolute;width:3%;height:100%;left:20%;z-index:1;background:#a85532;box-shadow:1.7cqw 0 #c47645,14.7cqw 0 #c47645,16.5cqw 0 #a85532}
+#czScene .czMoon:after{width:100%;height:2.6%;left:0;top:13%;box-shadow:0 1.5cqw #c47645,0 16cqw #c47645,0 18cqw #a85532}
+.czScreen{position:absolute;inset:0 0 48%;background:
+ linear-gradient(#623018 0 .7cqw,#b4572b .7cqw 2cqw,#ed9d51 2cqw 2.7cqw,#75381c 2.7cqw 3.15cqw,transparent 3.15cqw),
+ linear-gradient(90deg,#83411e 0 2%,#db8d4c 2% 4%,#80401d 4% 5%,transparent 5% 95%,#80401d 95% 96%,#db8d4c 96% 98%,#83411e 98%);
+ border-bottom:1cqw solid #994621;box-shadow:inset 0 -1cqw #dd914b,inset 0 -2cqw #95421e}
+.czScreen:before,.czScreen:after{content:"";position:absolute;top:3cqw;left:4%;width:24%;height:75%;border-radius:0 0 100% 0;background:repeating-linear-gradient(70deg,#c66444 0 1.3cqw,#e78665 1.5cqw 3cqw,#ffb88d 3.1cqw 3.5cqw);border-right:.6cqw solid #844625;border-bottom:1.4cqw solid #ffcd74;box-shadow:0 .5cqw #86421a}
+.czScreen:after{left:auto;right:4%;transform:scaleX(-1)}
+.czFloor{position:absolute;inset:52% 0 0;background:repeating-linear-gradient(0deg,#a94f2c 0 .46cqw,#ec9b59 .5cqw 1cqw,#ffbd71 1cqw 5.2cqw,#f9b76b 5.2cqw 6cqw);box-shadow:inset 0 0 6cqw #70311288}
+.czRug{position:absolute;left:14%;width:72%;height:42%;bottom:3%;border-radius:50%;background:radial-gradient(ellipse,#fed79d 0 30%,#c67541 31% 33%,#ffe39f 34% 46%,#89b9a1 47% 57%,#f8e2ac 58% 62%,#5e9686 63%);border:.8cqw solid #8a4520;box-shadow:0 .5cqw .4cqw #663114aa}
+#czHost,.czVisitor{position:absolute;width:31%;height:54%;bottom:22%;left:34%;z-index:3;filter:drop-shadow(0 1cqw .45cqw #82391177)}
+#czHost .lopLive{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#czHost:has(+.czVisitor){left:21%}
+.czVisitor{left:48%;--pe-side:-1;animation:czGuest .55s ease-out}
+#czRoom[data-view="result"] .czVisitor .peHead{animation:dnListen 2s ease-out}
+.czGift{position:absolute;left:40%;top:57%;z-index:6;width:21%;aspect-ratio:1;animation:czGift .8s ease-in-out;filter:drop-shadow(0 .9cqw .4cqw #56260e73)}
+#czScene #czAnimal,.czToy{position:absolute;z-index:5;width:21%;aspect-ratio:1;translate:-50% -50%;filter:drop-shadow(0 .8cqw .5cqw #71451f8f);transition:top .55s ease-in-out,left .55s ease-in-out}
+#czRoom[data-view="result"] #czAnimal,#czRoom[data-view="visit"] #czAnimal{left:70%!important;top:84%!important;width:19%}
+#czAnimal svg{transform-origin:50% 85%;animation:czBreath 2.2s ease-in-out infinite}
+#czAnimal.czMoving svg{animation:czBound .26s ease-in-out 3}
+#czScene .czToy{width:11%;z-index:8;translate:-50% -100%;font-size:7cqw;color:#ee4e48;-webkit-text-stroke:.3cqw #853020;animation:czThrow .85s cubic-bezier(.2,.85,.5,1) both}
+#czStuff{position:absolute;inset:0;isolation:isolate;pointer-events:none;z-index:2}
+#czScene .czPiece{position:absolute;width:22%;aspect-ratio:1;translate:-50% -50%;pointer-events:auto;touch-action:none;filter:drop-shadow(0 .7cqw .35cqw #672d1655)}
+#czRoom[data-view="edit"] #czScene{touch-action:none;cursor:crosshair}
+#czRoom[data-view="edit"] .czPiece{cursor:grab}
+#czScene .czPiece[aria-pressed="true"]{outline:.6cqw dashed #20594f;border-radius:30%;background:#fffbe590;z-index:99!important}
+#czTip{display:grid;align-items:center;min-height:13.7cqw;line-height:1.42;padding:1.3cqw 2cqw;font-size:3.65cqw;background:#fffae3;border:.4cqw solid #e7af6c;border-radius:3cqw;margin:2.7cqw 0 2cqw;text-wrap:pretty}
+#czBar button{background:linear-gradient(#fffcdf,#ffda96);border:.48cqw solid #b36432;color:#813a18;border-radius:3cqw;box-shadow:inset 0 0 0 .4cqw #fff8da,0 .73cqw #884323;min-height:10.5cqw}
+#czBar button:disabled{opacity:.56}
+#czBar .czGo,#czBar button[aria-pressed="true"]{background:linear-gradient(#429884,#1e6658);border-color:#305e4f;color:#fff7d4;box-shadow:inset 0 0 0 .36cqw #8cc7a4,0 .73cqw #315346}
+.czActions,.czRack{display:flex;gap:1.5cqw;margin-top:2.1cqw;justify-content:center}
+.czActions button,.czRack button{flex:1}
+.czActions #czAlbum{flex:2}
+.czActions svg{width:10cqw;height:10cqw}
+.czRack button{display:grid;justify-items:center;gap:.5cqw;align-content:center;font-size:3.12cqw;min-height:20cqw!important}
+.czRack button svg{width:13cqw;height:12cqw}
+.czRack #czMore{flex:0 0 10.5cqw;line-height:1.3;padding:0;white-space:nowrap}
+.czGuests{display:grid;grid-template-columns:1fr 1fr;gap:1.75cqw}
+.czGuests button svg{width:14cqw;height:14cqw}
+.czGuests button span{display:grid;font-size:3.6cqw}
+.czGuests small{color:#20604d;font-size:3.04cqw}
+.czLine{font-size:3.75cqw;color:#2c674f;line-height:1.5}
+@keyframes czRain{to{translate:0 6cqw}}
+@keyframes czBreath{50%{scale:1.04 .95;rotate:-3deg}}
+@keyframes czBound{50%{translate:0 -13%;rotate:8deg}}
+@keyframes czThrow{0%{transform:translateY(-70%) scale(.5);opacity:.1}45%{transform:translateY(14%);opacity:1}90%,100%{opacity:0;transform:translateY(-80%) scale(1.06)}}
+@keyframes czGuest{from{translate:36% 0;opacity:0}}
+@keyframes czGift{from{transform:translate(50%,-30%) scale(.1)}65%{transform:scale(1.2)}}
+@media(prefers-reduced-motion:reduce){#czRoom *,#czRoom .czMoving svg,#czRoom .czVisitor .peHead{animation:none!important;transition:none!important}}
+#czHost.bzHost{animation:none}
+#czScene .czShelf:after,#czScene .czHung:after{content:"";position:absolute;pointer-events:none;z-index:-1}
+#czScene .czShelf:after{width:98%;height:9%;bottom:10%;left:1%;box-sizing:border-box;border-radius:20%;background:#c97644;border:.36cqw solid #8c4926;box-shadow:inset 0 .55cqw #ffdc87}
+#czScene .czHung:after{width:4%;height:190%;bottom:61%;left:48%;background:#994321}
+#czTray{position:absolute;width:25%;height:27%;bottom:8%;left:39%;z-index:5;animation:czServing 1.5s ease-in-out;filter:drop-shadow(0 .65cqw .34cqw #703a1c88)}
+@keyframes czServing{0%{opacity:0;transform:translate(-45%,-48%) scale(.66)}45%{opacity:1;transform:translate(-24%,-28%)}}
+#czScene #czStuff.czHolding .czPiece{pointer-events:none}
+
+.czRack button[data-czpick]{min-width:0;padding:0;font-size:3.05cqw;line-height:1.3}
+.czRack #czMore small{font-size:3.1cqw}
