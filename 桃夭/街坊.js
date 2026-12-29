@@ -134,7 +134,20 @@
    const lower=clip(`<rect x="${cx-240}" y="${y}" width="480" height="${ground-y}"/>`,torso)
    torso=wrap(torso,'class="peStreetWear"')+wrap(cleanCoat+lower,'class="peTableWear" opacity="0"')
   }
-  const face=joint('peHead',cx,neck,head+gaze())
+  // 说话时只动下唇。阿笼的舌尖和阿翎的下喙从各自的原画取样，合嘴时露出脸颊底色。
+  function speech(){
+   if(bust||standalone)return ''
+   if(id===2||id===3){
+    const dog=id===2,x=dog?939:912,y=dog?294:918
+    const lower=piece(dog?'M912 298Q928 301 939 289Q951 300 966 298L965 339H912Z':'M878 917H949L920 961H903Z')
+    return wrap(oval(x,y+21,dog?31:36,25,shade(dog?'#fff0e1':'#ffebdf'))+joint('peJaw',x,y,lower),'class="peSpeaking"')
+   }
+   const x=id===0?344:327,y=id===0?945:296
+   const mouth=path('M-17 0Q-2 -2 0 -7Q7 -1 17 0C13 35 -12 35 -17 0Z','#b44c39',4,'#81432b')+
+    path('M-11 12Q0 3 11 12Q0 31 -11 12Z','#ff9687')
+   return wrap(at(x,y,wrap(mouth,'class="peJaw"')),'class="peSpeaking"')
+  }
+  const face=joint('peHead',cx,neck,head+gaze()+speech())
   const spark=path('M0 19C-57 -9 -12 -42 0 -16C14 -43 54 -9 0 19Z','#fd8f83',4,'#c45740')+
    path('M25 -35l4 11 10 4-10 3-4 12-4-12-11-3 11-4Z','#ffe093',2,'#c87934')
   const joy=wrap(at(cx+204,top+145,spark),'class="peJoy" opacity="0"')

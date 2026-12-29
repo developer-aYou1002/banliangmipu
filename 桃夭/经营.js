@@ -57,7 +57,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  const fresh=freshKitchen.mount({s,shot,heading,popup,hide,save,sfx,draw,go,menu})
  const charge=t=>12+m.level*2+(3-t.miss)*2+freshKitchen.bonus(t)
  const readyGift=()=>!d.claimed&&d.perfect>=3
- let key='',tipTimer,welcome
+ let key='',tipTimer,welcome,friends
  const identity=shopIdentity.mount({s,root,find,popup,heading,hide,sfx,save,pay,draw,events})
  const openMarket=()=>nightMarket.open({s,art,icon,shot,popup,heading,hide,save,sfx,pay,draw})
  function events(){
@@ -95,6 +95,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   }
  }
  function layout(){
+  friends?.destroy()
   welcome?.destroy()
   key=sceneKey()
   root.dataset.stage=m.level
@@ -153,7 +154,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    v.talk=node.querySelector('.dnTalk')
    v.talk.onclick=()=>i===d.active?act(i):select(i)
    const guest=node.querySelector('.dnGuest')
-   v.resetGreeting=window.bindGreeting(guest,()=>{select(i);welcome.cheer(v)})
+   v.resetGreeting=window.bindGreeting(guest,()=>{select(i);welcome.cheer(v);friends.invite(v)})
    if(views.length===2){
     const tab=v.tab=document.createElement('button')
     tab.dataset.seat=i
@@ -162,6 +163,8 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    }
    fill(v)
   })
+  friends=window.tableFriends({root,views,guestName,visits:s.regulars.visits,reduced,
+   waiting:()=>views[0].phase==='leave'?d.seats[0]:waiting()})
  }
  function fill(v){
   const guest=v.node.querySelector('.dnGuest')
@@ -331,6 +334,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    }
   }
   ingredients(v)
+  friends.sync()
  }
  function run(v,phase,ms,done){
   v.phase=phase
@@ -404,5 +408,5 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   draw()
  }
  redraw()
- return {redraw,addSide:fresh.open,destroy(){welcome?.destroy();clearTimeout(tipTimer);for(const v of views)clearTimeout(v.timer);root.remove()}}
+ return {redraw,addSide:fresh.open,destroy(){friends?.destroy();welcome?.destroy();clearTimeout(tipTimer);for(const v of views)clearTimeout(v.timer);root.remove()}}
 }

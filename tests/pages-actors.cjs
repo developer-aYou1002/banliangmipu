@@ -1,4 +1,4 @@
-// 在本地重现 1.42.0 → 1.43.0 的 Pages 更新。FROM=1.40.0 或 1.41.0 复测旧档。
+// 在本地重现 1.43.0 → 1.44.0 的 Pages 更新。FROM=1.40.0 至 1.42.0 复测旧档。
 // BROWSER=chrome 或 webkit，EVIDENCE 可选。外部运行时用 MIPU_REPO 指定仓库，MIPU_DOCS 指定待测站点目录。
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict')
@@ -11,16 +11,18 @@ const docs=process.env.MIPU_DOCS||(process.argv[2]&&fs.existsSync(path.join(proc
 const keys=['index.html','manifest.webmanifest','icon180.png','icon192.png','icon512.png','sw.js']
 const legacy=process.env.FROM==='1.40.0'
 const painted=!legacy&&process.env.FROM!=='1.41.0'
-const oldRef=painted?'cbc749ccc9c3559c28ed57319cca80b980733269':legacy?'b37248279ae166b841340229a17c009f494dfaaf':'0f0c3255abd38b99e8cae9432aadddc3db428017'
+const welcome=painted&&process.env.FROM!=='1.42.0'
+const oldRef=welcome?'b341a4adf1e3e1ea4d897a39daf7a945050db72a':painted?'cbc749ccc9c3559c28ed57319cca80b980733269':legacy?'b37248279ae166b841340229a17c009f494dfaaf':'0f0c3255abd38b99e8cae9432aadddc3db428017'
 const previous=file=>execFileSync('git',['show',oldRef+':docs/'+file],{cwd:repo,maxBuffer:100*1024*1024})
 const old=new Map(keys.map(k=>[k,previous(k)])),next=new Map(keys.map(k=>[k,fs.readFileSync(path.join(docs,k))]))
 const version=m=>m.get('sw.js').toString().match(/const cacheId = prefix\+'([a-f0-9]+)'/)[1]
 const from=version(old),to=version(next)
-assert.equal(from,painted?'98c0589d023f803b':legacy?'2614ab5e0ad60e63':'f1106480f8567ecd')
+assert.equal(from,welcome?'9224360c3af3b0f9':painted?'98c0589d023f803b':legacy?'2614ab5e0ad60e63':'f1106480f8567ecd')
 assert.notEqual(from,to,'更新前后版本相同，请先生成本版站点')
 assert.equal(old.get('index.html').includes('peActor'),!legacy)
 assert.equal(old.get('index.html').includes('miPaint'),painted)
-assert(!old.get('index.html').includes('data-welcome'))
+assert.equal(old.get('index.html').includes('data-welcome'),welcome)
+assert(next.get('index.html').includes('tableFriends'))
 assert(next.get('index.html').includes('miPaint'),'本版站点缺少 miPaint')
 assert(next.get('index.html').includes('peActor'),'本次页面缺少重绘角色')
 const wk=process.env.BROWSER==='webkit'
@@ -129,6 +131,7 @@ async function run(){
   await page.context().setOffline(true)
   await offlineReload('prep')
   const after=await data()
+  await page.locator('.dnQueue .peActor').waitFor()
   assert.equal(after.route.span,300)
   assert.deepEqual(after.dining,before.dining)
   assert.equal(after.coins,before.coins)
@@ -153,6 +156,7 @@ async function run(){
   await page.locator('#dnHost[data-welcome=pass]').waitFor({state:'attached',timeout:3800})
   await page.waitForTimeout(1290)
   await shot('离线递餐')
+  await page.locator('#dining[data-friends=share] .dnQueue .peSample').waitFor({state:'attached'})
   await page.locator('.dnSeat.current[data-welcome=thanks]').waitFor({state:'attached',timeout:6400})
   await shot('离线道谢')
   await stage('bill');await page.tap('#dnAct');await stage('order')

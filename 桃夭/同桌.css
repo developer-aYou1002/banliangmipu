@@ -1,0 +1,150 @@
+/* 一张小几接起两桌，手势进到桌心，原来的菜牌、上菜落点和收钱区域保持独立。 */
+#dining{--dn-close:4cqw;--dn-sit:-3.2cqw}
+#dining[data-stage="1"]{--dn-close:7.9cqw;--dn-sit:0cqw}
+#dining[data-stage="2"]{--dn-close:10.7cqw;--dn-sit:0cqw}
+.dnQueue{
+ position:absolute;left:74%;top:var(--gy);transform:translate(-50%,-100%);width:35.4cqw;height:38cqw;
+ padding:0;border:0;background:none;box-shadow:none;touch-action:manipulation;
+ transition:translate .5s;transform-origin:0 0
+}
+.dnQueue>.peActor{width:100%;height:100%}
+#dining[data-phase=order] .dnQueue:before{
+ content:attr(data-name) " · 候位";position:absolute;left:50%;bottom:calc(100% + 2.6cqw);
+ transform:translateX(-50%);padding:1.15cqw 2.7cqw;white-space:nowrap;
+ background:linear-gradient(#3c8774,#286956);color:#fff5ce;font:700 3.25cqw/1.4 var(--kai);
+ border:.48cqw solid #774021;border-radius:3.3cqw;box-shadow:inset 0 0 0 .48cqw #ffd99b,0 .6cqw #81472052
+}
+.dnQueue:focus-visible{outline:.6cqw solid #ffefad;border-radius:50%}
+#dining[data-stage="0"][data-phase=serve] .dnQueue{translate:8cqw -1cqw}
+#dining[data-stage="0"][data-phase=enter] .dnQueue{animation:dnWaitLine .85s .64s ease-out both}
+#dining[data-stage="0"][data-phase=enter] .dnQueue .peBody{animation:peWalk .48s .64s 2}
+#dining[data-stage="0"] .dnSeat[data-from-line][data-phase=enter] .dnGuest{animation:dnNext 1.5s ease-in-out both}
+/* 进出各用一个动画名。换人后浏览器会从第一步开始，不继承上一位的离场时间。 */
+.dnSeat[data-phase=leave] .dnGuest{animation:dnExit 1.25s .4s ease-in both}
+@keyframes dnExit{from{margin:0}78%{opacity:1}to{margin-left:var(--walk);margin-top:var(--rise);opacity:0}}
+@keyframes dnNext{from{margin-left:42cqw}to{margin:0}}
+@keyframes dnWaitLine{from{translate:36cqw 0;opacity:0}22%{opacity:1}to{translate:0 0}}
+.dnTea{position:absolute;left:33%;width:32cqw;top:calc(var(--gy) - 5.7cqw);pointer-events:none;z-index:1}
+.dnTea svg{display:block;width:100%;height:auto}
+#dining[data-stage="2"] .dnTea{top:calc(var(--gy) - 4.3cqw)}
+.dnGuest>.peActor,.dnQueue>.peActor{transition:translate .42s ease-in-out}
+#dining [data-social] .peActor{
+ translate:calc(var(--dn-close) * var(--pe-side)) var(--dn-sit)
+}
+.dnChat{display:none}
+.dnChat[data-side]{
+ position:absolute;display:flex;align-items:center;gap:2cqw;left:50%;top:calc(var(--gy) + 5cqw);
+ transform:translateX(-50%);padding:.78cqw 3.2cqw .78cqw .95cqw;
+ border:.48cqw solid #9c562e;border-radius:6cqw;background:linear-gradient(#fffcee,#ffedc4);
+ box-shadow:0 .7cqw .4cqw #64331747,inset 0 0 0 .46cqw #fffcdf;white-space:nowrap;
+ z-index:3;pointer-events:none;font:700 3.82cqw/1.45 var(--kai);color:#74371c;
+ width:max-content;min-width:53cqw;max-width:98cqw
+}
+.dnChat b{
+ padding:.72cqw 2.2cqw;border-radius:5cqw;font:700 3.35cqw/1.4 var(--kai);background:#327865;color:#fffbe0
+}
+.dnChat[data-side="1"] b{background:#b54727}
+.dnChat:before{
+ position:absolute;content:"";width:2.4cqw;height:2.4cqw;top:-1.58cqw;background:#fffbed;
+ border:solid #9c562e;border-width:.48cqw 0 0 .48cqw;transform:rotate(45deg)
+}
+.dnChat[data-side="0"]{animation:dnSayL .26s ease-out}
+.dnChat[data-side="1"]{animation:dnSayR .26s ease-out}
+.dnChat[data-side="0"]:before{left:20%}
+.dnChat[data-side="1"]:before{right:20%}
+@keyframes dnSayL{from{opacity:0;translate:-2cqw .9cqw}}
+@keyframes dnSayR{from{opacity:0;translate:2cqw .9cqw}}
+#dining[data-stage="0"] .dnChat{top:calc(var(--gy) - 3.75cqw)}
+#dining:not([data-stage="0"])[data-phase=prep] .dnChat{top:min(calc(var(--gy) - 1cqw),calc(89% - 29.8cqw))}
+#dining[data-stage="0"][data-friends] #dnHint:has(.dnLine){bottom:1.8%;padding-block:.85cqw}
+#dining[data-stage="0"][data-friends] #dnHint .dnLine{line-height:1.3}
+
+/* 先看对方，再说话。听的人稍晚歪头，话说完换对方应声。 */
+:is([data-social=tell],[data-social=listen]) .peLook{
+ animation:none;transform:translate(calc(7px * var(--pe-side)),-1px);transition:transform .25s
+}
+#dining [data-social=tell] .peHead{animation:dnTell 1.84s ease-in-out}
+#dining [data-social=listen] .peHead{animation:dnListen 2s .08s ease-in-out}
+[data-social=listen] .peEar{animation:peListen 1.85s ease-in-out}
+[data-social=tell] .peBody{animation:dnTurn 1.98s ease-in-out}
+@keyframes dnTurn{17%,70%{transform:translate(calc(10px * var(--pe-side)),-5px) rotate(calc(2.2deg * var(--pe-side)))}38%{transform:translate(calc(7px * var(--pe-side)),3px)}}
+@keyframes dnTell{20%,56%{transform:rotate(calc(5deg * var(--pe-side))) translateY(-8px)}35%,76%{transform:translateY(6px) rotate(calc(-2deg * var(--pe-side)))}}
+@keyframes dnListen{24%,52%,83%{transform:rotate(calc(-5deg * var(--pe-side)))}67%{transform:translateY(12px) rotate(calc(2deg * var(--pe-side)))}}
+/* 小满递花，阿笼颠笼晃尾，阿婆举绣绷比画，阿翎用翅尖拍拍信封。 */
+[data-social=tell] .peFlowers{animation:dnPresent 1.9s ease-in-out}
+[data-social=tell] .peChime{animation:peSwing 1.92s .08s ease-in-out}
+[data-social=tell] .peWave{animation:peHello 1.6s ease-in-out}
+[data-social=tell] .pe1 .peTail{animation:peCatTail 1.24s ease-in-out infinite}
+@keyframes dnPresent{21%,52%{transform:translate(20px,-32px) rotate(11deg)}35%{transform:translate(12px,-14px) rotate(-4deg)}73%{transform:translate(6px,-15px)}}
+[data-social=tell] .peBuns{animation:dnBounce 1.73s ease-in-out}
+[data-social=tell] .pe2 .peEar{animation:peFlop 1.26s .16s ease-in-out}
+[data-social=tell] .pe2 .peTail{animation:peWag .95s ease-in-out 2}
+[data-social=tell] .peHat{animation:peTip 1.52s ease-in-out}
+@keyframes dnBounce{12%{transform:translateY(6px)}27%,56%{transform:translateY(-27px) rotate(-3deg)}43%,72%{transform:translateY(1px) rotate(3deg)}}
+[data-social=tell] .peSew{animation:peShow 1.98s ease-in-out}
+[data-social=tell] .peNeedle{animation:dnStitch 1.98s ease-in-out}
+[data-social=tell] .peTassel{animation:peSwing 1.76s ease-in-out}
+@keyframes dnStitch{25%,55%{transform:translate(-24px,6px) rotate(-12deg)}38%,76%{transform:translate(6px,-24px) rotate(12deg)}}
+[data-social=tell] .peWing{animation:peFlap 1.28s ease-in-out}
+[data-social=tell] .peMail{animation:peDeliver 1.76s ease-in-out}
+[data-social=tell] .peCrest{animation:peSwing 1.42s ease-in-out}
+[data-social=tell] .peScarf{animation:peStream 1.2s ease-in-out}
+
+/* 第一双爪把盘送到中间，第二双爪接住小碟再抬向嘴边。双人联送则各自举碗碰一下。 */
+#dining [data-social=taste] :is(.peStreetWear,.peCarry,.peSnack,.pePuff){opacity:0}
+#dining [data-social=taste] :is(.peTableWear,.peMeal){opacity:1}
+#dining [data-social=taste] .peSample>g{animation:dnDivide 1.83s ease-in-out both;transform-origin:48px 48px}
+#dining [data-social=taste] .peLid{opacity:0;animation:none}
+@keyframes dnDivide{
+ 0%,32%{opacity:0;transform:translate(calc(109px * var(--pe-side)),0px) scale(.36)}
+ 35%{opacity:1;transform:translate(calc(104px * var(--pe-side)),-12px) scale(.58)}
+ 41%{transform:translate(calc(48px * var(--pe-side)),-40px) scale(.82)}
+ 50%,72%{opacity:1;transform:translateY(-1px) scale(.72)}
+ 84%{opacity:1;transform:translateY(-7px) scale(.54)}
+ 95%,100%{opacity:0;transform:translateY(-12px) scale(.32)}
+}
+#dining :is([data-phase=eat][data-social=offer],[data-phase=eat][data-social=clink],[data-social=taste]) .peMeal{animation:dnShare 1.62s ease-in-out both}
+#dining :is([data-phase=eat][data-social=offer],[data-phase=eat][data-social=clink],[data-social=taste]) .peHead{animation:dnDip 1.64s ease-in-out}
+#dining :is([data-phase=eat][data-social=offer],[data-phase=eat][data-social=clink],[data-social=taste]) .peForearm{transform:scaleX(var(--pe-side));animation:dnReachAcross 1.62s both}
+#dining :is([data-phase=eat][data-social=offer],[data-phase=eat][data-social=clink],[data-social=taste]) .peLook{animation:none;transform:translate(calc(6px * var(--pe-side)),5px)}
+#dining [data-social=taste] .peJoy{animation:peJoy 1.14s 1.22s both}
+#dining [data-social=taste] .peBlink{animation:dnBright 2.18s both}
+#dining [data-social=taste] .peSquint{animation:dnSmile 2.18s both}
+#dining [data-social=taste] .peEar{animation:peHopEar 1s 1.08s ease-in-out}
+@keyframes dnBright{0%,47%,96%,100%{opacity:1}52%,91%{opacity:0}}
+@keyframes dnSmile{0%,47%,96%,100%{opacity:0}52%,91%{opacity:1}}
+@keyframes dnReachAcross{0%,20%,69%,100%{opacity:0}33%,52%{opacity:1}}
+@keyframes dnShare{
+ 0%,9%,100%{transform:none}
+ 38%,47%{transform:translate(calc(169px * var(--pe-side)),-15px)}
+ 66%{transform:translate(calc(12px * var(--pe-side)),-4px)}
+ 82%{transform:translateY(-39px) rotate(calc(3deg * var(--pe-side)))}
+}
+@keyframes dnDip{21%{transform:rotate(calc(4deg * var(--pe-side)))}44%{transform:translate(calc(14px * var(--pe-side)),9px) rotate(calc(4deg * var(--pe-side)))}64%{transform:translateY(-3px)}83%{transform:translateY(10px)}}
+#dining[data-friends=toast] .dnRoom:after{
+ content:"✦";position:absolute;left:48.8%;top:calc(var(--gy) - 15cqw);font-size:5cqw;line-height:1;
+ color:#ffda5d;text-shadow:0 0 1cqw #fff8c6,0 .5cqw #ca692b;pointer-events:none;
+ transform:translate(-50%,-50%);animation:dnToast .75s .52s both
+}
+@keyframes dnToast{0%,100%{opacity:0;scale:.3}30%{opacity:1;scale:1.14}80%{opacity:.85;translate:0 -3cqw}}
+@keyframes dnNibble{0%,66%,100%{transform:none}76%,92%{transform:translate(calc(52px * var(--paw)),-10px)}84%{transform:translate(calc(38px * var(--paw)),-3px)}}
+[data-social=taste] .peCatchL{--paw:1;animation:dnNibble 2.39s ease-in-out}
+[data-social=taste] .peCatchR{--paw:-1;animation:dnNibble 2.39s ease-in-out}
+@media(prefers-reduced-motion:reduce){
+ #dining[data-friends=toast] .dnRoom:after{display:none}
+}
+/* 清亮的短句、阿婆的慢声细语和阿翎的快嘴，各有停顿。 */
+.peSpeaking{display:none}
+@media(prefers-reduced-motion:no-preference){
+ [data-social=tell] .peSpeaking{display:inline}
+ [data-social=tell] .peJaw{animation:dnChatter .51s ease-in-out .12s 3}
+ [data-social=tell] .pe0 .peJaw{animation-duration:.76s;animation-iteration-count:2}
+ [data-social=tell] .pe2 .peJaw{animation-direction:reverse;animation-duration:.57s}
+ [data-social=tell] .pe3 .peJaw{animation-duration:.39s;animation-iteration-count:4}
+}
+@keyframes dnChatter{0%,78%,100%{transform:scaleY(.18)}20%{transform:scaleY(1.03)}43%{transform:scaleY(.43)}60%{transform:scaleY(.87)}}
+@media(prefers-reduced-motion:reduce){
+ #dining [data-social] .peActor{translate:none}
+ #dining [data-social=taste] .peSample{opacity:1}
+ #dining [data-social=taste] .peJoy{opacity:1}
+}

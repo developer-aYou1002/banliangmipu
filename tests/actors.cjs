@@ -87,11 +87,13 @@ const report=()=>fs.writeFileSync(path.join(dir,'动作.json'),JSON.stringify(le
     await log(i+'-'+name+'接菜',undefined,process.env.ALL_SHOTS==='1')
     await phase('eat');await p.waitForTimeout(270)
     assert(await p.locator('.dnSeat.current').evaluate(r=>r.querySelector('.peSnack').innerHTML===r.querySelector('.dnDish .dnPlate').innerHTML),'实际餐点与手持菜品不一致')
-    // CSS 变换误覆盖原画坐标时，Chrome 的餐点会瞬移到角色左上角。
+    // 分食时双爪会伸向邻座。用两个掌心关节的屏幕坐标检查餐点，仍能查出 CSS 覆盖原画坐标导致的偏移。
     assert(await guest.evaluate(el=>{
-     const {x,y,width:w,height:h}=el.getBoundingClientRect()
+     const {y,width:w,height:h}=el.getBoundingClientRect()
      const plate=el.querySelector('.peSnack').getBoundingClientRect()
-     return Math.abs(plate.x+plate.width/2-x-w/2)<.16*w&&plate.y>y+.35*h&&plate.bottom<y+h
+     const left=el.querySelector('.peCatchL').getScreenCTM(),right=el.querySelector('.peCatchR').getScreenCTM()
+     return Math.abs(plate.x+plate.width/2-(left.e+right.e)/2)<.16*w&&
+      Math.abs(plate.y+plate.height/2-(left.f+right.f)/2)<.16*h&&plate.y>y+.35*h&&plate.bottom<y+h
     }),'餐点离开了双爪 '+name)
     await log(i+'-'+name+'尝一口',undefined,i===0&&process.env.SERVE_SHOT==='1'||process.env.ALL_SHOTS==='1')
    }
