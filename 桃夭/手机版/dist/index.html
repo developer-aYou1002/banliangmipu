@@ -1134,6 +1134,12 @@ svg.swSheep{display:block;width:100%;height:100%;overflow:visible;pointer-events
 .mb-tile .wood:after{right:-6%}
 #page .zoneRule{background:#d6f0ef;color:#225358;border-radius:2cqw;padding:1.5cqw;font-size:3.5cqw}
 
+.mb-tile .riverMark.rainZone{inset:3%;border:.72cqw dashed #d47819;border-radius:21%;box-shadow:inset 0 0 1.8cqw #ffcc3070}
+.mb-tile .riverMark.rainKnob{top:0;right:0;z-index:6;pointer-events:auto;background:#fff2bf;border:.55cqw solid #af5516;box-shadow:0 .55cqw #733815;width:48%;height:47%;border-radius:35%}
+.rainKnob svg{width:98%;height:98%;pointer-events:none}
+.rainKnob b{position:absolute;pointer-events:none;top:1%;left:-49%;font:900 4.3cqw/1 sans-serif;background:#864219;color:white;padding:0 .28cqw;border-radius:1.2cqw}
+.mb-tile .rainKnob:active{background:#ffc549;transform:translateY(8%)}
+
 /* 玉瓷盘，空格压一朵浅色五瓣梅。 */
 .mg-board {
   width:100%;
@@ -3637,6 +3643,43 @@ svg.iceCup{display:block;width:12cqw;height:12cqw;margin:auto;flex:none}
 /* 余额超过三位后留出数字的空间，点账本可查看完整数额。 */
 #dining .dnTop #dnLedger[data-long] svg{display:none}
 #dining .dnTop #dnLedger[data-long]{padding-inline:1cqw;font-size:3.05cqw;font-variant-numeric:tabular-nums}
+
+/* 小黄伞挂在来信下面，给一楼灶台、二楼照片墙和上菜留出空间。 */
+#dnUmbrella{position:absolute;left:3%;top:calc(18.4% + 14.4cqw);z-index:4;display:flex;flex-direction:column;gap:0;padding:.4cqw .6cqw .9cqw;width:13.2cqw;min-height:12cqw;color:#76421c;background:#fff3c8;border:.55cqw solid #924324;border-radius:3cqw;box-shadow:0 .8cqw #78371777;font:900 3.5cqw/1.05 var(--kai)}
+#dnUmbrella svg{width:10cqw;height:7.1cqw}
+#dnUmbrella.ysNews:before{content:"";position:absolute;right:-.6cqw;top:-.7cqw;background:#d9452b;width:3.1cqw;height:3.1cqw;border-radius:50%;border:.48cqw solid #fffbe3}
+.sdEditing #dnUmbrella{visibility:hidden}
+.ysPop{pointer-events:none;position:absolute;left:17%;top:26%;width:20cqw;text-align:center;z-index:3;font-size:3cqw}
+.ysPop svg{width:100%;height:21cqw;display:block}
+.ysPop b{color:white;background:var(--tea);padding:.6cqw 1.8cqw;border-radius:3cqw}
+.ysStage{background-size:cover;background-position:center 38%;border-radius:3.1cqw;position:relative;isolation:isolate;overflow:hidden;height:36cqw;border:.45cqw solid #ad642d}
+.ysStage:after{content:'';position:absolute;z-index:-1;left:0;right:0;bottom:0;height:15%;background:linear-gradient(#ffdb9a,#d59151);border-top:.8cqw solid #8f4d27}
+.ysDrizzle{position:absolute;inset:-16% 0 0;background:repeating-linear-gradient(103deg,transparent 0 3cqw,#c9e3e47a 3.1cqw,transparent 3.5cqw 7cqw);mask-image:repeating-linear-gradient(90deg,#000 0 .8cqw,transparent 1cqw 2.9cqw)}
+.ysStage .ysSun{width:57%;height:72%;position:absolute;left:21.5%;top:0;transform-origin:50% 90%;filter:drop-shadow(0 .7cqw .5cqw #69280944)}
+.ysStage[data-owner="1"] .ysSun{transform:rotate(-10deg)}
+.ysStage[data-owner="3"] .ysSun{transform:rotate(10deg)}
+.ysActor{position:absolute;width:32%;height:67%;bottom:0}
+.ysLeft{left:15%}.ysRight{right:15%}.ysSolo{left:34%}
+.ysActor svg{height:100%;width:100%;overflow:visible}
+#ys p{font-size:3.85cqw;margin:2.4cqw 0 0;line-height:1.48;text-align:left}
+#ys .ysAside{color:var(--tea);font-size:3.45cqw}
+#page #ys .buttons{gap:1.8cqw;margin:2.2cqw auto 0}
+#page #ys .buttons button{font-size:3.8cqw;min-height:11.8cqw;padding:1.6cqw .8cqw}
+.ysLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.7cqw;margin:2.8cqw 0}
+.ysLinks:empty{display:none}
+.ysLinks button{min-height:13.4cqw;gap:.55cqw;flex-direction:column;line-height:1.2;color:#fffcec;background:linear-gradient(#378977,#236457);box-shadow:0 .5cqw #673418,inset 0 0 0 .4cqw #ffdea1;border:.5cqw solid #693c22;border-radius:2.7cqw;font-size:4cqw;padding:1.4cqw .8cqw}
+.ysLinks button:nth-child(even){background:linear-gradient(#bd633f,#a04525)}
+.ysLinks button:only-child,.ysLinks button:last-child:nth-child(odd){grid-column:1/-1}
+.ysLinks small{color:#fff4ce;font-size:3.2cqw}
+@media(prefers-reduced-motion:no-preference){
+.ysDrizzle{animation:ysRain 1.6s linear infinite}
+.ysPop{animation:ysPeek 4s both}
+.ysActor{animation:ysHello .6s ease-out both}
+}
+@keyframes ysRain{to{background-position:-7.19cqw 0}}
+@keyframes ysPeek{0%,100%{transform:translateY(12%);opacity:0}13%,82%{transform:none;opacity:1}}
+@keyframes ysHello{from{transform:translateY(18%)}58%{transform:translateY(-4%)}}
+.ysPop b{white-space:nowrap}.ysNote{color:#fff6c6;display:block;text-shadow:0 0 .9cqw #7b3209;font:900 12cqw/1.1 serif}
 </style>
 </head>
 <body>
@@ -6215,6 +6258,31 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
    ['渡口两份甜','60404',14,[7,-11,13,17],'cross',{sieves:[7,17],bowls:[11,13]},[6,8,16,18],[2,22]],
    ['花间茶初沏','00455',15,[6,12,-18],'row',{...canal(10,[4,24],[11,12,7,8,3,17,18,23,13,14,9,19]),...shuttle(7,reverse)},[7,12,17],[6,16]],
    ['桃花巷百窗齐开','56500',15,[-6,8,16,-18],'cross',{...canal(2,[21,23],[7,12,17,1,6,11,16,3,8,13,18]),...shuttle(11,turn)},[7,12,17],[5,9,15,19]])
+  add('朝上开伞',
+   ['伞尖桃花','23000',12,[11,13],null,{canopies:[17]}],
+   ['花扣糯米','30300',12,[6,7,8],null,{canopies:[12]}],
+   ['雨脚酥','04003',12,[10,11,12],null,{canopies:[6]}],
+   ['送信茶','04300',12,[8,13,18],'row',{canopies:[7]}])
+  add('转向扫箱',
+   ['巷口米糕','34000',12,[6,16],null,{canopies:[11]},[],[5,10,15]],
+   ['干花书签','00304',12,[7,17],null,{canopies:[13]},[],[9,14,19]],
+   ['邮绳结','30303',13,[12,8,16],'col',{canopies:[7]},[],[1,2,3,21,23]],
+   ['一把伞两个人','43003',13,[-6,12,18],null,{canopies:[16,8]},[],[0,4,20,22,24]])
+  add('伞边碎冰',
+   ['雨洗青团','40300',12,[7,13],null,{canopies:[12]},[6,7,8]],
+   ['月牙的小靴子','04004',13,[6,12,18],'row',{canopies:[11]},[7,12,17]],
+   ['落在发梢的雨','30403',13,[12,-17,22],null,{canopies:[8,16]},[1,2,3,15,20]],
+   ['撑过小桥','33004',14,[7,11,-13,17],'col',{canopies:[6,18]},[0,5,10,14,19,24],[12]])
+  add('两把接力',
+   ['青石板路','44000',12,[7,17],null,{canopies:[11,12]}],
+   ['檐下躲雨','30034',13,[8,12,-16],'row',{canopies:[13,8]},[2,7,12],[15,20]],
+   ['伞骨上的风','04403',14,[7,12,17,18],null,{canopies:[6,7,8]},[0,1,2,3,4]],
+   ['叠起半条巷','40304',14,[6,-8,-16,18],'cross',{canopies:[7,12,17]},[16,18,21,22,23],[0,4]])
+  add('伞下送米',
+   ['一篓新米','44000',13,[16,18],null,{canopies:[17],bags:[11]}],
+   ['过河的糯米','03304',14,[7,11,17],'row',{canopies:[13,18],bags:[7]},[],[16,17]],
+   ['船头迎客','43004',14,[6,8,16,-18],'col',{canopies:[12,17],bags:[6,8]},[16,17,18]],
+   ['一起回渡口','44004',16,[-6,8,16,-18],'cross',{canopies:[11,13,12],bags:[5,9]},[10,14],[15,19]])
   // 新章接在这里。
  }
  const task=i=>stages[i-100]
@@ -6228,6 +6296,25 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
  }
  // 边框顺时针走动。0～4 为从上到下五行，5～9 为从左到右五列。
  const crosses=(p,lane)=>lane<5?Math.floor(p/5)===lane:p%5===lane-5
+ // 伞沿以伞扣为中心向上下左右扫出平行的三格。格号不跟着棋子掉落。
+ function brim(p,dir){
+  const d=[-5,1,5,-1][dir],k=dir%2?5:1,q=p+d
+  return [q-k,q,q+k]
+ }
+ function spill(m,p,marked){
+  if(!m)return
+  const def=task(m.stage)
+  if(m.umb){
+   const k=def.canopies.indexOf(p)
+   if(k>=0&&m.umb[k]>=0)for(const n of brim(p,m.umb[k]))marked.add(n)
+  }
+ }
+ function control(m,kind,k){
+  if(kind==='umbrella'&&m?.umb?.[k]>=0){
+   const d=m.umb[k]=(m.umb[k]+1)%4
+   return '伞沿朝'+'上右下左'[d]+'，击中伞扣扫过三格'
+  }
+ }
  function restore(i,old){
   const def=task(i)
   if(!def)return null
@@ -6252,6 +6339,10 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
    result.stop=Number.isInteger(prior.stop)&&prior.stop>=0&&prior.stop<path.length?prior.stop:0
    result.woven=Number.isInteger(prior.woven)&&prior.woven>=0&&prior.woven<=count?prior.woven:0
   }
+  if(def.canopies)result.umb=def.canopies.map((_,k)=>{
+   const d=prior.umb?.[k]
+   return Number.isInteger(d)&&d>=-1&&d<4?d:0
+  })
   return result
  }
  function describe(i){
@@ -6266,6 +6357,7 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
   if(t.sieves)rules.push('每只竹筛横竖各消一次，箭头只显示还差的方向。十字花炮的交点能翻两面。')
   if(t.canal)rules.push('消掉虚线框里的食材，接通蓝色水滴与花畦。只走上下左右，选一条路通水就行。')
   if(t.loom)rules.push('在实线高亮行或列消除就能织布，每步最多一段。有效交换后布梭移向虚线，错过可等它回来。')
+  if(t.canopies)rules.push('点黄伞转向，不扣步。消掉伞扣上的食材，扫开虚线内三格。每把伞只开一次。')
   return rules.join('')
  }
  const flips=m=>m.faces.reduce((n,x)=>n+(x&1)+(x>>1),0)
@@ -6283,6 +6375,7 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
    if(left)todo.push('浇花'+left)
   }
   if(m.woven<task(m.stage).loom?.count)todo.push('织布'+(task(m.stage).loom.count-m.woven))
+  if(m.umb?.some(x=>x>=0))todo.push('伞'+m.umb.filter(x=>x>=0).length)
   return todo.join(' · ')
  }
  // 一次消除与每一轮连消都各自推进。木箱被拆后，从这一轮起就可通过。
@@ -6343,6 +6436,7 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
     next.stop=(m.stop+1)%path.length
    }else if(touched)Object.defineProperty(next,'caught',{value:true})
   }
+  if(m.umb)next.umb=m.umb.map((d,k)=>hits.includes(def.canopies[k])?-1:d)
   return {ice,wood,mission:next}
  }
  function value(zone,hits,axes){
@@ -6364,6 +6458,7 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
    if(before.dry.length)score+=20*(n.dug.length-m.dug.length)+19*(after.wet.size-before.wet.size)+80*(before.dry.length-after.dry.length)
   }
   if(m.woven<n.woven)score+=63
+  if(m.umb)score+=81*m.umb.filter((d,k)=>d>=0&&n.umb[k]<0).length
   return score
  }
  function paint(root,m,old){
@@ -6379,6 +6474,13 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
    return el
   }
   const def=task(m.stage)
+  if(m.umb)m.umb.forEach((d,k)=>{
+   if(d<0)return
+   const p=def.canopies[k]
+   for(const dest of brim(p,d))pin(dest,'rainZone','伞沿覆盖','')
+   const btn=pin(p,'rainKnob','伞扣朝'+'上右下左'[d]+'，点按转向','<svg viewBox="0 0 36 36"><path d="M18 4V28Q16 35 12 31" fill="none" stroke="#73350f" stroke-width="3" stroke-linecap="round"/><path d="M2 20Q5 -7 34 20Q30 17 26 21Q18 16 11 21Q6 18 2 20" fill="#ffc435" stroke="#813606" stroke-width="2.6"/><path d="M11 20Q15 0 18 8Q24 12 25 20" stroke="#cb6620" stroke-width="1.8" fill="#ffdf53"/></svg><b>'+'↑→↓←'[d]+'</b>')
+   btn.dataset.rain='umbrella';btn.dataset.k=k
+  })
   if(def.bowls&&!m.served)for(const i of def.bowls){
    const hot=i===m.hot
    pin(i,'riverBowl'+(hot?' hot':m.hot>=0?' target':''),hot?'热碗，剩 '+m.heat+' 步':'在这里消除热一碗',
@@ -6473,7 +6575,7 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
  // 练习只借用棋盘引擎，真实的订单、米兜蓄力、菜篮与花炮均不接入。
  function practice({idx,demo,onBack,popup,hide,sfx,route,entries,art,shot,save,budgets,barriers,petals,layers,boosts,decorateBoard}){
   const [dish,goal]=entries[idx]
-  const lesson=idx>=280?['热碗送米','交换亮起的两格，一起热两碗，还能送米上船。','米袋上船、两碗趁热！两项任务都做好才算送达。']:idx>=260?['穿梭送布','交换亮起的两格，在实线带里织一段布。','织好啦！每次成功交换后，虚线变实线。']:idx>=240?['引水过花畦','交换亮起的两格，凿开一条水道。','泉眼通到花畦啦！岔路任选，浇到花就好。']:idx>=220?['翻面竹筛','把十字花炮移到竹筛上，横竖各翻一面。','翻好两面啦！平常也可以分两次消。']:idx>=200?['两碗趁热','交换亮起的两格，一起点亮两只碗。','两碗都热啦！分开点亮时，第二碗要在三步内赶上。']:idx>=180?['渡口送香','交换亮起的两格，一次送米又添香。','两笼沾桂香，米袋也装船啦！']:idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
+  const lesson=idx>=300?['小黄伞','点伞转向，虚线三格会一起消。交换亮起的两格开伞。','伞开啦！换个方向能帮你拆箱、碎冰或开别的伞。']:idx>=280?['热碗送米','交换亮起的两格，一起热两碗，还能送米上船。','米袋上船、两碗趁热！两项任务都做好才算送达。']:idx>=260?['穿梭送布','交换亮起的两格，在实线带里织一段布。','织好啦！每次成功交换后，虚线变实线。']:idx>=240?['引水过花畦','交换亮起的两格，凿开一条水道。','泉眼通到花畦啦！岔路任选，浇到花就好。']:idx>=220?['翻面竹筛','把十字花炮移到竹筛上，横竖各翻一面。','翻好两面啦！平常也可以分两次消。']:idx>=200?['两碗趁热','交换亮起的两格，一起点亮两只碗。','两碗都热啦！分开点亮时，第二碗要在三步内赶上。']:idx>=180?['渡口送香','交换亮起的两格，一次送米又添香。','两笼沾桂香，米袋也装船啦！']:idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
   const $=id=>document.getElementById(id)
   const max=demo?6:budgets[idx]
   let game,run,zone,state,progress,finished,exited
@@ -6561,11 +6663,14 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
    if(blooms)effects.push('花开啦 ×'+blooms)
   }
   if(next.woven>before.woven)effects.push(next.woven===task(next.stage).loom.count?'织好整匹布啦':'织布 +1')
+  if(before.umb?.some((d,k)=>d>=0&&next.umb[k]<0))effects.push('黄伞撑开啦')
   return effects.join(' · ')
  }
  function request(i,alley,dish){
   const id=[2,1,0,3][i%4]
   const guest={...alley.order(id)}
+  if(i===300)return {...alley.order(1),wish:'小心，雨要落到花苗上了。点一下黄伞就能转向。',reply:'花没淋着，倒是我的耳朵湿了一点。'}
+  if(i===319)return {...alley.order(2),wish:'替我撑伞挡一挡，船上的米可不能淋湿。',reply:'等雨停了，我也去送两个人回家。'}
   if(i===200)return {...alley.order(0),wish:'月牙今天自己去挑糕。劳你把盘子端低些呀。',reply:'她自己付的钱，回来一路都在笑。'}
   if(i===219)return {...alley.order(0),wish:'今天她说要请我一起吃，两只碗都得是热的。',reply:'这块价牌是月牙写的，挂在小窗正合适。'}
   if(i===220)return {...alley.order(1),wish:'我从笼仔那儿借了个筛子，横竖都得过一次。',reply:'细细的米粉，刚好做个花样子。'}
@@ -6584,7 +6689,7 @@ window.photoStudio=({m,old,duets,remembered,gatherings,shot,panel,heading,bind,b
   if(i===100)return {...guest,wish:'我去捎最后一船客人，还能给我留一笼青团吗？',reply:'是热的！掰一半给在岸边等我的浮浮。'}
   return {...guest,wish:['绣坊的姑娘们想尝','替花铺的客人捎一份','今晚靠岸，我来领','送完信想吃'][id]+dish+'。',reply:['把空盒留下，下次给你带绣样。','明早我把花送到窗前。','浮浮已经把空盘子洗好啦！','这次我把信送到船上了！'][id]}
  }
- return {notice,request,practice,install,restore,describe,label,advance,value,paint}
+  return {spill,control,notice,request,practice,install,restore,describe,label,advance,value,paint}
 })()
 
 // 这一捆信独立记录，接桌和闯关的账目不会因回看故事而改变。
@@ -9582,7 +9687,7 @@ window.mountStalls=(ctx,book)=>{
         if(powers[j]&&!hits.includes(i))hits.push(i)
       }
       if(!hits.length)continue
-      const {blast,axes}=powers?resolve(next,hits,swap(powers,i,j),[j,i]):{blast:hits}
+      const {blast,axes}=powers?resolve(next,hits,swap(powers,i,j),[j,i],zone?.mission):{blast:hits}
       const cleared=zone?window.riverTrail.value(zone,blast,axes):0
       const score=blast.length+10*blast.filter(x=>wanted.includes(next[x])).length+cleared
       if(!best || best.score<score) best={i,j,score}
@@ -9631,7 +9736,7 @@ window.mountStalls=(ctx,book)=>{
   }
 
   // 同一条长线只留一个道具，优先留在交换落点。已有道具被波及会继续引爆。
-  function resolve(grid,hits,powers,preferred){
+  function resolve(grid,hits,powers,preferred,mission){
     const lines=[],born={},marked=new Set(hits)
     for(const pos of hits)for(const d of [1,5]){
       const edge=d===1?pos%5:Math.floor(pos/5)
@@ -9656,6 +9761,7 @@ window.mountStalls=(ctx,book)=>{
       born[x]=line.length===5?'cross':d===1?'row':'col'
     }
     for(const pos of marked){
+      if(mission)window.riverTrail.spill(mission,pos,marked)
       const type=powers[pos]
       if(!type)continue
       for(let k=0;k<5;k++){
@@ -9665,13 +9771,13 @@ window.mountStalls=(ctx,book)=>{
     }
     return {born,blast:[...marked],axes}
   }
-  function turn(board,i,j,wanted,old){
+  function turn(board,i,j,wanted,old,zone){
     let grid=swap(board,i,j),hits=runs(grid),powers=swap(old,i,j)
     for(const x of [i,j])if(powers[x]&&!hits.includes(x))hits.push(x)
     if(!hits.length)return null
     const counts={},waves=[],bag=keys.concat(wanted)
     while(hits.length&&waves.length<12){
-      const {born,blast,axes}=resolve(grid,hits,powers,waves.length?[]:[j,i])
+      const {born,blast,axes}=resolve(grid,hits,powers,waves.length?[]:[j,i],zone?.mission)
       const fired=blast.some(pos=>powers[pos])
       for(const pos of blast)counts[grid[pos]]=(counts[grid[pos]]||0)+1
       const fall=collapse(grid,blast,bag)
@@ -9683,6 +9789,11 @@ window.mountStalls=(ctx,book)=>{
       }
       waves.push({hits:blast,axes,...fall,powers,fired,created:Object.values(born)[0]})
       grid=fall.next;hits=runs(grid)
+      if(zone?.mission){
+        const wave=waves.at(-1)
+        wave.from=zone.mission
+        zone=wave.zone=window.riverTrail.advance(zone,blast,!hits.length||waves.length===12,axes)
+      }
     }
     const reset=hits.length>0||!bestMove(grid,wanted)
     return {counts,waves,powers,reset,board:reset?rearrange(grid,wanted):grid}
@@ -9854,12 +9965,7 @@ window.mountStalls=(ctx,book)=>{
       api.lesson?.clear()
       grid.setAttribute('aria-busy','true')
       const board=state.board
-      pending=turn(board,i,j,api.targets(),challenge.powers)
-      let zone=api.obstacles()
-      if(pending&&zone.mission)for(const wave of pending.waves){
-        wave.from=zone.mission
-        zone=wave.zone=window.riverTrail.advance(zone,wave.hits,wave===pending.waves.at(-1),wave.axes)
-      }
+      pending=turn(board,i,j,api.targets(),challenge.powers,api.obstacles())
       try{
         if(!pending) api.sfx('fail')
         await exchange(i,j,!!pending)
@@ -9891,6 +9997,17 @@ window.mountStalls=(ctx,book)=>{
       }
     }
 
+    function control(btn){
+      if(busy||disposed)return
+      const zone=api.obstacles()
+      const msg=window.riverTrail.control(zone.mission,btn.dataset.rain,+btn.dataset.k)
+      if(!msg)return
+      select(-1)
+      window.riverTrail.paint(grid,zone.mission)
+      api.save();api.head();api.sfx('tap');api.note(msg)
+      if(grid.closest('#rBoard')&&zone.mission?.stage===300)hint(true)
+      announce.textContent=msg
+    }
     function tap(i){
       if(disposed||busy) return
       clearHint()
@@ -9918,7 +10035,10 @@ window.mountStalls=(ctx,book)=>{
       if(!el||busy||disposed||pointer||e.button!==0||!e.isPrimary) return
       clearHint()
       const i=+el.dataset.i
-      pointer={id:e.pointerId,i,x:e.clientX,y:e.clientY}
+      // Chrome 触屏会把中心轻点吸附到伞边。按实际落点判断，格子中心始终能交换。
+      const badge=el.querySelector('[data-rain]'),r=badge?.getBoundingClientRect()
+      const btn=r&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom?badge:null
+      pointer={id:e.pointerId,i,x:e.clientX,y:e.clientY,btn}
       el.setPointerCapture(e.pointerId)
       focusAt(i)
     })
@@ -9935,8 +10055,10 @@ window.mountStalls=(ctx,book)=>{
     grid.addEventListener('pointerup',e=>{
       if(pointer?.id!==e.pointerId) return
       const i=pointer.i,j=direction(e)
+      const btn=pointer.btn
       stopDrag()
-      if(i===j) tap(i)
+      if(i===j&&btn)control(btn)
+      else if(i===j) tap(i)
       else if(near(i,j)) attempt(i,j)
       else schedule()
     })
@@ -9946,12 +10068,19 @@ window.mountStalls=(ctx,book)=>{
     // 键盘及辅助技术会发出 detail=0 的 click。触屏/鼠标在 pointerup 已结算。
     grid.addEventListener('click',e=>{
       const el=e.target.closest('.mb-tile')
-      if(el&&e.detail===0&&!pointer) tap(+el.dataset.i)
+      if(el&&e.detail===0&&!pointer){
+        const btn=e.target.closest('[data-rain]')
+        if(btn)control(btn)
+        else tap(+el.dataset.i)
+      }
     })
     grid.addEventListener('keydown',e=>{
       const el=e.target.closest('.mb-tile')
       if(!el) return
       if(e.key==='Escape'){select(-1);schedule();return}
+      if(e.key==='Enter'&&e.shiftKey&&el.querySelector('[data-rain]')){
+        e.preventDefault();control(el.querySelector('[data-rain]'));return
+      }
       const delta={ArrowLeft:-1,ArrowRight:1,ArrowDown:5,ArrowUp:-5}[e.key]
       if(!delta) return
       e.preventDefault()
@@ -16961,6 +17090,119 @@ window.friendKeepsake=(()=>{
  return {init,read,mount,paint}
 })()
 
+// 门边的伞架属于掌柜。用已结清的堂食序号约回访，不抢候位，也不按现实时间催单。
+;window.umbrella=(()=>{
+ 'use strict'
+ const names={1:'小满',3:'阿翎'}
+ const mark=i=>i===1?'桃花扣':'蓝邮绳'
+ const other=i=>4-i
+ const empty=()=>({first:-1,start:0,seen:0})
+ function read(v){
+  if(v===undefined)return empty()
+  const {first,start,seen}=v
+  if(![-1,1,3].includes(first)||!Number.isSafeInteger(start)||start<0||
+   !Number.isInteger(seen)||seen<0||seen>3||
+   (first===-1?(seen!==0||start!==0):(!start||(seen&&!(seen&firstBit(first))))))throw Error('借伞记录不完整')
+  return {first,start,seen}
+ }
+ const firstBit=i=>i===1?1:2
+ function init(s){
+  try{s.umbrella=read(s.umbrella)}catch{s.umbrella=empty()}
+ }
+ const parasol=(i=-1)=>`<svg viewBox="0 0 260 172" class="ysSun" aria-hidden="true" stroke="#80411e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M131 38V152Q126 176 110 158V151" fill="none" stroke-width="11"/><path d="M131 86V152Q126 176 110 158V151" stroke="#ffbf71" fill="none" stroke-width="5"/>
+  <path d="M122 24V13Q130 0 138 13V24Z" fill="#d9662b"/>
+  <path d="M7 104Q20 26 130 20Q237 25 253 104Q224 86 195 104Q162 83 130 104Q98 83 65 104Q35 86 7 104Z" fill="#ffb33f"/>
+  <path d="M65 103Q72 43 130 20Q187 40 195 103Q160 84 130 104Q99 84 65 103Z" fill="#ffdc64" stroke="#c77824" stroke-width="3"/>
+  <path d="M130 21V101" stroke-width="3" stroke="#d88e2d"/><path d="M16 92Q39 79 65 92Q99 75 130 92Q164 75 195 92Q221 79 245 92" stroke="#ffefb2" fill="none" stroke-dasharray="6 6" stroke-width="4"/>
+  <path d="M42 62Q62 42 99 35" stroke="#ffe498" stroke-width="8" fill="none"/>
+  ${i===1?'<path fill="#ffa195" stroke-width="3" d="M200 63C187 35 174 55 183 64C158 59 167 84 181 78C170 97 195 98 193 82C207 99 223 80 206 75Q222 55 200 63Z"/><circle fill="#fff59a" stroke-width="3" cx="193" cy="71" r="8"/>':i===3?'<path stroke="#2a6885" fill="#68caca" stroke-width="3" d="M191 85Q151 55 160 84L189 91L174 115L193 99L199 119L205 91Q250 73 215 69Z"/><circle cx="195" cy="86" r="8" stroke-width="3" fill="#fef4b3"/>':''}</svg>`
+ const slots=[]
+ function canEnd(s){return !!(s.relay?.finished===3&&s.pound?.done&&s.rainStall?.practiced)}
+ function mount(api){
+  const {s,heading,popup,hide,save,sfx,refresh,art}=api,u=s.umbrella
+  const id=x=>document.getElementById(x),face=i=>window.visitorSprites[i]
+  const parts=slots.map(([key,title,mod])=>({key,title,view:mod.mount(api)}))
+  const lent=()=>u.first!==-1,ready=()=>lent()&&s.dining.served>u.start
+  const notice=()=>ready()&&!u.seen
+  const gift=()=>window.rainHome?.seen(s)
+  const actor=(i,cls='')=>'<div class="ysActor '+cls+'">'+face(i)+'</div>'
+  function scene(i=-1,who=i){
+   return '<div class="ysStage" data-owner="'+i+'"><div class="ysDrizzle"></div>'+parasol(i)+(i<0?actor(1,'ysLeft')+actor(3,'ysRight'):actor(who,'ysSolo'))+'</div>'
+  }
+  function paint(root){
+   const room=root.querySelector('.dnRoom')
+   if(!room)return
+   let entry=room.querySelector('#dnUmbrella')
+   if(!entry){
+    entry=document.createElement('button')
+    entry.id='dnUmbrella';entry.setAttribute('aria-haspopup','dialog')
+    entry.onclick=()=>open()
+    room.appendChild(entry)
+   }
+   const message=notice()?'回信':!lent()&&s.dining.served?'借伞':'伞架'
+   const tag=message+u.first+!!gift()
+   if(entry.dataset.tag===tag)return
+   entry.dataset.tag=tag
+   entry.classList.toggle('ysNews',message!=='伞架')
+   entry.innerHTML=parasol(u.first)+'<span>'+message+'</span>'
+   entry.setAttribute('aria-label','门边的伞架 · '+message)
+   if(notice()&&!room.querySelector('.ysPop')){
+    const w=document.createElement('div')
+    const sender=other(u.first),present=s.dining.seats.some(t=>t.guest===sender)||Number(room.querySelector('.dnQueue')?.dataset.guest)===sender
+    w.className='ysPop'
+    w.innerHTML=(present?'<span class="ysNote">✉</span>':face(sender))+'<b>'+names[sender]+'捎信</b>'
+    room.appendChild(w);setTimeout(()=>w.remove(),4100)
+   }
+  }
+  const btn=(key,text,cls='soft')=>'<button class="'+cls+'" id="ys'+key+'">'+text+'</button>'
+  function page(title,html){
+   popup(heading(title)+'<section id="ys">'+html+'</section>')
+   const stage=id('ys').querySelector('.ysStage')
+   if(stage)stage.style.backgroundImage='linear-gradient(#214e58ab,#38657248 68%,#a98052a3),url("'+art.dining1+'")'
+  }
+  function finish(){hide();refresh()}
+  function rack(){
+   const title=!lent()?'最后一把小黄伞':gift()?'雨过桃花巷':'门边的伞架'
+   const msg=!lent()?s.dining.served?'小满拿爪子给花苗挡雨，阿翎把信藏进了翅膀底下。伞先借给谁？':'米兜在门边留了把伞。先结清一桌堂食，再来帮街坊挡雨吧。':
+    !ready()?'伞在'+names[u.first]+'手里。再结清一桌，'+names[other(u.first)]+'会捎个口信来。':
+    notice()?names[other(u.first)]+'捎来了'+names[u.first]+'的口信。':
+    (gift()?'伞已回家。':'最先借给了'+names[u.first]+'。')+'伞上多了一枚'+mark(u.first)+'。'
+   const links=parts.map(({key,title,view})=>'<button id="'+key+'"><b>'+title+'</b><small>'+view.summary()+' ›</small></button>').join('')
+   page(title,scene(u.first,notice()?other(u.first):u.first)+'<p id="ysMsg">'+msg+'</p>'+
+    (!lent()&&s.dining.served?'<div class="buttons">'+btn('Cat','先借小满','primary')+btn('Bird','先借阿翎','primary')+'</div>':'')+
+    (ready()?'<div class="buttons">'+btn('Read',notice()?'听听口信':'回看借伞','primary')+(u.seen?btn('Alt','另一种借法'):'')+'</div>':'')+
+    '<div class="ysLinks">'+links+'</div><div class="buttons">'+btn('Try','免费学开伞')+btn('Exit',!lent()&&s.dining.served?'想想再说':'回米铺',!lent()&&s.dining.served?'soft':'primary')+'</div>')
+   if(id('ysCat')){id('ysCat').onclick=()=>confirm(1);id('ysBird').onclick=()=>confirm(3)}
+   if(id('ysRead'))id('ysRead').onclick=()=>letter(u.first)
+   if(id('ysAlt'))id('ysAlt').onclick=()=>letter(other(u.first))
+   for(const {key,view} of parts)id(key).onclick=()=>view.open(rack)
+   id('ysTry').onclick=()=>window.previewRoute(rack,301)
+   id('ysExit').onclick=finish
+  }
+  function confirm(i){
+   page('伞先借给'+names[i]+'？',scene(i)+'<p>'+(i===1?'“往花苗这边偏一点就好啦！”':'“有了伞，信上的字就不会化开啦。”')+'</p><p class="ysAside">第一位借伞人会记在伞架上。另一条故事可以补看。</p><div class="buttons">'+btn('Back','再想想')+btn('Give','把伞递过去','primary')+'</div>')
+   id('ysBack').onclick=rack
+   id('ysGive').onclick=()=>{
+    if(lent()||!s.dining.served)return
+    u.first=i;u.start=s.dining.served;save();sfx('pop');refresh();rack()
+   }
+  }
+  function letter(i){
+   if(!ready()||(!u.seen&&i!==u.first))return
+   const alt=i!==u.first
+   if(!(u.seen&firstBit(i))){u.seen|=firstBit(i);save();sfx('win');refresh()}
+   page(alt?'如果先借'+names[i]+'…':mark(i)+'的口信',scene(i,other(i))+
+    '<p><b>'+names[other(i)]+'</b>　'+(i===1?'“小满的左耳朵淋湿了，怀里的小苗却是干的。她让我带给你一张干花签。”':'“信纸一点也没湿！多亏阿翎，我赶上了这批花苗。你看，他给伞系了根蓝绳。”')+'</p>'+
+    '<p class="ysAside">'+(alt?'这是另一条故事。最先借伞的还是'+names[u.first]+'。':'收好'+mark(i)+' · 两条故事已看 '+(u.seen===3?2:1)+' / 2')+'</p><div class="buttons">'+btn('Back','回伞架')+btn('Exit','回米铺','primary')+'</div>')
+   id('ysBack').onclick=rack;id('ysExit').onclick=finish
+  }
+  function open(){sfx('tap');rack()}
+  return {paint,open,rack,enter:key=>parts.find(x=>x.key===key)?.view.open(rack)}
+ }
+ return {init,read,mount,parasol,slots,canEnd}
+})()
+
 // 堂食每桌单独存单据。动画只占用当前桌，上菜时才需要共用桃夭。
 window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hide,alley,nat})=>{
  const root=document.createElement('section')
@@ -17153,6 +17395,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   today()
   identity.hud()
   window.townDay.paint(root)
+  window.rainDesk.paint(root)
   window.alleyBook.hud()
   window.kiosk.hud()
   const balance=find('#dnLedger')
@@ -17567,7 +17810,7 @@ const continuing=challenge.used>0||Object.keys(s.progress).length>0
 const oldRound=s.route?.span===60||(s.route?.edition===2&&s.orders>=60&&continuing)
 // 累计交单号、已走完的主线关数与当前关卡分开记。保留旧循环的未完单，交付后接首个未玩新关。
 const oldPath=s.route||{}
-const former=legacy?12:oldRound?60:[100,120,140,160,180,200,220,240,260,280,300].includes(oldPath.span)?Math.min(oldPath.span,total):100
+const former=legacy?12:oldRound?60:[100,120,140,160,180,200,220,240,260,280,300,320].includes(oldPath.span)?Math.min(oldPath.span,total):100
 const frontier=Math.min(s.orders,former,oldPath.edition===4&&oldPath.frontier?nat(oldPath.frontier):s.orders)
 const previous=oldPath.edition===4&&oldPath.cursor?Math.min(s.orders,nat(oldPath.cursor)):s.orders
 const hold=former<total&&previous>=former&&(continuing||s.dispatch.pick!==0||!!s.mido?.used)
@@ -17646,7 +17889,7 @@ function showRoute(page=Math.floor(route.cursor/4)){
  if(base%range>=200){
   const trial=201+20*Math.floor((base%range-200)/20)
   const b=document.createElement('button')
-  b.className='soft';b.id='kwTrial';b.textContent='免费试学 · '+['两碗趁热','翻面竹筛','引水过花畦','穿梭送布','全巷开张'][(trial-201)/20]
+  b.className='soft';b.id='kwTrial';b.textContent='免费试学 · '+['两碗趁热','翻面竹筛','引水过花畦','穿梭送布','全巷开张','小黄伞'][(trial-201)/20]
   b.onclick=()=>window.previewRoute(()=>showRoute(page),trial)
   $('.routeGift').before(b)
  }
@@ -18274,7 +18517,9 @@ window.townClock.slots.push(['townStroll','桃花巷漫游','逛四家小铺',wi
 window.townClock.slots.push(['townHome','我的暖阁','请街坊做客',window.cozyRoom])
 window.townClock.slots.push(['townBusiness','米铺大掌柜','进货与练手',window.merchant])
 window.townClock.slots.push(['townSeasons','四季桃花巷','过节与收藏',window.seasons])
+window.umbrella.init(s)
 window.townDay=window.townClock.mount({...windowApi,icon})
+window.rainDesk=window.umbrella.mount({...windowApi,icon})
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:8)
 window.addEventListener('hashchange',()=>{

@@ -266,6 +266,31 @@
    ['渡口两份甜','60404',14,[7,-11,13,17],'cross',{sieves:[7,17],bowls:[11,13]},[6,8,16,18],[2,22]],
    ['花间茶初沏','00455',15,[6,12,-18],'row',{...canal(10,[4,24],[11,12,7,8,3,17,18,23,13,14,9,19]),...shuttle(7,reverse)},[7,12,17],[6,16]],
    ['桃花巷百窗齐开','56500',15,[-6,8,16,-18],'cross',{...canal(2,[21,23],[7,12,17,1,6,11,16,3,8,13,18]),...shuttle(11,turn)},[7,12,17],[5,9,15,19]])
+  add('朝上开伞',
+   ['伞尖桃花','23000',12,[11,13],null,{canopies:[17]}],
+   ['花扣糯米','30300',12,[6,7,8],null,{canopies:[12]}],
+   ['雨脚酥','04003',12,[10,11,12],null,{canopies:[6]}],
+   ['送信茶','04300',12,[8,13,18],'row',{canopies:[7]}])
+  add('转向扫箱',
+   ['巷口米糕','34000',12,[6,16],null,{canopies:[11]},[],[5,10,15]],
+   ['干花书签','00304',12,[7,17],null,{canopies:[13]},[],[9,14,19]],
+   ['邮绳结','30303',13,[12,8,16],'col',{canopies:[7]},[],[1,2,3,21,23]],
+   ['一把伞两个人','43003',13,[-6,12,18],null,{canopies:[16,8]},[],[0,4,20,22,24]])
+  add('伞边碎冰',
+   ['雨洗青团','40300',12,[7,13],null,{canopies:[12]},[6,7,8]],
+   ['月牙的小靴子','04004',13,[6,12,18],'row',{canopies:[11]},[7,12,17]],
+   ['落在发梢的雨','30403',13,[12,-17,22],null,{canopies:[8,16]},[1,2,3,15,20]],
+   ['撑过小桥','33004',14,[7,11,-13,17],'col',{canopies:[6,18]},[0,5,10,14,19,24],[12]])
+  add('两把接力',
+   ['青石板路','44000',12,[7,17],null,{canopies:[11,12]}],
+   ['檐下躲雨','30034',13,[8,12,-16],'row',{canopies:[13,8]},[2,7,12],[15,20]],
+   ['伞骨上的风','04403',14,[7,12,17,18],null,{canopies:[6,7,8]},[0,1,2,3,4]],
+   ['叠起半条巷','40304',14,[6,-8,-16,18],'cross',{canopies:[7,12,17]},[16,18,21,22,23],[0,4]])
+  add('伞下送米',
+   ['一篓新米','44000',13,[16,18],null,{canopies:[17],bags:[11]}],
+   ['过河的糯米','03304',14,[7,11,17],'row',{canopies:[13,18],bags:[7]},[],[16,17]],
+   ['船头迎客','43004',14,[6,8,16,-18],'col',{canopies:[12,17],bags:[6,8]},[16,17,18]],
+   ['一起回渡口','44004',16,[-6,8,16,-18],'cross',{canopies:[11,13,12],bags:[5,9]},[10,14],[15,19]])
   // 新章接在这里。
  }
  const task=i=>stages[i-100]
@@ -279,6 +304,25 @@
  }
  // 边框顺时针走动。0～4 为从上到下五行，5～9 为从左到右五列。
  const crosses=(p,lane)=>lane<5?Math.floor(p/5)===lane:p%5===lane-5
+ // 伞沿以伞扣为中心向上下左右扫出平行的三格。格号不跟着棋子掉落。
+ function brim(p,dir){
+  const d=[-5,1,5,-1][dir],k=dir%2?5:1,q=p+d
+  return [q-k,q,q+k]
+ }
+ function spill(m,p,marked){
+  if(!m)return
+  const def=task(m.stage)
+  if(m.umb){
+   const k=def.canopies.indexOf(p)
+   if(k>=0&&m.umb[k]>=0)for(const n of brim(p,m.umb[k]))marked.add(n)
+  }
+ }
+ function control(m,kind,k){
+  if(kind==='umbrella'&&m?.umb?.[k]>=0){
+   const d=m.umb[k]=(m.umb[k]+1)%4
+   return '伞沿朝'+'上右下左'[d]+'，击中伞扣扫过三格'
+  }
+ }
  function restore(i,old){
   const def=task(i)
   if(!def)return null
@@ -303,6 +347,10 @@
    result.stop=Number.isInteger(prior.stop)&&prior.stop>=0&&prior.stop<path.length?prior.stop:0
    result.woven=Number.isInteger(prior.woven)&&prior.woven>=0&&prior.woven<=count?prior.woven:0
   }
+  if(def.canopies)result.umb=def.canopies.map((_,k)=>{
+   const d=prior.umb?.[k]
+   return Number.isInteger(d)&&d>=-1&&d<4?d:0
+  })
   return result
  }
  function describe(i){
@@ -317,6 +365,7 @@
   if(t.sieves)rules.push('每只竹筛横竖各消一次，箭头只显示还差的方向。十字花炮的交点能翻两面。')
   if(t.canal)rules.push('消掉虚线框里的食材，接通蓝色水滴与花畦。只走上下左右，选一条路通水就行。')
   if(t.loom)rules.push('在实线高亮行或列消除就能织布，每步最多一段。有效交换后布梭移向虚线，错过可等它回来。')
+  if(t.canopies)rules.push('点黄伞转向，不扣步。消掉伞扣上的食材，扫开虚线内三格。每把伞只开一次。')
   return rules.join('')
  }
  const flips=m=>m.faces.reduce((n,x)=>n+(x&1)+(x>>1),0)
@@ -334,6 +383,7 @@
    if(left)todo.push('浇花'+left)
   }
   if(m.woven<task(m.stage).loom?.count)todo.push('织布'+(task(m.stage).loom.count-m.woven))
+  if(m.umb?.some(x=>x>=0))todo.push('伞'+m.umb.filter(x=>x>=0).length)
   return todo.join(' · ')
  }
  // 一次消除与每一轮连消都各自推进。木箱被拆后，从这一轮起就可通过。
@@ -394,6 +444,7 @@
     next.stop=(m.stop+1)%path.length
    }else if(touched)Object.defineProperty(next,'caught',{value:true})
   }
+  if(m.umb)next.umb=m.umb.map((d,k)=>hits.includes(def.canopies[k])?-1:d)
   return {ice,wood,mission:next}
  }
  function value(zone,hits,axes){
@@ -415,6 +466,7 @@
    if(before.dry.length)score+=20*(n.dug.length-m.dug.length)+19*(after.wet.size-before.wet.size)+80*(before.dry.length-after.dry.length)
   }
   if(m.woven<n.woven)score+=63
+  if(m.umb)score+=81*m.umb.filter((d,k)=>d>=0&&n.umb[k]<0).length
   return score
  }
  function paint(root,m,old){
@@ -430,6 +482,13 @@
    return el
   }
   const def=task(m.stage)
+  if(m.umb)m.umb.forEach((d,k)=>{
+   if(d<0)return
+   const p=def.canopies[k]
+   for(const dest of brim(p,d))pin(dest,'rainZone','伞沿覆盖','')
+   const btn=pin(p,'rainKnob','伞扣朝'+'上右下左'[d]+'，点按转向','<svg viewBox="0 0 36 36"><path d="M18 4V28Q16 35 12 31" fill="none" stroke="#73350f" stroke-width="3" stroke-linecap="round"/><path d="M2 20Q5 -7 34 20Q30 17 26 21Q18 16 11 21Q6 18 2 20" fill="#ffc435" stroke="#813606" stroke-width="2.6"/><path d="M11 20Q15 0 18 8Q24 12 25 20" stroke="#cb6620" stroke-width="1.8" fill="#ffdf53"/></svg><b>'+'↑→↓←'[d]+'</b>')
+   btn.dataset.rain='umbrella';btn.dataset.k=k
+  })
   if(def.bowls&&!m.served)for(const i of def.bowls){
    const hot=i===m.hot
    pin(i,'riverBowl'+(hot?' hot':m.hot>=0?' target':''),hot?'热碗，剩 '+m.heat+' 步':'在这里消除热一碗',
@@ -524,7 +583,7 @@
  // 练习只借用棋盘引擎，真实的订单、米兜蓄力、菜篮与花炮均不接入。
  function practice({idx,demo,onBack,popup,hide,sfx,route,entries,art,shot,save,budgets,barriers,petals,layers,boosts,decorateBoard}){
   const [dish,goal]=entries[idx]
-  const lesson=idx>=280?['热碗送米','交换亮起的两格，一起热两碗，还能送米上船。','米袋上船、两碗趁热！两项任务都做好才算送达。']:idx>=260?['穿梭送布','交换亮起的两格，在实线带里织一段布。','织好啦！每次成功交换后，虚线变实线。']:idx>=240?['引水过花畦','交换亮起的两格，凿开一条水道。','泉眼通到花畦啦！岔路任选，浇到花就好。']:idx>=220?['翻面竹筛','把十字花炮移到竹筛上，横竖各翻一面。','翻好两面啦！平常也可以分两次消。']:idx>=200?['两碗趁热','交换亮起的两格，一起点亮两只碗。','两碗都热啦！分开点亮时，第二碗要在三步内赶上。']:idx>=180?['渡口送香','交换亮起的两格，一次送米又添香。','两笼沾桂香，米袋也装船啦！']:idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
+  const lesson=idx>=300?['小黄伞','点伞转向，虚线三格会一起消。交换亮起的两格开伞。','伞开啦！换个方向能帮你拆箱、碎冰或开别的伞。']:idx>=280?['热碗送米','交换亮起的两格，一起热两碗，还能送米上船。','米袋上船、两碗趁热！两项任务都做好才算送达。']:idx>=260?['穿梭送布','交换亮起的两格，在实线带里织一段布。','织好啦！每次成功交换后，虚线变实线。']:idx>=240?['引水过花畦','交换亮起的两格，凿开一条水道。','泉眼通到花畦啦！岔路任选，浇到花就好。']:idx>=220?['翻面竹筛','把十字花炮移到竹筛上，横竖各翻一面。','翻好两面啦！平常也可以分两次消。']:idx>=200?['两碗趁热','交换亮起的两格，一起点亮两只碗。','两碗都热啦！分开点亮时，第二碗要在三步内赶上。']:idx>=180?['渡口送香','交换亮起的两格，一次送米又添香。','两笼沾桂香，米袋也装船啦！']:idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
   const $=id=>document.getElementById(id)
   const max=demo?6:budgets[idx]
   let game,run,zone,state,progress,finished,exited
@@ -612,11 +671,14 @@
    if(blooms)effects.push('花开啦 ×'+blooms)
   }
   if(next.woven>before.woven)effects.push(next.woven===task(next.stage).loom.count?'织好整匹布啦':'织布 +1')
+  if(before.umb?.some((d,k)=>d>=0&&next.umb[k]<0))effects.push('黄伞撑开啦')
   return effects.join(' · ')
  }
  function request(i,alley,dish){
   const id=[2,1,0,3][i%4]
   const guest={...alley.order(id)}
+  if(i===300)return {...alley.order(1),wish:'小心，雨要落到花苗上了。点一下黄伞就能转向。',reply:'花没淋着，倒是我的耳朵湿了一点。'}
+  if(i===319)return {...alley.order(2),wish:'替我撑伞挡一挡，船上的米可不能淋湿。',reply:'等雨停了，我也去送两个人回家。'}
   if(i===200)return {...alley.order(0),wish:'月牙今天自己去挑糕。劳你把盘子端低些呀。',reply:'她自己付的钱，回来一路都在笑。'}
   if(i===219)return {...alley.order(0),wish:'今天她说要请我一起吃，两只碗都得是热的。',reply:'这块价牌是月牙写的，挂在小窗正合适。'}
   if(i===220)return {...alley.order(1),wish:'我从笼仔那儿借了个筛子，横竖都得过一次。',reply:'细细的米粉，刚好做个花样子。'}
@@ -635,5 +697,5 @@
   if(i===100)return {...guest,wish:'我去捎最后一船客人，还能给我留一笼青团吗？',reply:'是热的！掰一半给在岸边等我的浮浮。'}
   return {...guest,wish:['绣坊的姑娘们想尝','替花铺的客人捎一份','今晚靠岸，我来领','送完信想吃'][id]+dish+'。',reply:['把空盒留下，下次给你带绣样。','明早我把花送到窗前。','浮浮已经把空盘子洗好啦！','这次我把信送到船上了！'][id]}
  }
- return {notice,request,practice,install,restore,describe,label,advance,value,paint}
+  return {spill,control,notice,request,practice,install,restore,describe,label,advance,value,paint}
 })()

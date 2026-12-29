@@ -158,3 +158,9 @@
 .mb-tile .wood:before{left:-6%}
 .mb-tile .wood:after{right:-6%}
 #page .zoneRule{background:#d6f0ef;color:#225358;border-radius:2cqw;padding:1.5cqw;font-size:3.5cqw}
+
+.mb-tile .riverMark.rainZone{inset:3%;border:.72cqw dashed #d47819;border-radius:21%;box-shadow:inset 0 0 1.8cqw #ffcc3070}
+.mb-tile .riverMark.rainKnob{top:0;right:0;z-index:6;pointer-events:auto;background:#fff2bf;border:.55cqw solid #af5516;box-shadow:0 .55cqw #733815;width:48%;height:47%;border-radius:35%}
+.rainKnob svg{width:98%;height:98%;pointer-events:none}
+.rainKnob b{position:absolute;pointer-events:none;top:1%;left:-49%;font:900 4.3cqw/1 sans-serif;background:#864219;color:white;padding:0 .28cqw;border-radius:1.2cqw}
+.mb-tile .rainKnob:active{background:#ffc549;transform:translateY(8%)}

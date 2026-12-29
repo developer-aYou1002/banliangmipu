@@ -41,7 +41,7 @@
         if(powers[j]&&!hits.includes(i))hits.push(i)
       }
       if(!hits.length)continue
-      const {blast,axes}=powers?resolve(next,hits,swap(powers,i,j),[j,i]):{blast:hits}
+      const {blast,axes}=powers?resolve(next,hits,swap(powers,i,j),[j,i],zone?.mission):{blast:hits}
       const cleared=zone?window.riverTrail.value(zone,blast,axes):0
       const score=blast.length+10*blast.filter(x=>wanted.includes(next[x])).length+cleared
       if(!best || best.score<score) best={i,j,score}
@@ -90,7 +90,7 @@
   }
 
   // 同一条长线只留一个道具，优先留在交换落点。已有道具被波及会继续引爆。
-  function resolve(grid,hits,powers,preferred){
+  function resolve(grid,hits,powers,preferred,mission){
     const lines=[],born={},marked=new Set(hits)
     for(const pos of hits)for(const d of [1,5]){
       const edge=d===1?pos%5:Math.floor(pos/5)
@@ -115,6 +115,7 @@
       born[x]=line.length===5?'cross':d===1?'row':'col'
     }
     for(const pos of marked){
+      if(mission)window.riverTrail.spill(mission,pos,marked)
       const type=powers[pos]
       if(!type)continue
       for(let k=0;k<5;k++){
@@ -124,13 +125,13 @@
     }
     return {born,blast:[...marked],axes}
   }
-  function turn(board,i,j,wanted,old){
+  function turn(board,i,j,wanted,old,zone){
     let grid=swap(board,i,j),hits=runs(grid),powers=swap(old,i,j)
     for(const x of [i,j])if(powers[x]&&!hits.includes(x))hits.push(x)
     if(!hits.length)return null
     const counts={},waves=[],bag=keys.concat(wanted)
     while(hits.length&&waves.length<12){
-      const {born,blast,axes}=resolve(grid,hits,powers,waves.length?[]:[j,i])
+      const {born,blast,axes}=resolve(grid,hits,powers,waves.length?[]:[j,i],zone?.mission)
       const fired=blast.some(pos=>powers[pos])
       for(const pos of blast)counts[grid[pos]]=(counts[grid[pos]]||0)+1
       const fall=collapse(grid,blast,bag)
@@ -142,6 +143,11 @@
       }
       waves.push({hits:blast,axes,...fall,powers,fired,created:Object.values(born)[0]})
       grid=fall.next;hits=runs(grid)
+      if(zone?.mission){
+        const wave=waves.at(-1)
+        wave.from=zone.mission
+        zone=wave.zone=window.riverTrail.advance(zone,blast,!hits.length||waves.length===12,axes)
+      }
     }
     const reset=hits.length>0||!bestMove(grid,wanted)
     return {counts,waves,powers,reset,board:reset?rearrange(grid,wanted):grid}
@@ -313,12 +319,7 @@
       api.lesson?.clear()
       grid.setAttribute('aria-busy','true')
       const board=state.board
-      pending=turn(board,i,j,api.targets(),challenge.powers)
-      let zone=api.obstacles()
-      if(pending&&zone.mission)for(const wave of pending.waves){
-        wave.from=zone.mission
-        zone=wave.zone=window.riverTrail.advance(zone,wave.hits,wave===pending.waves.at(-1),wave.axes)
-      }
+      pending=turn(board,i,j,api.targets(),challenge.powers,api.obstacles())
       try{
         if(!pending) api.sfx('fail')
         await exchange(i,j,!!pending)
@@ -350,6 +351,17 @@
       }
     }
 
+    function control(btn){
+      if(busy||disposed)return
+      const zone=api.obstacles()
+      const msg=window.riverTrail.control(zone.mission,btn.dataset.rain,+btn.dataset.k)
+      if(!msg)return
+      select(-1)
+      window.riverTrail.paint(grid,zone.mission)
+      api.save();api.head();api.sfx('tap');api.note(msg)
+      if(grid.closest('#rBoard')&&zone.mission?.stage===300)hint(true)
+      announce.textContent=msg
+    }
     function tap(i){
       if(disposed||busy) return
       clearHint()
@@ -377,7 +389,10 @@
       if(!el||busy||disposed||pointer||e.button!==0||!e.isPrimary) return
       clearHint()
       const i=+el.dataset.i
-      pointer={id:e.pointerId,i,x:e.clientX,y:e.clientY}
+      // Chrome 触屏会把中心轻点吸附到伞边。按实际落点判断，格子中心始终能交换。
+      const badge=el.querySelector('[data-rain]'),r=badge?.getBoundingClientRect()
+      const btn=r&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom?badge:null
+      pointer={id:e.pointerId,i,x:e.clientX,y:e.clientY,btn}
       el.setPointerCapture(e.pointerId)
       focusAt(i)
     })
@@ -394,8 +409,10 @@
     grid.addEventListener('pointerup',e=>{
       if(pointer?.id!==e.pointerId) return
       const i=pointer.i,j=direction(e)
+      const btn=pointer.btn
       stopDrag()
-      if(i===j) tap(i)
+      if(i===j&&btn)control(btn)
+      else if(i===j) tap(i)
       else if(near(i,j)) attempt(i,j)
       else schedule()
     })
@@ -405,12 +422,19 @@
     // 键盘及辅助技术会发出 detail=0 的 click。触屏/鼠标在 pointerup 已结算。
     grid.addEventListener('click',e=>{
       const el=e.target.closest('.mb-tile')
-      if(el&&e.detail===0&&!pointer) tap(+el.dataset.i)
+      if(el&&e.detail===0&&!pointer){
+        const btn=e.target.closest('[data-rain]')
+        if(btn)control(btn)
+        else tap(+el.dataset.i)
+      }
     })
     grid.addEventListener('keydown',e=>{
       const el=e.target.closest('.mb-tile')
       if(!el) return
       if(e.key==='Escape'){select(-1);schedule();return}
+      if(e.key==='Enter'&&e.shiftKey&&el.querySelector('[data-rain]')){
+        e.preventDefault();control(el.querySelector('[data-rain]'));return
+      }
       const delta={ArrowLeft:-1,ArrowRight:1,ArrowDown:5,ArrowUp:-5}[e.key]
       if(!delta) return
       e.preventDefault()

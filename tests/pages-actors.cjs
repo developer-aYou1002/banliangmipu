@@ -157,7 +157,7 @@ async function run(){
   await offlineReload('prep')
   const after=await data()
   await page.locator('.dnQueue .peActor').waitFor()
-  assert.equal(after.route.span,300)
+  assert.equal(after.route.span,320)
   assert.deepEqual(after.dining,before.dining)
   assert.deepEqual(after.regulars,before.regulars,'保留街坊到访次数、招牌菜与印章')
   assert(await page.evaluate(()=>!!window.neighborBonds),'断网重开未加载同桌好感模块')
@@ -214,7 +214,7 @@ async function run(){
   await shot('离线新客互答')
   assert.deepEqual((await data()).dining,paid.dining)
   assert.deepEqual(errors,[])
-  console.log('PASS',wk?'WebKit':'Chrome',oldRef.slice(0,7),from,'→',to,'旧页拒绝混装，重试切换，300 关，保留旧版三次到访，六对好感正确迁移，离线过节入口，原址断网桃花糕续单，分食、道谢、结账 18 文、再次离线重开和新客互答，保留其他应用缓存')
+  console.log('PASS',wk?'WebKit':'Chrome',oldRef.slice(0,7),from,'→',to,'旧页拒绝混装，重试切换，320 关，保留旧版三次到访，六对好感正确迁移，离线过节入口，原址断网桃花糕续单，分食、道谢、结账 18 文、再次离线重开和新客互答，保留其他应用缓存')
  }finally{await browser?.close();server.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

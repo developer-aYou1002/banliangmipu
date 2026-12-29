@@ -32,9 +32,9 @@ function solve(i,n){
   const wants=keys.filter((_,j)=>need[j]>0)
   const step=bestMove(board,wants,-1,zone,powers)
   assert.ok(step,'棋盘停滞 '+dish)
-  const result=turn(board,step.i,step.j,wants,powers)
+  const result=turn(board,step.i,step.j,wants,powers,zone)
   assert.ok(result)
-  for(const wave of result.waves)zone=trail.advance(zone,wave.hits,wave===result.waves.at(-1),wave.axes)
+  for(const wave of result.waves)zone=wave.zone||trail.advance(zone,wave.hits,wave===result.waves.at(-1),wave.axes)
   board=result.board;powers=result.powers
   assert.ok(playable(board))
   keys.forEach((key,j)=>need[j]-=result.counts[key]||0)
@@ -112,7 +112,7 @@ function simulation(){
  let all=creek
  for(let n=0;n<12;n++)all=trail.advance(all,Array.from({length:25},(_,i)=>i))
  assert.equal(trail.label(all.mission),'')
- for(let stage=200;stage<300;stage++){
+ for(let stage=200;stage<total;stage++){
   const m=trail.restore(stage)
   assert.deepEqual(trail.restore(stage,JSON.parse(JSON.stringify(m))),m)
   assert.ok(trail.label(m),'缺少特殊任务 '+(stage+1))
@@ -120,6 +120,15 @@ function simulation(){
   assert.match(recipe,/^[0-9]{5}$/)
   assert.ok(new Set(ice.concat(wood)).size===ice.length+wood.length,'冰箱重叠 '+(stage+1))
   assert.ok(ice.concat(wood,flowers.map(Math.abs)).every(p=>p>=0&&p<25))
+ }
+ const umbrella={ice:[],wood:[],mission:trail.restore(300)}
+ const unlit=Array(25).fill('')
+ for(const rim of [[11,12,13],[13,18,23],[21,22,23],[11,16,21]]){
+  const hit=turn(first,17,22,[],unlit,umbrella).waves[0]
+  assert(rim.every(n=>hit.hits.includes(n)))
+  assert.equal(trail.label(hit.zone.mission),'')
+  assert.notEqual(umbrella.mission.umb[0],-1)
+  trail.control(umbrella.mission,'umbrella',0)
  }
  const rates=[]
  const start=Math.max(1,Number(process.env.FROM||1))
@@ -211,7 +220,16 @@ async function ui(){
  // 试学每种已上线的新机制，不改动主盘或任何真实库存。
  for(let level=101;level<=total;level+=20){
   await page.evaluate(level=>window.previewRoute(null,level),level)
-  if(level===101){await tap('#rBoard [data-i="17"]');await tap('#rBoard [data-i="22"]')}
+  if(level===301){
+   const knob=page.locator('#rBoard .rainKnob').first()
+   const before=await page.innerText('#rScore')
+   await knob.tap()
+   assert.match(await knob.getAttribute('aria-label'),/朝右/)
+   assert.equal(await page.innerText('#rScore'),before)
+   assert.equal(await page.locator('#rBoard .rainZone').count(),3)
+   await shot('伞沿转向')
+   await tap('#rBoard [data-i="17"]');await tap('#rBoard [data-i="22"]')
+  }else if(level===101){await tap('#rBoard [data-i="17"]');await tap('#rBoard [data-i="22"]')}
   else await complete('#rBoard')
   assert.match(await page.innerText('.rResult'),/送到啦|成功啦/)
   await tap('#rBack')

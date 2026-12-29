@@ -190,6 +190,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   today()
   identity.hud()
   window.townDay.paint(root)
+  window.rainDesk.paint(root)
   window.alleyBook.hud()
   window.kiosk.hud()
   const balance=find('#dnLedger')

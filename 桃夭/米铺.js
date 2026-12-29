@@ -178,7 +178,7 @@ const continuing=challenge.used>0||Object.keys(s.progress).length>0
 const oldRound=s.route?.span===60||(s.route?.edition===2&&s.orders>=60&&continuing)
 // 累计交单号、已走完的主线关数与当前关卡分开记。保留旧循环的未完单，交付后接首个未玩新关。
 const oldPath=s.route||{}
-const former=legacy?12:oldRound?60:[100,120,140,160,180,200,220,240,260,280,300].includes(oldPath.span)?Math.min(oldPath.span,total):100
+const former=legacy?12:oldRound?60:[100,120,140,160,180,200,220,240,260,280,300,320].includes(oldPath.span)?Math.min(oldPath.span,total):100
 const frontier=Math.min(s.orders,former,oldPath.edition===4&&oldPath.frontier?nat(oldPath.frontier):s.orders)
 const previous=oldPath.edition===4&&oldPath.cursor?Math.min(s.orders,nat(oldPath.cursor)):s.orders
 const hold=former<total&&previous>=former&&(continuing||s.dispatch.pick!==0||!!s.mido?.used)
@@ -257,7 +257,7 @@ function showRoute(page=Math.floor(route.cursor/4)){
  if(base%range>=200){
   const trial=201+20*Math.floor((base%range-200)/20)
   const b=document.createElement('button')
-  b.className='soft';b.id='kwTrial';b.textContent='免费试学 · '+['两碗趁热','翻面竹筛','引水过花畦','穿梭送布','全巷开张'][(trial-201)/20]
+  b.className='soft';b.id='kwTrial';b.textContent='免费试学 · '+['两碗趁热','翻面竹筛','引水过花畦','穿梭送布','全巷开张','小黄伞'][(trial-201)/20]
   b.onclick=()=>window.previewRoute(()=>showRoute(page),trial)
   $('.routeGift').before(b)
  }
@@ -885,7 +885,9 @@ window.townClock.slots.push(['townStroll','桃花巷漫游','逛四家小铺',wi
 window.townClock.slots.push(['townHome','我的暖阁','请街坊做客',window.cozyRoom])
 window.townClock.slots.push(['townBusiness','米铺大掌柜','进货与练手',window.merchant])
 window.townClock.slots.push(['townSeasons','四季桃花巷','过节与收藏',window.seasons])
+window.umbrella.init(s)
 window.townDay=window.townClock.mount({...windowApi,icon})
+window.rainDesk=window.umbrella.mount({...windowApi,icon})
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:8)
 window.addEventListener('hashchange',()=>{

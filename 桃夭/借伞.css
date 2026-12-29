@@ -1,0 +1,36 @@
+/* 小黄伞挂在来信下面，给一楼灶台、二楼照片墙和上菜留出空间。 */
+#dnUmbrella{position:absolute;left:3%;top:calc(18.4% + 14.4cqw);z-index:4;display:flex;flex-direction:column;gap:0;padding:.4cqw .6cqw .9cqw;width:13.2cqw;min-height:12cqw;color:#76421c;background:#fff3c8;border:.55cqw solid #924324;border-radius:3cqw;box-shadow:0 .8cqw #78371777;font:900 3.5cqw/1.05 var(--kai)}
+#dnUmbrella svg{width:10cqw;height:7.1cqw}
+#dnUmbrella.ysNews:before{content:"";position:absolute;right:-.6cqw;top:-.7cqw;background:#d9452b;width:3.1cqw;height:3.1cqw;border-radius:50%;border:.48cqw solid #fffbe3}
+.sdEditing #dnUmbrella{visibility:hidden}
+.ysPop{pointer-events:none;position:absolute;left:17%;top:26%;width:20cqw;text-align:center;z-index:3;font-size:3cqw}
+.ysPop svg{width:100%;height:21cqw;display:block}
+.ysPop b{color:white;background:var(--tea);padding:.6cqw 1.8cqw;border-radius:3cqw}
+.ysStage{background-size:cover;background-position:center 38%;border-radius:3.1cqw;position:relative;isolation:isolate;overflow:hidden;height:36cqw;border:.45cqw solid #ad642d}
+.ysStage:after{content:'';position:absolute;z-index:-1;left:0;right:0;bottom:0;height:15%;background:linear-gradient(#ffdb9a,#d59151);border-top:.8cqw solid #8f4d27}
+.ysDrizzle{position:absolute;inset:-16% 0 0;background:repeating-linear-gradient(103deg,transparent 0 3cqw,#c9e3e47a 3.1cqw,transparent 3.5cqw 7cqw);mask-image:repeating-linear-gradient(90deg,#000 0 .8cqw,transparent 1cqw 2.9cqw)}
+.ysStage .ysSun{width:57%;height:72%;position:absolute;left:21.5%;top:0;transform-origin:50% 90%;filter:drop-shadow(0 .7cqw .5cqw #69280944)}
+.ysStage[data-owner="1"] .ysSun{transform:rotate(-10deg)}
+.ysStage[data-owner="3"] .ysSun{transform:rotate(10deg)}
+.ysActor{position:absolute;width:32%;height:67%;bottom:0}
+.ysLeft{left:15%}.ysRight{right:15%}.ysSolo{left:34%}
+.ysActor svg{height:100%;width:100%;overflow:visible}
+#ys p{font-size:3.85cqw;margin:2.4cqw 0 0;line-height:1.48;text-align:left}
+#ys .ysAside{color:var(--tea);font-size:3.45cqw}
+#page #ys .buttons{gap:1.8cqw;margin:2.2cqw auto 0}
+#page #ys .buttons button{font-size:3.8cqw;min-height:11.8cqw;padding:1.6cqw .8cqw}
+.ysLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.7cqw;margin:2.8cqw 0}
+.ysLinks:empty{display:none}
+.ysLinks button{min-height:13.4cqw;gap:.55cqw;flex-direction:column;line-height:1.2;color:#fffcec;background:linear-gradient(#378977,#236457);box-shadow:0 .5cqw #673418,inset 0 0 0 .4cqw #ffdea1;border:.5cqw solid #693c22;border-radius:2.7cqw;font-size:4cqw;padding:1.4cqw .8cqw}
+.ysLinks button:nth-child(even){background:linear-gradient(#bd633f,#a04525)}
+.ysLinks button:only-child,.ysLinks button:last-child:nth-child(odd){grid-column:1/-1}
+.ysLinks small{color:#fff4ce;font-size:3.2cqw}
+@media(prefers-reduced-motion:no-preference){
+.ysDrizzle{animation:ysRain 1.6s linear infinite}
+.ysPop{animation:ysPeek 4s both}
+.ysActor{animation:ysHello .6s ease-out both}
+}
+@keyframes ysRain{to{background-position:-7.19cqw 0}}
+@keyframes ysPeek{0%,100%{transform:translateY(12%);opacity:0}13%,82%{transform:none;opacity:1}}
+@keyframes ysHello{from{transform:translateY(18%)}58%{transform:translateY(-4%)}}
+.ysPop b{white-space:nowrap}.ysNote{color:#fff6c6;display:block;text-shadow:0 0 .9cqw #7b3209;font:900 12cqw/1.1 serif}

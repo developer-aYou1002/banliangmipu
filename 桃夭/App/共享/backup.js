@@ -221,6 +221,7 @@
     if (window.cozyRoom) result.cozyRoom = window.cozyRoom.read(v.cozyRoom)
     if (window.merchant) result.merchant = window.merchant.read(v.merchant)
     if (window.seasons) result.seasons = window.seasons.read(v.seasons)
+    if (window.umbrella) result.umbrella = window.umbrella.read(v.umbrella)
     if (window.neighborBonds) result.friendships = window.neighborBonds.read(v.friendships)
     if(v.market!==undefined)result.market=nightMarket.read(v.market,result.mido?.level)
     if(window.tableLog)result.dinner=window.tableLog.read(v)
@@ -273,7 +274,7 @@
       const r=record(v.route)
       const seq=(a,max,len)=>{check(Array.isArray(a)&&a.length<=len);return a.map(v=>integer(v,max,-1))}
       const path=result.route={
-        edition:integer(r.edition??1,4),span:integer(r.span??100,300),legacy:!!r.legacy,keepBudget:!!r.keepBudget,
+        edition:integer(r.edition??1,4),span:integer(r.span??100,320),legacy:!!r.legacy,keepBudget:!!r.keepBudget,
         help:integer(r.help??0,2),start:integer(r.start??0,result.orders),
         cleared:seq(r.cleared||[],24,25),picked:seq(r.picked||[],24,25),touched:seq(r.touched||[],24,25),
         stars:seq(r.stars||[],3,result.orders)
@@ -284,7 +285,7 @@
         path.best=seq(r.best,3,path.frontier)
         if(r.mission){
           const m=record(r.mission)
-          path.mission={stage:integer(m.stage,299),bags:seq(m.bags,19,5)}
+          path.mission={stage:integer(m.stage,319),bags:seq(m.bags,19,5)}
           if(m.scents!==undefined)path.mission.scents=seq(m.scents,24,5)
           if(m.sewn!==undefined)path.mission.sewn=integer(m.sewn,25)
           if(m.stage>=200)path.mission=window.riverTrail.restore(m.stage,m)
