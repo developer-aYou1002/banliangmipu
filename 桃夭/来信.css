@@ -5,15 +5,11 @@
 #alSign{left:18%;font:900 3.3cqw var(--kai);color:#fff0bc;background:#984028;border:.45cqw solid #ffd999;padding:1.1cqw 2cqw;pointer-events:none}
 #alMail[hidden],#alSign[hidden]{display:none}
 .alSheet{line-height:1.5}
-.alActor{width:22cqw;height:22cqw;object-fit:cover;object-position:left bottom;mask-image:radial-gradient(ellipse at center,#000 66%,transparent 80%);mix-blend-mode:multiply}
-.alWho0,.alWho1{object-position:left center;width:12cqw;object-position:0 50%;aspect-ratio: .48;height:auto}
-.alWho1{object-position:right center;aspect-ratio:.56}
-.alWho3{object-position:right bottom}
+.alActor{width:22cqw;height:22cqw;flex:none}
 .alFace,.alPlate{display:inline-flex;align-items:center;justify-content:center}
 .alScene{position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:center;gap:3cqw;overflow:hidden;height:37cqw;border:.55cqw solid #d69a54;border-radius:4cqw;margin:3cqw auto;padding-bottom:2cqw;background:#fff3d8}
 .alScene:before{content:"";position:absolute;inset:0;background:linear-gradient(#fff2d122,#fff6d9ee 80%),var(--street) center 36%/cover;z-index:-1}
 .alScene .alActor,.alScene .alFace,.alScene>img{height:34cqw;width:34cqw;flex:none}
-.alScene .alWho0{width:16cqw}.alScene .alWho1{width:19cqw}
 .alFace svg,.alPlate svg{width:100%;height:100%}
 .alScene .alPlate{width:23cqw;height:23cqw}
 .alScene .alPlate svg{width:100%;height:100%}
@@ -38,15 +34,11 @@
 #alLater{border-left:1px solid #d6a578;margin-left:2.4cqw;padding-left:4cqw}
 #alLater,#alTry{min-height:max(11cqw,42px)}
 .alSheet .alScene .alPlate{width:18cqw;height:18cqw}
-.alScene .alWho0{mix-blend-mode:normal;object-position:left center;clip-path:polygon(0 30%,9% 30%,11% 23%,22% 20%,28% 18%,40% 17%,43% 13%,50% 13%,51% 16%,60% 12%,68% 13%,65% 16%,56% 18%,71% 17%,85% 20%,90% 22%,91% 25%,100% 31%,100% 44%,93% 50%,87% 51%,98% 62%,97% 68%,94% 74%,90% 80%,92% 87%,70% 89%,49% 86%,26% 89%,19% 86%,26% 82%,12% 82%,7% 71%,1% 70%,1% 63%,4% 60%,10% 57%,16% 54%,22% 53%,20% 49%,14% 47%,10% 42%,6% 47%,0 44%);mask-image:none}
 .alScene .alFace{width:28cqw;height:30cqw}
 .alArrive .alFace{position:relative;transform-origin:center 88%;animation:alDry 1.5s ease}
 .alArrive .alFace:after{content:'';position:absolute;top:61%;left:10%;border-radius:90% 20% 80% 70%;background:#b2e6fa;width:2.1cqw;height:2.6cqw;opacity:0;animation:alDrip 1.6s ease}
 @keyframes alDrip{60%{opacity:0}70%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translate(-5cqw,9cqw)}}
 @keyframes alDry{62%,80%{transform:rotate(-8deg)}72%,90%{transform:rotate(8deg)}}
 @media(prefers-reduced-motion:reduce){.alArrive .alFace,.alArrive .alFace:after{animation:none}}
-.alActor.alWho2,.alActor.alWho3{display:inline-block;position:relative;overflow:hidden}
-#app .alActor:is(.alWho2,.alWho3) img{width:200%;height:200%;max-width:none;position:absolute;top:auto;bottom:0;left:0;right:auto;object-fit:fill}
-#app .alActor.alWho3 img{left:-100%}
 .alPaths{display:flex;gap:1.5cqw;justify-content:center;margin-bottom:1.8cqw}
 .alPaths .alText{min-height:10.3cqw;padding:1.5cqw 3.1cqw;background:#fbe2b4;border-radius:3cqw;font-size:3.75cqw;border:.38cqw solid #d5a75e}

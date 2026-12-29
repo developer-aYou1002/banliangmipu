@@ -6,7 +6,7 @@
 .mb-lake[data-pier="2"] .ml-bg{filter:brightness(.65) hue-rotate(50deg) saturate(1.4)}
 .mb-lake[data-pier="2"] .ml-water>g:first-child{fill:#addcff;opacity:.65}
 .album.fish-list.dyAlbum{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
-.dyAlbum #dyGuide img{height:17.3cqw;max-height:17.3cqw;width:8.3cqw;object-fit:cover;object-position:left center}
+.dyAlbum #dyGuide .alActor{width:17cqw;height:17cqw}
 .dyAlbum #dyGuide{color:#854723;background:linear-gradient(#fffddd,#ffe091);border-color:#b68045}
 .dyAlbum img{max-height:16.5cqw;width:80%;height:70%}
 .dyAlbum .empty[data-flow] img,.dyHidden img{filter:brightness(0) saturate(100%) invert(.32) sepia(.26) hue-rotate(96deg);opacity:.68}
@@ -15,7 +15,7 @@
 .dyDock:not(.dyTrip) small{font-weight:600;font-size:clamp(12px,3.3cqw,15px);margin-top:.7cqw;line-height:1.4}
 .dyDock #dtitle{margin:1cqw 0 3cqw}
 .dyDock .dyDuck{width:100%;display:flex;align-items:center;gap:1.5cqw;margin:0 auto 2.7cqw;border-radius:4cqw;background:linear-gradient(to right,#fcf5d8,#eef0cc);padding:1.8cqw 2.1cqw}
-.dyDuck img{width:8.5cqw;height:17.7cqw;object-fit:cover;object-position:left center;flex:none}
+.dyDuck .alActor{width:18cqw;height:18cqw}
 .dyDuck b{color:var(--lake)}
 .dyDuck small,.dyPoint small,.dyPick small,.dyCargo small{color:var(--brown)}
 .dyPoint,.dyPick,.dyCargo,.dySpare{width:100%;display:flex;align-items:center;gap:1.3cqw;margin:0 auto 2.5cqw;min-height:17.2cqw;padding:2.3cqw 2.5cqw;border:.4cqw solid #be8a50;border-radius:3.5cqw;background:linear-gradient(#fffef4,#ffedce);box-shadow:0 .7cqw #c48b55,inset 0 .7cqw #fff}
@@ -50,9 +50,9 @@
 .dyDock .dyCargoLabel{font-size:max(12px,3.45cqw);color:#226957;margin:-.4cqw auto 2cqw}
 .dyDock #dyPause,.dyDock #dyRecallBox{color:#276450;margin:1.7cqw auto 0;padding:1.5cqw 2cqw;min-height:9cqw}
 .dyDock .dyReceipt{display:flex;align-items:flex-end;justify-content:center;gap:2cqw;background:linear-gradient(#fff7cd,#ffe7b0);padding:3.5cqw;margin:1.6cqw 0 3cqw;border-radius:3.5cqw}
-.dyReceipt .alActor.alWho0{width:13.5cqw;height:28.2cqw}
-.dyReceipt .dyBoxArt,.dyReceipt>img:not(.alActor){width:30cqw;height:26cqw;overflow:visible}
-.dyReceipt>span svg{width:18cqw;height:18cqw}
+.dyReceipt .alActor,.dyReceipt>span{display:block;width:32%;height:auto;aspect-ratio:1;flex:none}
+.dyReceipt .dyBoxArt,.dyReceipt>img{width:30%;height:auto;overflow:visible}
+.dyReceipt>span svg{display:block;width:100%;height:100%}
 .dyBoxArt .dyLid{transform-origin:15% 45%;transform:translate(-8px,-12px) rotate(-24deg)}
 #dyRecallBox .dyBoxArt{width:11cqw;height:9.5cqw}
 .dyReceipt .dyLid{animation:dyOpen .72s .18s ease-out both}

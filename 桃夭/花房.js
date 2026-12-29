@@ -111,7 +111,7 @@
   const btn=(act,text,extra='')=>'<button data-lf="'+act+'" '+extra+'>'+text+'</button>'
   const line=txt=>'<div class="lfLine" role="status">'+txt+'</div>'
   const row=txt=>'<div class="lfRow">'+txt+'</div>'
-  const portrait=(key)=>'<span class="lfVisitor">'+(key==='kid'||key==='wood'?window.kioskArt(key):window.visitorSprites[key])+'</span>'
+  const portrait=(key)=>'<span class="lfVisitor">'+(key==='kid'||key==='wood'?window.windowActor(key):window.visitorSprites[key])+'</span>'
   const petColor=()=>window.sewing?.color('home')||'#e4aa69'
   const frames=()=>indices(3,i=>(s.bazaar?.won&data.cards&(1<<i))?'<span>'+(window.bazaar?.postcard(i)||'')+'</span>':'').join('')
   const top=()=>'<div class="lfWall">'+wall+'<div class="lfCurtain">'+(window.sewing?.curtain('home')||'')+'</div>'+

@@ -29,15 +29,13 @@
 .bzHost img,.bzDish img,.bzHost i svg{width:100%;height:100%;object-fit:contain}
 .bzHost i{width:22%;bottom:12%;left:38%;height:22%}
 #bz .bzAides{display:flex;align-items:flex-end;left:1%;bottom:14%}
-#bz .bzAides .bzFace{width:16cqw;height:18cqw;margin-right:-3cqw;animation:bzSoft 2.1s -.9s ease-in-out infinite}
-#bz .bzAides .bzFace+.bzFace{animation-delay:-1.75s}
+#bz .bzAides .bzFace{width:16cqw;height:18cqw;margin-right:-3cqw}
 .bzBar{bottom:0;left:0;width:100%;height:22%;border-top:.45cqw solid #7d4224;background:linear-gradient(#ffcf85 45%,#86451c 45% 52%,#c97d3b 53% 65%,#9e552b 66%)}
 .bzGuest{right:3%;bottom:0;animation:bzIn .43s ease-out}
 #bz .bzGuest .bzFace{width:23cqw;height:24cqw}
 .bzDish{width:14cqw;height:14cqw;bottom:1%;left:44%;filter:drop-shadow(0 .75cqw .5cqw #63422061)}
 .bzStage .seCurtain{height:27%}
 #bz .giving .bzDish{animation:giveDish .78s both}
-#bz .giving .bzGuest{animation:bzSoft .52s .48s ease-in-out}
 #bz .bzBill{display:grid;grid-template-columns:1fr auto;text-align:left;padding:1.1cqw 2cqw;border-bottom:.39cqw dashed #c38a5c}
 #bz .bzBill small{grid-column:1/3}
 #bz .bzEnd{display:flex;align-items:end;justify-content:space-evenly;padding:0 6cqw}
@@ -45,17 +43,19 @@
 #bz .morningArt{margin:1cqw auto}
 #bz .bzRow img.morningArt{width:100%}
 .dnRoom .laneStrip{position:absolute;z-index:-1;top:calc(10.5% + 12.5cqw);left:6%;width:88%;pointer-events:none;border:1.3cqw solid #874323;box-shadow:0 0 0 .6cqw #ffdf99;border-radius:3cqw}
-@keyframes bzSoft{50%{transform:translateY(-1.2cqw) rotate(-3deg)}}
 @keyframes bzIn{from{transform:translateX(70%);opacity:0}}
-@keyframes giveDish{0%{transform:translateX(-45%)}50%{transform:translate(55%,-53%) rotate(9deg)}100%{transform:translate(118%,-3%)}}
+@keyframes giveDish{0%{transform:translateX(-45%)}50%{transform:translate(55%,-53%) rotate(9deg)}100%{transform:translate(122%,10%) scale(.73)}}
 @keyframes bzPush{from{transform:translateX(-10cqw)}to{transform:translateX(9cqw)}}
-@media(prefers-reduced-motion:reduce){#bz *{animation:none!important}#bz .giving .bzDish{transform:translateX(118%)}}
+@media(prefers-reduced-motion:reduce){#bz *{animation:none!important}#bz .giving .bzDish{transform:translate(122%,10%) scale(.73)}}
 
 #page #bz .bzRow button,#page #bz .bzTeam button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5cqw;white-space:normal;line-height:1.25}
-#bz .bzFace :is(.alWho0,.alWho1){width:57%;object-fit:cover;margin:auto}
-#bz .bzFace .alWho0{width:50%}
 #bz .bzPlate{width:100%;height:100%;display:block;overflow:visible}
 #bz .bzRow .bzPlate{width:11cqw;height:10cqw}
 #bz .bzRow button small{font-size:3cqw}
 #bz .bzRow:empty{display:none}
 #bz .bzRow .morningArt{height:auto}
+
+#bz [data-greet]{cursor:pointer;touch-action:manipulation}
+#bz [data-greet]:focus-visible{outline:.6cqw solid #ffefad;border-radius:48%}
+#bz .bzBar,#bz .bzDish{pointer-events:none}
+@keyframes bzSoft{50%{transform:translateY(-.65cqw) rotate(-1.3deg)}}

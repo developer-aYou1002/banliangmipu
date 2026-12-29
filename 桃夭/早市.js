@@ -72,14 +72,21 @@
   const openCrew=()=>[s.mido.joined,true,s.stalls.rows[0].joined,s.stalls.rows[1].joined,s.cook.joined,s.sewing.joined]
   const actor=(i,x)=>[()=>api.mido.mouse(s.mido.wear),()=>window.shopCrew.lili(),()=>window.alleyBook.avatar(1),
     ()=>window.alleyBook.avatar(2),()=>window.cook.portrait(x.cook),()=>window.sheepArt(x.sheep,['#dba968','#e9a02d','#d56468','#557dbc'][x.shop.tint])][i]()
-  const faces=[()=>window.kioskArt('kid'),()=>window.portraits[0],()=>window.kioskArt('wood'),()=>window.portraits[2],
-   ()=>window.alleyBook.avatar(0),()=>window.alleyBook.avatar(2),()=>window.portraits[1],()=>window.portraits[3],()=>window.alleyBook.avatar(3)]
-  const face=i=>'<span class="bzFace">'+faces[i]()+'</span>'
+  const faces=[()=>window.windowActor('kid'),()=>window.visitorSprites[0],()=>window.windowActor('wood'),()=>window.visitorSprites[2],
+   ()=>window.alleyBook.avatar(0),()=>window.alleyBook.avatar(2),()=>window.visitorSprites[1],()=>window.visitorSprites[3],()=>window.alleyBook.avatar(3)]
+  function face(i,passing=false){
+   const art=passing&&i===0?window.windowActor('kid',false):faces[i]()
+   return '<span class="bzFace">'+art+'</span>'
+  }
   const btn=(key,label,active=false,off=false)=>'<button data-bz="'+key+'" class="'+(active?'on':'')+'" '+(off?'disabled':'')+'>'+label+'</button>'
   const row=(...items)=>'<div class="bzRow">'+items.join('')+'</div>'
   const text=msg=>'<p class="bzSlip">'+msg+'</p>'
   function page(title,body,handlers,t=0){
    popup('<section id="bz" class="bzT'+t+'">'+heading(title)+body+'</section>')
+   for(const el of document.querySelectorAll('#bz .bzStage [data-greet]')){
+    el.setAttribute('aria-label','招呼'+el.dataset.greet)
+    window.bindGreeting(el)
+   }
    for(const el of document.querySelectorAll('#bz [data-bz]'))el.onclick=()=>{if(el.isConnected)handlers[el.dataset.bz]?.()}
   }
   let back=hide
@@ -151,9 +158,9 @@
   function stage(r,id,passing=false,basic=false){
    const x=r.look||window.sewing.take(),team=r.team.filter(i=>!(id===5&&i===3))
    return '<div class="bzStage bzBg'+r.t+(passing?' giving':'')+'" style="--room:url(&quot;'+art['dining'+s.mido.level]+'&quot;)">'+
-    '<div class="bzAides">'+team.map(i=>'<span class="bzFace">'+actor(i,x)+'</span>').join('')+'</div>'+
+    '<div class="bzAides">'+team.map(i=>'<span class="bzFace"'+(i>=1&&i<=3?' data-greet="'+crew[i]+'"':'')+'>'+actor(i,x)+'</span>').join('')+'</div>'+
     '<div class="bzHost">'+shot('suit'+x.suit)+(x.apron?'<i>'+window.needle.emblem(x.apron)+'</i>':'')+'</div><div class="bzBar"></div>'+
-    '<div class="bzGuest">'+face(id)+'</div><div class="bzDish">'+platter(basic?9:id,!basic&&id%3===r.main)+'</div>'+window.sewing.fabric(x.shop)+'</div>'
+    '<div class="bzGuest'+(passing?' rxHappy"':'" data-greet="'+orders[id][0]+'"')+'>'+face(id,passing)+'</div><div class="bzDish">'+platter(basic?9:id,!basic&&id%3===r.main)+'</div>'+window.sewing.fabric(x.shop)+'</div>'
   }
   function queue(){
    const r=b.run,t=r.t,actions={pause:hide,cancel:cancel}

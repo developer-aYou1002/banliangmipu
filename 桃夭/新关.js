@@ -498,7 +498,7 @@
    })
    if(old&&!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const [from,to] of m.slides||[]){
     const pic=pin(to,'riverSkater','冰啵在滑冰','')
-    pic.style.backgroundImage='url("'+ART.midou+'")'
+    pic.innerHTML=window.alleyBook.avatar(2)
     pic.animate?.([{transform:'translate('+(cells[from].offsetLeft-cells[to].offsetLeft)+'px,'+(cells[from].offsetTop-cells[to].offsetTop)+'px) rotate(-8deg)'},{transform:'none'}],{duration:230,easing:'ease-out'})
    }
   }

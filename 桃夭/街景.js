@@ -155,12 +155,12 @@
   })
   return defs(i)+body+specks+edge+plate
  }
- // 三张画片只在第一次打开时绘制。自定义图层是离线 SVG，角色与点心复用游戏的原图。
+ // 四张画片只在第一次打开时绘制。自定义图层是离线 SVG，角色与点心复用游戏的原图。
  const vector=source=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(source)
  const scene=markup=>vector('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" stroke-linecap="round" stroke-linejoin="round">'+markup+'</svg>')
  function portrait(key){
-  const src=typeof key==='number'?window.visitorSprites[key]:window.kioskArt(key).replace('<path d="M59 122v25h28" stroke=', '<path fill="none" d="M59 122v25h28" stroke=')
-  return vector(src.replace(/<svg[^>]*>/,tag=>tag.replace(/ (width|height)="[^"]*"/g,'').replace('<svg ','<svg '+(tag.includes('xmlns=')?'':'xmlns="http://www.w3.org/2000/svg" ')+'width="400" height="492" ')))
+  const src=typeof key==='number'?window.visitorSprites[key]:window.windowActor(key,false)
+  return vector(src.replace(/<svg[^>]*>/,tag=>tag.replace(/ (width|height)="[^"]*"/g,'').replace('<svg ','<svg '+(tag.includes('xmlns=')?'':'xmlns="http://www.w3.org/2000/svg" ')+'width="400" height="400" ')))
  }
  function load(key,source){
   if(!images.has(key)){
@@ -170,9 +170,8 @@
   }
   return images.get(key)
  }
- // 浮浮和铃枝沿用长桌饭抓取的原画边线。
- const duck='M49 320C19 224 119 140 204 181C211 127 259 102 263 128Q260 138 249 163C305 105 372 155 318 173L270 191Q425 189 382 280L395 316C442 376 393 418 371 432L377 445C443 460 447 531 423 549Q432 561 414 571Q447 695 372 712L370 725C440 740 429 782 332 771Q278 767 309 734L309 722Q280 722 280 715Q265 726 225 724Q265 786 141 773Q70 753 164 724L165 714Q87 732 37 696L24 610Q7 595 25 573Q35 502 94 491Q84 473 110 448L96 436Q58 437 47 415Q44 459 24 421Q-4 426 22 380L34 374Q-21 344 49 320Z'
- const deer='M805 688Q759 676 779 650Q783 644 810 655Q827 592 838 635L834 652L843 672Q885 670 873 693Q885 689 892 702Q929 692 944 698Q945 688 931 675Q921 640 956 665Q974 644 948 623Q937 590 977 616L988 634Q1023 604 1022 633Q1020 645 993 654L975 698Q991 699 1001 708C1009 661 1138 590 1142 663Q1156 784 1071 785L1083 825Q1129 885 1068 926Q1083 940 1083 955Q1144 972 1124 1041Q1158 1082 1123 1090Q1143 1112 1113 1121Q1124 1156 1083 1147Q1071 1171 1030 1168Q1023 1213 946 1193L946 1181Q925 1192 891 1183Q857 1222 810 1184Q750 1179 754 1150Q718 1141 725 1100Q672 1084 698 1038Q710 1023 736 1029L777 1007Q780 991 809 991Q797 967 826 955Q754 921 784 830Q759 835 733 831L731 854Q779 892 735 902Q719 933 705 900Q665 894 713 853L710 818Q662 796 663 731C661 689 737 676 804 717Q795 703 805 688Z'
+ // 照片与赴宴共用河畔五位伙伴的分层画稿，按 300 × 300 的舞台坐标摆放。
+ const river={duck:0,pig:1,ice:2,deer:3,chestnut:4}
  const rows=[
   [[0,318,504,268,7],['kid',580,505,221,-6],['wood',858,512,284,-7]],
   [[2,404,464,260,5],['duck',658,460,286,-1],['ice',906,464,265,-6]],
@@ -187,11 +186,11 @@
  async function render(i){
   if(i===3)window.sheepArt() // 挂入绵绵原画分件，和裁衣桌共用。
   const bodies=rows[i].filter(([k])=>typeof k==='number'||k==='kid'||k==='wood').map(([k])=>k)
-  const assets=[['basket','book'],['riverFriends','steam'],['midou','mochi'],['midou','riverFriends','suit0','cake','mochi','steam','basket']][i]
+  const assets=[['basket','book'],['steam'],['mochi'],['midou','riverFriends','suit0','cake','mochi','steam','basket']][i]
   const keys=[...bodies,...assets]
   const [base,top,,...pictures]=await Promise.all([
    load('back'+i,scene(backdrop(i))),load('front'+i,scene(foreground(i))),
-   i===1||i===3?window.festivalCrew.ready():null,
+   rows[i].some(([k])=>k in river)?window.festivalCrew.ready():null,
    ...bodies.map(k=>load(k,portrait(k))),...assets.map(k=>load(k,ART[k]))
   ])
   const library=Object.fromEntries(keys.map((key,n)=>[key,pictures[n]]))
@@ -225,19 +224,18 @@
   }
   for(const [k,x,y,h,tilt] of rows[i]){
    c.save();c.translate(x,y)
-   c.fillStyle='#63281636';c.beginPath();c.ellipse(0,-.06*h,.36*h,.05*h,0,0,Math.PI*2);c.fill()
+   if(!bodies.includes(k)){
+    c.fillStyle='#63281636';c.beginPath();c.ellipse(0,-.06*h,.36*h,.05*h,0,0,Math.PI*2);c.fill()
+   }
    c.rotate(tilt*Math.PI/180);c.scale(h/300,h/300);c.translate(-150,-300)
    if(k==='peach')stamp(library.suit0,150,300,300)
-   else if(k==='ice'||k==='pig')window.festivalCrew.draw(c,k==='ice'?2:1,false,0)
+   else if(k in river)window.festivalCrew.draw(c,river[k],false,0)
    else if(k==='mouse')clipped(library.midou,53,13,548,574,[clipPath('mdShape')])
-   else if(k==='chestnut')clipped(library.midou,630,0,594,594,[clipPath('liBody'),clipPath('liApple')])
-   else if(k==='deer')clipped(library.midou,639,592,597,646,[deer])
-   else if(k==='duck')clipped(library.riverFriends,-16,88,461,721,[duck])
    else if(k==='panda')clipped(library.riverFriends,842,61,500,738,[clipPath('cktail'),clipPath('ckbody')])
    else if(k==='sheep'){
     c.fillStyle='#fff0d2';c.beginPath();c.ellipse(154,218,59,43,0,0,Math.PI*2);c.fill()
     clipped(library.riverFriends,391,115,524,672,['woolFeet','sheepHem','sideBow','cotton','sheepHead','leftEar','rightEar','yarn','sleeveL','pawL','pawR'].map(n=>clipPath('sw_'+n)))
-   }else stamp(library[k],150,300,244,300)
+   }else stamp(library[k],150,300,300)
    c.restore()
   }
   c.drawImage(top,0,0)

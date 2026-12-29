@@ -1,34 +1,5 @@
 // 点心窗独立于堂食。先看单，确认备料后才付款，收起窗板不丢单。
 ;(()=>{
- let seq=0
- window.kioskArt=who=>{
-  const kid=who==='kid',id='kw'+(++seq)
-  const fill=n=>'url(#'+id+n+')'
-  const pal=[['#fffcef','#ffc99e'],['#ffa68a','#c34d4a'],['#d49354','#8f4728'],['#78b9a0','#265d55']]
-  const def=pal.map(([a,b],i)=>'<radialGradient id="'+id+i+'" cx=".4" cy=".25" r=".8"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></radialGradient>').join('')
-  const sides=fn=>['','translate(160 0) scale(-1 1)'].map((m,i)=>'<g transform="'+m+'">'+fn(i)+'</g>').join('')
-  const petal=(x,y)=>'<g transform="translate('+x+' '+y+')" fill="#fff9cc" stroke="#c47236" stroke-width="1.1">'+[0,72,144,216,288].map(r=>'<ellipse rx="3" ry="5" cy="-5" transform="rotate('+r+')"/>').join('')+'<circle r="3" fill="#ffae39"/></g>'
-  return `<svg class="kwArt" viewBox="0 0 160 180" role="img" aria-label="${kid?'小兔月牙':'河狸木伯'}"><defs>${def}</defs>
-  <ellipse cx="80" cy="168" rx="59" ry="7" fill="#843d2033"/>
-  <g stroke="#713719" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
-  ${kid?'<rect x="17" y="111" rx="11" width="41" height="42" fill="#efa53c"/><path d="M25 127h18m-9-6v11" stroke="#fff2be"/>':'<path fill="#7a4632" d="M118 160C166 153 165 98 144 103Q121 107 114 143Z"/><path d="m130 128 14 16m-10-27 16 15m-21 12 20-25" stroke="#ab6a4e"/>'}
-  ${sides(()=>'<ellipse cx="59" cy="161" rx="16" ry="9" fill="'+fill(kid?0:2)+'"/>')}
-  <path d="M47 106Q80 94 113 107L127 153Q84 169 32 153Z" fill="${fill(kid?1:3)}"/>
-  <path d="M48 111L81 134 109 110M45 150Q80 158 117 150" fill="none" stroke="#fff1b8" stroke-width="5"/>
-  ${kid?petal(79,134):'<path fill="#ad672e" d="M49 119h56v36H49z"/><path d="M59 122v25h28" fill="none" stroke="#fdbf61" stroke-width="6"/>'}
-  <g class="kwNod">
-  ${sides(i=>kid?`<g class="kwEar"><path d="M49 65Q8 -6 47 5Q68 14 66 61Z" fill="${fill(0)}"/><path d="M49 46Q29 7 47 15Q54 18 58 46" fill="#ffada0" stroke="none"/></g><circle cx="35" cy="51" r="19" fill="#ffe4be"/>`:`<circle cx="31" cy="53" r="17" fill="${fill(2)}"/><circle cx="31" cy="53" r="10" fill="#ed9676"/>`)}
-  <path d="M15 82Q13 36 80 35Q143 33 145 82C166 129 17 140 13 96Q11 87 15 82" fill="${fill(kid?0:2)}"/>
-  ${kid?petal(25,54)+petal(135,54):'<path fill="#ffe0b0" stroke="none" d="M34 98Q39 82 80 85T127 99Q110 134 56 118Q32 111 34 98"/><path d="M35 49Q49 15 105 30L136 54Q82 41 35 58Z" fill="#4d846c"/><path d="M105 30Q153 11 137 46L122 41 140 64 111 47Z" fill="#85b199"/>'}
-  ${sides(()=>`<ellipse cx="37" cy="97" rx="13" ry="7" fill="#ff967e" stroke="none" opacity=".67"/><path d="M32 95l-2 5m8-5-2 5" stroke="#dd715e" stroke-width="1.5"/>
-  <g class="kwBlink"><ellipse cx="54" cy="82" rx="7.7" ry="10" fill="#492117"/><circle cx="56" cy="78" r="3.4" fill="white" stroke="none"/></g>`)}
-  <path d="M68 98Q80 102 92 98Q82 125 68 98" fill="#fb8a71"/>
-  <path d="M75 99v6h6v-6${kid?'':'h6v6h-6'}" fill="#fff7e1" stroke-width="1.5"/>
-  <path d="M67 96Q73 103 80 94Q86 103 94 96" fill="none"/><ellipse cx="80" cy="92" rx="${kid?4:8}" ry="${kid?2.6:5}" fill="${kid?'#ee9079':'#67321e'}" stroke="none"/>
-  </g>
-  ${sides(()=>'<ellipse cx="42" cy="133" rx="12" ry="14" fill="'+fill(kid?0:2)+'"/>')}
-  ${kid?'<circle cx="116" cy="131" r="10" fill="#ffcf57"/><path d="M113 128h6v6h-6z" fill="#ed9146"/>':'<path fill="#f4c265" d="M107 147l18-45 10 5-18 45z"/><path stroke-width="1.7" d="M127 112l4 2m-7 6 4 2m-7 6 4 2"/>'}</g></svg>`
- }
  const guests=['月牙','桥头阿婆','木伯','阿笼','小满','阿翎']
  const tickets=[
   ['桃花软糕','蒸软一点，我还在换牙呢。','小火软蒸','cake',3,9,'窗边多了一张月牙画的糕。'],
@@ -50,9 +21,9 @@
   const k=s.kiosk=window.readKiosk(s.kiosk)
   const $=sel=>document.querySelector(sel)
   const ready=()=>s.dining?.served>=3
-  const pic=window.kioskArt
+  const pic=window.windowActor
   const name=i=>guests[i]
-  const portrait=i=>[0,2].includes(i)?pic(i===0?'kid':'wood'):'<span class="kwGuest">'+window.portraits[[0,0,0,2,1,3][i]]+'</span>'
+  const portrait=(i,coin=true)=>[0,2].includes(i)?pic(i===0?'kid':'wood',coin):'<span class="kwGuest">'+window.visitorSprites[[0,0,0,2,1,3][i]]+'</span>'
   const list=i=>'<span class="kwCard">'+shot(tickets[i][3])+name(i)+' · '+tickets[i][0]+'</span>'
   const story=[
    ['掌柜，我想自己挑。','上回的糕，我画下来啦。','阿婆，看！窗边这张是我画的。','今天能给我两人份吗？我交到新朋友啦！'],
@@ -65,8 +36,8 @@
   const button=(id,label,style='soft')=>'<button class="'+style+'" id="kw'+id+'">'+label+'</button>'
   const link=(id,fn)=>{const b=$('#kw'+id);if(b)b.onclick=()=>{if(b.isConnected)fn()}}
   const scene=(i,pass=false)=>'<div class="kwScene '+(pass?'kwPass':'')+'" style="--room:url(&quot;'+art['dining'+s.mido.level]+'&quot;)">'+(window.sewing?.curtain('shop')||'')+
-    '<div class="kwBunny">'+shot('suit'+s.suit)+'</div><div class="kwCounter"></div><div class="kwKid">'+portrait(i)+'</div><div class="kwMouse">'+api.mido.mouse(s.mido.wear)+'</div>'+
-    (k.seen?artNote():'')+'<div class="kwFood">'+shot(pass?'bag':tickets[i][3])+'</div></div>'
+    '<div class="kwBunny">'+shot('suit'+s.suit)+'</div><div class="kwCounter"></div>'+(k.seen?artNote():'')+'<div class="kwKid'+(pass?' rxHappy':'')+'">'+portrait(i,!pass)+'</div><div class="kwMouse">'+api.mido.mouse(s.mido.wear)+'</div>'+
+    '<div class="kwFood">'+shot(pass?'bag':tickets[i][3])+'</div></div>'
   let back=hide
   function hud(){
    const b=$('#kwBadge')
@@ -104,7 +75,7 @@
    link('Peach',()=>pick(1));link('Yam',()=>pick(2));link('Later',back)
   }
   function measure(){
-   page('木伯带来了旧船板',scene(2)+'<p>“'+story[1][0]+'”</p><p>把木板放低到月牙能看见的位置。</p><div class="kwMeasure">'+pic('kid')+'<i></i></div><div class="buttons">'+button('High','齐柜台')+button('Low','齐兔爪','primary')+'</div><p id="kwAdvice" aria-live="polite">量窗和试营业都不会占堂食桌。</p>'+button('Later','先回去','kwTxt'))
+   page('木伯带来了旧船板',scene(2)+'<p>“'+story[1][0]+'”</p><p>把木板放低到月牙能看见的位置。</p><div class="kwMeasure">'+pic('kid',false)+'<i></i></div><div class="buttons">'+button('High','齐柜台')+button('Low','齐兔爪','primary')+'</div><p id="kwAdvice" aria-live="polite">量窗和试营业都不会占堂食桌。</p>'+button('Later','先回去','kwTxt'))
    link('High',()=>{$('#kwAdvice').textContent='还差半个耳朵呢！再低一点。'})
    link('Low',()=>{k.measure=true;keep();desk()});link('Later',back)
   }
@@ -189,7 +160,7 @@
    if(!s.home.level||!k.count)return
    stage.insertAdjacentHTML('beforeend','<button id="kwRuler" aria-label="木伯的量尺">寸</button>')
    link('Ruler',()=>{
-    page('来比一比身高','<div class="kwHeight">'+pic('kid')+'<i></i></div><p>木伯在门框上刻了一根量尺。月牙把脚跟贴紧，抬头问你……</p><p class="kwQuote">“要把耳朵也算上吗？”</p>'+button('Hop','踮起脚试试','primary')+button('Home','回院子','kwTxt'))
+    page('来比一比身高','<div class="kwHeight">'+pic('kid',false)+'<i></i></div><p>木伯在门框上刻了一根量尺。月牙把脚跟贴紧，抬头问你……</p><p class="kwQuote">“要把耳朵也算上吗？”</p>'+button('Hop','踮起脚试试','primary')+button('Home','回院子','kwTxt'))
     link('Hop',()=>{const stretch=$('.kwHeight').classList.toggle('high');$('.kwQuote').textContent=stretch?'“瞧！我高了一块桃花糕！”':'“要把耳朵也算上吗？”';$('#kwHop').textContent=stretch?'站平再量':'踮起脚试试'})
     link('Home',hide)
    })

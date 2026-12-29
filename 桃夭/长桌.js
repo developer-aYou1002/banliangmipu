@@ -84,7 +84,7 @@
    const complete=done(s),n=d.tasks.length
    page('备三样 · '+n+' / 3','<p>选三件已有成果，或从接帖起，每结一桌堂食替办一件。食材和回礼都留在原处。</p><div class="ftTasks">'+jobs.map((x,i)=>{
     const got=d.tasks.includes(i)
-    return '<button data-task="'+i+'" aria-pressed="'+got+'" '+(!got&&n===3?'disabled':'')+'>'+[avatar(0),avatar(1),avatar(2),avatar(3),avatar(0)][i]+'<b>'+x+'</b><span>'+(got?'✓ 已备 · 撤回':complete[i]?'用已有成果':remain()?'用一桌堂食':'去完成 ›')+'</span></button>'
+    return '<button data-task="'+i+'" aria-pressed="'+got+'" '+(!got&&n===3?'disabled':'')+'>'+avatar(i===4?0:i)+'<b>'+x+'</b><span>'+(got?'✓ 已备 · 撤回':complete[i]?'用已有成果':remain()?'用一桌堂食':'去完成 ›')+'</span></button>'
    }).join('')+'</div><small>可替办 '+remain()+' 件 · '+(n===3?'三样齐了':'任意玩法第一题即可')+'</small>'+
     footer('去点菜',false)+btn('ftServe','回米铺接堂食 ›','alText'),()=>forward(2),back)
    $('#ftNext').disabled=n<3
@@ -193,7 +193,6 @@
    }).catch(()=>{if(c.isConnected)$('#ftHint').textContent='画面没加载好，重开这张请帖试试。'})
   }
   function closet(done){
-   if(earned()&&!uniforms[1])dress()
    const ok=earned(),first=!s.keepsakes[3]
    let stop
    page('沿河伙伴的节服','<canvas width="600" height="300" id="ftLook" aria-label="芋圆和冰啵的衣装"></canvas>'+
@@ -235,21 +234,9 @@
    b.id='ftInvite';b.innerHTML='<span>长桌饭</span><small>'+info()+'</small><b>›</b>';b.onclick=()=>open(home)
    root.prepend(b)
   }
-  const uniforms=[]
-  function dress(){
-   window.festivalCrew.ready().then(()=>{
-    for(let id=1;id<=2;id++){
-     const c=document.createElement('canvas')
-     c.width=c.height=300
-     window.festivalCrew.draw(c.getContext('2d'),id,true,.4)
-     uniforms[id]=c.toDataURL('image/png')
-    }
-   })
-  }
-  if(earned())dress()
   function uniform(id){
-   if(![1,2].includes(id)||!d.fest[id-1]||!uniforms[id])return ''
-   return '<img class="alActor ftUniform" alt="'+label(id-1)+'" src="'+uniforms[id]+'">'
+   if(![1,2].includes(id)||!d.fest[id-1])return ''
+   return window.riverActor(id,{fest:true,avatar:true})
   }
   return {info,open,link,closet,uniform}
  }

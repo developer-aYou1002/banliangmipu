@@ -13,8 +13,8 @@ window.mountLetters=ctx=>{
  const {s,popup,hide,heading,save,art,shot,sfx}=ctx
  const data=s.letters=window.readLetters(s.letters)
  const ready=()=>s.dining?.served>0
- const avatar=i=>window.longTable?.uniform(i)||(i>=2?'<span class="alActor alWho'+i+'"><img draggable="false" src="'+art.midou+'" alt="'+(i===2?'冰啵':'铃枝')+'"></span>':'<img draggable="false" class="alActor alWho'+i+'" src="'+(i<2?art.riverFriends:art.midou)+'" alt="'+['浮浮','芋圆','冰啵','铃枝'][i]+'">')
- const face=i=>'<span class="alFace">'+window.portraits[i]+'</span>'
+ const avatar=i=>window.longTable?.uniform(i)||window.riverActor(i,{avatar:true})
+ const face=i=>'<span class="alFace">'+window.visitorSprites[i]+'</span>'
  const poster=(inside,stage=1)=>'<div class="alScene" style="--street:url(&quot;'+art['dining'+stage]+'&quot;)">'+inside+'</div>'
  const plate=()=>'<span class="alPlate">'+window.diningPlate(1)+'</span>'
  const shell=(title,body)=>'<section class="alSheet">'+heading(title)+body+'</section>'
@@ -89,7 +89,7 @@ window.mountLetters=ctx=>{
    if(!data.choice||data.meal!==3)return
    const n=data.choice
    data.done|=1<<(n-1);data.choice=data.meal=0;data.reply=n;persist();sfx('win')
-   popup(shell(n===1?'窗边还亮着灯':'赶上末班船啦',poster('<div class="alArrive">'+(n===1?face(2):avatar(0))+plate()+'</div>',n===1?0:1)+
+   popup(shell(n===1?'窗边还亮着灯':'赶上末班船啦',poster('<div class="alArrive rxHappy">'+(n===1?face(2):avatar(0))+plate()+'</div>',n===1?0:1)+
     '<p class="alPaper">'+(n===1?'阿笼把湿漉漉的耳朵甩了甩。「我还以为，灯是忘了关呢。」':'浮浮把食盒护在胸前，小跑着去追那条刚要离岸的船。')+'</p><p>窗边挂上了留座牌，阿翎捎来了回信。</p><div class="buttons">'+btn('alLeave','先忙店里')+btn('alAnswer','拆开回信','primary')+'</div>'))
    bind('alAnswer',()=>reply(n,back));bind('alLeave',back)
   })

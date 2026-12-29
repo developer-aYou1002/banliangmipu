@@ -2,7 +2,6 @@
 :is(#alFirstStalls,#alExtras) .acLink{margin:0;padding:1cqw;font-size:4cqw}
 :is(#alFirstStalls,#alExtras) .acLink small{font-size:3.4cqw}
 :is(#alFirstStalls,#alExtras) .alActor{width:10.6cqw;height:10.6cqw}
-:is(#alFirstStalls,#alExtras) .alWho1{width:6cqw;height:11cqw;margin-inline:2cqw}
 .ndStage{position:relative;overflow:hidden;border:.6cqw solid #b87140;border-radius:4cqw;height:49cqw;background-size:cover;background-position:center}
 .ndStage>span:first-child,.ndStage>span:nth-child(2){position:absolute;width:44%;height:89%;bottom:12%;left:8%}
 .ndStage>span:first-child>img{height:100%;width:100%;object-fit:contain}

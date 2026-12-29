@@ -8,19 +8,19 @@
 #kwLink svg{width:15cqw;height:14cqw}
 .kwScene{background:var(--room) center 49%/cover;overflow:hidden;border:.65cqw solid #89401c;border-radius:4cqw;width:100%;height:40cqw;box-shadow:inset 0 0 4cqw #6229024d}
 .kwScene:after{content:"";background:repeating-linear-gradient(90deg,#d15a3d 0 7cqw,#ffe6b2 7cqw 14cqw);position:absolute;inset:0 0 auto;height:3.2cqw;border-bottom:.6cqw solid #843c23}
-.kwBunny,.kwMouse,.kwKid,.kwFood{position:absolute;bottom:0;width:40%;left:37%;transform-origin:bottom;animation:kwBob 3s infinite}
-.kwMouse{width:40%;left:63%;bottom:7%}
+.kwBunny,.kwMouse,.kwFood{position:absolute;bottom:0;width:40%;left:37%;transform-origin:bottom;animation:kwBob 3s infinite}
+.kwMouse{width:30%;bottom:11%;left:69%}
+.kwBunny{width:37%;bottom:10%;left:34%}
 .kwCounter{position:absolute;bottom:0;width:100%;height:29%;background:repeating-linear-gradient(5deg,#ca7943,#d98749 7%,#f5af6e 13%);border-top:1cqw solid #ffcb87;box-shadow:0 -.8cqw #87401c}
-.kwKid{width:43%;left:0;animation:kwUp 2.1s infinite}
-.kwFood{width:21%;left:41%;bottom:1%;filter:drop-shadow(0 .6cqw .4cqw #63361066)}
+.kwKid{position:absolute;width:39%;height:89%;left:1%;bottom:0}
+.kwFood{width:17%;left:41%;bottom:1%;filter:drop-shadow(0 .6cqw .4cqw #63361066)}
 .kwScene img,.kwScene svg,.kwMeasure svg,.kwGuest svg{width:100%;height:auto;display:block}
-.kwPass .kwFood{animation:kwSend 1.6s both}
+.kwKid .kwGuest,.kwKid svg,.kwSheet .kwGuest svg,#kwBadge .kwGuest svg{display:block;width:100%;height:100%}
+.kwPass .kwFood{left:29.5%;bottom:3%;animation:kwSend 1.12s both}
+.kwPass .kwKid:has(.qwKid)~.kwFood{left:26%;bottom:7%}
 .kwPass .kwBunny{animation:kwBow 1.5s}
 .kwPaper{position:absolute;left:2%;top:14%;font-size:5cqw;line-height:1;background:#fff2bf;color:#c53a2b;rotate:-7deg;box-shadow:0 .4cqw #a9632f;padding:.8cqw}
 #kwBadge .kwPaper{top:-12%;left:95%;font-size:3.5cqw}
-.kwNod,.kwEar,.kwBlink{transform-box:fill-box;transform-origin:50% 100%;animation:kwNod 3s infinite}
-.kwBlink{transform-origin:center;animation:kwBlink 3.7s infinite}
-.kwEar{animation-duration:1.7s}
 .kwPair,.kwLinks{display:grid;gap:2cqw;grid-template-columns:1fr 1fr}
 .kwLinks{margin:3cqw auto 0}
 .kwLinks button,#page .kw button{font-size:3.65cqw;min-height:11cqw;padding:1.2cqw 1.7cqw}
@@ -37,22 +37,25 @@
 .kwMeasure{width:90%;height:15cqw;text-align:left;margin:auto}
 .kwMeasure svg{width:auto;height:100%}
 .kwMeasure i{position:absolute;left:16%;right:0;top:72%;height:2.7cqw;background:repeating-linear-gradient(90deg,#7b3b1d 0 .7cqw,#df983e .7cqw 4cqw);border:.4cqw solid #8f522a}
-@keyframes kwNod{35%{transform:rotate(4deg)}75%{transform:rotate(-3deg)}}
-@keyframes kwBlink{0%,46%,52%,100%{transform:scaleY(1)}49%{transform:scaleY(.08)}}
 @keyframes kwBob{50%{transform:scale(1.017,.96)}}
-@keyframes kwUp{48%{transform:translateY(-2cqw) rotate(3deg)}58%{transform:scale(1.03,.96)}}
 @keyframes kwBow{40%{transform:translate(-3cqw,1cqw) rotate(-10deg)}}
-@keyframes kwSend{0%{transform:translate(20cqw,-10cqw)}45%{transform:translate(1cqw,-5cqw)}100%{transform:translate(-10cqw,0) rotate(-10deg)}}
+@keyframes kwSend{0%{transform:translate(24cqw,0) rotate(5deg)}52%{transform:translate(9cqw,-1.4cqw) rotate(-4deg)}82%{transform:translate(-.8cqw,-.6cqw) rotate(-9deg)}100%{transform:rotate(-5deg)}}
 @media(prefers-reduced-motion:reduce){.kw *,.kwArt *{animation:none!important}}
 #dining:not([data-stage="0"]) #kwBadge{left:40%;top:28.6%;height:10cqw}
 #kwBadge>b{white-space:nowrap;font:900 3.15cqw/1.2 var(--kai)}
 #kwBadge .kwArt{margin-left:-.4cqw}
-.kwMouse{width:30%;bottom:11%;left:69%}
-.kwBunny{width:37%;bottom:10%;left:34%}
-.kwScene .kwFood{width:17%}
 .kw button.kwTxt{margin:auto;display:flex}
 #kwRuler{position:absolute;left:61.8%;top:34%;width:6.3cqw;height:16cqw;background:repeating-linear-gradient(#ebad5b 0 2cqw,#b47538 2cqw 2.4cqw);color:#59291c;font-size:3cqw;border:.4cqw solid #914b23;border-radius:1cqw;z-index:3}
 .kwHeight{height:56cqw;background:linear-gradient(#b7e9df,#fdf0bd);border-radius:4cqw;display:flex;justify-content:center;align-items:flex-end}
-.kwHeight svg{width:39cqw;transition:transform .35s}
-.kwHeight.high svg{transform:translateY(-6cqw)}
+/* 量身高时从脚尖拔高，地影与刻度固定，站平后停止自动踮脚。 */
+.kwHeight svg{width:39cqw;height:auto;overflow:visible}
+.kwHeight .qwKid :is(.qwFoot0,.qwFoot1,.qwTorso,.qwHead,.qwEarA,.qwEarB,.qwGaze){animation:none;transition:transform .35s}
+.kwHeight.high .qwTorso{transform:translateY(-5px)}
+.kwHeight.high .qwFoot0{transform:rotate(-26deg)}
+.kwHeight.high .qwFoot1{transform:rotate(26deg)}
+.kwHeight.high .qwHead{transform:translateY(-6px)}
+.kwHeight.high .qwEarA{transform:rotate(20deg)}
+.kwHeight.high .qwEarB{transform:rotate(-31deg)}
+.kwHeight.high .qwGaze{transform:translate(3px,-4px)}
+@media(prefers-reduced-motion:reduce){.kwHeight .qwKid *{transition:none!important}}
 .kwHeight i{width:6cqw;height:54cqw;background:repeating-linear-gradient(#ffca72 0 2.6cqw,#884318 2.6cqw 3cqw);border:.5cqw solid #964822}

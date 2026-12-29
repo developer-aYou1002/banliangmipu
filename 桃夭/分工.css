@@ -1,5 +1,5 @@
 /* 排班入口和分工牌 */
-.liArt{display:block;width:100%;height:auto;overflow:visible}
+.liArt{display:block;width:100%;height:auto;aspect-ratio:1}
 #mdCrew{width:100%;display:flex;justify-content:space-between;align-items:center;gap:2cqw;min-height:14cqw;background:linear-gradient(100deg,#fff3c9 10%,#f2e2ab);border-radius:3cqw;border:.5cqw solid #c99759;padding:.8cqw 2.4cqw;margin:2cqw auto;box-shadow:0 .6cqw #b97a40;text-align:left}
 #mdCrew .liArt{width:14cqw;flex:none;filter:drop-shadow(0 .5cqw .2cqw #63220842)}
 #mdCrew span{flex:1;font:bold 4.25cqw/1.4 var(--kai)}
@@ -25,17 +25,10 @@
 #dnPrep .crFruit:disabled:after{display:none}
 #dnPrep .crFruit.liUsed{background:#f5deaa;color:#804922;box-shadow:none}
 @media(prefers-reduced-motion:no-preference){
- .liBreathe{transform-origin:935px 554px;animation:liBow 3.5s infinite}
- .liApple{transform-origin:1050px 132px;animation:liTilt 2.7s infinite}
- .liBasket{transform-origin:1000px 389px;animation:liOffer 3.5s infinite}
- .liUsed .liArt{animation:mdHop .54s ease}
  .shRoom.runner .shStaff{animation:shRun 4s infinite}
  #dining[data-stage="0"]:has(#dnHelper.crRun) #dnHost{margin-left:-19cqw}
  #dnHelper.crRun{animation:crRun 1.4s ease-in-out}
  #dnHelper.crRun .mdArt{animation:dnStep .31s infinite}
- @keyframes liBow{35%,65%{transform:scale(1.01,.98)}50%{transform:scale(.98,1.02)}}
- @keyframes liTilt{50%{transform:rotate(-6deg)}}
- @keyframes liOffer{40%,55%{transform:translate(-5px,-12px) rotate(3deg)}}
  @keyframes crRun{55%{margin-left:var(--crX);margin-top:var(--crY)}}
 }
 #dnPrep span.crFruit:not(.liUsed){background:#ffecad;color:#794319;border:.4cqw dashed #b76f31;box-shadow:none}

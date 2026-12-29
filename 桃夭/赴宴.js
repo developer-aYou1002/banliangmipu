@@ -10,9 +10,10 @@
   return library.get(k)
  }
  function ready(t){
-  const assets=['riverFriends','midou','midouCostumes','starMouse','dining'+t.stage,'suit'+t.suit]
+  const assets=['midou','midouCostumes','starMouse','dining'+t.stage,'suit'+t.suit]
   return Promise.all([window.festivalCrew.ready(),...assets.map(k=>load(k,ART[k])),
-   ...[0,1,2,3].map(i=>load('n'+i,svg(window.portraits[i]))),
+   ...[0,1,2,3].map(i=>load('n'+i,svg(window.visitorSprites[i]))),
+   ...[0,2].map(i=>load('assist'+i,svg(window.visitorSprites[i].replace('class="peArmL"','class="peArmL" opacity="0"')))),
    ...[1,2,3].map(i=>load('e'+i,svg(window.needle.emblem(i).replace('width="64" height="64"','')))),
    ...[0,...t.food].map(i=>load('f'+i,svg(window.diningPlate(i))))]).then(()=>{})
  }
@@ -31,6 +32,7 @@
  }
  const thumb=id=>document.querySelector('#'+id+' path')?.getAttribute('d')
 
+ const riverIds={f:0,p:1,i:2,r:3,l:4}
  function draw(canvas,t,beat,time=0){
   if(canvas.width!==1080)canvas.width=1080
   if(canvas.height!==595)canvas.height=595
@@ -113,16 +115,11 @@
    oval(x,base-2,size*.35,size*.053,'#6c321c37')
    at(x,base-4*breathe,lean+.015*breathe,()=>{
     c.scale(size/300,size/300);c.translate(-150,-300)
-    if(who==='p'||who==='i'){
-     const id=who==='p'?1:2
-     window.festivalCrew.draw(c,id,t.fest?.[id-1],time)
-    }else if(who==='f'){
-     cut('f',images.riverFriends,-120,88,671,721,'M49 320C19 224 119 140 204 181C211 127 259 102 263 128Q260 138 249 163C305 105 372 155 318 173L270 191Q425 189 382 280L395 316C442 376 393 418 371 432L377 445C443 460 447 531 423 549Q432 561 414 571Q447 695 372 712L370 725C440 740 429 782 332 771Q278 767 309 734L309 722Q280 722 280 715Q265 726 225 724Q265 786 141 773Q70 753 164 724L165 714Q87 732 37 696L24 610Q7 595 25 573Q35 502 94 491Q84 473 110 448L96 436Q58 437 47 415Q44 459 24 421Q-4 426 22 380L34 374Q-21 344 49 320Z')
-    }else if(who==='l'){
-     cut('l',images.midou,630,0,594,594,mask.l?null:thumb('liBody')+thumb('liApple'))
-    }else if(who==='r'){
-     c.translate(300,0);c.scale(-1,1)
-     cut('r',images.midou,639,592,597,646,'M805 688Q759 676 779 650Q783 644 810 655Q827 592 838 635L834 652L843 672Q885 670 873 693Q885 689 892 702Q929 692 944 698Q945 688 931 675Q921 640 956 665Q974 644 948 623Q937 590 977 616L988 634Q1023 604 1022 633Q1020 645 993 654L975 698Q991 699 1001 708C1009 661 1138 590 1142 663Q1156 784 1071 785L1083 825Q1129 885 1068 926Q1083 940 1083 955Q1144 972 1124 1041Q1158 1082 1123 1090Q1143 1112 1113 1121Q1124 1156 1083 1147Q1071 1171 1030 1168Q1023 1213 946 1193L946 1181Q925 1192 891 1183Q857 1222 810 1184Q750 1179 754 1150Q718 1141 725 1100Q672 1084 698 1038Q710 1023 736 1029L777 1007Q780 991 809 991Q797 967 826 955Q754 921 784 830Q759 835 733 831L731 854Q779 892 735 902Q719 933 705 900Q665 894 713 853L710 818Q662 796 663 731C661 689 737 676 804 717Q795 703 805 688Z')
+    if(who in riverIds){
+     const id=riverIds[who]
+     if(who==='r'){c.translate(300,0);c.scale(-1,1)}
+     const reach=paired&&((beat===0&&id===0)||(beat===1&&(id===2||id===4)))
+     window.festivalCrew.draw(c,id,t.fest?.[id-1],time,reach)
     }else if(who==='m'){
      const m=t.mouse||0
      if(m===5)put(images.starMouse,150,300,300)
@@ -132,17 +129,8 @@
      put(images['suit'+t.suit],150,300,300)
      if(t.apron)put(images['e'+t.apron],150,263,49)
     }else{
-     const n=+who,color=n===0?'#c984a1':n===2?'#559e9f':'#c58c49'
-     rect(58,174,184,119,45,brush(0,180,109,milk,color),ink,4)
-     for(const sx of all||!paired?[78,221]:[221]){
-      oval(sx,257,31,28,brush(0,240,50,milk,color),ink,4)
-      oval(sx,273,21,18,'#fff2dc',ink,4)
-     }
-     line('M78 211Q99 250 194 289M221 208Q195 241 132 273',ink,14)
-     line('M78 211Q99 250 194 289M221 208Q195 241 132 273',milk,9)
-     oval(150,267,15,14,gold,ink)
-     blossom(150,267,.50)
-     put(images['n'+n],150,244,274)
+     const n=+who,help=paired&&((beat===0&&n===2)||(beat===2&&n===0))
+     put(images[(help?'assist':'n')+n],150,300,300)
      if(t.gift&&t.to===n)put(images['e'+t.gift],215,265,52)
     }
    })
@@ -239,7 +227,7 @@
    }
    if(paired&&beat===0){
     const angle=-.29*k,center=540-27*k,lidY=h-128*k
-    reach(386,307,center-104*Math.cos(angle),lidY-104*Math.sin(angle),'#6e93aa')
+    reach(368,306,center-104*Math.cos(angle),lidY-104*Math.sin(angle),'#6e93aa')
     reach(677,313,center+104*Math.cos(angle),lidY+104*Math.sin(angle),'#73afa4')
     rect(435,h,210,105,19,brush(0,h,100,'#f58145','#a32421'),ink,5)
     rect(437,h+58,206,11,3,gold,ink,2)
@@ -258,7 +246,7 @@
     const x=675-135*k,y=309-86*k-Math.sin(k*Math.PI)*79
     const hx=x+27+Math.max(0,k-.8)*272,hy=y-19+Math.max(0,k-.8)*316
     reach(700,322,hx,hy,'#b8af71')
-    reach(411,323,461,328,'#7a9bd2')
+    reach(368,315,461,328,'#7a9bd2')
     oval(540,418,70,12,milk,ink)
     rect(523,356,34,61,12,'#ffe4c3',ink,4)
     oval(540,318,96,70,brush(0,319,62,'#ffafe9','#fddb9f'),ink,5)

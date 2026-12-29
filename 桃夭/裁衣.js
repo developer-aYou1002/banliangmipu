@@ -59,7 +59,7 @@
    book()
   }
   const vista=(x,long=false)=>'<div class="seScene'+(low?' seLow':'')+'" style="--room:url(&quot;'+art['dining'+s.mido.level]+'&quot;)">'+
-   '<div class="seClerk">'+shot('suit'+s.suit)+'</div><div class="seCounter">'+shot('cake')+'</div>'+fabric(x,long)+'<div class="seKid">'+window.kioskArt('kid')+'</div></div>'
+   '<div class="seClerk">'+shot('suit'+s.suit)+'</div><div class="seCounter">'+shot('cake')+'</div>'+fabric(x,long)+'<div class="seKid">'+window.windowActor('kid')+'</div></div>'
   function intro(step=0){
    low=step>0
    show('绵绵的第一条帘',vista(read(),step<2)+'<div class="seHello">'+window.sheepArt()+'<p>'+[

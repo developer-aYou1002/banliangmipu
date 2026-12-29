@@ -20,3 +20,87 @@
 #learnHome svg,.help .mini-house{width:8cqw;height:8cqw}
 .help .mini-house{width:11cqw;height:11cqw}
 @media(min-aspect-ratio:1/2){#counter.learning #order:has(#whoOrdered){margin-top:4.2cqw}#counter.learning #order:has(#whoOrdered) h2{font-size:4.1cqw}}
+
+/* 街坊的关节以 200 × 224 的画布为准。头和爪子的支点留在颈部与肩窝。 */
+.peActor{--pe-clock:3.6s;--pe-side:1;--pe-lag:-.9s;display:block;overflow:visible}
+.pe1{--pe-clock:3.1s;--pe-lag:-1.7s}
+.pe2{--pe-clock:2.7s;--pe-lag:-.3s}
+.pe3{--pe-clock:2.95s;--pe-lag:-2.4s}
+.side1 .peActor,.bzGuest .peActor{--pe-side:-1}
+.peBody{transform-origin:100px 201px;animation:peBreathe var(--pe-clock) var(--pe-lag) infinite ease-in-out}
+.peHead{transform-origin:100px 132px;animation:peNod var(--pe-clock) var(--pe-lag) infinite ease-in-out}
+.peBlink{transform-box:fill-box;transform-origin:center;animation:peBlink calc(var(--pe-clock) * 1.72) var(--pe-lag) infinite}
+.peLook{transform:translate(calc(3.6px * var(--pe-side)),-1.6px);transition:transform .26s}
+.peEarL{transform-origin:56px 53px}
+.peEarR{transform-origin:144px 53px}
+.peEar{animation:peEar calc(var(--pe-clock) * 1.4) var(--pe-lag) infinite ease-in-out}
+.peEarR{animation-delay:calc(var(--pe-lag) - .25s);animation-direction:reverse}
+.peHat,.peCrest,.peBobPin,.peChime,.peSpecs,.peWhisk,.peBeak,.peDogMouth{transform-box:fill-box;transform-origin:center}
+.peCrest,.peBobPin,.peChime,.peHat{animation:peSway var(--pe-clock) -.4s infinite ease-in-out}
+.peHat{transform-origin:50% 87%}
+.peNeedle{transform-origin:153px 150px;animation:peStitch 3.6s infinite ease-in-out}
+.peFlowers,.peMail{transform-origin:149px 155px;animation:peSway 2.85s infinite ease-in-out}
+.peWave,.peWing{transform-origin:52px 165px}
+.peWave{animation:peWave 4.2s 1s infinite ease-in-out}
+.peWing{animation:peWing 2.9s infinite ease-in-out}
+.peTail{transform-origin:55px 177px;animation:peTail 3.1s ease-in-out infinite}
+.pe2 .peTail{animation-duration:.66s}
+.pe3 .peTail{transform-origin:143px 145px;animation-duration:1.8s}
+.peBuns{animation:peLift 2.7s ease-in-out infinite}
+.peVapor{animation:peSteam 1.8s ease-out infinite}
+.peVapor.v1{animation-delay:-1.2s}
+.peVapor.v2{animation-delay:-.6s}
+@keyframes peBreathe{50%{transform:translateY(-2px) scale(1.009,1.015)}}
+@keyframes peNod{0%,100%{transform:rotate(calc(-2deg * var(--pe-side)))}55%{transform:translateY(-1px) rotate(calc(2deg * var(--pe-side)))}}
+@keyframes peBlink{0%,27%,32%,86%,90%,100%{transform:scaleY(1)}29%,88%{transform:scaleY(.075)}}
+@keyframes peEar{0%,57%,86%,100%{transform:rotate(0)}63%,77%{transform:rotate(-8deg)}70%{transform:rotate(4deg)}}
+@keyframes peSway{50%{transform:translateY(2px) rotate(-5deg)}}
+@keyframes peStitch{0%,63%,100%{transform:none}28%,39%{transform:translate(-14px,9px) rotate(-16deg)}52%{transform:translate(1px,-3px) rotate(12deg)}}
+@keyframes peWave{0%,12%,47%,100%{transform:none}21%,39%{transform:rotate(-30deg) translateY(-5px)}30%{transform:rotate(9deg) translateY(-4px)}}
+@keyframes peWing{50%{transform:rotate(-19deg) translateY(5px)}}
+@keyframes peTail{50%{transform:rotate(15deg)}}
+@keyframes peLift{50%{transform:translateY(-4px)}}
+@keyframes peSteam{from{transform:translateY(3px);opacity:0}30%{opacity:.75}to{transform:translate(5px,-15px);opacity:0}}
+/* 点一下回应，笑眼和手势分开控制，保留正在端碗的动作。 */
+:is(.rxHappy,.dnSeat[data-phase=bill],.dnSeat[data-phase=eat]) .peBlink{opacity:0}
+:is(.rxHappy,.dnSeat[data-phase=bill],.dnSeat[data-phase=eat]) :is(.peSquint,.peTongue){opacity:1}
+:is(.rxHappy,.dnSeat[data-phase=bill]) .peJoy{opacity:1;animation:peJoy 1.26s ease-out both}
+:is(.rxHappy,.dnSeat[data-phase=bill]) .peLook{transform:none}
+:is(.rxHappy,.dnSeat[data-phase=bill]) .peHead{animation:peThanks .66s ease-in-out 2}
+:is(.rxHappy,.dnSeat[data-phase=bill]) .peEar{animation:peHopEar .44s ease-in-out 3}
+.rxHappy .peEarR{animation-delay:.08s}
+.rxHappy .peNeedle{animation:peStitch .75s 2}
+.rxHappy .peSpecs{animation:peSway .66s 2}
+.rxHappy .peWave{animation:peHello .41s ease-in-out 3}
+.rxHappy .peFlowers{animation:peBunch .66s ease-in-out 2}
+.rxHappy .peBuns{animation:peBow .68s ease-in-out 2}
+.rxHappy .peHat,.rxHappy .peDogMouth{animation:peSway .37s ease-in-out 3}
+.rxHappy .peWing{animation:peFlap .32s ease-in-out 4}
+.rxHappy .peBeak,.rxHappy .peMail{animation:peBow .49s ease-in-out 2}
+@keyframes peJoy{0%{transform:translateY(12px);opacity:0}24%,73%{opacity:1}100%{transform:translateY(-9px);opacity:0}}
+@keyframes peThanks{30%{transform:translateY(6px) rotate(-6deg)}65%{transform:translateY(-3px) rotate(3deg)}}
+@keyframes peHopEar{50%{transform:rotate(-14deg) translateY(1px)}}
+@keyframes peHello{50%{transform:rotate(-39deg) translate(-1px,-7px)}}
+@keyframes peBunch{55%{transform:rotate(12deg) translate(6px,-10px)}}
+@keyframes peBow{55%{transform:translateY(-9px) rotate(1deg)}}
+@keyframes peFlap{50%{transform:rotate(30deg)}}
+:is(.dnSeat[data-phase=enter],.dnSeat[data-phase=leave]) .peBody{animation:peWalk .32s ease-in-out infinite}
+:is(.dnSeat[data-phase=enter],.dnSeat[data-phase=leave]) .peStepL{animation:peFoot .32s ease-in-out infinite}
+:is(.dnSeat[data-phase=enter],.dnSeat[data-phase=leave]) .peStepR{animation:peFoot .32s -.16s ease-in-out infinite}
+@keyframes peWalk{25%{transform:translateY(-5px) rotate(3deg)}75%{transform:translateY(-5px) rotate(-3deg)}}
+@keyframes peFoot{50%{transform:translate(3px,-9px)}}
+:is(.dnSeat[data-phase=serve],.dnSeat[data-phase=ready]) .peLook{transform:translate(calc(5px * var(--pe-side)),3px)}
+.dnSeat[data-phase=serve] .peHead{animation:peSniff 1.4s ease-in-out both}
+.peCarry,.peMeal{transition:opacity .17s}
+.dnSeat[data-phase=serve] .peCarry{opacity:0;transition-delay:.92s}
+.dnSeat[data-phase=eat] .peCarry,.bzStage.giving .bzGuest .peCarry{opacity:0}
+.bzStage.giving .bzGuest .peMeal{opacity:1}
+.bzStage.giving .peMeal :is(.peSnack,.peVapor){display:none}
+.dnSeat[data-phase=eat] .peMeal{opacity:1;animation:peSip .54s 3 ease-in-out}
+.dnSeat[data-phase=eat] .peHead{animation:peChew .54s 3 ease-in-out}
+@keyframes peSniff{70%,100%{transform:translate(calc(4px * var(--pe-side)),4px) rotate(calc(5deg * var(--pe-side)))}}
+@keyframes peSip{46%{transform:translateY(-10px)}}
+@keyframes peChew{40%{transform:translateY(6px) scale(1.03,.98)}75%{transform:translateY(-2px)}}
+.peBust *{animation:none!important}
+.peBust .peLook{transform:none}
+@media(prefers-reduced-motion:reduce){.peActor *{animation:none!important;transition:none!important}}

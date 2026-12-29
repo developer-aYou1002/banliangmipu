@@ -297,7 +297,7 @@
   const title=report?'送到啦':'阿笼的食盒'
   const line=s.letters?.done?'阿笼还回了第一晚的食盒。里面多放了一双筷子。':'阿笼送来一只朱红食盒，里面多放了一双筷子。'
   popup('<section class="dyDock">'+heading(title)+
-   '<div class="dyReceipt">'+duck()+(showBox?boxArt:shot('basket'))+'<span>'+window.portraits[2]+'</span></div>'+
+   '<div class="dyReceipt rxHappy">'+duck()+(showBox?boxArt:shot('basket'))+'<span>'+window.visitorSprites[2]+'</span></div>'+
    (report?'<p class="dyFare">'+report+'</p>':'')+
    '<p>'+(showBox?line:'浮浮在码头的账本上画了第 '+data.sent+' 只小船。')+'</p>'+
    '<div class="buttons">'+tool('dyBack','回去')+main('dyAgain','回码头')+'</div></section>')

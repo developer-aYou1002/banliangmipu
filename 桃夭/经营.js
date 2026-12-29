@@ -150,7 +150,8 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    room.append(node)
    v.talk=node.querySelector('.dnTalk')
    v.talk.onclick=()=>i===d.active?act(i):select(i)
-   node.querySelector('.dnGuest').onclick=()=>select(i)
+   const guest=node.querySelector('.dnGuest')
+   v.resetGreeting=window.bindGreeting(guest,()=>select(i))
    if(views.length===2){
     const tab=v.tab=document.createElement('button')
     tab.dataset.seat=i
@@ -161,7 +162,10 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   })
  }
  function fill(v){
-  v.node.querySelector('.dnGuest').innerHTML=window.visitorSprites[v.t.guest]
+  const guest=v.node.querySelector('.dnGuest')
+  v.resetGreeting()
+  guest.setAttribute('aria-label','招呼'+guestName(v.t)+'，看这一桌')
+  guest.innerHTML=window.visitorSprites[v.t.guest]
   v.node.querySelector('.dnDish').innerHTML=plate(v.t.recipe)+'<i></i><i></i>'
   v.node.querySelector('.dnCoins').replaceChildren()
   window.loft.admire(v.node,v.t.guest)
@@ -338,6 +342,11 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  function ship(v,runner){
   // 保存到待结账，离店或重开不会让出锅的餐点再做一遍。
   v.runner=runner
+  // 在送菜时读取本桌实际菜号，兼容改点招牌菜和中途重开的订单。
+  const snack=v.node.querySelector('.peSnack')
+  const dish=v.node.querySelector('.dnDish .dnPlate')
+  snack.setAttribute('transform','translate(62 119) scale(.79)')
+  snack.replaceChildren(...Array.from(dish.children,part=>part.cloneNode(true)))
   v.t.step=4;save();sfx('pop')
   run(v,'serve',1400,()=>run(v,'eat',1600,()=>{sfx('pop');settle(v,4)}))
  }

@@ -22,7 +22,7 @@
 .mb-tile:has(.firework) .riverWisp{left:2%;width:41%;bottom:5%}
 .riverRail{color:#155372;font:900 3.8cqw/1 sans-serif;inset:auto auto 1% 2%;min-width:35%;border-radius:3cqw;background:#c5f6ff;border:.25cqw solid #54a1bd}
 .mb-tile:not(:has(.barrier.ice)) .riverRail{display:none}
-.riverSkater{inset:12%;background-size:200%;background-position:left bottom;border-radius:50%;box-shadow:0 0 .4cqw .55cqw #83dfef;z-index:6}
+.riverSkater{inset:12%;background:#e1faff;border-radius:50%;box-shadow:0 0 .4cqw .55cqw #83dfef;z-index:6}
 .rBoard .mb-grid .mb-tile[data-move]::before{z-index:5;box-shadow:inset 0 0 0 .85cqw #147668,inset 0 0 0 1.3cqw #fffeac}
 .mb-tile:has(.bud) .barrier.ice{text-indent:-40cqw;overflow:hidden}
 .riverStitch{left:2%;bottom:2%;width:40%;aspect-ratio:1;border-radius:50%;background:#fbedea;color:#894054;border:.52cqw solid #ad6167;box-shadow:0 .4cqw 0 #6d303c;font:900 3.6cqw/1 system-ui}
@@ -87,3 +87,4 @@
 .mb-tile:has(.riverWeave) .riverChannel{inset:6%}
 .mb-tile:has(.riverWeave) .riverJoin{width:17%}
 .mb-tile:has(.riverWeave) :is(.riverJoin.j0,.riverJoin.j10){height:17%;width:9%}
+.riverMark.riverSkater>svg{width:100%;height:100%}

@@ -1,5 +1,13 @@
 # 半两米铺
 
+## 1.41.0 桃花巷的小街坊
+
+开店后点一点小满，看她抬起爪子给你打招呼。阿笼会托起蒸笼，桥头阿婆会低头穿针，阿翎会扇翅递信。四位客人接菜后会捧起自己点的那一份。双桌切座、进店、用餐和结账沿用原来的操作。
+
+一共重绘了 11 位街坊。办早市时也可以招呼正在等餐的客人和栗栗、芋圆、冰啵。月牙、木伯、浮浮和铃枝在点心窗或外送、早市等场景沿用同一套造型。打招呼不扣铜钱，不改订单。原有 300 关和存档保留。
+
+[街坊图鉴](桃夭/美术/街坊重绘/街坊图鉴.png) · [看 11 位街坊打招呼](桃夭/美术/街坊重绘/街坊招呼.mp4)
+
 ## 1.40.0 桃花巷开窗日
 
 米铺累计结清三桌，点月牙的小画开点心窗，交一张预订单，再点店匾里的「开窗日」。上学路、渡口班、花间茶，每场各有三位熟客。挂主打牌，自己做或请一两位帮手，按喜好接单。加茶要选主打，主打单多收 3 文。买料、用自种的菜、借基础糕都能交单。暂停回店不丢进度，收摊按实卖记账。
@@ -224,9 +232,9 @@
 
 | 版本 | 文件 | 使用方法 |
 | --- | --- | --- |
-| Android 1.40.0 | [下载 APK](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-1.40.0.apk) | 安卓 10 及以上，使用新版系统 WebView。安装后可离线游玩。 |
-| iPhone 1.40.0 | [下载 Xcode 工程](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-iPhone%E5%B7%A5%E7%A8%8B-1.40.0.zip) | iOS 16.4 及以上。解压后在 Mac 上用 Xcode 选择自己的团队和设备运行。[签名步骤](桃夭/App/iOS/README.md) |
-| 网页 1.40.0 | [下载离线单文件](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA.html) | 下载后用浏览器打开。原版文档和二维码中的私人试玩页需要访问权限。 |
+| Android 1.41.0 | [下载 APK](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-1.41.0.apk) | 安卓 10 及以上，使用新版系统 WebView。安装后可离线游玩。 |
+| iPhone 1.41.0 | [下载 Xcode 工程](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/App/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA-iPhone%E5%B7%A5%E7%A8%8B-1.41.0.zip) | iOS 16.4 及以上。解压后在 Mac 上用 Xcode 选择自己的团队和设备运行。[签名步骤](桃夭/App/iOS/README.md) |
+| 网页 1.41.0 | [下载离线单文件](https://github.com/developer-aYou1002/banliangmipu/raw/refs/heads/main/%E6%A1%83%E5%A4%AD/%E5%8D%8A%E4%B8%A4%E7%B1%B3%E9%93%BA.html) | 下载后用浏览器打开。原版文档和二维码中的私人试玩页需要访问权限。 |
 | 仓鼠原版 1.0 | [米半两](米半两/游戏/说明.md) | 保留初版角色、玩法、源码和美术。 |
 
 安卓包已在断网的 Android 16 模拟器上从 1.4.1 覆盖升级，盘面和铜钱均保留。iPhone 工程尚待签名与真机验证，仓库不提供签名 IPA。可用 [SHA-256 校验清单](桃夭/App/SHA256.txt) 核对四个 App 交付文件。

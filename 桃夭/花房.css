@@ -4,7 +4,7 @@
 #loftLink.lfNew:after{content:"";position:absolute;width:3cqw;height:3cqw;top:0;right:.3cqw;background:#ed532c;border:.4cqw solid #fff7da;border-radius:50%}
 .lfVase{position:absolute;left:10%;top:41%;width:17cqw;height:18cqw;filter:drop-shadow(0 .8cqw .3cqw #572b1880);pointer-events:none}
 #dining[data-stage="0"] .lfVase{left:19%;top:51%}
-.dnSeat.lfAdmire[data-phase="order"] .dnGuest svg{animation:lfSniff 2s ease-out, dnBob 2s ease-in-out 2s infinite}
+.dnSeat.lfAdmire[data-phase="order"] .dnGuest:not(.rxHappy) .peHead{animation:lfSniff 2s ease-out,peNod var(--pe-clock) 2s ease-in-out infinite}
 .dnSeat.lfAdmire[data-phase="order"] .dnGuest:after{content:"✿";font-size:6cqw;position:absolute;color:#ffc4bc;text-shadow:.2cqw .35cqw #ad4325;bottom:50%;right:3%;opacity:0;animation:lfFragrance 1.8s 2 both}
 #lfPanel{--plum:#913d22;--lfMat:#e4aa69}
 #page #lfPanel h2{font-size:5.65cqw;padding-inline:4cqw}

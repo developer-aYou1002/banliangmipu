@@ -30,7 +30,7 @@
  async function tea(t,art){
   const out=document.createElement('canvas');out.width=1080;out.height=595
   const c=out.getContext('2d')
-  const [room,rabbit,left,right,...badges]=await Promise.all([art['dining'+t.stage],art['suit'+t.suit],...t.guests.map(i=>svgSrc(window.portraits[i])),...[0,1,2,3].map(n=>svgSrc(emblem(n)))].map(loadImg))
+  const [room,rabbit,left,right,...badges]=await Promise.all([art['dining'+t.stage],art['suit'+t.suit],...t.guests.map(i=>svgSrc(window.visitorSprites[i])),...[0,1,2,3].map(n=>svgSrc(emblem(n)))].map(loadImg))
   c.drawImage(room,0,0,room.width,room.height*.8,0,0,1080,595)
   c.fillStyle='#ffe9be5a';c.fillRect(0,0,1080,595)
   const put=(im,x,y,w,h=w)=>c.drawImage(im,x-w/2,y,w,h)
@@ -38,9 +38,8 @@
   if(t.apron)put(badges[t.apron],540,374,79)
   ;[left,right].forEach((im,k)=>{
    const x=k?860:220
-   c.fillStyle='#ffe1a3';c.beginPath();c.arc(x,307,166,0,Math.PI*2);c.fill()
-   put(im,x,148,319)
-   if(t.gift&&t.guests[k]===t.to)put(badges[t.gift],x+85,357,86)
+   put(im,x,105,387)
+   if(t.gift&&t.guests[k]===t.to)put(badges[t.gift],x+80,350,68)
   })
   c.fillStyle='#885038';c.fillRect(0,480,1080,115)
   c.fillStyle='#ffdfaf';c.fillRect(0,489,1080,96)
