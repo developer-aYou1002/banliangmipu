@@ -30,7 +30,7 @@
  async function tea(t,art){
   const out=document.createElement('canvas');out.width=1080;out.height=595
   const c=out.getContext('2d')
-  const [room,rabbit,left,right,...badges]=await Promise.all([art['dining'+t.stage],art['suit'+t.suit],...t.guests.map(i=>svgSrc(window.visitorSprites[i])),...[0,1,2,3].map(n=>svgSrc(emblem(n)))].map(loadImg))
+  const [room,rabbit,left,right,...badges]=await Promise.all([art['dining'+t.stage],art['suit'+t.suit],...t.guests.map(i=>svgSrc(window.paintedGuest(i,{standalone:true}))),...[0,1,2,3].map(n=>svgSrc(emblem(n)))].map(loadImg))
   c.drawImage(room,0,0,room.width,room.height*.8,0,0,1080,595)
   c.fillStyle='#ffe9be5a';c.fillRect(0,0,1080,595)
   const put=(im,x,y,w,h=w)=>c.drawImage(im,x-w/2,y,w,h)

@@ -81,3 +81,55 @@
 @keyframes rxCheers{0%,100%{transform:none}17%,56%{transform:rotate(calc(var(--rxArc) * -.84))}36%,78%{transform:rotate(calc(var(--rxArc) * 1.38))}}
 @keyframes rxOffer{0%,100%{transform:none}32%,67%{transform:translateY(var(--rxLift)) rotate(var(--rxArc))}47%{transform:rotate(calc(var(--rxArc) * .45))}}
 @keyframes rxJump{15%,75%{transform:none}42%{transform:translateY(-8px)}}
+/* 原画关节均指向局部原点。头部绕颈，肩部带动餐具，铃穗稍后跟上。 */
+.rxOriginal .rxSway{transform-origin:100px 179px}
+.rxOriginal .rxLook{transform-origin:100px 121px}
+.rxHappy .rxOriginal .rxTint{opacity:.48}
+@media (prefers-reduced-motion:no-preference){
+ .rxOriginal .rxSway{animation:rpInhale var(--rxBeat) ease-in-out var(--rxPhase) infinite}
+ .rxOriginal .rxLook{animation:rpBend calc(1.45 * var(--rxBeat)) ease-in-out var(--rxPhase) infinite}
+ .rxOriginal .rxGrin{animation:rpClose var(--rxBeat) steps(1,end) var(--rxPhase) infinite}
+ .rxOriginal .rxBlink{animation:rpOpen var(--rxBeat) steps(1,end) var(--rxPhase) infinite}
+ .rxOriginal .rxMurmur{animation:rpMurmur calc(1.45 * var(--rxBeat)) ease-in-out var(--rxPhase) infinite}
+ .rxOriginal .rxGlint{animation:rpGlint calc(1.45 * var(--rxBeat)) ease-in-out var(--rxPhase) infinite}
+ .rxOriginal :is(.rxDoeEar,.rxDoeEarR,.rxChime,.rxPetal,.rxDoeTail,.rxFeather,.rxRoundEarL,.rxRoundEarR,.rxSpineApple,.rxCherryStem,.rxBasketSilk,.rxSilk,.rxLight,.rxBeads,.rxStepL,.rxStepR){
+  --arc:-7deg;--lag:0s;animation:rpWiggle var(--rxBeat) ease-in-out calc(var(--rxPhase) + var(--lag)) infinite}
+ .rxOriginal .rxDoeEar{--arc:6deg}
+ .rxOriginal .rxDoeEarR{--arc:-5deg;--lag:.2s}
+ .rxOriginal .rxChime{--arc:16deg;--lag:.14s}
+ .rxOriginal .rxPetal{--arc:6deg;--lag:.09s}
+ .rxOriginal .rxDoeTail{--arc:11deg;--lag:-.8s;animation-duration:2.45s}
+ .rxOriginal .rxFeather{--arc:7deg;--lag:.63s}
+ .rxOriginal .rxRoundEarR{--arc:6deg;--lag:.25s}
+ .rxOriginal .rxSpineApple{--arc:4deg;--lag:.54s}
+ .rxOriginal .rxCherryStem,.rxOriginal .rxBeads{--arc:13deg;--lag:.56s}
+ .rxOriginal .rxLight{--arc:-5deg;--lag:.52s}
+ .rxOriginal .rxBasketSilk,.rxOriginal .rxSilk{--arc:9deg;--lag:.42s}
+ .rxOriginal .rxStepL{--arc:5deg;--lag:-1.35s}
+ .rxOriginal .rxStepR{--arc:-4deg;--lag:-.2s}
+ .rxOriginal :is(.rxLift,.rxFin,.rxGift,.rxDressLoop,.rxNeedle){
+  --arc:-3deg;--up:-10px;--lag:0s;animation:rpRaise var(--rxBeat) ease-in-out calc(var(--rxPhase) + var(--lag)) infinite}
+ .rxOriginal .rxFin{--arc:13deg;--up:-1px;--lag:-.33s}
+ .rxOriginal .rxDressLoop{--arc:-3deg;--up:-8px}
+ .rxOriginal .rxGift{--arc:3.2deg;--up:-5px}
+ .rxOriginal .rxNeedle{--arc:-2deg;--up:-5px;--lag:.24s;animation-duration:2.4s}
+ .rxHappy .rxOriginal .rxGrin,.rxHappy .rxOriginal .rxBlink{animation:none}
+ .rxHappy .rxOriginal .rxLook{animation:rpNod .94s ease-in-out}
+ .rxHappy .rxOriginal .rxMurmur{animation:rpTalk .54s ease-in-out infinite}
+ .rxHappy .rxOriginal :is(.rxDoeEar,.rxDoeEarR,.rxChime,.rxPetal,.rxDoeTail,.rxFeather,.rxRoundEarL,.rxRoundEarR,.rxSpineApple,.rxCherryStem,.rxBasketSilk,.rxLight,.rxBeads,.rxStepL,.rxStepR){
+  animation-name:rpCheer;animation-delay:0s;animation-duration:1.25s}
+ .rxHappy .rxOriginal :is(.rxFin,.rxLift,.rxNeedle,.rxDressLoop,.rxGift){
+  animation-name:rpOffer;animation-delay:0s;animation-duration:1.2s;animation-iteration-count:1}
+}
+@keyframes rpInhale{0%,100%{transform:scale(1,1.004)}48%{transform:scale(1.005,.986)}}
+@keyframes rpBend{0%,100%{transform:none}18%,34%{transform:rotate(calc(2.2deg * var(--rxFlip))) translateY(.8px)}62%,81%{transform:rotate(calc(-1.7deg * var(--rxFlip))) translateY(-.6px)}}
+@keyframes rpClose{0%,57%,62%,100%{opacity:0}58.5%,60.5%{opacity:1}}
+@keyframes rpOpen{0%,57%,62%,100%{opacity:1}58.5%,60.5%{opacity:0}}
+@keyframes rpMurmur{0%,68%,90%,100%{transform:none}75%,85%{transform:scale(.985,1.09)}81%{transform:scale(1.015,.93)}}
+@keyframes rpGlint{0%,100%{transform:none}23%,38%{transform:translate(2.8px,-.4px)}64%,79%{transform:translate(-3px,1.6px)}}
+@keyframes rpWiggle{0%,21%,56%,100%{transform:none}30%{transform:rotate(var(--arc))}38%{transform:rotate(calc(-.5 * var(--arc)))}48%{transform:rotate(calc(.26 * var(--arc)))}}
+@keyframes rpRaise{0%,17%,63%,100%{transform:none}33%{transform:translateY(var(--up)) rotate(var(--arc))}43%{transform:translateY(calc(var(--up) * .36)) rotate(calc(var(--arc) * .38))}52%{transform:translateY(calc(var(--up) * .8)) rotate(calc(var(--arc) * .87))}}
+@keyframes rpNod{0%,100%{transform:none}18%,62%{transform:translateY(2px) rotate(calc(var(--rxFlip) * 3deg))}40%,80%{transform:translateY(-1px) rotate(calc(var(--rxFlip) * -2.5deg))}}
+@keyframes rpCheer{0%,100%{transform:none}16%,56%{transform:rotate(calc(var(--arc) * 1.23))}34%,72%{transform:rotate(calc(var(--arc) * -.6))}}
+@keyframes rpOffer{0%,100%{transform:none}26%,55%{transform:translateY(calc(var(--up) * 1.5)) rotate(calc(var(--arc) * 1.45))}38%{transform:translateY(calc(var(--up) * .5)) rotate(calc(var(--arc) * .56))}}
+@keyframes rpTalk{32%,79%{transform:scale(1.04,1.14)}}

@@ -23,7 +23,11 @@
   const ready=()=>s.dining?.served>=3
   const pic=window.windowActor
   const name=i=>guests[i]
-  const portrait=(i,coin=true)=>[0,2].includes(i)?pic(i===0?'kid':'wood',coin):'<span class="kwGuest">'+window.visitorSprites[[0,0,0,2,1,3][i]]+'</span>'
+  const cast=['kid',0,'wood',2,1,3]
+  const portrait=(i,coin=true)=>{
+   const role=cast[i]
+   return typeof role==='number'?'<span class="kwGuest">'+window.visitorSprites[role]+'</span>':pic(role,coin)
+  }
   const list=i=>'<span class="kwCard">'+shot(tickets[i][3])+name(i)+' · '+tickets[i][0]+'</span>'
   const story=[
    ['掌柜，我想自己挑。','上回的糕，我画下来啦。','阿婆，看！窗边这张是我画的。','今天能给我两人份吗？我交到新朋友啦！'],
@@ -35,7 +39,7 @@
   const artNote=()=>'<span class="kwPaper">'+(k.picked===1?'❀':'☾☽')+'</span>'
   const button=(id,label,style='soft')=>'<button class="'+style+'" id="kw'+id+'">'+label+'</button>'
   const link=(id,fn)=>{const b=$('#kw'+id);if(b)b.onclick=()=>{if(b.isConnected)fn()}}
-  const scene=(i,pass=false)=>'<div class="kwScene '+(pass?'kwPass':'')+'" style="--room:url(&quot;'+art['dining'+s.mido.level]+'&quot;)">'+(window.sewing?.curtain('shop')||'')+
+  const scene=(i,pass=false)=>'<div class="kwScene '+(pass?'kwPass':'')+'" data-guest="'+cast[i]+'" style="--room:url(&quot;'+art['dining'+s.mido.level]+'&quot;)">'+(window.sewing?.curtain('shop')||'')+
     '<div class="kwBunny">'+shot('suit'+s.suit)+'</div><div class="kwCounter"></div>'+(k.seen?artNote():'')+'<div class="kwKid'+(pass?' rxHappy':'')+'">'+portrait(i,!pass)+'</div><div class="kwMouse">'+api.mido.mouse(s.mido.wear)+'</div>'+
     '<div class="kwFood">'+shot(pass?'bag':tickets[i][3])+'</div></div>'
   let back=hide

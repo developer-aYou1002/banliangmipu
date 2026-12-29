@@ -4,8 +4,187 @@
  'use strict'
  let count=0
  const names=['浮浮','芋圆','冰啵','铃枝','栗栗']
+ // 米兜原画的另外三格。坐标始终使用 1254 方形原画，便于逐条核对轮廓。
+ // 内联角色直接复用米兜的 #mdOriginal。独立导出用 standalone 选项，节服舞台
+ // 首次打开才缓存三小格，避免为每个动作层重复解码整张图集。
+ const frames={
+  2:[22,587,655,76,600,540,608],
+  3:[576,582,661,650,598,514,617],
+  4:[625,5,600,660,8,540,570]
+ }
+ const cards={}
+ let atlas
+ window.riverAtlasReady=()=>atlas??=(async()=>{
+  const image=new Image()
+  image.src=ART.midou
+  await image.decode()
+  const c=document.createElement('canvas')
+  c.width=64;c.height=70
+  c.getContext('2d').drawImage(image,254,174,64,70,0,0,64,70)
+  cards.eye=c.toDataURL()
+  for(const [i,[,,,x,y,w,h]] of Object.entries(frames)){
+   c.width=Math.ceil(w*.72);c.height=Math.ceil(h*.72)
+   c.getContext('2d').drawImage(image,x,y,w,h,0,0,c.width,c.height)
+   cards[i]=c.toDataURL('image/jpeg',.965)
+  }
+ })().catch(e=>{atlas=null;throw e})
+ function original(i,options,split){
+  const [left,top,span,sx,sy,sw,sh]=frames[i]
+  const fest=i===2&&options.fest,uid='rxInk'+(++count)+'_',defs=[]
+  const inline=!split&&!options.standalone&&document.getElementById('mdOriginal')
+  const src=inline?'mdOriginal':uid+'page'
+  if(!inline){
+   const tile=split&&cards[i]
+   defs.push('<image id="'+src+'" preserveAspectRatio="none" x="'+(tile?sx:0)+'" y="'+(tile?sy:0)+'" width="'+(tile?sw:1254)+'" height="'+(tile?sh:1254)+'" href="'+(tile||ART.midou)+'"/>')
+  }
+  const p=(d,f,s='none',w=4)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>'
+  const line=(d,s,w)=>p(d,'none',s,w)
+  const oval=(x,y,a,b,f)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+f+'"/>'
+  function wash(id,tints,radial=false){
+   const tag=radial?'radialGradient':'linearGradient',k=uid+id
+   defs.push('<'+tag+' id="'+k+'" '+(radial?'':'x2=".15" y2="1"')+'>'+tints.map((t,k)=>'<stop offset="'+k/(tints.length-1)+'" stop-color="'+(t||tints[0])+'" stop-opacity="'+(t?1:0)+'"/>').join('')+'</'+tag+'>')
+   return 'url(#'+k+')'
+  }
+  const skin=wash('cream',['#fff2e4','#fff1e4','#fff1e4',null],true),fur=wash('cheek',['#fff8ef','#fff0e2','#f4d0bd'])
+  const rouge=wash('pink',['#ff907b','#ffbaa7',null],true),honey=wash('shine',['#fffde0','#ffdb83','#e69a44'])
+  const gold='#ffdc88',brown='#8c4428'
+  const group=(role,v,attrs='')=>'<g class="rx'+role+'"'+attrs+'>'+v+'</g>'
+  const move=(x,y,v)=>'<g transform="translate('+x+' '+y+')">'+v+'</g>'
+  const pivot=(role,x,y,v)=>move(x,y,group(role,move(-x,-y,v)))
+  function cut(d,inside='<use href="#'+src+'"/>'){
+   const id=uid+'part'+defs.length
+   defs.push('<clipPath id="'+id+'"><path clip-rule="evenodd" d="'+d+'"/></clipPath>')
+   return '<g clip-path="url(#'+id+')">'+inside+'</g>'
+  }
+  const closed=(x,y,r=0)=>'<g transform="translate('+x+' '+y+') rotate('+r+')">'+oval(0,0,41,43,skin)+line('M-20 1Q-1-19 20 1','#813c20',10)+'</g>'
+  const lids=v=>group('Grin',v,' opacity="0"')
+  const glint=(x,y,r)=>pivot('Glint',x,y,oval(x,y,r,r,'#fff'))
+  const shine=(x,y,r=1)=>'<g transform="translate('+x+' '+y+') scale('+r+')">'+p('M0-19Q2-1 14 0Q1 1 0 19Q-1 1-14 0Q-2-1 0-19Z',honey,'#df8124',2.8)+'</g>'
+  const surprise=(x,y)=>group('Spark',shine(x,y)+shine(x+20,y-25,.55),' opacity="0"')
+  function mouth(x,y,outline){
+   return oval(x,y+4,39,36,skin)+pivot('Murmur',x,y-8,cut(outline))
+  }
+  const flush=(x,y)=>group('Tint',oval(x,y,55,30,rouge),' opacity="0"')
+  // 画布里分别转动脸和双手。游戏中的关节还包括小耳朵、挂件、脚和手持物。
+  function layers(base,head,hands,feet){
+   const wrap=s=>'<g transform="scale('+(200/span)+') translate('+(-left)+' '+(-top)+')">'+s+'</g>'
+   const cls=options.avatar?'alActor alWho'+i+(fest?' ftUniform ':' '):options.crew?'liArt ':''
+   const opening='<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 200 200" class="'+cls+'rxActor miPaint rxOriginal rxID'+i+(fest?' rxFest':'')+'" stroke-linejoin="round" stroke-linecap="round" aria-label="'+names[i]+'" role="img">'
+   const svg=s=>opening+'<defs>'+defs.join('')+'</defs>'+s+'</svg>'
+   if(split)return [feet+base,head,hands].map(v=>svg(wrap(v)))
+   const shadow=oval(100,185,51,6,'#9a512e22')+oval(100,185,39,4,'#8d402122')
+   return svg(shadow+wrap(feet)+group('Sway',wrap(base)+group('Look',wrap(head))+wrap(hands)))
+  }
+  function moon(x,y,r){
+   return '<g transform="translate('+x+' '+y+') scale('+r+') rotate(-22)">'+p('M35 17A40 40 0 1 1-10-40Q-32 13 35 17Z',honey,'#a36026',3)+shine(15,-14,.68)+'</g>'
+  }
+  function penguin(){
+   const ink='#584464',blue=wash('indigo',['#8790c1','#4a558d','#323369']),aqua=wash('jade',['#b6f2de','#57baba','#40869b'])
+   const tuft=pivot('Feather',320,698,cut('M228 685C219 686 212 655 237 632C264 601 343 611 347 649Q354 683 318 711Q304 661 270 655Q238 645 228 685Z'))
+   const skull='M126 931Q74 944 119 857Q111 843 124 823Q169 719 300 689L319 711L343 686Q410 680 442 711C557 742 519 793 471 786L487 818Q464 829 461 845Q430 871 427 889L446 939Q411 945 387 976L359 979Q291 942 209 960L171 978Q142 962 126 931Z'
+   const face=p('M164 915Q179 976 248 985L387 992Q519 967 487 821L420 788Q354 824 278 857Z',fur,ink,4)+
+    p('M279 729Q296 685 356 689L392 729Z','#7c86bd')+cut(skull)+
+    oval(461,877,34,35,skin)+line('M472 878L478 867M460 881L466 870M448 882L454 872','#ed9587',4)+
+    glint(292,858,6)+glint(420,827,6)+lids(closed(291,868,-12)+closed(424,836,-12))+
+    mouth(368,871,'M334 859Q355 821 394 850L392 860Q386 898 378 905Q361 911 334 866Z')+
+    flush(241,905)+flush(459,878)
+   const badge=fest?p('M119 822Q176 706 351 686Q413 681 445 714Q289 692 122 857Z',blue,ink,4)+
+    line('M126 836Q233 692 409 701',gold,5)+shine(164,791,.6)+shine(289,727,.6)+
+    oval(200,774,37,37,honey)+oval(200,774,32,32,blue)+moon(200,775,.62)+
+    pivot('Beads',193,804,line('M191 804L180 844M209 806L205 834',gold,4)+oval(180,845,6,8,honey)+oval(205,835,5,7,honey)):''
+   const head=face+badge+tuft+surprise(470,685)
+   const torso='M233 1003Q346 1030 444 1001L461 1011Q509 1088 503 1104L481 1123Q479 1157 439 1169Q425 1154 406 1159L354 1176L305 1176Q260 1167 237 1159L211 1170Q167 1171 145 1134Q130 1120 144 1080L191 1000Z'
+   const feet=p('M220 1159Q320 1136 426 1160Q417 1172 330 1181Q272 1185 220 1159Z',fur,ink,3)+pivot('StepL',244,1167,cut('M220 1165Q259 1172 307 1174Q318 1204 242 1199Q200 1198 220 1161Z'))+
+    pivot('StepR',401,1167,cut('M355 1174L414 1156Q448 1163 434 1188Q422 1203 374 1196Q351 1194 355 1174Z'))
+   const left=pivot('Fin',226,1007,cut('M102 1033Q124 995 191 987Q233 975 241 1002Q238 1033 211 1056Q159 1101 108 1074Q88 1061 102 1033Z'))
+   const mantle='M190 981L440 970L501 1102Q408 1168 148 1122Z'
+   const body=p('M136 1086L162 973Q271 943 440 960L466 1090Q343 1159 171 1127Z',blue,ink)+cut(torso)+
+    (fest?p(mantle,blue,'#795243',6)+line('M175 1116Q288 1145 478 1104',gold,5)+
+      p('M268 994L379 985L404 1140Q325 1160 243 1145Z',aqua,gold,6)+
+      line('M165 1112Q192 1083 208 1110Q225 1085 246 1117M417 1114Q436 1088 454 1105Q466 1084 481 1094',gold,5)+
+      moon(324,1103,.85)+shine(206,1072,.75)+shine(413,1065,.7)+
+      '<g opacity=".14">'+cut(mantle)+'</g>'+
+      '<g stroke-dasharray="7 8">'+line('M276 1027Q270 1098 256 1135M376 1025Q382 1082 393 1131','#fff3c4',3.2)+'</g>'+
+      line('M185 993Q158 1062 164 1117M455 1004Q482 1064 490 1098',gold,5):'')+left
+   const collar=cut('M163 992Q168 977 191 966Q251 939 360 978Q375 961 393 969Q416 941 457 935L486 950Q457 957 445 1002L426 1009L440 1093Q409 1096 381 1048Q337 1100 321 1098Q297 1074 360 1011Q307 1034 222 988Z')
+   const cherry=pivot('CherryStem',526,819,cut('M497 821Q496 790 520 792Q535 759 553 760Q564 761 554 769Q532 771 529 794Q555 798 545 817L525 831Z'))
+   const ice=cut('M440 882L449 867L459 860L473 842Q481 819 502 812L512 828L527 830L539 814Q564 815 569 835Q586 845 585 860Q595 864 596 879Q614 886 590 917Q579 942 540 952L537 957Q582 964 555 980Q519 992 491 978Q465 961 503 960L504 951Q454 945 440 905Q431 890 440 882Z')+cherry+shine(463,881,.43)
+   const lantern=pivot('Light',520,942,line('M525 962L532 850',brown,13)+line('M525 962L532 850',gold,7)+
+    oval(530,867,60,60,honey)+oval(530,867,54,54,blue)+line('M506 810Q534 766 550 810',gold,5)+moon(529,871,1.06)+shine(583,808)+
+    pivot('Beads',550,913,line('M550 913L566 979M552 927L578 962',gold,5)+oval(566,979,7,11,honey)+oval(578,962,6,8,honey)))
+   const fin=p('M454 986Q464 932 526 929Q554 1016 475 1043L446 1001Z',wash('fin',['#ced1e5','#9896c6','#65618f']),ink)+
+    cut('M453 997L468 970Q495 996 533 985Q520 1034 480 1043Z')
+   const right=options.reach?'':pivot('Lift',459,997,fin+(fest?lantern:ice))
+   return layers(body,head,collar+right,feet)
+  }
+  function deer(){
+   // 铃铛跟着耳根移动，铜铃另有一层延迟。耳尖和耳饰不共用转轴。
+   const left=pivot('DoeEar',792,769,cut('M804 721Q729 670 675 709Q655 726 669 776Q678 815 717 823L717 817L728 816L730 830Q756 839 791 818L815 777Z')+
+    pivot('Chime',722,822,cut('M717 817Q732 808 727 830Q747 838 735 857Q777 899 735 904Q717 933 709 900Q668 895 712 855Q697 843 717 817Z')))
+   const right=pivot('DoeEarR',1043,742,cut('M1002 709Q1020 664 1070 640Q1113 623 1136 639Q1153 660 1135 729Q1117 781 1071 785L1029 762Z'))
+   const antlers=cut('M839 686L819 690Q811 680 782 676Q759 651 782 646L809 654Q811 631 823 620Q842 611 839 634Q830 655 844 672Z M939 710Q952 685 931 675Q921 640 956 665Q974 644 948 623Q937 590 977 616L988 634Q1023 604 1022 633Q1020 645 993 654Q977 676 975 710Z')
+   const flower=pivot('Petal',841,712,cut('M807 721Q791 691 833 686Q849 658 872 680L873 692Q892 689 892 710Q893 725 874 726Q872 749 845 746Q825 764 810 743Q768 758 771 729Q774 714 807 721Z'))
+   const face=p('M809 771Q884 738 977 780Q1069 794 1078 855Q1078 934 1011 973L876 972Q768 937 809 771Z',fur)+
+    cut('M797 731L809 746L840 745L871 731L889 702Q916 696 943 700L945 707L974 706Q1041 722 1078 824Q1129 885 1068 926L1059 910Q1073 895 1039 899Q1033 875 1024 901Q990 888 1001 906L1022 911Q968 918 946 946Q917 944 871 965Q753 940 776 839L788 812Q791 797 804 763Z')
+   const head=left+right+antlers+face+line('M890 702Q916 695 943 699M977 704Q1012 708 1041 742',brown,3.7)+flower+
+    glint(891,844,7)+lids(closed(888,853,-8))+
+    cut('M955 825H982V845H955Z')+mouth(968,869,'M941 839Q961 823 987 840Q990 877 982 891Q954 906 941 852Z')+flush(864,893)+flush(1050,855)+surprise(766,667)
+   const rose=wash('veil',['#e4afc5','#af719c','#f8d6dc'])
+   const tail=pivot('DoeTail',756,1070,cut('M773 1027Q727 1009 694 1035Q677 1066 723 1099Q734 1075 762 1053Z'))
+   const hem='M811 1000Q796 970 827 955L881 965L931 947L1000 962L1084 963Q1129 985 1130 1024Q1157 1063 1123 1090Q1144 1112 1113 1121Q1126 1152 1083 1147Q1072 1172 1030 1168L995 1159L950 1171Q916 1193 869 1174L819 1176L809 1168Q772 1182 754 1151Q718 1141 725 1100Q672 1084 698 1038Q710 1023 736 1029L777 1007Q780 991 809 991Z'
+   // 在移动的绷子下面补出同色衣襟，下摆保留原画的花边和花纹。
+   const background=p('M714 1076Q717 1036 751 1030L781 1018L779 1071L743 1102Q724 1097 714 1076Z','#df9964',brown,3.2)+p('M796 1031Q809 946 922 939L1073 950Q1118 984 1118 1073Q1090 1139 1036 1159Q1009 1165 969 1158L798 1104Z',rose)
+   const skirt=background+cut(hem,cut('M644 935H1172V1192H644Z M674 1010H738L732 1050L716 1101H680Z M844 993Q908 917 982 939L1104 943L1110 1001Q1066 1079 999 1073L1033 1087L1038 1159L978 1162L976 1088Q908 1068 884 1008Z'))
+   const feet=pivot('StepL',847,1171,cut('M811 1168Q855 1183 885 1169Q892 1208 843 1203Q807 1202 811 1168Z'))+
+    pivot('StepR',987,1165,cut('M947 1174L985 1155L1031 1165Q1026 1203 981 1202Q948 1202 947 1174Z'))
+   const hoop=cut('M943 948Q970 910 1018 909L1003 907Q992 889 1023 895Q1034 878 1040 902Q1069 901 1059 916Q1086 927 1085 960L1101 1000Q1065 1063 1006 1063Q952 1063 937 1007Z')
+   const paw=pivot('Needle',872,1010,cut('M809 1022Q875 943 918 946Q962 935 960 978Q941 1004 917 1016Q912 1082 869 1056Q823 1082 809 1022Z')+
+    line('M945 974Q971 979 995 971','#cb6b60',2.5)+line('M950 976L972 962','#a56340',3))
+   const sleeve=cut('M1090 958Q1125 944 1112 1000Q1103 1021 1089 1022Q1056 970 1090 958Z')
+   const knot=pivot('Silk',1009,1061,cut('M985 1060Q1007 1050 1027 1065Q1037 1078 1018 1087Q1030 1124 1030 1152Q1009 1166 982 1154Q983 1105 993 1086Q972 1078 986 1064Z'))
+   return layers(tail+skirt,head,pivot('DressLoop',1010,1009,hoop+sleeve+paw+knot),feet)
+  }
+  function hedgehog(){
+   const chest=wash('chest',['#965430','#ad6640','#7c4225']),green=wash('dress',['#e7e2a6','#a5a369','#808642'])
+   const outline='M723 208Q702 168 725 162Q743 155 756 152Q756 115 771 116Q786 112 800 114Q799 101 810 83Q813 74 854 86Q870 40 900 69Q920 42 925 43Q937 45 952 61Q970 43 984 61L1033 89L1084 121Q1128 102 1118 152Q1164 165 1151 191Q1184 197 1156 235Q1202 258 1160 292Q1200 327 1150 345Q1178 383 1139 393Q1158 430 1111 435Q1129 479 1088 482Q1094 532 1050 529Q1046 540 1026 542Q1013 532 949 544L896 549L818 545Q795 537 790 534Q751 540 760 490Q719 490 731 450Q684 447 712 399Q689 388 687 381Q686 374 705 341Q649 325 703 278Q682 260 681 244Q682 231 723 208Z'
+   const apple='M982 89Q980 54 1014 31Q1042 15 1067 45Q1080 24 1087 25Q1094 27 1094 39L1079 47L1074 54L1088 53C1116 27 1161 48 1153 101L1150 104Q1146 95 1134 94Q1114 93 1104 86Q1106 131 1062 140Q1060 102 1009 122Q1003 85 982 89Z'
+   const inner='M787 202Q751 242 761 292L779 315L727 361L725 405Q735 467 772 496L795 497L786 532L843 538L846 501L916 461L917 424Q974 437 1024 401L1018 364Q1086 366 1076 284L1057 210Q1002 147 924 201Q865 137 787 202Z'
+   const spines=cut(outline,cut('M652 0H1196V566H652Z'+apple+inner))
+   const base=p('M721 339L761 196L984 74L1098 142L1115 319L1054 493L868 535L815 544L777 530L731 448Z',chest)+spines
+   const apron=p('M767 371Q851 334 1018 366L1022 425L950 498Q920 550 793 526Q769 521 779 506Z',green,brown,3)+
+    cut('M910 424Q956 434 1008 413L1021 464L1030 507Q1031 536 923 532L847 526L845 499Q914 489 910 424Z')+
+    '<g stroke-dasharray="11 9">'+line('M783 466Q765 521 860 519','#e8d39f',4)+'</g>'
+   const fruit=pivot('SpineApple',1047,116,cut(apple)+glint(1030,54,7))
+   const ears=pivot('RoundEarL',814,199,cut('M782 212Q743 186 782 145Q824 109 844 172Z'))+
+    pivot('RoundEarR',1046,216,cut('M1015 192Q1046 148 1087 178Q1119 222 1065 248Z'))
+   const face=p('M801 223Q883 198 981 216Q1093 245 1050 352Q942 366 814 340Q751 323 801 223Z',fur,brown,4)+
+    cut('M779 219Q839 121 928 204Q1019 134 1067 243Q1103 331 1017 364Q946 322 886 337Q837 264 786 311Q741 294 779 219Z')
+   // 眼睛睁开时借用同一原画中米兜眼睛的高光、瞳色，笑起来露出栗栗原来的弯眼睛。
+   const retina=split&&cards.eye?'<image x="254" y="174" width="64" height="70" href="'+cards.eye+'"/>':undefined
+   const open=(x,y,angle)=>'<g transform="translate('+x+' '+y+') rotate('+angle+')">'+oval(0,0,43,29,skin)+
+    '<g transform="scale(.82) translate(-286 -210)">'+cut('M260 211C260 178 293 174 307 194Q321 220 298 235Q260 246 260 211Z',retina)+'</g>'+glint(3,-8,5)+'</g>'
+   const head=ears+face+group('Blink',open(851,235,11)+open(988,256,11))+
+    cut('M902 231H928V247H902Z')+mouth(917,274,'M892 242Q906 232 943 246Q940 294 916 305Q891 303 892 249Z')+flush(813,263)+flush(1020,295)+surprise(742,101)
+   const paws=cut('M876 357Q888 318 963 348Q1004 364 1019 410Q980 434 917 420L882 392Z')
+   const basket=cut('M716 372Q745 354 766 355Q768 315 812 301Q853 289 886 340L894 397Q927 391 896 443Q902 491 854 498L783 495Q741 485 742 442L732 433L742 407L758 388Z')
+   const tassel=pivot('BasketSilk',814,482,cut('M806 478Q823 464 824 489L835 526Q832 540 795 533L806 492Z'))
+   const feet=pivot('StepL',858,539,cut('M816 539L899 545Q892 569 857 567Q826 568 816 539Z'))+
+    pivot('StepR',986,539,cut('M946 542Q996 528 1027 538Q1018 576 973 565Q950 561 946 544Z'))
+   const seam=options.reach?line('M781 459Q820 488 869 471Q884 442 871 418L783 424Q775 455 781 459','#797239',4)+
+    '<g stroke-dasharray="10 7">'+line('M793 432Q783 474 861 464L864 433Z','#f5e3a1',3)+'</g>':''
+   const hands=seam+pivot('Gift',957,394,(options.reach?'':basket+tassel)+paws)
+   return layers(base+apron+fruit,head,hands,feet)
+  }
+  return i===2?penguin():i===3?deer():hedgehog()
+ }
+
  function make(i,options,split){
   if(!Number.isInteger(i)||!names[i])return ''
+  if((i===0||i===1)&&window.paintedRiver){
+   const fresh=window.paintedRiver(i,options,split)
+   if(fresh)return fresh
+  }
+  if(i>=2)return original(i,options,split)
   const fest=(i===1||i===2)&&!!options.fest,uid='riverInk'+(++count)+'_',colors=new Map(),defs=[]
   const ink=['#9b5521','#9b4c3b','#544367','#994f30','#884127'][i]
   function dye(spec){
@@ -124,71 +303,7 @@
    const boot=[0,1].map(j=>g('Toe'+j,at(79+j*41,179,tr('scale('+(j?-1:1)+' 1)',p('M-9-11Q0-8 11-11L13 3Q9 10-14 8Q-22 6-9-3Z',honey)+line('M-8-5H10','#fff3bc',2)+glint(-8,3,.7))))).join('')
    return wrap(head,body,g('Cuddle',sleeves+(fest?blossom:radish)+hooves),boot,tail,-3)
   }
-  // 冰啵。手臂托稳刨冰，樱桃叶和额羽跟着探头动作回弹。
-  function penguin(){
-   const blue='r #a1addb #7786be #4f517e',sea='l #a8cbed #5787b5 #454978',gold='#e7ac57',salmon='l #ffda69 #ffab32 #e86929'
-   const cloth=fest?'l #525c9e #39386b #352e5a':sea
-   const moon=(x,y,s)=>at(x,y,p('M9 4A10 10 0 1 1-3-10Q-9 6 9 4Z',honey,'#af6e30',1.2),-26,s)
-   const fringe=g('Tuft',p('M94 43C78 4 47 19 49 33C31-3 110-7 97 43Z',blue)+line('M49 21Q63 3 85 17','#c7d4f6',2.8))
-   const cap=fest?moon(48,59,1.42)+flash(66,52,.9)+line('M52 44Q89 20 145 49',gold,4):
-    p('M29 83Q25 56 57 40Q101 18 149 40L154 50Q111 73 54 58Q41 67 29 83Z','l #ffffd5 #b1d9d6 #70979e','#785c43',1.9)+
-    p('M55 53Q167 8 174 53Q170 64 152 56Q146 48 128 55Q86 70 55 53Z','l #faf6d8 #b9d7dd #87aeac','#87715a',1.7)+
-    line('M63 53Q87 60 105 57M94 43L106 52M103 41L116 51','#fdf8da',2.6)
-   const head=p('M29 83C33 9 152 7 169 77Q181 131 99 131Q14 130 29 83Z',blue)+
-    p('M48 88C51 66 81 49 102 76Q130 46 154 77Q184 125 104 130Q34 130 48 88Z',cream,0)+
-    face(106,91,24,at(0,0,happySmile,0,1.16)+p('M-10-2Q-1-14 10-2Q12 1 7 1H-7Q-11 2-10-2Z',salmon,'#a5492b',1.3)+glint(-2,-4,.65))+
-    cap+flower(49,54,1.15,honey)+fringe+spark(155,23)
-   const body=a(99,145,46,36,cream)+p('M73 113L49 161Q50 174 82 176L91 121ZM118 118L123 174Q144 174 151 166L137 121Z',cloth)+
-    line('M54 162Q65 170 79 170L85 132M127 135L130 169L146 165',fest?gold:'#ffebbd',2.8)+
-    (fest?moon(103,163,1):line('M61 161q4-10 9 0q5-10 9 0','#fff0bd',2))+
-    g('Flap',p('M65 122Q40 115 19 141C9 161 49 162 65 132Z',blue)+line('M22 141Q33 128 48 126','#ccd9f9',2.6))
-   const scarf=p('M58 124L140 119Q138 132 116 139Q117 157 112 161L103 144L90 158L91 140Q66 138 58 124Z',fest?mint:cream)+line('M71 129Q100 143 134 124',fest?gold:'#6883ab',3)+a(104,135,7,6,fest?honey:cream,ink,1.8)
-   const ice=p('M139 131Q151 106 163 106Q176 108 188 131Z','l #fff7dd #ffb6b0 #ff6477','#b95154',1.8)+
-    line('M145 126l4-3 4 2 5-7 5 5 6-4 5 5 6-1','#ffe8db',3.4)+
-    g('Cherry',a(163,105,6.5,6.5,apple,'#af3e40',1.5)+glint(162,101,.68)+line('M163 100Q161 87 171 87','#8d4924',2))+
-    p('M138 130H189Q185 147 167 149L177 154H150L160 149Q144 147 138 130Z','l #ffddcd #d3e4e1 #99b7c6',ink,1.8)+line('M147 134L154 142M151 134L157 140','#fffdf4',2)
-   const lamp=a(165,128,20,20,'r #fffbac #ffda80 #ff994e','#b6553b',1.8)+a(165,128,15,20,'#ffebad','#d78f42',1.4)+moon(165,128,1.25)+line('M157 108H172M156 148H173','#ac5636',4)+flash(179,99)
-   const serve=g('Serve',p('M129 140Q162 150 170 145Q174 166 134 162Q123 151 129 140Z',blue)+(fest?lamp:ice))
-   return wrap(head,body,scarf+(options.reach?'':serve),feet(salmon,'#a85729'),'',-4)
-  }
-  function deer(){
-   const tan='r #ffd598 #efa561 #ca7139',ear='r #ffa397 #ffc5ae #ffebc8',lilac='l #f7cee0 #d39aba #a56f9c',rose='#a65960'
-   const ears=g('EarL',p('M54 54Q4 8 9 61Q13 96 54 78Z',tan)+p('M43 66Q12 28 16 56Q18 77 42 75Z',ear,0)+g('Bell',bell(21,86,1.1)))+
-    g('EarR',p('M146 54Q191 4 189 54Q186 86 148 76Z',tan)+p('M153 68Q192 15 181 55Q176 75 155 73Z',ear,0))
-   const horn='M72 47Q55 26 53 11M63 32Q51 30 43 24M127 44Q144 25 145 11M138 27Q151 26 157 19'
-   const head=ears+line(horn,ink,12)+line(horn,'#b5683c',8)+line(horn,'#eb9d58',2)+
-    p('M39 81C48 16 148 13 162 78Q178 131 101 132Q19 130 39 81Z',tan)+
-    p('M40 94Q43 62 76 70Q93 73 99 90Q120 51 150 74Q177 103 141 120Q64 148 40 104Z',cream,0)+
-    e(88,54,4,5,'#ffeed1')+e(101,47,4,5,'#ffeed1')+e(114,53,4,5,'#ffeed1')+e(101,63,4,5,'#ffeed1')+
-    face(98,92,26,muzzle)+g('Pin',flower(62,44,1.4)+flower(49,52,.79,petal))+spark(164,14)
-   const tail=g('Tail',p('M65 162Q18 177 31 141Q49 133 65 162Z',tan)+e(38,150,6,8,'#fff2dc'))
-   const body=p('M74 115L38 165Q31 177 54 176Q62 182 84 173Q103 183 119 173Q142 182 146 175Q169 176 155 160L125 114Z',cream)+
-    jacket(lilac,'#ffeeb2',rose)+flower(75,156,.81)+flower(92,165,.62,petal)+bow(57,142,.82,lilac)
-   const hoop=a(121,145,25,25,cream,ink,2)+a(121,145,22,22,'#fff0dd','#db944e',3)+line('M121 121V116M116 116H126','#c88738',4)+line('M118 161Q114 151 124 143','#699965',2)+leaf(118,158,-42,.52)+flower(124,140,1.31,petal)
-   const hands=g('Stitch',line('M112 146Q74 189 82 133','#cd635a',1.8)+line('M84 150L102 127','#7c665e',2)+
-    p('M69 124Q49 125 49 151Q61 172 85 139Z',lilac,rose)+line('M59 154L78 135','#ffebc8',3)+a(83,138,9,10,cream))+
-    a(146,149,8,11,cream)
-   return wrap(head,body,g('Sew',hoop+hands),feet(cream),tail,4)
-  }
-  function hedgehog(){
-   const chest='l #e79f69 #9e5036 #82422b',dress='l #d5d58d #9ba866 #798442'
-   const fruit=(x,y,r=0,sc=1)=>at(x,y,p('M0-11C-20-18-20 15 0 12Q12 17 15-1Q16-15 0-11Z',apple,'#ac3f32',1.6)+line('M0-9L4-17','#86412b',2.7)+leaf(2,-12,79,.73)+glint(-7,-7),r,sc)
-   const spines=(r,n)=>at(100,97,m(n,j=>turn(0,0,j*360/n,at(0,-r,p('M-20 22C-20 10-6-19 4-11Q14-2 20 22Z',chest,ink,1.6)+line('M-11 3Q-7-4-3-6','#e49666',1.6)))))
-   const back=a(100,97,80,74,'#965433')+spines(78,19)+spines(65,16)
-   const head=
-    g('EarL',a(51,55,17,18,cream)+e(51,55,11,11,'#f7a885'))+
-    g('EarR',a(148,55,17,18,cream)+e(148,55,11,11,'#f7a885'))+
-    p('M33 93Q44 31 82 51Q94 56 99 63Q130 29 153 67Q193 129 100 132Q29 133 33 93Z',cream)+
-    face(97,88,24,muzzle)+g('Fruit',fruit(134,28,11,1.37))+spark(30,27)
-   const basket=g('Basket',p('M56 145C45 104 93 103 91 144','none','#a85825',7)+line('M56 144C45 104 93 105 91 144','#ffc057',3.8)+
-    fruit(72,137,3,.95)+fruit(56,141,-20,.78)+fruit(92,141,20,.78)+
-    p('M44 143Q75 152 103 143L98 163Q78 175 51 164Z',honey)+line('M48 151Q68 159 101 151M51 159Q77 167 99 158M61 147L64 166M88 147L85 166','#cb7f39',2)+
-    p('M52 146Q75 149 94 146L73 166Z',cream,ink,1.4)+flower(73,154,.63,petal)+g('Tassel',bell(74,167,.72)))
-   const body=jacket(dress,'#ffedbc','#796338')+leaf(118,168,-35,.68)+leaf(118,168,50,.67)+bow(143,148,.8,dress)
-   const sleeve=p('M116 127Q150 107 155 145Q137 155 114 147Z',cream)+line('M137 128L143 145','#8d9550',5)+turn(113,136,25,a(111,136,14,10,cream))
-   return wrap(head,body,g('Present',options.reach?sleeve:basket+sleeve+a(46,138,9,11,cream)),feet(cream),g('Spines',back),4)
-  }
-  const shadow=e(101,183,59,9,'r #a6542d66 #ad593000'),art=[duck,pig,penguin,deer,hedgehog][i]()
+  const shadow=e(101,183,59,9,'r #a6542d66 #ad593000'),art=[duck,pig][i]()
   const cls=options.avatar?'alActor alWho'+i+(fest?' ftUniform ':' '):options.crew?'liArt ':''
   const svg=content=>'<svg xmlns="http://www.w3.org/2000/svg" class="'+cls+'rxActor rxID'+i+(fest?' rxFest':'')+'" width="100%" height="100%" viewBox="0 0 200 200" role="img" aria-label="'+names[i]+'" stroke="'+ink+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><defs>'+defs.join('')+'</defs>'+content+'</svg>'
   return split?art.map(svg):svg(shadow+art)

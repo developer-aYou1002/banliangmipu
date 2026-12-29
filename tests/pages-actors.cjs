@@ -1,4 +1,4 @@
-// 在本地重现 1.40.0 b372482 → 1.41.0 的 Pages 更新。默认读取当前仓库 docs/。
+// 在本地重现 1.41.0 0f0c325 → 1.42.0 的 Pages 更新。设 FROM=1.40.0 可复测 b372482 旧档。
 // BROWSER=chrome 或 webkit，EVIDENCE 可选。外部运行时用 MIPU_REPO 指定仓库，MIPU_DOCS 指定待测站点目录。
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict')
@@ -9,14 +9,17 @@ const repo=[process.env.MIPU_REPO,path.resolve(__dirname,'..'),process.cwd(),pat
 if(!repo)throw Error('请从仓库根目录或桃夭目录运行，或设置 MIPU_REPO')
 const docs=process.env.MIPU_DOCS||(process.argv[2]&&fs.existsSync(path.join(process.argv[2],'sw.js'))?process.argv[2]:path.join(repo,'docs'))
 const keys=['index.html','manifest.webmanifest','icon180.png','icon192.png','icon512.png','sw.js']
-const oldRef='b37248279ae166b841340229a17c009f494dfaaf'
-const previous=file=>execFileSync('git',['show',oldRef+':docs/'+file],{cwd:repo,maxBuffer:60*1024*1024})
+const legacy=process.env.FROM==='1.40.0'
+const oldRef=legacy?'b37248279ae166b841340229a17c009f494dfaaf':'0f0c3255abd38b99e8cae9432aadddc3db428017'
+const previous=file=>execFileSync('git',['show',oldRef+':docs/'+file],{cwd:repo,maxBuffer:100*1024*1024})
 const old=new Map(keys.map(k=>[k,previous(k)])),next=new Map(keys.map(k=>[k,fs.readFileSync(path.join(docs,k))]))
 const version=m=>m.get('sw.js').toString().match(/const cacheId = prefix\+'([a-f0-9]+)'/)[1]
 const from=version(old),to=version(next)
-assert.equal(from,'2614ab5e0ad60e63')
-assert.notEqual(from,to,'当前 Pages 仍是 1.40.0，请先生成本版站点')
-assert(!old.get('index.html').includes('peActor'))
+assert.equal(from,legacy?'2614ab5e0ad60e63':'f1106480f8567ecd')
+assert.notEqual(from,to,'更新前后版本相同，请先生成本版站点')
+assert.equal(old.get('index.html').includes('peActor'),!legacy)
+assert(!old.get('index.html').includes('miPaint'))
+assert(next.get('index.html').includes('miPaint'),'本版站点缺少 miPaint')
 assert(next.get('index.html').includes('peActor'),'本次页面缺少重绘角色')
 const wk=process.env.BROWSER==='webkit'
 const ev=process.env.EVIDENCE
@@ -52,7 +55,7 @@ async function run(){
   const data=()=>page.evaluate(()=>JSON.parse(localStorage['miban-shop.v1']))
   const ids=()=>page.evaluate(()=>caches.keys())
   const stage=n=>page.locator('#dining[data-phase="'+n+'"]').waitFor()
-  const shot=async name=>{if(ev)await page.screenshot({path:path.join(ev,'pages-'+name+'.png')})}
+  const shot=async name=>{if(ev)await page.screenshot({path:path.join(ev,'paint-'+name+'.png')})}
   const offlineReload=async n=>{
     const result=await page.reload({timeout:60000})
     await stage(n)
@@ -83,7 +86,14 @@ async function run(){
   await page.goto(base,{timeout:60000});await stage('order')
   assert.equal((await data()).route.span,300)
   const actor='.dnSeat.current .dnGuest .peActor'
-  assert.equal(await page.locator(actor).count(),0)
+  if(legacy)assert.equal(await page.locator(actor).count(),0)
+  else await page.locator(actor).waitFor()
+  const paint='.dnSeat.current .dnGuest .miPaint'
+  assert.equal(await page.locator(paint).count(),0)
+  const seePaint=()=>page.waitForFunction(selector=>[...document.querySelectorAll(selector)].some(el=>{
+    const r=el.getBoundingClientRect(),cs=getComputedStyle(el)
+    return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&Number(cs.opacity)>0
+  }),paint)
   await page.tap('#dnAct');await page.tap('#dnPrep button:has-text("蜜桃")')
   const before=await data()
   assert.equal(before.dining.seats[0].picked,1)
@@ -119,6 +129,10 @@ async function run(){
   assert.equal(after.route.span,300)
   assert.deepEqual(after.dining,before.dining)
   assert.equal(after.coins,before.coins)
+  assert.equal(after.suit,before.suit)
+  assert.equal(after.mido.wear,before.mido.wear)
+  assert.equal(after.route.frontier,before.route.frontier)
+  await seePaint()
   await page.locator(actor).waitFor()
   assert(await page.locator('#dnPrep button:has-text("蜜桃")').isDisabled())
   const guest=page.locator('.dnSeat.current .dnGuest')
@@ -140,8 +154,9 @@ async function run(){
   assert.deepEqual((await data()).dining,paid.dining)
   assert.equal((await data()).coins,paid.coins)
   await page.locator(actor).waitFor()
+  await seePaint()
   assert.deepEqual(errors,[])
-  console.log('PASS',wk?'WebKit':'Chrome','b372482',from,'→',to,'旧页拒绝混装，重试切换，300 关，原址断网桃花糕续单，轻点重绘角色笑眼复原，结账 18 文，再次离线重开，保留其他应用缓存')
+  console.log('PASS',wk?'WebKit':'Chrome',oldRef.slice(0,7),from,'→',to,'旧页拒绝混装，重试切换，300 关，原址断网桃花糕续单，轻点 .miPaint 原画角色回应复原，结账 18 文，再次离线重开，保留其他应用缓存')
  }finally{await browser?.close();server.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

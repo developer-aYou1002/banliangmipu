@@ -20,6 +20,9 @@ if(rolePath)for(let i=0;i<=30;i++){
 for(let i=0;i<30;i++)if(!art['suit'+i])throw Error('缺少套装 '+i)
 art.riverFriends='data:image/jpeg;base64,'+fs.readFileSync(file('美术/河畔四邻.jpg')).toString('base64')
 art.route='data:image/jpeg;base64,'+fs.readFileSync(file('美术/街坊合影.jpg')).toString('base64')
+for(const [key,fileName] of [['paintedGuest','堂食'],['paintedWindow','开窗']]){
+ art[key]='data:image/webp;base64,'+fs.readFileSync(file('美术/米香原画/'+fileName+'.webp')).toString('base64')
+}
 art.midou='data:image/png;base64,'+fs.readFileSync(file('美术/米兜原画.png')).toString('base64')
 art.midouCostumes='data:image/png;base64,'+fs.readFileSync(file('美术/米兜四衣.png')).toString('base64')
 role.outfits.push(['星桥仙子','把五次奇遇绣成星星，和米兜共赴星河。'])
@@ -37,8 +40,8 @@ const pack=JSON.stringify(art)
 const safeRole=JSON.stringify(role).replaceAll('<','\\u003c')
 
 if(rolePath)delete art.part0
-const parts=['节服','赴宴','水巷明信片','兔兔动作','同伴','照片墙','河畔','量窗','新关','来信','早市','街景','百窗','羊咩','裁衣','花房','笼仔','矮窗','长桌','航线','绣坊','刺绣','雪花','小摊','蒸笼','match','merge','fish','外送','花签','锦衣阁','pairs','bamboo','catch','garden','街坊','家具','农趣图','小家','田园','教学','分工','米兜','餐点','招牌','自家菜','晚市','铺装','招牌铺','经营','米铺']
-const block=s=>(s==='js'?parts:['河畔','量窗','新关','来信','早市','街景','百窗','羊咩','裁衣','花房','笼仔','矮窗','长桌','航线','绣坊','刺绣','雪花','小摊','蒸笼','match','merge','fish','外送','米铺','锦衣阁','pairs','bamboo','catch','garden','教学','街坊','小家','田园','米兜','经营','招牌','自家菜','分工','晚市','铺装','招牌铺']).map(n=>get(n+'.'+s)).join('\n')
+const parts=['节服','赴宴','水巷明信片','兔兔动作','同伴','照片墙','画架','摆渡','河畔','量窗','新关','来信','早市','街景','百窗','羊咩','裁衣','花房','笼仔','矮窗','长桌','航线','绣坊','刺绣','雪花','小摊','蒸笼','match','merge','fish','外送','花签','锦衣阁','pairs','bamboo','catch','garden','街坊','家具','农趣图','小家','田园','教学','分工','米兜','餐点','招牌','自家菜','晚市','铺装','招牌铺','经营','米铺']
+const block=s=>(s==='js'?parts:['画架','摆渡','河畔','量窗','新关','来信','早市','街景','百窗','羊咩','裁衣','花房','笼仔','矮窗','长桌','航线','绣坊','刺绣','雪花','小摊','蒸笼','match','merge','fish','外送','米铺','锦衣阁','pairs','bamboo','catch','garden','教学','街坊','小家','田园','米兜','经营','招牌','自家菜','分工','晚市','铺装','招牌铺']).map(n=>get(n+'.'+s)).join('\n')
 const js='const ROLE='+safeRole+';\n'+block('js')
 new Function(js)
 const html=get('米铺模板.html').replaceAll('{{name}}',()=>role.name).replaceAll('{{species}}',()=>role.species).replace('/*styles*/',()=>block('css')).replace('/*art*/{}',()=>pack).replace('/*logic*/',()=>js)

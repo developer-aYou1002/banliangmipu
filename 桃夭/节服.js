@@ -13,8 +13,8 @@
   return canvas
  }
  async function prepare(id,fest){
-  const [body,head,hands]=window.riverLayers(id,fest)
-  const smile=head.replaceAll('class="rxBlink"','class="rxBlink" opacity="0"').replaceAll('class="rxGrin" opacity="0"','class="rxGrin"')
+  const [body,head,hands,smiling]=window.riverLayers(id,fest)
+  const smile=smiling||head.replaceAll('class="rxBlink"','class="rxBlink" opacity="0"').replaceAll('class="rxGrin" opacity="0"','class="rxGrin"')
   const layers=await Promise.all([body,head,hands,smile].map(raster))
   // 合作开食盒、放红果时要先空出爪子，避免同一只手还拿着随身道具。
   if(id===0||id===2||id===4){
@@ -27,10 +27,12 @@
   wardrobe.set(fest?id+5:id,layers)
  }
  function ready(){
-  if(!loading)loading=Promise.all([0,1,2,3,4,6,7].map(k=>prepare(k%5,k>=5))).catch(e=>{loading=null;throw e})
+  if(!loading)loading=Promise.all([window.riverAtlasReady?.(),window.paintedRiver?.ready?.()])
+   .then(()=>Promise.all([0,1,2,3,4,6,7].map(k=>prepare(k%5,k>=5))))
+   .catch(e=>{loading=null;throw e})
   return loading
  }
- const pivots=[[62,133,.13],[102,142,.085],[136,149,-.067],[119,145,-.103],[113,135,.092]]
+ const pivots=[[62,133,.13],[102,142,.085],[119,123,-.034],[128,126,-.043],[116,128,.046]]
  function draw(c,id,holiday,t=0,reach=false){
   const key=holiday&&(id===1||id===2)?id+5:id
   const pose=wardrobe.get(reach?key+10:key)||wardrobe.get(key)
@@ -47,8 +49,8 @@
   c.save()
   c.scale(1.5,1.5)
   c.drawImage(base,0,0,200,200)
-  joint(Math.cos(phase+.5)<-.92?smile:face,100,123,Math.sin(phase)*.045,3*rise-1)
-  joint(arms,ax,ay,arc*Math.sin(phase-.45),3*rise-3)
+  joint(Math.cos(phase+.5)<-.92?smile:face,100,123,Math.sin(phase)*.03,2*rise-1)
+  joint(arms,ax,ay,arc*Math.sin(phase-.45),2*rise-2)
   c.restore()
  }
  return {ready,draw}

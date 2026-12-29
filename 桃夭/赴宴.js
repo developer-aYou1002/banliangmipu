@@ -12,8 +12,8 @@
  function ready(t){
   const assets=['midou','midouCostumes','starMouse','dining'+t.stage,'suit'+t.suit]
   return Promise.all([window.festivalCrew.ready(),...assets.map(k=>load(k,ART[k])),
-   ...[0,1,2,3].map(i=>load('n'+i,svg(window.visitorSprites[i]))),
-   ...[0,2].map(i=>load('assist'+i,svg(window.visitorSprites[i].replace('class="peArmL"','class="peArmL" opacity="0"')))),
+   ...[0,1,2,3].map(i=>load('n'+i,svg(window.paintedGuest(i,{standalone:true})))),
+   ...[0,2].map(i=>load('assist'+i,svg(window.paintedGuest(i,{standalone:true,assist:true})))),
    ...[1,2,3].map(i=>load('e'+i,svg(window.needle.emblem(i).replace('width="64" height="64"','')))),
    ...[0,...t.food].map(i=>load('f'+i,svg(window.diningPlate(i))))]).then(()=>{})
  }

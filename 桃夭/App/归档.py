@@ -60,6 +60,7 @@ files += [game/s for s in ("春衫.cjs","米铺模板.html","半两米铺.html",
 files += [game/'美术'/n for n in ('米兜原画.png','米兜四衣.png')]
 files += sorted((game/'美术'/'经营').glob('*.jpg'))
 files += sorted((game/'美术'/'奇遇').glob('*'))
+files += [game/'美术'/'米香原画'/n for n in ('堂食.webp','开窗.webp')]
 files += sorted(game.glob('*.js')) + sorted(game.glob('*.css'))
 for filename in ('农趣图.js','田园.js','田园.css'):
     if game/filename not in files:

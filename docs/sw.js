@@ -1,14 +1,14 @@
 // Each project under github.io shares the same origin. Only touch this game's cache.
 const root = self.registration.scope
 const prefix = 'mipu:'+root+':'
-const cacheId = prefix+'f1106480f8567ecd'
+const cacheId = prefix+'98c0589d023f803b'
 const entries = ["index.html","icon180.png","icon192.png","icon512.png","manifest.webmanifest"].map(name => new URL(name,root).href)
 const entry = new URL('index.html',root).href
-const integrity = ["sha256-cYKJ2i2O6jKOJIOYHcntzzBIaWceJ6wovsPdxioIhBs=","sha256-X88+ybvSAGB4ad6YFmI/jSZVYQgF6N9JRpY6EMzvgFU=","sha256-shv46YRBi1eRzV6NZI46tEHjMPVi2aV0nIO6KO+mC+4=","sha256-Mt6VdkXKY/wUQ296+zEz5ZheoJrP5WMk0N+Lu3gfnP4=","sha256-PbUQK1cOPiVhdgC84ALkE3xZpiVoH985kbQ6pw4jT+0="]
+const integrity = ["sha256-FSz52ZqO4STxnwcs5Gyg3XK1fKI0MX5ZSVA35KHW0os=","sha256-X88+ybvSAGB4ad6YFmI/jSZVYQgF6N9JRpY6EMzvgFU=","sha256-shv46YRBi1eRzV6NZI46tEHjMPVi2aV0nIO6KO+mC+4=","sha256-Mt6VdkXKY/wUQ296+zEz5ZheoJrP5WMk0N+Lu3gfnP4=","sha256-PbUQK1cOPiVhdgC84ALkE3xZpiVoH985kbQ6pw4jT+0="]
 async function load(url,i) {
   // A Pages edge can still have yesterday's HTML when it already has today's worker.
   // Only the private cache requests carry a revision. The shared URL stays the same.
-  for(const target of [url, url+'?mipu=f1106480f8567ecd']){
+  for(const target of [url, url+'?mipu=98c0589d023f803b']){
     try{
       const response = await fetch(target,{cache:'no-store',redirect:'error',integrity:integrity[i]})
       if(response.ok)return response

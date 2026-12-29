@@ -345,7 +345,6 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   // 在送菜时读取本桌实际菜号，兼容改点招牌菜和中途重开的订单。
   const snack=v.node.querySelector('.peSnack')
   const dish=v.node.querySelector('.dnDish .dnPlate')
-  snack.setAttribute('transform','translate(62 119) scale(.79)')
   snack.replaceChildren(...Array.from(dish.children,part=>part.cloneNode(true)))
   v.t.step=4;save();sfx('pop')
   run(v,'serve',1400,()=>run(v,'eat',1600,()=>{sfx('pop');settle(v,4)}))

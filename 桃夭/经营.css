@@ -17,9 +17,9 @@ header h1 span{cursor:pointer}
 #dnHost{width:38cqw;height:43cqw;left:var(--hx);top:var(--hy);transition:margin .8s ease-in-out}
 #dnHost img,#dnHost canvas,#dnHelper>* ,.dnGuest svg,.dnDish .dnPlate{inset:0;width:100%;height:100%;object-position:center bottom}
 #dnHelper{width:21cqw;height:24cqw;left:72%;top:56%;animation:dnWork 4s infinite ease-in-out}
-.dnGuest{width:32cqw;height:36cqw;filter:none;touch-action:manipulation}
+.dnGuest{width:35.4cqw;height:38cqw;filter:none;touch-action:manipulation}
 .dnGuest:focus-visible{outline:.6cqw solid #ffefad;border-radius:48%}
-.dnTalk{width:auto;white-space:nowrap;top:calc(var(--gy) - 37cqw);font-size:3.7cqw;min-height:10.5cqw;padding:1.2cqw 3cqw;animation:dnPop .4s both;z-index:3}
+.dnTalk{width:auto;white-space:nowrap;top:calc(var(--gy) - 39cqw);font-size:3.7cqw;min-height:10.5cqw;padding:1.2cqw 3cqw;animation:dnPop .4s both;z-index:3}
 .dnTalk:after{content:"";position:absolute;top:98%;left:46%;border:2cqw solid transparent;border-top-color:#ffe4af}
 .dnTalk .dnPlate{width:8cqw;height:8cqw}
 .dnDish{display:none;left:var(--dx);top:var(--dy);width:16cqw;height:16cqw;pointer-events:none}

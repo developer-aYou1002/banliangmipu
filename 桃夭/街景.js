@@ -159,7 +159,7 @@
  const vector=source=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(source)
  const scene=markup=>vector('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" stroke-linecap="round" stroke-linejoin="round">'+markup+'</svg>')
  function portrait(key){
-  const src=typeof key==='number'?window.visitorSprites[key]:window.windowActor(key,false)
+  const src=typeof key==='number'?window.paintedGuest(key,{standalone:true}):window.windowActor(key,false,true)
   return vector(src.replace(/<svg[^>]*>/,tag=>tag.replace(/ (width|height)="[^"]*"/g,'').replace('<svg ','<svg '+(tag.includes('xmlns=')?'':'xmlns="http://www.w3.org/2000/svg" ')+'width="400" height="400" ')))
  }
  function load(key,source){

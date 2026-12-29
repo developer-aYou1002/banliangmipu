@@ -17,7 +17,7 @@
 .kwScene img,.kwScene svg,.kwMeasure svg,.kwGuest svg{width:100%;height:auto;display:block}
 .kwKid .kwGuest,.kwKid svg,.kwSheet .kwGuest svg,#kwBadge .kwGuest svg{display:block;width:100%;height:100%}
 .kwPass .kwFood{left:29.5%;bottom:3%;animation:kwSend 1.12s both}
-.kwPass .kwKid:has(.qwKid)~.kwFood{left:26%;bottom:7%}
+.kwPass[data-guest="kid"] .kwFood{left:24%;bottom:7%}
 .kwPass .kwBunny{animation:kwBow 1.5s}
 .kwPaper{position:absolute;left:2%;top:14%;font-size:5cqw;line-height:1;background:#fff2bf;color:#c53a2b;rotate:-7deg;box-shadow:0 .4cqw #a9632f;padding:.8cqw}
 #kwBadge .kwPaper{top:-12%;left:95%;font-size:3.5cqw}
@@ -49,13 +49,12 @@
 .kwHeight{height:56cqw;background:linear-gradient(#b7e9df,#fdf0bd);border-radius:4cqw;display:flex;justify-content:center;align-items:flex-end}
 /* 量身高时从脚尖拔高，地影与刻度固定，站平后停止自动踮脚。 */
 .kwHeight svg{width:39cqw;height:auto;overflow:visible}
-.kwHeight .qwKid :is(.qwFoot0,.qwFoot1,.qwTorso,.qwHead,.qwEarA,.qwEarB,.qwGaze){animation:none;transition:transform .35s}
-.kwHeight.high .qwTorso{transform:translateY(-5px)}
-.kwHeight.high .qwFoot0{transform:rotate(-26deg)}
-.kwHeight.high .qwFoot1{transform:rotate(26deg)}
-.kwHeight.high .qwHead{transform:translateY(-6px)}
-.kwHeight.high .qwEarA{transform:rotate(20deg)}
-.kwHeight.high .qwEarB{transform:rotate(-31deg)}
-.kwHeight.high .qwGaze{transform:translate(3px,-4px)}
+.kwHeight .qwKid :is(.qwFoot0,.qwFoot1,.qwTorso,.qwHead,.qwEarA,.qwEarB){animation:none;transition:transform .35s}
+.kwHeight.high .qwTorso{transform:translateY(-15px)}
+.kwHeight.high .qwFoot0{transform:rotate(-16deg)}
+.kwHeight.high .qwFoot1{transform:rotate(16deg)}
+.kwHeight.high .qwHead{transform:translateY(-11px)}
+.kwHeight.high .qwEarA{transform:rotate(14deg)}
+.kwHeight.high .qwEarB{transform:rotate(-20deg)}
 @media(prefers-reduced-motion:reduce){.kwHeight .qwKid *{transition:none!important}}
 .kwHeight i{width:6cqw;height:54cqw;background:repeating-linear-gradient(#ffca72 0 2.6cqw,#884318 2.6cqw 3cqw);border:.5cqw solid #964822}

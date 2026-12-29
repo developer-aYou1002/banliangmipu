@@ -1,0 +1,4 @@
+#miSheets{position:absolute;inset:0 auto auto 0;width:0;height:0;overflow:hidden;pointer-events:none}
+.miPaint{isolation:isolate;image-rendering:auto}
+.miPaint use{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.miPaint *{animation:none!important;transition:none!important}}
