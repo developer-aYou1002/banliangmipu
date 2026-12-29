@@ -75,22 +75,42 @@
    if(stage)stage.style.backgroundImage='linear-gradient(#214e58ab,#38657248 68%,#a98052a3),url("'+art.dining1+'")'
   }
   function finish(){hide();refresh()}
+  function trials(){
+   const list=[[301,'小黄伞','转向扫三格'],[321,'四叶水车','带动四格'],[341,'双生邮戳','隔箱传话'],[361,'两味分笼','选食材入笼'],[381,'水车送米','转一下送到岸'],[400,'归伞开巷','一把伞开三箱']]
+   page('雨天试学册','<p>从哪一关学起都可以。试学不耗道具，也不影响闯关星数。</p><div class="ysLinks">'+list.map(([n,label,tip])=>'<button id="ysLevel'+n+'"><b>'+n+' · '+label+'</b><small>'+tip+' ›</small></button>').join('')+'</div><div class="buttons">'+btn('Shelf','回伞架')+btn('Exit','回米铺','primary')+'</div>')
+   for(const [n] of list)id('ysLevel'+n).onclick=()=>window.previewRoute(trials,n)
+   id('ysShelf').onclick=rack;id('ysExit').onclick=finish
+  }
+  function next(){
+   if(gift())return s.rainHome.photos.includes(-1)?'听雨廊还有一条回家路，去拍第二张合照吧。':'两张合照都在听雨廊，随时可以重温。'
+   if(!s.pound.done)return '点米兜捣糍粑，给帮忙的伙伴留一块。'
+   if(!s.rainStall.practiced)return '点雨棚小摊，免费试摆一次。'
+   if(!s.rainHome.done)return '去听雨廊接第一场雨，有人在檐下等你。'
+   return s.rainHome.story?'有人还在等你。点听雨廊，继续回家。':'点听雨廊，再点打烊回家。有人来接你啦！'
+  }
   function rack(){
    const title=!lent()?'最后一把小黄伞':gift()?'雨过桃花巷':'门边的伞架'
-   const msg=s.relay.finished===3?'伞柄上有三道刻痕。'+(gift()?'点听雨廊可以重温回家路。':'小黄伞又回到你手里了。'):
+   const msg=s.relay.finished===3?'伞柄上有三道刻痕。'+next():
     !lent()?s.dining.served?'小满拿爪子给花苗挡雨，阿翎把信藏进了翅膀底下。伞先借给谁？':'米兜在门边留了把伞。先结清一桌堂食，再来帮街坊挡雨吧。':
     !ready()?'伞在'+names[u.first]+'手里。再结清一桌，'+names[other(u.first)]+'会捎个口信来。':
     notice()?names[other(u.first)]+'捎来了'+names[u.first]+'的口信。':
-    (gift()?'伞已回家。':'最先借给了'+names[u.first]+'。')+'伞上多了一枚'+mark(u.first)+'。'
+    s.relay.path.length>s.relay.finished?(s.dining.served>s.relay.sent?'街坊捎回了新消息。点街坊借伞记，听听下篇。':'口信送出去了，再结清一桌，等街坊回话。'):
+    s.relay.finished?'伞到了'+['花铺','木作铺','渡口'][s.relay.finished]+'。点街坊借伞记，去看看吧。':
+    '伞上多了一枚'+mark(u.first)+'。点街坊借伞记，去花铺看看吧。'
    const links=parts.map(({key,title,view})=>'<button id="'+key+'"><b>'+title+'</b><small>'+view.summary()+' ›</small></button>').join('')
    page(title,scene(u.first,notice()?other(u.first):u.first)+'<p id="ysMsg">'+msg+'</p>'+
     (!lent()&&s.dining.served?'<div class="buttons">'+btn('Cat','先借小满','primary')+btn('Bird','先借阿翎','primary')+'</div>':'')+
     (ready()?'<div class="buttons">'+btn('Read',notice()?'听听口信':'回看借伞','primary')+(u.seen?btn('Alt','另一种借法'):'')+'</div>':'')+
-    '<div class="ysLinks">'+links+'</div><div class="buttons">'+btn('Try','免费学开伞')+btn('Exit',!lent()&&s.dining.served?'想想再说':'回米铺',!lent()&&s.dining.served?'soft':'primary')+'</div>')
+    '<div class="ysLinks">'+links+
+     (s.route.frontier>=300?'<button id="ysLane"><b>百窗全景</b><small>'+(s.route.frontier>=400?'雨过桃花巷':'桃花巷夜景')+' ›</small></button>':'')+
+     '<button id="ysLast"><b>归伞开巷</b><small>试学第 400 关 ›</small></button></div><div class="buttons">'+btn('Try','学开伞')+btn('Lessons','试学册')+btn('Exit',!lent()&&s.dining.served?'想想再说':'回米铺',!lent()&&s.dining.served?'soft':'primary')+'</div>')
    if(id('ysCat')){id('ysCat').onclick=()=>confirm(1);id('ysBird').onclick=()=>confirm(3)}
    if(id('ysRead'))id('ysRead').onclick=()=>letter(u.first)
    if(id('ysAlt'))id('ysAlt').onclick=()=>letter(other(u.first))
    for(const {key,view} of parts)id(key).onclick=()=>view.open(rack)
+   id('ysLessons').onclick=trials
+   if(id('ysLane'))id('ysLane').onclick=()=>window.bazaar.lane(rack,true)
+   id('ysLast').onclick=()=>window.previewRoute(rack,400)
    id('ysTry').onclick=()=>window.previewRoute(rack,301)
    id('ysExit').onclick=finish
   }

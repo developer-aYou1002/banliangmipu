@@ -11,3 +11,13 @@ svg.laneView.laneThin,.laneStrip svg.laneView{aspect-ratio:4/1}
 @keyframes laneFloat{0%,100%{transform:translate(0,0) rotate(-1deg)}50%{transform:translate(1px,-3.5px) rotate(1deg)}}
 /* 店内每次换客都会重绘。扁长条常亮，领奖和回忆大图才轮流点灯。 */
 .laneView.laneThin .lanePane,.laneView.laneThin .laneReflection,.laneStrip .lanePane,.laneStrip .laneReflection{animation:none}
+
+.laneView.laneSunny{background:#9de6e5}
+.laneView.laneSunny .lanePane,.laneView.laneSunny .laneReflection{animation:none}
+.laneSunny .laneGlints{opacity:.82}
+@media(prefers-reduced-motion:no-preference){
+ .laneSunny .laneCloud{animation:laneCloud 16s ease-in-out alternate infinite}
+ .laneSunny .laneGlints{animation:laneGlints 3s ease-in-out alternate infinite}
+}
+@keyframes laneCloud{from{transform:translateX(-20px)}to{transform:translateX(19px)}}
+@keyframes laneGlints{from{opacity:.52}to{opacity:.94;transform:translateY(3px)}}

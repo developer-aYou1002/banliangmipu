@@ -216,6 +216,16 @@
       if(m.lili!==undefined){check(['pick','guard','rest'].includes(m.lili));result.mido.lili=m.lili}
     }
     if (v.dining !== undefined) result.dining = diningData(v.dining, result.mido?.level)
+    if (window.rainHome) {
+      result.rainHome = window.rainHome.read(v.rainHome)
+      for(const suit of result.rainHome.photos)check(suit===-1||owned.includes(suit))
+      if(result.rainHome.story||window.rainHome.seen(result)){
+        check([1,3].includes(v.umbrella?.first))
+        const first=v.umbrella.first===1?0:1
+        if(window.rainHome.seen(result))check(result.rainHome.photos[first]>=0)
+        else check(result.rainHome.story.path===first)
+      }
+    }
     if (window.townClock) result.daybook = window.townClock.read(v.daybook)
     if (window.stroll) result.stroll = window.stroll.read(v.stroll)
     if (window.cozyRoom) result.cozyRoom = window.cozyRoom.read(v.cozyRoom)
@@ -225,6 +235,16 @@
     if (window.pound) result.pound = window.pound.read(v.pound)
     if (window.relay) result.relay = window.relay.read(v.relay)
     if (window.rainStall) result.rainStall = window.rainStall.read(v.rainStall)
+    if (result.rainStall) {
+      const rain = result.rainStall, meals = result.dining?.served || 0
+      const day = 1 + Math.floor(result.daybook.tick / 4)
+      check(rain.day <= day && rain.served <= meals && (!rain.open || rain.open.day <= day))
+      check(!rain.book || rain.book.day <= day)
+      check(!rain.open || rain.open.helper !== 2 || result.mido.joined)
+      check(result.umbrella.start <= meals && result.relay.sent <= meals)
+      check(!result.relay.path.length || result.umbrella.seen)
+      if (result.rainHome.story || window.rainHome.seen(result)) check(window.umbrella.canEnd(result))
+    }
     if (window.neighborBonds) result.friendships = window.neighborBonds.read(v.friendships)
     if(v.market!==undefined)result.market=nightMarket.read(v.market,result.mido?.level)
     if(window.tableLog)result.dinner=window.tableLog.read(v)
@@ -263,8 +283,9 @@
         const seen=new Set()
         result.mido.walls[key]=list(walls[key],6).map(item=>{
           if(item===null)return null
-          const id=integer(record(item).id,12)
+          const id=integer(record(item).id,14)
           if(id<5)check(result.mido.memories.includes(id))
+          else if(id>=13)check(result.rainHome?.photos?.[id-13]>=0)
           else if(id>=9)check(window.hasMorningArt(v,id-9))
           else record(list(result.keepsakes??v.keepsakes,4)[id-5])
           check(!seen.has(id))
@@ -277,7 +298,7 @@
       const r=record(v.route)
       const seq=(a,max,len)=>{check(Array.isArray(a)&&a.length<=len);return a.map(v=>integer(v,max,-1))}
       const path=result.route={
-        edition:integer(r.edition??1,4),span:integer(r.span??100,380),legacy:!!r.legacy,keepBudget:!!r.keepBudget,
+        edition:integer(r.edition??1,4),span:integer(r.span??100,400),legacy:!!r.legacy,keepBudget:!!r.keepBudget,
         help:integer(r.help??0,2),start:integer(r.start??0,result.orders),
         cleared:seq(r.cleared||[],24,25),picked:seq(r.picked||[],24,25),touched:seq(r.touched||[],24,25),
         stars:seq(r.stars||[],3,result.orders)
@@ -288,12 +309,16 @@
         path.best=seq(r.best,3,path.frontier)
         if(r.mission){
           const m=record(r.mission)
-          path.mission={stage:integer(m.stage,379),bags:seq(m.bags,19,5)}
+          path.mission={stage:integer(m.stage,399),bags:seq(m.bags,19,5)}
           if(m.scents!==undefined)path.mission.scents=seq(m.scents,24,5)
           if(m.sewn!==undefined)path.mission.sewn=integer(m.sewn,25)
           if(m.stage>=200)path.mission=window.riverTrail.restore(m.stage,m)
         }
       }
+    }
+    if(v.bazaar?.sunny!==undefined){
+      check(typeof v.bazaar.sunny==='boolean')
+      if(v.bazaar.sunny)check(result.route?.frontier>=400&&result.bazaar?.sunny===true)
     }
     // 旧版带米兜的备份未导出路线。按当时的百关循环续单，避免半单落回最早十二关的配方。
     if(v.route===undefined&&(v.mido||v.dining))result.route={edition:3,span:100}

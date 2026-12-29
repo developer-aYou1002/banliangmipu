@@ -45,6 +45,11 @@ async function run(){
  }
  const [android,ios]=pages
  const initial={
+  umbrella:{first:-1,start:0,seen:0},
+  pound:{done:0,box:[0,0],day:0,slow:false,apron:false,run:null},
+  relay:{finished:0,path:[],sent:0},
+  rainStall:{practiced:false,day:0,served:0,open:null,book:null},
+  rainHome:{done:0,order:[0,1,2],decor:[0,1,2,3],styles:0,favorite:-1,slow:false,marks:false,round:null,photos:[-1,-1],story:null},
   daybook:{tick:0,meals:0,auto:false,met:-1,stamps:0,held:-1,turn:-1},
   stroll:{at:0,tick:-1,pick:0,seed:0,choice:-1,visits:[0,0,0,0],done:0,album:0,first:true},
   cozyRoom:{items:[[0,17,68],[1,22,31],[2,82,67],[3,80,23]],visits:[0,0,0,0],last:[-1,-1,-1,-1],play:[0,0],guest:null},
@@ -125,6 +130,16 @@ async function run(){
  base.merchant={rank:1,auto:true,who:1,stock:[[4,5],[5],[3,2]],xp:[0,3,0,0,0,0],hold,net:11,
   last:{guest:1,recipe:0,k:0,who:1,paid:4,extra:8}}
  base.seasons={stories:[1,2,3,1],achieved:15,wear:4,played:43}
+ // 已结过 16 桌。店里留着两桌预留料、雨摊两盒、两面墙的留影和一段还没走完的回家路。
+ base.umbrella={first:3,start:1,seen:3}
+ base.relay={finished:3,path:[0,1,0],sent:0}
+ base.pound={done:12,box:[1,1],day:9,slow:true,apron:true,run:null}
+ base.rainStall={practiced:true,day:11,served:16,
+  open:{day:11,group:2,pick:1,sample:0,helper:2,step:2,trial:false,send:0},
+  book:{day:10,group:0,pick:0,sample:-1,helper:0,step:5,trial:true,send:0}}
+ base.rainHome={done:7,order:[2,1,0],decor:[1,3,0,2],styles:1,favorite:3,slow:true,marks:false,round:null,photos:[0,31],story:{path:1,step:2}}
+ base.mido.walls.shop[0]={id:13,style:1}
+ base.mido.walls.home[0]={id:14,style:2}
  const imported=await android.load(encode(base))
  for(const k of keys)assert.deepEqual(imported[k],base[k],k+' 首次导入有误')
  const one=await ios.load(await android.dump())
@@ -136,6 +151,11 @@ async function run(){
  }
  // 每个坏档只改一项，验证导入在覆盖确认前终止，并保留本机进度。
  const cases={
+  umbrella:[v=>{v.start=17},v=>{v.first=2}],
+  relay:[v=>{v.path[0]=2},v=>{v.finished=2;v.sent=15}],
+  pound:[v=>{v.done=10},v=>{v.box[1]=20}],
+  rainStall:[v=>{v.day=12},v=>{v.open.step=8},v=>{v.open.day=10},v=>{v.practiced=false;v.book=null}],
+  rainHome:[v=>{v.order=[0,0,1]},v=>{v.photos[0]=-1},v=>{v.photos[1]=29},v=>{v.story.step=5}],
   friendships:[
    f=>{delete f.pairs['03']},
    f=>{f.pairs['12'].dates=2},
@@ -161,7 +181,7 @@ async function run(){
    count++
   }
  }
- console.log('PASS Chrome Android 旧版双桌与 WebKit iOS 1.45 同桌簿导入 → Android → iOS → Android。时辰、漫游、做客、进货、四季记录与同桌关系双向一致，'+count+' 类坏档双端拒绝。营业单、鱼篓、印章、排班、暂停半份晚市单、装饰、绣样、茶会照片墙、试航和在途货物、长桌座次、开窗日账本、街景群像与暂停场景一致')
+ console.log('PASS Chrome Android 旧版双桌与 WebKit iOS 1.45 同桌簿导入 → Android → iOS → Android。时辰、漫游、做客、进货、四季、同桌、伞架、食盒、传伞、小摊与听雨廊双向一致，'+count+' 类坏档双端拒绝。营业单、鱼篓、印章、排班、暂停半份晚市单、装饰、绣样、茶会照片墙、试航和在途货物、长桌座次、开窗日账本、街景群像与暂停场景一致')
  }finally{await chrome.close();await wk?.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

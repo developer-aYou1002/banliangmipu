@@ -1,0 +1,92 @@
+#yardTabs #rainDoor{background:linear-gradient(#72a4a5,#345b6e);color:#fff7c8;font-size:3.27cqw;flex:1.22}
+#yardTabs #rainDoor~button{min-width:0}
+#rhPage{font-size:3.85cqw;color:#6f381c;line-height:1.42;position:relative}
+#rhPage button{font-weight:800}
+#rhPage .rhActions{display:flex;justify-content:center;gap:1.7cqw;margin-top:2.5cqw}
+#rhPage .rhActions button,#rhLevels button{border:.5cqw solid #9d562e;border-radius:3.6cqw;background:linear-gradient(#fffdf3,#ffe5ae);box-shadow:inset 0 0 0 .5cqw #fff5d6,0 .8cqw #743719;flex:1;min-height:10.5cqw;padding:1cqw .65cqw;line-height:1.36}
+#rhPage .rhActions button.rhGreen,#rhPage .rhActions button[aria-pressed=true]{background:linear-gradient(#388779,#26665f);color:#fffae7;border-color:#2b604f;box-shadow:inset 0 0 0 .4cqw #b8dbb8,0 .8cqw #244334}
+#rhPage .rhActions button.rhGold,#rhPage #rhPause.rhLit{background:linear-gradient(#ffdf7d,#f7953a);color:#622e10}
+#rhPage .rhActions button:disabled,#rhLevels button:disabled{opacity:.6}
+#rhLine{display:flex;align-items:center;justify-content:center;min-height:12.5cqw;text-wrap:pretty;background:#fff5d8;border-radius:2.8cqw;padding:1.3cqw 2cqw;margin-top:1.8cqw;font-size:3.5cqw}
+#rhPage .rhScenery{position:relative;isolation:isolate;overflow:hidden;height:55cqw;background-color:#59787b;background-size:cover;background-position:center 49%;border-radius:3.9cqw;border:.56cqw solid #774424;box-shadow:0 .7cqw #c78742}
+#rhPage .rhScenery:before{position:absolute;inset:0;background:linear-gradient(#09344cc2,#4c737f53 47%,#5f3b1d54);content:""}
+#rhPage .rhTiles{position:absolute;inset:0 0 auto;height:9%;background:repeating-linear-gradient(90deg,#162e37,#55726f 1cqw,#254d59 3.1cqw,#103649 4.4cqw);border-bottom:.65cqw solid #bd7d42;box-shadow:0 .9cqw #552f1b,0 1.5cqw #793e24}
+.rhRain,.rhRain i{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rhRain i{width:.37cqw;height:4cqw;transform:rotate(10deg);border-radius:1cqw;background:#def5ffaa}
+#rhPage .rhBench{position:absolute;inset:44% 0 0;background:linear-gradient(#d78747 0 7%,#f7c18a 8% 10%,#9d512c 11% 14%,#683821 15%,#a86434 16%,#e8a964 100%);border-top:.6cqw solid #915c32}
+#rhPage .rhBench:after{position:absolute;content:"";inset:29% 0 0;background:repeating-linear-gradient(#ffc98977,#a3512b40 3.2cqw,#ffe8b0 3.5cqw);border-top:.45cqw solid #874120}
+#rhShelf{position:absolute;inset:17% 1% 48%;display:grid;grid-template-columns:repeat(4,1fr);gap:1%}
+#rhShelf button{position:relative;align-self:end;width:100%;height:100%;border-radius:2cqw}
+#rhShelf button svg{position:absolute;inset:auto 0 0;margin:auto;width:88%;height:95%;filter:drop-shadow(0 .55cqw .4cqw #552f1b70)}
+#rhShelf button[data-shelf="2"] svg{filter:drop-shadow(0 0 2.8cqw #fff8b2)}
+#rhPage #rhBuddy{position:absolute;left:50%;height:39%;aspect-ratio:1/1;transform:translateX(-50%);bottom:52%;z-index:1;pointer-events:none;transition:height .38s,left .38s,bottom .38s;filter:drop-shadow(0 .75cqw .5cqw #30281a66)}
+#rhPage #rhBuddy:is(.cat,.dog){height:31%}
+#rhScene[data-view="edit"] #rhBuddy{display:none}
+#rhPage #rhBuddy.rhSleep{height:19%;bottom:55%}
+#rhPage #rhBuddy img,#rhPage #rhBuddy svg,#rhPage #rhBun img,#rhPage .rhGuide svg,#rhPage .rhBundle svg,.rhArc svg,.rhParasol svg{width:100%;height:100%;display:block}
+#rhPage .rhPaw{position:absolute;background:#fff4cd;border:.48cqw solid #96572b;width:28%;height:13%;bottom:11%;left:4%;border-radius:50%;transform-origin:100% 50%}
+#rhPage .rhTowel{position:absolute;background:repeating-linear-gradient(40deg,#f7ffcf 0 1cqw,#aacfc2 1.1cqw 1.6cqw);border:.4cqw solid #664729;width:42%;height:29%;left:41%;top:59%;rotate:-14deg;border-radius:55% 48% 10% 15%;transform-origin:50% 0}
+#rhPage #rhPots{position:absolute;inset:49% 2% 0;display:grid;grid-template-columns:repeat(3,1fr);gap:2%}
+#rhPots button{position:relative;isolation:isolate;border-radius:4cqw;min-width:0;align-items:flex-end}
+#rhPots button svg{top:-5%;height:80%;width:100%;position:absolute;filter:drop-shadow(0 .55cqw .5cqw #72301580)}
+#rhPots button span{padding:.55cqw 1.8cqw;border-radius:3cqw;background:#6d3b1e;color:#fff3d2;margin-bottom:1cqw;font-size:3.5cqw}
+#rhPage #rhPots button:disabled{filter:none}
+#rhScene[data-view="edit"] button{border:.45cqw dashed #ffe5a7;background:#4a28194f}
+#rhScene[data-view="edit"] button[aria-pressed=true]{outline:.8cqw solid #ffd738;background:#efaf51ba;outline-offset:-.3cqw}
+#rhPots button.rhLit{background:#fff6bdbd;box-shadow:inset 0 0 0 .9cqw #fff083}
+#rhPots button.rhLit span{background:#9a3e1c}
+#rhPots button.rhAuto{background:#8bf7ffff;box-shadow:inset 0 0 0 .9cqw #caebff}
+#rhPots button.rhAuto span{background:#305986}
+#rhPots button.rhLit:after{position:absolute;content:"";bottom:72%;width:14%;height:16%;border-radius:100% 0 100% 100%;background:linear-gradient(145deg,#fff,#44d7ff);border:.5cqw solid #1a788e;rotate:-45deg;z-index:1}
+#rhPots button.rhLit .rhSplash{position:absolute;bottom:64%;width:60%;height:54%;background:radial-gradient(ellipse 15% 15% at 90% 70%,#e8feff 48%,transparent 60%),radial-gradient(ellipse 18% 27% at 12% 72%,#b4efff 38%,transparent 48%),radial-gradient(ellipse 17% 22% at 78% 39%,#b4efff 38%,transparent 45%);z-index:2}
+#rhTrail{display:flex;justify-content:center;gap:1.4cqw;height:8cqw;margin:2.1cqw auto 0;align-items:center}
+#rhTrail span{display:grid;place-items:center;border-radius:3.5cqw;background:#fff7d7;color:#8a481c;height:7cqw;width:7cqw;border:.42cqw solid #bc8a4e;font-size:3.6cqw}
+#rhTrail .rhFriend{background:#c4ebf6;color:#194969;border-color:#3d7595}
+#rhTrail .rhFilled{background:#306d63;color:white;border-color:#236456}
+#rhTrail .rhNow{outline:.6cqw solid #db783e;outline-offset:.21cqw}
+#rhLevels{display:grid;grid-template-columns:1fr 1fr;gap:1.8cqw}
+#rhLevels button{font-size:3.45cqw;flex-direction:column;gap:.52cqw}
+#rhLevels small{color:#277364;font-size:3cqw}
+.rhParasol{width:52%;height:25cqw;margin:auto}
+#rhPage .rhNarrative{margin-top:3cqw;background:#fff8e2;padding:2.5cqw;font-size:3.72cqw;border-radius:2.5cqw}
+#rhPage .rhNarrative strong{display:block;color:var(--tea);margin-bottom:1.2cqw}
+#rhPage .rhRoad{height:63cqw}
+.rhRoad #rhBun,.rhRoad .rhGuide,.rhRoad .rhArc,.rhRoad .rhBundle{position:absolute;bottom:3%;width:48%;aspect-ratio:1;left:6%;filter:drop-shadow(0 .65cqw .65cqw #422d2e77)}
+.rhRoad .rhGuide{width:43%;left:51%;bottom:5%}
+.rhRoad .rhArc{width:82%;aspect-ratio:260/172;left:21.5%;top:9%;transform-origin:50% 95%;transform:rotate(-17deg)}
+.rhRoad[data-path="1"] .rhArc{transform:rotate(-6deg);left:19%;top:8%}
+.rhRoad .rhBundle{width:14%;left:25%;bottom:10%}
+@media(prefers-reduced-motion:no-preference){
+ .rhRain i{animation:rhDrip 1.12s linear infinite}
+ .rhPet.cat .rhPaw{animation:rhFeel 1.5s ease-in-out 3}
+ .rhPet.dog .rhTowel{animation:rhFlutter 2.3s ease-in-out infinite alternate}
+ .rhPet.dog{animation:rhTrot .8s ease-out}
+ #rhPage #rhBuddy.rhCatch{animation:rhBob .47s ease-in-out}
+ #rhPots button.rhLit:after{animation:rhCatch .44s ease-out}
+ #rhPots button.rhLit .rhSplash{animation:rhRise .52s ease-out}
+ #rhShelf button[data-shelf="2"] svg{animation:rhSway 2.1s ease-in-out infinite alternate;transform-origin:top}
+ .rhRoad[data-step="1"][data-path="0"] .rhArc{animation:rhTilt 1.35s ease-out both}
+ .rhRoad[data-step="1"][data-path="1"] .rhArc{animation:rhLift 1.35s ease-out both}
+ .rhRoad[data-step="1"] .rhGuide{animation:rhBob .6s ease .25s 2}
+}
+@keyframes rhDrip{from{translate:4cqw -55cqw}to{translate:-4cqw 55cqw}}
+@keyframes rhFeel{0%,100%{transform:rotate(-15deg) scaleX(.65)}50%{transform:rotate(18deg) scaleX(1.5)}}
+@keyframes rhFlutter{to{rotate:13deg}}
+@keyframes rhTrot{from{margin-left:21%}60%{margin-left:1%;margin-bottom:1.5cqw}}
+@keyframes rhBob{50%{margin-bottom:2cqw}}
+@keyframes rhCatch{0%{translate:0 -24cqw;opacity:.3}100%{translate:0 3cqw}}
+@keyframes rhRise{0%,40%{opacity:0}41%{translate:0 3cqw;opacity:1}100%{translate:0 -4cqw;opacity:.38}}
+@keyframes rhSway{from{rotate:5deg}to{rotate:-5deg}}
+@keyframes rhTilt{from{transform:rotate(-6deg)}to{transform:rotate(-17deg)}}
+@keyframes rhLift{from{transform:translateY(5%) rotate(-10deg)}to{transform:translateY(-5%) rotate(-6deg)}}
+/* 让桃夭站在两组家具之间，宠物钻进小窝后，原来放小窝的格子仍可点。 */
+#rhScene[data-view="home"] #rhShelf{grid-template-columns:repeat(2,18%) 24% repeat(2,18%)}
+#rhScene[data-view="home"] #rhShelf>button:nth-child(3){grid-column:4}
+#rhPage #rhScene[data-view="home"] #rhBuddy:not(.dog,.cat){height:34%}
+#rhPage #rhScene[data-view="home"] #rhBuddy.rhSleep{height:15%}
+#rhPage #rhScene .lopLive{inset:0;width:100%;height:100%}
+#rhPage #rhGo{flex:1.38}
+.rhTasks{display:grid;grid-template-columns:1.08fr 1fr;font-size:3.6cqw;text-align:left;gap:1.8cqw;margin:3.5cqw 0;color:#683820}
+
+#rhPage .rhTasks button{font-size:3.65cqw;min-width:0;min-height:12cqw;border-radius:3cqw;border:.42cqw solid #27564f;color:#fffbea;background:linear-gradient(#388779,#26665f);box-shadow:0 .6cqw #214f47}
+#rhPage .rhTasks button:disabled{background:#fff5d4;color:#486456;border:.4cqw dashed #8b987f;box-shadow:none}

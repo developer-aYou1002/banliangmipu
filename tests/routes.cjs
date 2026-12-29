@@ -170,6 +170,18 @@ function simulation(){
  assert.equal(after.mission.packed[0],3)
  assert(!('loading' in after.mission))
  assert.deepEqual(trail.restore(360,{stage:360,basket:5,packed:[-1,9]}),basket.mission)
+ const ferry=turn(first,17,22,[],unlit,{ice:[],wood:[],mission:trail.restore(380)}).waves[0]
+ assert.deepEqual(ferry.zone.mission.spun,[18])
+ assert.deepEqual(ferry.zone.mission.bags,[-1])
+ for(const entry of [11,18]){
+  const home=trail.restore(399),marked=new Set([entry])
+  for(const p of marked)trail.spill(home,p,marked)
+  const pass=trail.advance({mission:home,wood:[5,6,7],ice:[]},[...marked])
+  assert.deepEqual(pass.wood,[])
+  assert.equal(pass.mission.umb[0],-1)
+  assert.equal(pass.mission.mailed[0],true)
+ }
+ assert.equal(trail.label(trail.restore(399)),'伞2 · 印4')
  const rates=[]
  const start=Math.max(1,Number(process.env.FROM||1))
  let worst=36
@@ -258,9 +270,14 @@ async function ui(){
  assert(after.route.best[0]>=live.route.best[0]);live.route.best[0]=after.route.best[0]
  assert.deepEqual(after,live)
  // 试学每种已上线的新机制，不改动主盘或任何真实库存。
- for(let level=101;level<=total;level+=20){
+ for(const level of [...Array.from({length:(total-100)/20},(_,k)=>101+20*k),400]){
   await page.evaluate(level=>window.previewRoute(null,level),level)
-  if(level===361){
+  if(level===400){
+   assert.equal(await page.locator('#rBoard .rainSeal').count(),2)
+   assert.equal(await page.locator('#rBoard .rainKnob').count(),1)
+   await shot('归伞试学')
+   await tap('#rBoard [data-i="17"]');await tap('#rBoard [data-i="22"]')
+  }else if(level===361){
    const before=await page.innerText('#rScore')
    await tap('#rBoard .rainBins button:nth-child(2)')
    assert.equal(await page.innerText('#rScore'),before)
@@ -346,29 +363,33 @@ async function ui(){
   assert.equal(s.route.frontier,i+1)
   assert.equal(s.route.cursor,i+1)
   assert(s.route.best[i]>0)
+  if(i===399){
+   assert.match(await page.innerText('#page'),/首通礼 · 雨过桃花巷/)
+   assert.equal(await page.locator('#page .laneView.laneSunny .lanePane').count(),100)
+  }
   if(i===199)assert(await page.isVisible('#ftPrize'))
   if(i===total-1)await shot('第'+total+'关通过')
   process.stdout.write(' '+(i+1))
  }
- if(process.env.FULL==='1'&&total===300){
+ if(process.env.FULL==='1'&&total===400){
   assert.equal(await page.locator('#page .laneView .lanePane').count(),100)
   const before=await read()
   await tap('#more')
   await tap('#route')
-  await page.selectOption('#rJump','74')
-  await tap('[data-replay="299"]')
+  await page.selectOption('#rJump','99')
+  await tap('[data-replay="399"]')
   await complete('#rBoard')
   await page.waitForSelector('.rResult')
   await tap('#rBack');await tap('#resumeRoute')
   const check=await read()
   assert.equal(check.coins,before.coins)
-  assert.equal(check.route.frontier,300)
-  assert.equal(check.orders,300)
-  assert(check.route.best[299]>=before.route.best[299])
+  assert.equal(check.route.frontier,400)
+  assert.equal(check.orders,400)
+  assert(check.route.best[399]>=before.route.best[399])
   assert.equal(await page.locator('#page .laneView').count(),0)
   await complete()
-  assert.equal((await read()).route.cursor,301)
-  assert.equal((await read()).route.frontier,300)
+  assert.equal((await read()).route.cursor,401)
+  assert.equal((await read()).route.frontier,400)
   assert.equal(await page.locator('#page .laneView').count(),0)
  }
  assert.deepEqual(errors,[])

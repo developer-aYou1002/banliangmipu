@@ -1,4 +1,4 @@
-// 在本地重现 1.45.0 → 1.50.0 的 Pages 更新。FROM=1.40.0 至 1.44.0 复测旧档。
+// 在本地重现 1.50.0 → 1.55.0 的 Pages 更新。FROM=1.40.0 至 1.45.0 复测旧档。
 // BROWSER=chrome 或 webkit，EVIDENCE 可选。外部运行时用 MIPU_REPO 指定仓库，MIPU_DOCS 指定待测站点目录。
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict')
@@ -15,9 +15,10 @@ const builds=new Map([
  ['1.42.0',['cbc749ccc9c3559c28ed57319cca80b980733269','98c0589d023f803b']],
  ['1.43.0',['b341a4adf1e3e1ea4d897a39daf7a945050db72a','9224360c3af3b0f9']],
  ['1.44.0',['e76131ca338716ca058d447aee859036e6ed5990','9ac3eb50ca1fcf87']],
- ['1.45.0',['93d7bb50440b8797c2aec30fbcf1926f561cd466','4405629c46903826']]
+ ['1.45.0',['93d7bb50440b8797c2aec30fbcf1926f561cd466','4405629c46903826']],
+ ['1.50.0',['303f09dadccd996b6351e18928959384685d499d','7f435c3e957af241']]
 ])
-const release=process.env.FROM||'1.45.0'
+const release=process.env.FROM||'1.50.0'
 assert(builds.has(release),'不支持的旧版 '+release)
 const [oldRef,oldId]=builds.get(release)
 const minor=Number(release.split('.')[1])
@@ -157,7 +158,10 @@ async function run(){
   await offlineReload('prep')
   const after=await data()
   await page.locator('.dnQueue .peActor').waitFor()
-  assert.equal(after.route.span,380)
+  assert.equal(after.route.span,400)
+  if(minor===50)for(const k of ['daybook','merchant','cozyRoom','seasons','stroll'])assert.deepEqual(after[k],before[k],k)
+  assert.deepEqual(after.umbrella,{first:-1,start:0,seen:0})
+  await page.tap('#dnUmbrella');await page.locator('#rainHome').waitFor();await page.tap('#ysExit')
   assert.deepEqual(after.dining,before.dining)
   assert.deepEqual(after.regulars,before.regulars,'保留街坊到访次数、招牌菜与印章')
   assert(await page.evaluate(()=>!!window.neighborBonds),'断网重开未加载同桌好感模块')
@@ -214,7 +218,7 @@ async function run(){
   await shot('离线新客互答')
   assert.deepEqual((await data()).dining,paid.dining)
   assert.deepEqual(errors,[])
-  console.log('PASS',wk?'WebKit':'Chrome',oldRef.slice(0,7),from,'→',to,'旧页拒绝混装，重试切换，380 关，保留旧版三次到访，六对好感正确迁移，离线过节入口，原址断网桃花糕续单，分食、道谢、结账 18 文、再次离线重开和新客互答，保留其他应用缓存')
+  console.log('PASS',wk?'WebKit':'Chrome',oldRef.slice(0,7),from,'→',to,'旧页拒绝混装，重试切换，400 关，保留旧版三次到访，六对好感正确迁移，离线过节入口，原址断网桃花糕续单，分食、道谢、结账 18 文、再次离线重开和新客互答，保留其他应用缓存')
  }finally{await browser?.close();server.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

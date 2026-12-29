@@ -1,7 +1,7 @@
 // 桃花巷百窗全景。每张图自带唯一的 SVG 定义，可同时摆在店内和回忆页。
 ;window.laneView=(()=>{
  let serial=0
- return function laneView(active=true,compact=false){
+ return function laneView(active=true,compact=false,sunny=false){
   const prefix='lane'+(++serial)+'-'
   const paint=key=>'url(#'+prefix+key+')'
   const each=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
@@ -22,10 +22,10 @@
    line('M-16 -16Q-1 -2 24 -32H76Q101 -3 116 -16','#c5adbc',2)+line('M0 -2Q50 4 100 -2','#ffc585',2)+
    rect(20,-35,60,5,ink,2.5)+rect(23,-35,54,2,'#d59d8d',1)+dot(21,-34,2.8,'#eda864')+dot(79,-34,2.8,'#eda864')
   const petal=p('M0 1C-16 -6 -12 -19 -4 -17L0 -14L5 -17C13 -18 15 -3 0 1',paint('petal'),'#b74956',.9)
-  const defs=grad('sky',['#252761','#726997','#faa08e','#ffd997'])+grad('water',['#ffc58e','#b07695','#42658b','#302d65'])+
-   grad('roof',['#80779a','#4a436f','#2e2a50'])+grad('lit',['#ffffc5','#ffdf76','#ff8039'])+
+  const defs=grad('sky',sunny?['#75cfe7','#b5ebe5','#fff8c5','#fff1ac']:['#252761','#726997','#faa08e','#ffd997'])+grad('water',sunny?['#c3ead9','#73caca','#58afa9','#428396']:['#ffc58e','#b07695','#42658b','#302d65'])+
+   grad('roof',sunny?['#92bcbc','#598594','#3c5671']:['#80779a','#4a436f','#2e2a50'])+grad('lit',sunny?['#c4e9dd','#ffedbd','#ffa76e']:['#ffffc5','#ffdf76','#ff8039'])+
    grad('lantern',['#b72935','#ff733d','#ffad44','#ce3230'])+grad('petal',['#ffe5df','#ff9298'])+
-   grad('wall',['#b76555','#ffe2b1','#c26954'])+grad('rail',['#ffd9a3','#b76752'])+
+   grad('wall',sunny?['#d28a60','#fff3d5','#e99e6d']:['#b76555','#ffe2b1','#c26954'])+grad('rail',['#ffd9a3','#b76752'])+
    glow('moonlight','#fff7c9')+glow('gold','#ffa946')+sym('eaves',roof)+
    sym('star',p('M0 -8Q1 -1 6 0Q1 1 0 8Q-1 1 -6 0Q-1 -1 0 -8','#fff6ce'))+
    sym('flower',each(5,i=>g(0,0,1,petal,i*72))+each(6,i=>g(0,0,1,line('M0 0V-7','#f68532',1.2)+dot(0,-7,1.4,'#fff3a2'),15+i*60))+dot(0,0,3,'#ffe693'))+
@@ -38,7 +38,24 @@
    sym('spark',dot(0,0,5,paint('moonlight'))+dot(0,0,1.5,light))
   const lantern=(x,y,s)=>use('lamp',x,y,s,0,'class="laneLamp"')
   const moonY=compact?157:101,moonR=compact?28:51
-  const sky=rect(0,0,960,320,paint('sky'))+dot(480,moonY,moonR*2.8,paint('moonlight'),.7)+dot(480,moonY,moonR,'#fff2bc')+
+  function sunshine(){
+   const cloud=sym('puff',p('M-69 0Q-92 -8 -72 -19Q-65 -23 -56 -20Q-54 -43 -26 -39C-17 -78 47 -63 44 -34Q66 -39 69 -21Q101 -20 83 -1Z','#fffeed')+
+    line('M-91 9H41M68 9H100','#fffeed',4))
+   const rise=compact?114:0
+   const bow=(x,y,r)=>g(x,y,r,each(6,i=>{
+    const radius=241-i*10
+    return line('M-'+radius+' 0A'+radius+' '+radius+' 0 0 1 '+radius+' 0',['#f99083','#ffbe67','#fff28f','#80d4a4','#7ecbdc','#b5aee4'][i],11)
+   }))
+   const arcY=compact?296:265
+   return '<defs>'+cloud+'</defs>'+rect(0,0,960,320,paint('sky'))+
+    dot(177,rise+66,118,paint('moonlight'))+dot(177,rise+66,38,'#fff4b3')+
+    bow(480,arcY,compact?.65:.97)+
+    '<g class="laneCloud">'+use('puff',217,rise+90,.86)+use('puff',706,rise+99,1.15)+use('puff',829,rise+46,.78)+
+     use('puff',410,rise+150,.59)+use('puff',549,rise+135,.38)+'</g>'+
+    g(0,compact?64:0,1,p('M0 208Q67 82 184 154T360 168Q389 140 453 171T619 156Q670 94 798 149T960 109V292H0Z','#94d7be')+
+     p('M0 163Q86 85 241 196Q330 128 436 227Q572 154 668 190Q750 93 960 172V295H0Z','#6fb3a2'))
+  }
+  const sky=sunny?sunshine():rect(0,0,960,320,paint('sky'))+dot(480,moonY,moonR*2.8,paint('moonlight'),.7)+dot(480,moonY,moonR,'#fff2bc')+
    dot(473,moonY-6,moonR*.77,'#fff9d6',.6)+
    each(41,i=>dot(27+i*83%910,9+i*37%125,1+(i%3)*.6,'#fff3d0',.85))+
    each(7,i=>use('star',132+i*111,29+i*47%99,1-i%3*.16))+
@@ -46,6 +63,11 @@
    p('M0 188Q88 60 161 126Q211 168 282 144Q324 133 363 158Q414 203 452 198Q547 177 590 214Q626 163 724 136Q808 80 883 152L960 131V315H0Z','#82729d')+
    p('M0 198Q128 142 199 200Q278 122 398 221Q484 250 523 218Q601 143 730 192Q830 216 960 160V329H0Z','#605987')+
    p('M0 246Q145 153 344 239Q407 204 520 248Q608 193 776 196L960 140V330H0Z','#52466c')
+  const ripples=sunny?'<g class="laneGlints">'+each(14,i=>{
+   const x=186+i*139%598,y=(compact?331:422)+i*17%(compact?34:94)
+   return use('star',x,y,.81+i%3*.25)+oval(x-7,y+4,18,2,'#fffcd9',.76)
+  })+g(726,448,.74,each(6,i=>line('M-104 '+i*11+'Q0 '+(113+i*6)+' 104 '+i*11,['#ffae86','#ffe984','#fffcc6','#a0dfab','#93ede9','#bbb7e4'][i],10))+
+   each(13,i=>oval((i*113)%203-101,i*7,19+i*59%26,2.6,i%2?'#79bdb7':'#ffe6c6',.83)))+'</g>':''
   const tower=g(333,208,.65,each(3,i=>g(0,-i*49,1.05-i*.17,rect(-44,-9,88,54,'#644059')+
    each(5,n=>rect(-36+n*16,6,8,23,'#ffd68b',2))+use('eaves',-50,0)))+line('M0 -119V-161',ink,4)+dot(0,-151,6,'#ffd2a4'))
   let windows=0
@@ -133,6 +155,6 @@
    line('M-2 400L174 371M800 378L964 401','#875265',1.3)+
    each(5,j=>line('M'+(15+(i%2)*11+j*34)+' '+(389-j*5)+'l2 15M'+(815+(i%2)*11+j*35)+' '+(365+j*5)+'l-1 17','#875265',2))))
   const area=compact?'0 127 960 240':'0 0 960 540'
-  return '<svg xmlns="http://www.w3.org/2000/svg" class="laneView '+(active?'laneOn':'laneOff')+(compact?' laneThin':'')+'" role="img" aria-label="桃花巷百窗全景，'+(active?'沿岸'+windows+'扇窗依次亮起，桃夭和米兜同舟赏灯':'月上石桥，沿岸尚未亮灯')+'" viewBox="'+area+'" preserveAspectRatio="xMidYMid slice" stroke-linecap="round" stroke-linejoin="round"><defs>'+defs+'</defs>'+sky+tower+water+street+shore+eaves+bridge+fireflies+flowers+boat+willow+peach+'</svg>'
+  return '<svg xmlns="http://www.w3.org/2000/svg" class="laneView '+(active?'laneOn':'laneOff')+(compact?' laneThin':'')+(sunny?' laneSunny':'')+'" role="img" aria-label="'+(sunny?'雨过桃花巷，桃夭和米兜同舟寻虹':'桃花巷百窗全景，'+(active?'沿岸'+windows+'扇窗依次亮起，桃夭和米兜同舟赏灯':'月上石桥，沿岸尚未亮灯'))+'" viewBox="'+area+'" preserveAspectRatio="xMidYMid slice" stroke-linecap="round" stroke-linejoin="round"><defs>'+defs+'</defs>'+sky+tower+water+ripples+street+shore+eaves+bridge+fireflies+flowers+boat+willow+peach+'</svg>'
  }
 })()

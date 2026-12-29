@@ -178,7 +178,7 @@ const continuing=challenge.used>0||Object.keys(s.progress).length>0
 const oldRound=s.route?.span===60||(s.route?.edition===2&&s.orders>=60&&continuing)
 // 累计交单号、已走完的主线关数与当前关卡分开记。保留旧循环的未完单，交付后接首个未玩新关。
 const oldPath=s.route||{}
-const former=legacy?12:oldRound?60:[100,120,140,160,180,200,220,240,260,280,300,320,340,360,380].includes(oldPath.span)?Math.min(oldPath.span,total):100
+const former=legacy?12:oldRound?60:[100,120,140,160,180,200,220,240,260,280,300,320,340,360,380,400].includes(oldPath.span)?Math.min(oldPath.span,total):100
 const frontier=Math.min(s.orders,former,oldPath.edition===4&&oldPath.frontier?nat(oldPath.frontier):s.orders)
 const previous=oldPath.edition===4&&oldPath.cursor?Math.min(s.orders,nat(oldPath.cursor)):s.orders
 const hold=former<total&&previous>=former&&(continuing||s.dispatch.pick!==0||!!s.mido?.used)
@@ -255,9 +255,9 @@ function showRoute(page=Math.floor(route.cursor/4)){
   '<div class="buttons">'+(page?tool('prevPage','上一章'):'')+main('resumeRoute','回第 '+(route.cursor+1)+' 关')+(page<(Math.floor(last/(range/4))+1)*(range/4)-1?tool('nextPage','下一章'):'')+'</div>')
  $('.stops').after($('#resumeRoute').parentElement)
  if(base%range>=200){
-  const trial=201+20*Math.floor((base%range-200)/20)
+  const trial=base%range===396?400:201+20*Math.floor((base%range-200)/20)
   const b=document.createElement('button')
-  b.className='soft';b.id='kwTrial';b.textContent='免费试学 · '+['两碗趁热','翻面竹筛','引水过花畦','穿梭送布','全巷开张','小黄伞','四叶水车','双生邮戳','两味分笼'][(trial-201)/20]
+  b.className='soft';b.id='kwTrial';b.textContent='免费试学 · '+(trial===400?'归伞开巷':['两碗趁热','翻面竹筛','引水过花畦','穿梭送布','全巷开张','小黄伞','四叶水车','双生邮戳','两味分笼','水车送米'][(trial-201)/20])
   b.onclick=()=>window.previewRoute(()=>showRoute(page),trial)
   $('.routeGift').before(b)
  }
@@ -504,7 +504,7 @@ function collectOrder(counts,combo,hits=[],after){
  }
  const stamps=left()>=par()?2:1
  const bloom=route.picked.length===flowers().length
- const milestone=route.frontier<=stage()&&stage()>=200&&(stage()+1)%20===0?['月牙的手写价牌 · 点心窗的街坊回忆里可挂','小熊猫竹筛架','滴水小风铃','绣金燕尾帘边','桃花巷百窗全景'][Math.floor((stage()-200)/20)]:''
+ const milestone=route.frontier<=stage()&&stage()>=200&&(stage()+1)%20===0?['月牙的手写价牌 · 点心窗的街坊回忆里可挂','小熊猫竹筛架','滴水小风铃','绣金燕尾帘边','桃花巷百窗全景','','','','','雨过桃花巷'][Math.floor((stage()-200)/20)]:''
  if(milestone&&stage()===219)s.kiosk.sign=true
  const firstLights=stage()===199&&route.frontier<200
  const continued=route.span<total,cleared=route.cursor+1,stars=stamps+Number(bloom),chest=cleared%4===0
@@ -526,7 +526,7 @@ function collectOrder(counts,combo,hits=[],after){
  sfx('win')
  if(s.orders===12){ending(fee+extra+bonus,guest,stamps,result);mido.after();return}
  const title=continued?'旧单送达 · 新章开启':route.cursor%total===0?chapters.at(-1)+' · 全程通关':s.orders%4===0&&s.orders<=12?tales[s.orders/4][0]:'第 '+cleared+' 关通过'
- const story=(milestone&&cleared===300?window.laneView(true)+'<p>在米铺点店匾，选「百窗全景」换外景。</p>':'')+(milestone?'<p class="kwQuote">首通礼 · '+milestone+'</p>':'')+(firstLights?'<p class="quote" id="ftPrize">百家灯火亮啦！在长桌饭分工时切换夜景，收一张灯下合照。</p>':'')+([60,68,76].includes(stage())||stage()>=100&&stage()%20===0?rules(stage()):'')+(s.orders%4===0&&s.orders<=12?'<p>'+tales[s.orders/4][1]+'</p>':'')
+ const story=(milestone?'<p class="kwQuote">首通礼 · '+milestone+'</p>':'')+(milestone&&cleared===400?window.laneView(true,false,true)+'<p>在米铺点店匾或门边伞架，选「百窗全景」换上雨过桃花巷。</p>':milestone&&cleared===300?window.laneView(true)+'<p>在米铺点店匾，选「百窗全景」换外景。</p>':'')+(firstLights?'<p class="quote" id="ftPrize">百家灯火亮啦！在长桌饭分工时切换夜景，收一张灯下合照。</p>':'')+([60,68,76].includes(stage())||stage()>=100&&stage()%20===0?rules(stage()):'')+(s.orders%4===0&&s.orders<=12?'<p>'+tales[s.orders/4][1]+'</p>':'')
  const lead=(!s.home.level&&s.orders===1)?'<div class="houseLead">'+alley.houseIcon+' 攒够 20 文啦，点左上「小家」能盖房。</div>':''
  popup(alley.face(guest)+heading(title)+result+'<br><b>'+name+'送到了'+guest.name+'手上</b><p class="quote">「'+guest.reply+'」</p><div class="g-line">花印 +'+stamps+' · 好感 +1　'+farmstead.friendship(s,guest.id)+'</div><div class="reward">'+icon('coin')+' +'+(fee+extra+bonus)+(extra?'（含连消 '+extra+'）':'')+shot('bag')+' 米袋补给 +2 次</div>'+story+tip+lead+'<p>'+tool('nextPick','自选下一单 ›')+'</p>'+main('more',(route.cursor%total===0?'新一轮':'下一关')+' · '+current().name))
  $('#nextPick').onclick=mido.choose
@@ -864,6 +864,7 @@ $('#settings').onclick=guide
 window.needle=window.mountNeedle({s,art,popup,save,heading,shot,sfx,head,hide})
 s.bazaar=window.readBazaar(s)
 window.mountMorningGallery(s)
+window.rainHome.init(s)
 const delivery=window.delivery=window.mountDelivery({s,art,icon,names,shot,go,head,mode:()=>mode,popup,heading,hide,pay,sfx,save,main,tool,sell,lesson,note,refresh:()=>engine?.refreshSupply?.(),changeSpot:()=>engine?.changeSpot?.()})
 const mido=window.midoShop({go,
  refreshLook(){if(mode===3){category='全';selected=s.suit;closet(true)}else head()},
@@ -894,6 +895,7 @@ window.townDay=window.townClock.mount({...windowApi,icon})
 window.umbrella.slots.push(['rainPound','米兜捣糍粑',window.pound])
 window.umbrella.slots.push(['rainRelay','街坊借伞记',window.relay])
 window.umbrella.slots.push(['rainStall','雨棚小摊',window.rainStall])
+window.umbrella.slots.push(['rainHome','听雨廊',window.rainHome])
 window.rainDesk=window.umbrella.mount({...windowApi,icon})
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:8)

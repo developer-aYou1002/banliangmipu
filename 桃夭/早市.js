@@ -64,7 +64,8 @@
    const look=x.look&&team.includes(5)?window.readSewing({...v,sewing:{...v.sewing,sets:[x.look]}}).sets[0]:null
    return {t:x.t,main:x.main,team,sales,look}
   }
-  return {won,street:!!b.street,run:read(b.run,false),last:read(b.last,true),rounds:num(b.rounds,999999)}
+  const sunny=b.sunny===true&&!b.street&&v.route?.edition===4&&v.route.frontier>=400&&v.orders>=400
+  return {won,street:!!b.street,...(sunny?{sunny:true}:{}),run:read(b.run,false),last:read(b.last,true),rounds:num(b.rounds,999999)}
  }
  window.mountBazaar=api=>{
   const {s,popup,heading,shot,hide,save,pay,sfx,art}=api,b=s.bazaar
@@ -96,18 +97,39 @@
     const el=document.createElement('button')
     el.className='bzLink';el.id=id;el.innerHTML=label+'<strong>›</strong>';root.prepend(el);el.onclick=fn
    }
-   if(finished())link('bzLane','百窗全景 <small>'+(b.street?'已挂上':'换个外景')+'</small>',()=>lane(ret))
+   if(finished())link('bzLane','百窗全景 <small>'+(b.sunny?'雨过桃花巷':b.street?'百窗夜景':'换个外景')+'</small>',()=>lane(ret))
    if(eligible())link('bzMenu','开窗日 <small>'+(b.run?themes[b.run.t]+' · 续摊 '+b.run.sales.length+'/3':'办早市 · 街景 '+bits(b.won)+'/3')+'</small>',()=>open(ret))
   }
   function paint(){
    const room=$('.dnRoom')
    if(!room)return
    room.querySelector('.laneStrip')?.remove()
-   if(finished()&&b.street)room.insertAdjacentHTML('afterbegin','<div class="laneStrip">'+window.laneView(true,true)+'</div>')
+   if(finished()&&(b.street||b.sunny))room.insertAdjacentHTML('afterbegin','<div class="laneStrip">'+window.laneView(true,true,!!b.sunny)+'</div>')
   }
-  function lane(ret){
+  function lane(ret,fromRack=false){
    if(!finished())return
-   page('桃花巷百窗全景',window.laneView(true)+text('每一盏都是街坊为你亮的灯。')+row(btn('back','回店匾'),btn('toggle',b.street?'换回白天':'挂上夜景',true)),{
+   const leave=btn('back',fromRack?'回伞架':'回店匾')
+   // 先在大图上看两种景色。只有选定时才改进度，关掉或返回不动米铺。
+   if(s.route.frontier>=400){
+    function hang(kind){
+     b.street=kind==='night'
+     if(kind==='sunny')b.sunny=true
+     else delete b.sunny
+     save();paint();hide()
+    }
+    function preview(sunny){
+     const active=sunny?b.sunny:b.street
+     page(sunny?'雨过桃花巷':'桃花巷百窗夜景',window.laneView(true,false,sunny)+
+      text(sunny?'桃夭弯下腰，河里也藏着一道小彩虹。':'每一盏都是街坊为你亮的灯。')+
+      row(btn('sunny','雨过桃花巷',sunny),btn('night','百窗夜景',!sunny))+
+      row(leave,btn('day','换回白天',false,!(b.street||b.sunny)),btn('hang',active?'已挂上':'挂到米铺',!active,active)),{
+       back:ret,sunny:()=>preview(true),night:()=>preview(false),day:()=>hang('day'),hang:()=>hang(sunny?'sunny':'night')
+      },sunny?1:0)
+    }
+    preview(!b.street)
+    return
+   }
+   page('桃花巷百窗全景',window.laneView(true)+text('每一盏都是街坊为你亮的灯。')+row(leave,btn('toggle',b.street?'换回白天':'挂上夜景',true)),{
     back:ret,toggle(){b.street=!b.street;save();paint();hide()}
    })
   }
@@ -243,6 +265,6 @@
    })
    page('开窗日 · 街景册',row(...cards)+(b.won===7?row(btn('all','窗边群像 ›',true)):text('三场都办过，月牙还有一个小秘密。'))+row(btn('back','回到早市')),actions)
   }
-  return {menu,paint,open,postcard:window.morningArt}
+  return {menu,paint,open,lane,postcard:window.morningArt}
  }
 })()

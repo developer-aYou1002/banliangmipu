@@ -253,6 +253,7 @@ window.alley=(()=>{
    tray.innerHTML='<div id="yardTabs">'+groups.map((name,i)=>'<button data-room="'+i+'" aria-pressed="'+(tab===i)+'">'+name+'</button>').join('')+'</div><div id="yardCards" data-kind="'+tab+'">'+cards+'</div>'
    for(const b of tray.querySelectorAll('[data-room]'))b.onclick=()=>changeTab(+b.dataset.room)
    window.cozyRoom.yard($('#yardTabs'))
+   window.rainHome.yard($('#yardTabs'))
    for(const b of tray.querySelectorAll('[data-pick]'))b.onclick=()=>{
     const id=+b.dataset.pick
     if(building&&id>h.level+1){note('先盖桃花小筑，再添一层小楼');return}
