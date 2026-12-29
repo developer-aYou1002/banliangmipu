@@ -1,0 +1,63 @@
+/* 柜台上方的小天牌。避开中间的招牌和右侧晚市。 */
+#dining .dnTop #dnLedger{max-width:16.6cqw;padding-inline:1.3cqw;gap:.45cqw;font-size:3.2cqw}
+#dnLedger svg{flex-shrink:0}
+.dnTop #townEntry{position:absolute;left:20.8%;width:12.6cqw;height:10.7cqw;flex-direction:column;gap:0;padding:0;border-radius:3.8cqw;background:linear-gradient(#fffee8,#ffe1a7);font:900 3cqw/1.12 var(--kai);color:#854122}
+#townEntry svg{height:5.3cqw;width:6cqw}
+[data-period="3"] #townEntry{background:linear-gradient(#485a87,#303a67);color:#fff0ae}
+.sdEditing #townEntry{visibility:hidden}
+.tcSky{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1;transition:background .45s}
+.tcP0{background:linear-gradient(140deg,#ffe19c3d,transparent 54%)}
+.tcP1{background:radial-gradient(ellipse at 50% 12%,#fff7d135,transparent 72%)}
+.tcP2{background:linear-gradient(130deg,#ca41455c,#ffb34461 46%,#aa3c5518)}
+.tcP3{background:radial-gradient(ellipse at 46% 77%,#ffcb611a,#35295390 68%,#171339c4)}
+.tcP3:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 25% 28% at 8% 35%,#ffb71e80,transparent),radial-gradient(ellipse 40% 38% at 84% 64%,#ffa22a63,transparent)}
+.tcW1 b,.tcW2 b,.tcW3 b{position:absolute;inset:0;background:linear-gradient(#39629745,#b5dded21,transparent)}
+.tcW2 b{background:linear-gradient(165deg,transparent 14%,#d2f3ea80 41%,transparent 69%)}
+.tcSky i{width:.43cqw;height:3.5cqw;background:#e2f5ffbb;position:absolute;border-radius:20px;transform:rotate(12deg)}
+.tcW3 i{width:1.25cqw;height:1.25cqw;background:#fff;box-shadow:0 0 1cqw #fff}
+/* 雨雪和雾只留在窗外，避免越过窗棂落到柜台上。 */
+.tcAir{position:absolute;inset:0;overflow:hidden}
+.dnRoom .tcAir{inset:13% 2% 46%;border-radius:3%}
+#dining[data-stage="0"] .tcAir{inset:22% 34% 51% 21%}
+.tcP3 .tcAir{background:linear-gradient(#151a54b5,#5a538675)}
+#townEntry[data-gift]:after{content:attr(data-gift);position:absolute;top:109%;left:-3cqw;white-space:nowrap;padding:.9cqw 2cqw;font:700 3.45cqw/1.4 var(--kai);color:#fffde0;background:#26634f;border-radius:3cqw;border:.4cqw solid #efd389;pointer-events:none}
+#townEntry[data-gift]{z-index:7}
+.tcP3 .tcAir:after{content:"";position:absolute;left:65%;top:13%;width:5cqw;height:5cqw;border-radius:50%;background:#fff6bd;box-shadow:0 0 3cqw #fff6bd}
+.dnRoom .tcSky i{opacity:.76}
+@media(prefers-reduced-motion:no-preference){
+ .tcSky i{animation:tcRain 1.4s linear infinite}
+ .tcW3 i{animation:tcFall 4.8s ease-in-out infinite}
+ .tcW2 b{animation:tcMist 7s ease-in-out infinite alternate}
+}
+@keyframes tcRain{from{translate:2cqw -7cqw;opacity:0}28%,63%{opacity:.8}to{translate:-3cqw 18cqw;opacity:0}}
+@keyframes tcFall{0%{translate:-2cqw -9cqw;opacity:0}45%{translate:4cqw 6cqw;opacity:1}to{translate:-3cqw 23cqw;opacity:0}}
+@keyframes tcMist{to{transform:translateX(7%) scale(1.2);opacity:.6}}
+#townHall{font-size:3.55cqw}
+.tcScene{border:.6cqw solid #9d5729;position:relative;isolation:isolate;border-radius:4cqw;overflow:hidden;height:40cqw;background-size:cover;background-position:50% 59%;text-align:left}
+.tcScene>strong{display:flex;align-items:center;gap:1cqw;position:absolute;top:2.2cqw;left:2.2cqw;background:#533523ea;color:#fff3cf;padding:.7cqw 2.1cqw;border-radius:5cqw;font-size:3.25cqw}
+.tcScene>strong svg{width:5cqw;height:5cqw}
+.tcScene>div:not(.tcSky){position:absolute;bottom:0;right:0;width:45%;height:96%;filter:drop-shadow(0 .65cqw .65cqw #703f2377)}
+.tcScene .peActor{width:100%;height:100%}
+.tcScene>span{position:absolute;width:53%;bottom:3cqw;left:2cqw;padding:1.9cqw 2.3cqw;background:#fff9e9f7;border-radius:3cqw;border:.4cqw solid #ad6234;line-height:1.4}
+.tcScene>span b{display:block;color:var(--tea);margin-bottom:.5cqw}
+.tcExtras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6cqw;margin-top:2.5cqw}
+.tcExtras:empty{display:none}
+.tcExtras button{flex-direction:column;background:linear-gradient(#368a7b,#206457);color:#fffce1;border:.55cqw solid #6d4323;border-radius:2.9cqw;box-shadow:inset 0 0 0 .4cqw #f8d484,0 .6cqw #9d6130;min-height:13.5cqw;padding:1.4cqw .4cqw;gap:.3cqw;font-size:4cqw}
+.tcExtras button:only-child{grid-column:span 2}
+.tcExtras button:nth-child(2n){background:linear-gradient(#b65732,#9e4025)}
+.tcExtras small{font-size:3cqw;color:#fff0c4}
+.tcLine,.tcHours,.tcPaper{display:flex;align-items:center;justify-content:space-between}
+.tcLine{margin:2.2cqw 0 1.2cqw;font:900 4cqw/1.4 var(--kai)}
+.tcLine span{font:700 3.3cqw sans-serif;color:#26685c}
+.tcHours{gap:1cqw}
+.tcHours button{position:relative;flex:1;display:block;background:#fff7de;border:.45cqw solid #dfac70;border-radius:3cqw;font-size:3.25cqw;padding:1.2cqw .1cqw;line-height:1.38;color:#844720}
+.tcHours button[aria-pressed=true]{border-color:#3b8775;background:#e1f3d8;box-shadow:0 .6cqw #347663}
+.tcHours svg{display:block;width:13.8cqw;height:13.8cqw;margin:0 auto .7cqw}
+.tcHours b{display:block}
+.tcHours em{position:absolute;right:-.4cqw;top:-.4cqw;background:#257366;color:white;border-radius:50%;width:4.6cqw;font-style:normal}
+.tcPaper{font-size:3.5cqw;background:#fff8e2;border-radius:3cqw;line-height:1.48;text-align:left;padding:1.65cqw 2cqw;gap:1cqw;margin:2cqw auto}
+.tcPaper b{color:#a54829}
+#townAuto{white-space:nowrap;min-width:21cqw;min-height:10.3cqw;border-radius:2.3cqw;background:#ffdb95;color:#7f3c21;font-size:3.45cqw;border:.35cqw solid #bf7742}
+#townAuto[aria-pressed=true]{background:#276c5b;color:#fffad5}
+.tcInfo{min-height:10.4cqw;line-height:1.46;font-size:3.45cqw}
+#townHall .buttons button{padding:0;font-size:4.1cqw}

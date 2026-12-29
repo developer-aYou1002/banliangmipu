@@ -1,0 +1,81 @@
+// BROWSER=webkit 或 chrome；REDUCED=1。只在独立存储中从新档操作。
+'use strict'
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
+const {pathToFileURL}=require('node:url'),pw=require('playwright-core')
+const wk=process.env.BROWSER==='webkit'
+const file=process.argv[2]||path.join(__dirname,'../桃夭/半两米铺.html')
+async function run(){
+ const b=await (wk?pw.webkit.launch({headless:true}):pw.chromium.launch({headless:true,channel:'chrome'}))
+ try{
+  const p=await b.newPage({viewport:wk?{width:320,height:568}:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:process.env.REDUCED?'reduce':'no-preference'})
+  const errors=[]
+  p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
+  p.setDefaultTimeout(9500)
+  const one=q=>p.locator(q),tap=q=>one(q).tap(),txt=q=>one(q).innerText()
+  const read=()=>p.evaluate(()=>JSON.parse(localStorage['miban-shop.v1']))
+  const phase=n=>one('#dining[data-phase="'+n+'"]').waitFor()
+  const wait=n=>p.waitForTimeout(n)
+  const snap=async n=>{if(!process.env.EVIDENCE)return
+   fs.mkdirSync(process.env.EVIDENCE,{recursive:true})
+   await wait(355);await p.screenshot({path:path.join(process.env.EVIDENCE,n+'.png')})
+  }
+  const action=()=>tap('#dnAct'),item=n=>one('#dnPrep button').filter({hasText:n}).tap()
+  await p.goto(/^https?:/.test(file)?file:pathToFileURL(path.resolve(file)).href,{timeout:90000})
+  await phase('order');await snap('晨间')
+  await tap('#townEntry');await snap('作息')
+  assert.match(await txt('#townHall'),/清晨/)
+  await tap('[data-hour="3"]');assert.match(await txt('#townStory'),/阿笼/)
+  await tap('#townAuto');await tap('#townExit')
+  for(let i=0;i<3;i++){
+   const queue=Number(await one('.dnQueue').getAttribute('data-guest'))
+   await action();await phase('prep')
+   const hint=await txt('#dnHint')
+   for(const title of await one('#dnPrep button').allTextContents())if(hint.includes(title.trim()))await item(title.trim())
+   await phase('ready');await action();await phase('bill');await action();await phase('order')
+   assert.equal((await read()).dining.seats[0].guest,queue)
+   if(!i){
+    await tap('#townEntry');assert.match(await txt('#townStory'),/露水花签/)
+    await snap('小满来信');await tap('#townExit')
+   }
+  }
+  const mid=await read()
+  assert.equal(mid.daybook.tick,1)
+  assert.equal(mid.daybook.stamps,1)
+  assert.equal(mid.coins,60)
+  await snap('午间雨')
+  await action();await phase('prep')
+  const hint=await txt('#dnHint')
+  const items=(await one('#dnPrep button').allTextContents()).filter(n=>hint.includes(n.trim()))
+  await item(items[0])
+  const old=await read(),guest=await one('.dnQueue').getAttribute('data-guest')
+  await tap('#townEntry')
+  await tap('#townRest');await tap('#townExit');await snap('黄昏')
+  await tap('#townEntry');await tap('#townRest');await tap('#townExit');await snap('薄雾夜')
+  await p.reload({waitUntil:'domcontentloaded'});await phase('prep')
+  const after=await read()
+  assert.deepEqual(after.dining,old.dining);assert.equal(after.daybook.tick,3)
+  assert.equal(after.coins,old.coins)
+  assert.equal(await one('.dnQueue').getAttribute('data-guest'),guest)
+  await item(items[1]);await phase('ready');await action();await phase('bill')
+  await action();await phase('order')
+  assert.equal((await read()).coins,78)
+  await tap('#townEntry');await tap('#townRest')
+  assert.match(await txt('#townHall'),/第 2 天/)
+  await tap('#townExit');await tap('#dnHome');await tap('#restoreYard');await phase('order')
+  assert.equal((await read()).daybook.tick,4)
+  // 已排在前面的顾客进店后，阿婆会赶在普通轮次的阿翎之前到店。
+  await tap('#townEntry');await tap('#townRest');await tap('#townExit')
+  const held=await one('.dnQueue').getAttribute('data-guest')
+  assert.equal(held,'2')
+  await action();await phase('prep')
+  const order=await txt('#dnHint')
+  for(const n of await one('#dnPrep button').allTextContents())if(order.includes(n.trim()))await item(n.trim())
+  await phase('ready');await action();await phase('bill');await action();await phase('order')
+  assert.equal((await read()).dining.seats[0].guest,2)
+  assert.equal(await one('.dnQueue').getAttribute('data-guest'),'0')
+  await snap('午间优先迎客')
+  assert.deepEqual(errors,[])
+  console.log('通过',wk?'WebKit':'Chrome','接待五单、优先迎客、时辰笺、自然转场、半单休息续做、候位保留、第 2 天、回家返铺')
+ }finally{await b.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

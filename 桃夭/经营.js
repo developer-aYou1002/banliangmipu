@@ -38,7 +38,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  const bonds=window.neighborBonds.mount({s,root,art,save,heading,popup,hide,sfx})
  function waiting(){
   // 哪一桌先空出来，就把这份候位单交给它。避开在座的街坊和菜品。
-  let guest=bonds.waiting()??(d.next+1)%4,recipe=(d.next+3*m.level)%(3+3*m.level)
+  let guest=bonds.waiting()??window.townClock.prefer(s)??(d.next+1)%4,recipe=(d.next+3*m.level)%(3+3*m.level)
   while(d.seats.some(t=>t.guest===guest))guest=(guest+1)%4
   while(d.seats.some(t=>t.recipe===recipe))recipe=(recipe+1)%(3+3*m.level)
   return ticket(guest,recipe)
@@ -109,6 +109,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    '<div class="dnDock"><button id="dnHome">'+alley.houseIcon+'小家</button><button id="dnSuit">'+shot('dress')+'衣橱</button><button id="dnAct"></button><button id="dnPlay">'+shot('basket')+'闯关</button><button id="dnShop">'+shot('book')+'铺务</button></div>'
   const room=find('.dnRoom')
   bonds.connect(room)
+  window.townDay.bind(room)
   window.alleyBook.mount(room)
   window.kiosk.mount(room)
   window.loft.shop(room)
@@ -188,6 +189,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  function hud(){
   today()
   identity.hud()
+  window.townDay.paint(root)
   window.alleyBook.hud()
   window.kiosk.hud()
   find('#dnLedger span').textContent=s.coins
@@ -387,6 +389,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    const message=regular.record(t)
    v.review=identity.record(t)||message
    const nextSeat=waiting()
+   window.townClock.settle(s,t)
    d.served++;d.today++;d.income+=v.paid;d.stars+=3-t.miss
    if(!t.miss)d.perfect++
    // 收款和换单在同一次存档完成，离店动画仅展示上一位客人。

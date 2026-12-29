@@ -52,6 +52,7 @@ s.dispatch={
 }
 specials.init(s)
 window.neighborBonds.init(s)
+window.townClock.init(s)
 farmstead.init(s)
 freshKitchen.init(s)
 nightMarket.init(s)
@@ -876,6 +877,7 @@ window.cook=window.cookClub({...windowApi,lesson,refresh:()=>engine?.refreshLess
 window.loft=window.loftHouse(windowApi)
 window.sewing=window.tailorShop({...windowApi,wardrobe(){category='全';selected=s.suit;closet(true)}})
 window.bazaar=window.mountBazaar(windowApi)
+window.townDay=window.townClock.mount({...windowApi,icon})
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:8)
 window.addEventListener('hashchange',()=>{

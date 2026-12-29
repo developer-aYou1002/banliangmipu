@@ -3313,6 +3313,70 @@ svg.iceCup{display:block;width:12cqw;height:12cqw;margin:auto;flex:none}
 .bondPairs .bondProgress{height:1.2cqw;background:#eed8b3;width:65%;margin:.7cqw auto 0;border-radius:2cqw;overflow:hidden;display:block}
 .bondProgress i{display:block;height:100%;background:#eb8161;border-radius:2cqw}
 .bondNote .bondMore{display:block;font-size:3.2cqw;font-weight:600}
+
+/* 柜台上方的小天牌。避开中间的招牌和右侧晚市。 */
+#dining .dnTop #dnLedger{max-width:16.6cqw;padding-inline:1.3cqw;gap:.45cqw;font-size:3.2cqw}
+#dnLedger svg{flex-shrink:0}
+.dnTop #townEntry{position:absolute;left:20.8%;width:12.6cqw;height:10.7cqw;flex-direction:column;gap:0;padding:0;border-radius:3.8cqw;background:linear-gradient(#fffee8,#ffe1a7);font:900 3cqw/1.12 var(--kai);color:#854122}
+#townEntry svg{height:5.3cqw;width:6cqw}
+[data-period="3"] #townEntry{background:linear-gradient(#485a87,#303a67);color:#fff0ae}
+.sdEditing #townEntry{visibility:hidden}
+.tcSky{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1;transition:background .45s}
+.tcP0{background:linear-gradient(140deg,#ffe19c3d,transparent 54%)}
+.tcP1{background:radial-gradient(ellipse at 50% 12%,#fff7d135,transparent 72%)}
+.tcP2{background:linear-gradient(130deg,#ca41455c,#ffb34461 46%,#aa3c5518)}
+.tcP3{background:radial-gradient(ellipse at 46% 77%,#ffcb611a,#35295390 68%,#171339c4)}
+.tcP3:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 25% 28% at 8% 35%,#ffb71e80,transparent),radial-gradient(ellipse 40% 38% at 84% 64%,#ffa22a63,transparent)}
+.tcW1 b,.tcW2 b,.tcW3 b{position:absolute;inset:0;background:linear-gradient(#39629745,#b5dded21,transparent)}
+.tcW2 b{background:linear-gradient(165deg,transparent 14%,#d2f3ea80 41%,transparent 69%)}
+.tcSky i{width:.43cqw;height:3.5cqw;background:#e2f5ffbb;position:absolute;border-radius:20px;transform:rotate(12deg)}
+.tcW3 i{width:1.25cqw;height:1.25cqw;background:#fff;box-shadow:0 0 1cqw #fff}
+/* 雨雪和雾只留在窗外，避免越过窗棂落到柜台上。 */
+.tcAir{position:absolute;inset:0;overflow:hidden}
+.dnRoom .tcAir{inset:13% 2% 46%;border-radius:3%}
+#dining[data-stage="0"] .tcAir{inset:22% 34% 51% 21%}
+.tcP3 .tcAir{background:linear-gradient(#151a54b5,#5a538675)}
+#townEntry[data-gift]:after{content:attr(data-gift);position:absolute;top:109%;left:-3cqw;white-space:nowrap;padding:.9cqw 2cqw;font:700 3.45cqw/1.4 var(--kai);color:#fffde0;background:#26634f;border-radius:3cqw;border:.4cqw solid #efd389;pointer-events:none}
+#townEntry[data-gift]{z-index:7}
+.tcP3 .tcAir:after{content:"";position:absolute;left:65%;top:13%;width:5cqw;height:5cqw;border-radius:50%;background:#fff6bd;box-shadow:0 0 3cqw #fff6bd}
+.dnRoom .tcSky i{opacity:.76}
+@media(prefers-reduced-motion:no-preference){
+ .tcSky i{animation:tcRain 1.4s linear infinite}
+ .tcW3 i{animation:tcFall 4.8s ease-in-out infinite}
+ .tcW2 b{animation:tcMist 7s ease-in-out infinite alternate}
+}
+@keyframes tcRain{from{translate:2cqw -7cqw;opacity:0}28%,63%{opacity:.8}to{translate:-3cqw 18cqw;opacity:0}}
+@keyframes tcFall{0%{translate:-2cqw -9cqw;opacity:0}45%{translate:4cqw 6cqw;opacity:1}to{translate:-3cqw 23cqw;opacity:0}}
+@keyframes tcMist{to{transform:translateX(7%) scale(1.2);opacity:.6}}
+#townHall{font-size:3.55cqw}
+.tcScene{border:.6cqw solid #9d5729;position:relative;isolation:isolate;border-radius:4cqw;overflow:hidden;height:40cqw;background-size:cover;background-position:50% 59%;text-align:left}
+.tcScene>strong{display:flex;align-items:center;gap:1cqw;position:absolute;top:2.2cqw;left:2.2cqw;background:#533523ea;color:#fff3cf;padding:.7cqw 2.1cqw;border-radius:5cqw;font-size:3.25cqw}
+.tcScene>strong svg{width:5cqw;height:5cqw}
+.tcScene>div:not(.tcSky){position:absolute;bottom:0;right:0;width:45%;height:96%;filter:drop-shadow(0 .65cqw .65cqw #703f2377)}
+.tcScene .peActor{width:100%;height:100%}
+.tcScene>span{position:absolute;width:53%;bottom:3cqw;left:2cqw;padding:1.9cqw 2.3cqw;background:#fff9e9f7;border-radius:3cqw;border:.4cqw solid #ad6234;line-height:1.4}
+.tcScene>span b{display:block;color:var(--tea);margin-bottom:.5cqw}
+.tcExtras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6cqw;margin-top:2.5cqw}
+.tcExtras:empty{display:none}
+.tcExtras button{flex-direction:column;background:linear-gradient(#368a7b,#206457);color:#fffce1;border:.55cqw solid #6d4323;border-radius:2.9cqw;box-shadow:inset 0 0 0 .4cqw #f8d484,0 .6cqw #9d6130;min-height:13.5cqw;padding:1.4cqw .4cqw;gap:.3cqw;font-size:4cqw}
+.tcExtras button:only-child{grid-column:span 2}
+.tcExtras button:nth-child(2n){background:linear-gradient(#b65732,#9e4025)}
+.tcExtras small{font-size:3cqw;color:#fff0c4}
+.tcLine,.tcHours,.tcPaper{display:flex;align-items:center;justify-content:space-between}
+.tcLine{margin:2.2cqw 0 1.2cqw;font:900 4cqw/1.4 var(--kai)}
+.tcLine span{font:700 3.3cqw sans-serif;color:#26685c}
+.tcHours{gap:1cqw}
+.tcHours button{position:relative;flex:1;display:block;background:#fff7de;border:.45cqw solid #dfac70;border-radius:3cqw;font-size:3.25cqw;padding:1.2cqw .1cqw;line-height:1.38;color:#844720}
+.tcHours button[aria-pressed=true]{border-color:#3b8775;background:#e1f3d8;box-shadow:0 .6cqw #347663}
+.tcHours svg{display:block;width:13.8cqw;height:13.8cqw;margin:0 auto .7cqw}
+.tcHours b{display:block}
+.tcHours em{position:absolute;right:-.4cqw;top:-.4cqw;background:#257366;color:white;border-radius:50%;width:4.6cqw;font-style:normal}
+.tcPaper{font-size:3.5cqw;background:#fff8e2;border-radius:3cqw;line-height:1.48;text-align:left;padding:1.65cqw 2cqw;gap:1cqw;margin:2cqw auto}
+.tcPaper b{color:#a54829}
+#townAuto{white-space:nowrap;min-width:21cqw;min-height:10.3cqw;border-radius:2.3cqw;background:#ffdb95;color:#7f3c21;font-size:3.45cqw;border:.35cqw solid #bf7742}
+#townAuto[aria-pressed=true]{background:#276c5b;color:#fffad5}
+.tcInfo{min-height:10.4cqw;line-height:1.46;font-size:3.45cqw}
+#townHall .buttons button{padding:0;font-size:4.1cqw}
 </style>
 </head>
 <body>
@@ -15417,6 +15481,146 @@ window.friendKeepsake=(()=>{
  return {init,read,mount}
 })()
 
+// 一天四个时段。只在结清堂食或掌柜主动休息时走时，切后台不扣时间。
+;window.townClock=(()=>{
+ 'use strict'
+ const periods=['清晨','晌午','黄昏','入夜'],hosts=[1,0,3,2]
+ const light=['晴','小雨','晴','薄雾','薄雾','晴','小雨','晴','小雨','薄雾','晴','晴']
+ const notes=[
+  ['花铺开门，先把露水抖掉。','早上第一朵桃花，压在你的账本里啦。','露水花签'],
+  ['绣坊歇针，带孙女的绣样来。','小兔子绣了两只口袋，一边装针，一边装糖。','兔绣荷包'],
+  ['送完最后一封信，来歇歇翅膀。','最后一封是给你的。信封里藏着半片晚霞！','晚霞信封'],
+  ['系好末班船，循着灯火来吃饭。','每晚看见窗前这盏灯，我就知道快到家了。','归船灯']
+ ]
+ const weatherLines=['日头好，来晒一晒。','簌簌的雨声，听着真香。','闻着米香，雾里也找得着。','雪落满了肩，快烤烤火。']
+ const skies=['晴','小雨','薄雾','落雪']
+ const name=id=>window.alley.neighbors[id][0]
+ function read(raw){
+  if(raw===undefined)return {tick:0,meals:0,auto:false,met:-1,stamps:0,held:-1,turn:-1}
+  const {tick,meals,auto,met,stamps,held=-1,turn=-1}=raw
+  if(![tick,meals,met,stamps].every(Number.isSafeInteger)||tick<0||tick>1e9||meals<0||meals>2||
+    typeof auto!=='boolean'||met< -1||met>tick||stamps<0||stamps>15)throw Error('桃花巷时辰记录有误')
+  if(!Number.isSafeInteger(held)||held< -1||held>3||!Number.isSafeInteger(turn)||turn< -1)throw Error('候位信息有误')
+  return {tick,meals,auto,met,stamps,held,turn}
+ }
+ function init(s){
+  try{s.daybook=read(s.daybook)}catch{s.daybook=read()}
+ }
+ function now(s){
+  const {tick}=s.daybook,day=1+Math.floor(tick/4),phase=tick%4,season=Math.floor(tick/12)%4
+  const sky=light[(tick+season*2)%light.length]
+  return {tick,day,phase,period:periods[phase],season,weather:season===3&&(sky==='小雨'||tick%4===0)?'落雪':sky,guest:hosts[phase]}
+ }
+ // 约好同桌的客人先来。在座的菜、已显示的候位单均不重排。
+ function prefer(s){
+  const {tick,guest}=now(s),b=s.daybook
+  if(b.held>=0&&s.dining.served===b.turn&&s.dining.seats.length===1)return b.held
+  if(b.auto&&b.met!==tick&&!s.dining.seats.some(t=>t.guest===guest))return guest
+ }
+ function settle(s,t){
+  const b=s.daybook,c=now(s)
+  if(t.guest===c.guest){
+   b.met=c.tick
+   if(!(b.stamps>>c.phase&1)){
+    const e=document.getElementById('townEntry')
+    if(e){
+     e.dataset.gift=notes[c.phase][2]+' +1'
+     setTimeout(()=>{delete e.dataset.gift},2250)
+    }
+   }
+   b.stamps|=1<<c.phase
+  }
+  if(++b.meals===3){b.meals=0;b.tick++}
+ }
+ function skyIcon(c){
+  const dark=c.phase===3
+  const shapes=[
+   dark?'<path d="M27 3A18 18 0 1 0 43 29Q18 32 27 3" fill="#ffeb96"/>':'<path d="M24 2v5m0 34v5M2 24h5m34 0h5M8 8l4 4m24 24 4 4M8 40l4-4m24-24 4-4" stroke="#db8525"/><circle cx="24" cy="24" r="13" fill="#ffbd38"/>',
+   '<path d="M14 35l-3 7m13-7-3 7m13-7-3 7" stroke="#518faa"/>' ,
+   '<path d="M11 36h25M5 43h23" stroke="#698780"/>',
+   '<path d="M15 33v11m-5-8 10 6m0-6-10 6m23-9v11m-5-8 10 6m0-6-10 6" stroke="#6ba2ba"/>'
+  ]
+  const cloud=c.weather==='晴'?'':'<path d="M11 29C0 29 1 15 12 15C15 1 35 3 35 16C47 17 47 29 36 29Z" fill="#fffdf2" stroke="#537f90"/>'
+  return '<svg viewBox="0 0 48 48" stroke="#a75c20" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+shapes[skies.indexOf(c.weather)]+cloud+'</svg>'
+ }
+ // 画在掌柜与客人身后，只给窗外着色。静态模式仍然看得出天气。
+ function atmosphere(c){
+  const rain=c.weather==='小雨',snow=c.weather==='落雪'
+  const drops=(rain||snow)?Array.from({length:24},(_,i)=>'<i style="left:'+(i*37%100)+'%;top:'+(i*19%95)+'%;animation-delay:-'+(i*1.63%5)+'s"></i>').join(''):''
+  return '<div class="tcSky tcP'+c.phase+' tcW'+skies.indexOf(c.weather)+'" aria-hidden="true"><div class="tcAir"><b></b>'+drops+'</div></div>'
+ }
+ const slots=[]
+ function mount(api){
+  const {s,art,heading,popup,hide,save,sfx,refresh}=api,b=s.daybook
+  const $=id=>document.getElementById(id)
+  const extras=slots.map(([id,title,label,mod])=>({id,title,label,view:mod.mount(api)}))
+  const count=()=>hosts.filter((_,i)=>b.stamps>>i&1).length
+  function bind(room){
+   const entry=document.createElement('button')
+   entry.id='townEntry'
+   entry.setAttribute('aria-haspopup','dialog')
+   entry.onclick=()=>open()
+   room.querySelector('.dnTop').append(entry)
+   paint(room.parentNode)
+  }
+  function paint(root){
+   const e=root.querySelector('#townEntry')
+   if(!e||e.dataset.tick===String(b.tick))return
+   const c=now(s)
+   e.dataset.tick=c.tick
+   e.setAttribute('aria-label','桃花巷 · 第 '+c.day+' 天 · '+c.period+' · '+c.weather)
+   e.innerHTML=skyIcon(c)+'<span>桃花巷</span>'
+   const room=root.querySelector('.dnRoom')
+   room.querySelector('.tcSky')?.remove()
+   room.insertAdjacentHTML('afterbegin',atmosphere(c))
+   root.dataset.period=c.phase
+   root.dataset.weather=c.weather
+  }
+  function keepQueue(){
+   const next=document.querySelector('.dnQueue')
+   if(!next||s.dining.seats[0].guest===Number(next.dataset.guest))return
+   b.held=Number(next.dataset.guest);b.turn=s.dining.served
+  }
+  function open(message=''){
+   const c=now(s),n=c.phase,g=c.guest,met=b.met===b.tick
+   const table=s.dining.seats.some(t=>t.guest===g)
+   const line=met?'这顿饭吃得好暖和。':table?'我来啦！等我吃完，送你一份时辰笺。':notes[n][0]
+   const plan=hosts.map((id,i)=>'<button data-hour="'+i+'" aria-pressed="'+(i===n)+'">'+window.portraits[id]+'<span>'+periods[i]+'</span><b>'+name(id)+'</b>'+(b.stamps>>i&1?'<em>✓</em>':'')+'</button>').join('')
+   const links=extras.map(x=>'<button id="'+x.id+'"><strong>'+x.title+'</strong><small>'+(x.view.summary()||x.label)+' ›</small></button>').join('')
+   popup(heading('桃花巷')+'<section id="townHall">'+
+    '<div class="tcScene">'+atmosphere(c)+'<strong>'+skyIcon(c)+'第 '+c.day+' 天 · '+c.period+' · '+c.weather+'</strong><div>'+window.visitorSprites[g]+'</div><span><b>'+name(g)+'</b>'+line+'</span></div>'+
+    '<div class="tcExtras">'+links+'</div><div class="tcLine">街坊作息<span>时辰笺 '+count()+' / 4</span></div><div class="tcHours">'+plan+'</div>'+
+    '<div class="tcPaper" id="townStory" aria-live="polite"></div>'+
+    '<div class="tcInfo" role="status">'+(message||'再结 '+(3-b.meals)+' 单到'+periods[(n+1)%4]+'。歇一歇也能换时辰，手里的单会保留。')+'</div>'+
+    '<div class="buttons"><button class="soft" id="townRest">歇到'+periods[(n+1)%4]+'</button><button class="primary" id="townExit">回米铺</button></div></section>')
+   const hall=$('townHall')
+   hall.querySelector('.tcScene').style.backgroundImage='url("'+art['dining'+s.mido.level]+'")'
+   function preview(i){
+    const done=b.stamps>>i&1
+    for(const btn of hall.querySelectorAll('[data-hour]'))btn.setAttribute('aria-pressed',String(+btn.dataset.hour===i))
+    $('townStory').innerHTML='<div><b>'+(done?notes[i][2]:periods[i]+' · '+name(hosts[i]))+'</b><br>'+(done?notes[i][1]:'在'+periods[i]+'给'+name(hosts[i])+'结账，收下「'+notes[i][2]+'」。')+'</div>'+
+     '<button id="townAuto" aria-pressed="'+b.auto+'">'+(b.auto?'按时迎客 ✓':'按时迎客')+'</button>'
+    $('townAuto').onclick=()=>{
+     keepQueue();b.auto=!b.auto;save();sfx('tap')
+     preview(i)
+     hall.querySelector('.tcInfo').textContent=b.auto?'已开启。下一次空位优先迎接当时的街坊，已排队和约饭的客人先来。':'已恢复平常顺序，堂食和已经排队的街坊照旧。'
+    }
+   }
+   preview(n)
+   for(const btn of hall.querySelectorAll('[data-hour]'))btn.onclick=()=>preview(+btn.dataset.hour)
+   $('townRest').onclick=()=>{
+    keepQueue();b.tick++;b.meals=0;save();sfx('tap');refresh()
+    const after=now(s)
+    open(weatherLines[skies.indexOf(after.weather)]+' 再结 3 单到'+periods[(after.phase+1)%4]+'。')
+   }
+   $('townExit').onclick=()=>{hide();refresh()}
+   for(const x of extras)$(x.id).onclick=()=>x.view.open(()=>open())
+  }
+  return {bind,paint,open}
+ }
+ return {now,init,prefer,read,settle,mount,slots,skyIcon}
+})()
+
 // 堂食每桌单独存单据。动画只占用当前桌，上菜时才需要共用桃夭。
 window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hide,alley,nat})=>{
  const root=document.createElement('section')
@@ -15457,7 +15661,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  const bonds=window.neighborBonds.mount({s,root,art,save,heading,popup,hide,sfx})
  function waiting(){
   // 哪一桌先空出来，就把这份候位单交给它。避开在座的街坊和菜品。
-  let guest=bonds.waiting()??(d.next+1)%4,recipe=(d.next+3*m.level)%(3+3*m.level)
+  let guest=bonds.waiting()??window.townClock.prefer(s)??(d.next+1)%4,recipe=(d.next+3*m.level)%(3+3*m.level)
   while(d.seats.some(t=>t.guest===guest))guest=(guest+1)%4
   while(d.seats.some(t=>t.recipe===recipe))recipe=(recipe+1)%(3+3*m.level)
   return ticket(guest,recipe)
@@ -15528,6 +15732,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    '<div class="dnDock"><button id="dnHome">'+alley.houseIcon+'小家</button><button id="dnSuit">'+shot('dress')+'衣橱</button><button id="dnAct"></button><button id="dnPlay">'+shot('basket')+'闯关</button><button id="dnShop">'+shot('book')+'铺务</button></div>'
   const room=find('.dnRoom')
   bonds.connect(room)
+  window.townDay.bind(room)
   window.alleyBook.mount(room)
   window.kiosk.mount(room)
   window.loft.shop(room)
@@ -15607,6 +15812,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  function hud(){
   today()
   identity.hud()
+  window.townDay.paint(root)
   window.alleyBook.hud()
   window.kiosk.hud()
   find('#dnLedger span').textContent=s.coins
@@ -15806,6 +16012,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    const message=regular.record(t)
    v.review=identity.record(t)||message
    const nextSeat=waiting()
+   window.townClock.settle(s,t)
    d.served++;d.today++;d.income+=v.paid;d.stars+=3-t.miss
    if(!t.miss)d.perfect++
    // 收款和换单在同一次存档完成，离店动画仅展示上一位客人。
@@ -15888,6 +16095,7 @@ s.dispatch={
 }
 specials.init(s)
 window.neighborBonds.init(s)
+window.townClock.init(s)
 farmstead.init(s)
 freshKitchen.init(s)
 nightMarket.init(s)
@@ -16712,6 +16920,7 @@ window.cook=window.cookClub({...windowApi,lesson,refresh:()=>engine?.refreshLess
 window.loft=window.loftHouse(windowApi)
 window.sewing=window.tailorShop({...windowApi,wardrobe(){category='全';selected=s.suit;closet(true)}})
 window.bazaar=window.mountBazaar(windowApi)
+window.townDay=window.townClock.mount({...windowApi,icon})
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:8)
 window.addEventListener('hashchange',()=>{
