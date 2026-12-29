@@ -491,5 +491,11 @@ function visit(room,suit,wear){
  }
  setTimeout(show,6500)
 }
-window.shopFriends={duets,paired,specials,play,stage,visit}
+// 让堂食也能使用奇遇里的空手原画、袖子与挂饰。只给出当前衣装的画笔。
+function diningBrush(c,id){
+ const {hamster,arm,oval}=draw(c),img=atlas(id)
+ const assets=id===5?[img,cape,pin]:[img]
+ return {hamster,arm,oval,img,color:roles[id][3],assets}
+}
+window.shopFriends={duets,paired,specials,play,stage,visit,diningBrush}
 })()

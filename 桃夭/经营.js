@@ -57,7 +57,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  const fresh=freshKitchen.mount({s,shot,heading,popup,hide,save,sfx,draw,go,menu})
  const charge=t=>12+m.level*2+(3-t.miss)*2+freshKitchen.bonus(t)
  const readyGift=()=>!d.claimed&&d.perfect>=3
- let key='',tipTimer
+ let key='',tipTimer,welcome
  const identity=shopIdentity.mount({s,root,find,popup,heading,hide,sfx,save,pay,draw,events})
  const openMarket=()=>nightMarket.open({s,art,icon,shot,popup,heading,hide,save,sfx,pay,draw})
  function events(){
@@ -95,12 +95,13 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   }
  }
  function layout(){
+  welcome?.destroy()
   key=sceneKey()
   root.dataset.stage=m.level
   root.innerHTML='<div class="dnRoom"><div class="dnTop"><button id="dnLedger" aria-label="查看今日堂食账本">'+icon('coin')+'<span></span></button><strong><button id="dnEvents" aria-label="我的米铺 · 水巷晚市" aria-haspopup="dialog">'+stages[m.level]+'</button></strong>'+(m.level?'<button id="dnNight"></button>':'')+'<button id="dnSettings" aria-label="设置">'+icon('gear')+'</button></div>'+
    '<button id="dnStars"></button><button id="dnSignature"></button><div id="dnSeats"></div>'+window.mipuFrame('shop')+
    '<div id="dnHost">'+shot('suit'+s.suit,'桃夭')+'</div>'+
-   (m.joined&&m.job!=='rest'?'<div id="dnHelper">'+mido.mouse(m.wear)+'</div>'+(m.job==='counter'?'<button id="dnCollect" hidden></button>':m.job==='runner'?'<button id="dnRun" hidden></button>':''):'')+
+   (m.joined&&m.job!=='rest'?'<div id="dnHelper">'+mido.mouse(m.wear,'dining')+'</div>'+(m.job==='counter'?'<button id="dnCollect" hidden></button>':m.job==='runner'?'<button id="dnRun" hidden></button>':''):'')+
    '<div class="dnTables"></div><div id="dnPrep"></div><div id="dnHint" aria-live="polite"></div></div>'+
    '<div class="dnDock"><button id="dnHome">'+alley.houseIcon+'小家</button><button id="dnSuit">'+shot('dress')+'衣橱</button><button id="dnAct"></button><button id="dnPlay">'+shot('basket')+'闯关</button><button id="dnShop">'+shot('book')+'铺务</button></div>'
   const room=find('.dnRoom')
@@ -143,15 +144,16 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    clearTimeout(tipTimer)
    tipTimer=setTimeout(()=>helper.classList.remove('dnPaid'),1350)
   }
+  welcome=window.welcomeTables(root,reduced)
   views.forEach((v,i)=>{
    const node=v.node=document.createElement('div')
    node.className='dnSeat side'+i
-   node.innerHTML='<div class="dnGuest"></div><div class="dnDish"></div><button class="dnTalk"></button><div class="dnCoins"></div>'
+   node.innerHTML='<div class="dnGuest"></div><span class="dnHello" aria-hidden="true"></span><div class="dnDish"></div><button class="dnTalk"></button><div class="dnCoins"></div>'
    room.append(node)
    v.talk=node.querySelector('.dnTalk')
    v.talk.onclick=()=>i===d.active?act(i):select(i)
    const guest=node.querySelector('.dnGuest')
-   v.resetGreeting=window.bindGreeting(guest,()=>select(i))
+   v.resetGreeting=window.bindGreeting(guest,()=>{select(i);welcome.cheer(v)})
    if(views.length===2){
     const tab=v.tab=document.createElement('button')
     tab.dataset.seat=i
@@ -166,6 +168,9 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   v.resetGreeting()
   guest.setAttribute('aria-label','招呼'+guestName(v.t)+'，看这一桌')
   guest.innerHTML=window.visitorSprites[v.t.guest]
+  v.node.querySelector('.dnHello').textContent=[
+   '桃夭，忙着呢？', '桃夭，我来啦！', '刚靠岸，好香呀！', '捎封信来啦！'
+  ][v.t.guest]
   v.node.querySelector('.dnDish').innerHTML=plate(v.t.recipe)+'<i></i><i></i>'
   v.node.querySelector('.dnCoins').replaceChildren()
   window.loft.admire(v.node,v.t.guest)
@@ -223,12 +228,19 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   talk.id=active?'dnTalk':''
   const name=menu[t.recipe][0]
   const label=phase==='bill'?charge(t)+' 文':phase==='ready'?'这边～':name
+  const thanks=phase==='bill'?(v.runner?'谢谢米兜！':['真香，辛苦啦！','谢谢桃夭！','好吃！多谢啦！','谢谢款待！'][t.guest]):''
   talk.disabled=false
   talk.hidden=!['order','ready','bill'].includes(phase)
-  talk.setAttribute('aria-label',(active?labels[phase]:'切换到'+seatName(i))+' · '+guestName(t)+' · '+label)
-  if(talk.dataset.label!==label){
-   talk.dataset.label=label
+  talk.setAttribute('aria-label',(phase==='bill'?guestName(t)+'说'+thanks+' ':'')+(active?labels[phase]:'切换到'+seatName(i))+' · '+guestName(t)+' · '+label)
+  // 保留原来的收款点击区域，客人说完谢谢后仍能直接结账。
+  if(talk.dataset.label!==label+thanks){
+   talk.dataset.label=label+thanks
    talk.innerHTML=(phase==='bill'?icon('coin'):phase==='ready'?'':plate(t.recipe))+label
+   if(thanks){
+    const msg=document.createElement('strong')
+    msg.textContent=thanks
+    talk.prepend(msg)
+   }
   }
   if(tab){
    tab.dataset.phase=phase
@@ -283,12 +295,6 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   views.forEach(updateSeat)
   const v=views[d.active],{phase}=v,t=offer(v.t),[name,a,b]=menu[t.recipe],button=find('#dnAct')
   const serving=views.findIndex(w=>w.phase==='serve'&&!w.runner)
-  const drop=views.findIndex(w=>w.phase==='serve'&&w.runner),helper=find('#dnHelper')
-  if(helper&&m.job==='runner'){
-   helper.classList.toggle('crRun',drop!==-1)
-   helper.style.setProperty('--crX',m.level?(drop===1?'44cqw':'15cqw'):'-27cqw')
-   helper.style.setProperty('--crY',m.level?'23cqw':'9cqw')
-  }
   const busy=phase==='ready'&&serving>=0
   v.talk.disabled=busy
   root.dataset.phase=phase
@@ -300,7 +306,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    enter:'来客啦，准备接单',order:guestName(t)+' · '+(s.regulars.visits[t.guest]?'第 '+(s.regulars.visits[t.guest]+1)+' 次来':'初次来')+' · '+(t.signature?'♥ +1':'主菜最高 '+charge(t)+' 文'),
    prep:name+' · '+(t.picked?'还差 '+pantry[t.picked===1?b:a]:(t.miss?'再找找 ':'点选 ')+pantry[a]+' 和 '+pantry[b])+' · '+'★'.repeat(3-t.miss),
    cook:name+'在锅里'+prompt,ready:busy?'桃夭正在送菜，稍等一下':name+'出锅啦，趁热送去吧',
-   serve:'小心烫，慢慢吃～',eat:'客人用餐中'+prompt,bill:'★'.repeat(3-t.miss)+'　收取 '+charge(t)+' 文'+(t.fresh&&t.signature?'（含加菜 '+freshKitchen.bonus(t)+' 文）':''),
+   serve:v.runner?'米兜送来啦，小心烫～':'小心烫，慢慢吃～',eat:'客人用餐中'+prompt,bill:'★'.repeat(3-t.miss)+'　收取 '+charge(t)+' 文'+(t.fresh&&t.signature?'（含加菜 '+freshKitchen.bonus(t)+' 文）':''),
    leave:'已收 '+v.paid+' 文 · 下一位 '+guestName(d.seats[d.active])
   }
   button.disabled=busy||!['order','prep','ready','bill'].includes(phase)
@@ -338,6 +344,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   if(!views.some(other=>other!==v&&other.phase==='leave'))window.lopPose(find('#dnHost img'),s.suit,'suit')
   v.t=d.seats[views.indexOf(v)];fill(v)
   run(v,'enter',1500,()=>settle(v,1))
+  welcome.hello(v)
  }
  function ship(v,runner){
   // 保存到待结账，离店或重开不会让出锅的餐点再做一遍。
@@ -347,7 +354,10 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   const dish=v.node.querySelector('.dnDish .dnPlate')
   snack.replaceChildren(...Array.from(dish.children,part=>part.cloneNode(true)))
   v.t.step=4;save();sfx('pop')
-  run(v,'serve',1400,()=>run(v,'eat',1600,()=>{sfx('pop');settle(v,4)}))
+  run(v,'serve',2000,()=>run(v,'eat',1660,()=>{
+   sfx('pop');settle(v,4);welcome.thanks(v)
+  }))
+  welcome.pass(v)
  }
  function act(i){
   const v=views[i],t=v.t
@@ -394,5 +404,5 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   draw()
  }
  redraw()
- return {redraw,addSide:fresh.open,destroy(){clearTimeout(tipTimer);for(const v of views)clearTimeout(v.timer);root.remove()}}
+ return {redraw,addSide:fresh.open,destroy(){welcome?.destroy();clearTimeout(tipTimer);for(const v of views)clearTimeout(v.timer);root.remove()}}
 }

@@ -108,18 +108,18 @@
 @keyframes peStride{22%{transform:rotate(2deg)}73%{transform:rotate(-2deg)}}
 @keyframes peFoot{0%,100%{transform:translate(calc(-12px * var(--pe-side)),0)}29%{transform:translateY(-16px) rotate(8deg)}53%{transform:translate(calc(12px * var(--pe-side)),0)}}
 :is(.dnSeat[data-phase=serve],.dnSeat[data-phase=ready]) .peLook{animation:none;transform:translate(calc(5px * var(--pe-side)),6px);transition:transform .33s}
-.dnSeat[data-phase=serve] .peHead{animation:peSniff 1.4s ease-in-out both}
+
 .peCarry,.peMeal{transition:opacity .16s}
-.dnSeat[data-phase=serve] .peCarry{opacity:0;transition-delay:.99s}
+
 .dnSeat[data-phase=eat] .peCarry,.bzStage.giving .bzGuest .peCarry,.kwPass .peCarry{opacity:0}
 :is(.bzStage.giving .bzGuest,.kwPass) .peMeal{opacity:1}
 :is(.bzStage.giving .bzGuest,.kwPass) .peMeal :is(.peSnack,.pePuff){display:none}
-.dnSeat[data-phase=eat] .peMeal{opacity:1;animation:peBite 1.59s ease-in-out both}
-.dnSeat[data-phase=eat] .peHead{animation:peChew 1.59s ease-in-out both}
+.dnSeat[data-phase=eat] .peMeal{opacity:1;animation:peBite 1.66s ease-in-out both}
+.dnSeat[data-phase=eat] .peHead{animation:peChew 1.66s ease-in-out both}
 .pePuff{animation:peSteam 1.3s ease-out infinite}
 .peMeal>g:nth-child(2) .pePuff{animation-delay:-.5s}
 @keyframes peSteam{0%{opacity:0}32%{opacity:.7}100%{transform:translate(7px,-22px);opacity:0}}
-@keyframes peSniff{60%,100%{transform:translate(calc(6px * var(--pe-side)),7px) rotate(calc(3deg * var(--pe-side)))}}
+
 @keyframes peBite{0%,100%{transform:none}20%,29%{transform:translateY(-32px) rotate(2deg)}46%{transform:translateY(-12px)}65%,73%{transform:translateY(-26px) rotate(-1deg)}93%{transform:translateY(2px)}}
 @keyframes peChew{0%,100%{transform:none}24%,72%{transform:translateY(10px) rotate(-2deg)}37%,86%{transform:translateY(-3px) rotate(2deg)}53%{transform:translateY(3px)}}
 @media(prefers-reduced-motion:reduce){.peActor *{animation:none!important;transition:none!important}.rxHappy .peJoy{opacity:1}}
@@ -127,4 +127,3 @@
 .peStreetWear,.peTableWear{transition:opacity .12s}
 :is(.dnSeat[data-phase=eat],.dnSeat[data-phase=serve],.bzStage.giving .bzGuest,.kwPass) .peStreetWear{opacity:0}
 :is(.dnSeat[data-phase=eat],.dnSeat[data-phase=serve],.bzStage.giving .bzGuest,.kwPass) .peTableWear{opacity:1}
-.dnSeat[data-phase=serve] :is(.peTableWear,.peStreetWear){transition-delay:1.03s}

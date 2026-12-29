@@ -26,9 +26,5 @@
 #dnPrep .crFruit.liUsed{background:#f5deaa;color:#804922;box-shadow:none}
 @media(prefers-reduced-motion:no-preference){
  .shRoom.runner .shStaff{animation:shRun 4s infinite}
- #dining[data-stage="0"]:has(#dnHelper.crRun) #dnHost{margin-left:-19cqw}
- #dnHelper.crRun{animation:crRun 1.4s ease-in-out}
- #dnHelper.crRun .mdArt{animation:dnStep .31s infinite}
- @keyframes crRun{55%{margin-left:var(--crX);margin-top:var(--crY)}}
 }
 #dnPrep span.crFruit:not(.liUsed){background:#ffecad;color:#794319;border:.4cqw dashed #b76f31;box-shadow:none}

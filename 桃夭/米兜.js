@@ -111,7 +111,162 @@ function motion(i,art,eyes){
  const grains=[0,1,2,3].map(v=>'<ellipse class="puff p'+v+'" cx="'+(932+16*v)+'" cy="1076" rx="7" ry="10" fill="#fff9df" stroke="#deaf76" stroke-width="2"/>').join('')
  return joint('heave',946,1180,chest+rest('mortar','hammer')+patch+fur)+tool+joint('mochi',963,1216,piece('mortar'))+grains+accents[4]
 }
-function mouse(i){
+// 堂食时沿用双人奇遇的衣、脸与袖口。原画中的随身物另画一层，接盘前先腾出双爪。
+const counterProps=[
+ [372,362,.55,'M289 316L320 306Q351 242 412 289L435 305L457 313L456 351Q423 366 450 391L362 410L326 397Q353 351 290 346Z'],
+ [402,352,.49,'M286 354L286 339L304 329Q254 300 279 281Q291 263 321 280Q343 255 348 259Q351 233 375 255Q405 267 414 279L437 273L439 283L426 295L425 302Q486 290 492 324L518 344L511 368Q491 359 470 387L333 393Q320 364 287 363Z'],
+ [1058,396,.5,'M966 472L998 432Q1050 424 1026 383L1082 294Q1100 277 1129 302L1139 319L1128 343Q1073 393 1135 459L1114 490L1086 449L1070 438L1024 500Q981 522 966 472Z'],
+ [546,925,.50,shapes.lantern],
+ [955,1104,.51,'M865 1091Q866 1072 906 1072Q953 1054 982 1068Q1055 1074 1054 1098L1032 1184L1034 1213Q950 1243 888 1211V1182Z'],
+ [0,0,1,''],
+ [973,994,.5,shapes.hammer]
+].map(([x,y,s,d])=>({x,y,s,clip:new Path2D(d)}))
+class DiningMouse extends HTMLElement{
+ connectedCallback(){
+  if(this.stop)this.stop()
+  const id=Number(this.dataset.wear),parent=this.parentElement
+  const canvas=document.createElement('canvas'),c=canvas.getContext('2d')
+  // 根据实际显示宽度给近景留两倍采样，避免 495 像素直接压成几十像素的锯齿。
+  canvas.width=Math.min(495,Math.round(2*(parent.clientWidth||68)*devicePixelRatio))
+  canvas.height=Math.round(canvas.width*372/330)
+  this.replaceChildren(canvas)
+  c.scale(canvas.width/330,canvas.height/372)
+  c.imageSmoothingQuality='high'
+  c.lineJoin=c.lineCap='round'
+  const {hamster,arm,oval,img,color,assets}=window.shopFriends.diningBrush(c,id)
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)')
+  const smooth=(a,b,t)=>{const f=Math.max(0,Math.min(1,(t-a)/(b-a)));return f*f*(3-2*f)}
+  function prop(index,x,y,angle,weight){
+   if(!weight)return
+   const {x:u,y:v,s,clip}=counterProps[index]
+   c.save()
+   c.globalAlpha=weight
+   c.translate(x,y+(1-weight)*24)
+   c.rotate(angle)
+   c.scale(s,s)
+   c.translate(-u,-v)
+   c.clip(clip)
+   c.drawImage(img,0,0)
+   c.restore()
+  }
+  let frame=0,last=-Infinity,lastPose='',start=0,fromIdle=true,loaded=false,stopped=false
+  function paint(now){
+   frame=0
+   if(!loaded||stopped||!parent.isConnected)return
+   const motion=!reduce.matches,mode=parent.dataset.welcome||'',pass=mode==='pass'
+   if(motion)frame=requestAnimationFrame(paint)
+   if(motion&&now-last<(mode?14:39)&&mode===lastPose)return
+   last=now
+   if(lastPose!==mode){fromIdle=!lastPose;lastPose=mode;start=now}
+   const d=parent.dataset.toward==='right'?1:-1
+   const t=motion?Math.max(0,now-(Number(parent.dataset.since)||start))/1000:(pass?1.32:.54)
+   const curve=(a,b)=>smooth(a,b,t)
+   const pulse=(a,b,end,fall)=>curve(a,b)*(1-curve(end,fall))
+   const hello=mode==='hello',thanks=mode==='thanks',cheer=mode==='cheer',watch=mode==='receive'
+   const ready=mode?(fromIdle?curve(0,.23):1):1-curve(.04,.29)
+   const free=mode?(fromIdle?1-curve(0,.16):0):curve(.08,.28)
+   const idle=motion?now*.001:0
+   const beat=motion?Math.sin(idle*3.4+id):0
+   const wave=hello?pulse(.05,.36,.87,1.28):0
+   const pat=cheer?pulse(.04,.32,.82,1.24):0
+   const bow=thanks?pulse(.08,.47,.61,1.14):0
+   const glance=watch?pulse(.03,.38,.91,1.29):0
+   const reach=pass?pulse(.5,1.2,1.58,2):0
+   const greeting=wave+pat+bow+glance
+   const leap=motion?(pat*9+wave*4)*Math.sin(t*11.8-.7):0
+   const lean=d*(.11*wave+.06*pat+.08*bow+.13*glance+.07*reach)
+   const mantle=lean*.68+.012*beat
+   const bounce=motion?Math.sin(t*12-1)*.13*greeting:0
+   const blink=motion?Math.max(0,1-Math.abs((idle+id/2)%4.3-2.15)*11):0
+   const grin=hello||cheer||thanks?pulse(.12,.27,.74,1.07):0
+   const stride=id===2?5*free*Math.sin(idle*12):0
+   const x=165+d*(3*greeting+6*reach),y=345+1.5*beat+9*bow+leap+stride
+   c.clearRect(0,0,330,372)
+   oval(165,346,91,10,'#8a432129')
+   hamster(id,x,y,lean+.016*beat,Math.max(grin,blink),leap+2*beat-7*bow,mantle,2*mantle+bounce)
+   if(id===4){
+    // 捣米杵顶端原本挡住左腮，挥手后按头部转角补齐，避免留下一小段杵沿。
+    c.save();c.translate(x,y-116);c.rotate(lean+.016*beat)
+    const cheek=c.createRadialGradient(-43,-18,14,-43,-18,31)
+    cheek.addColorStop(0,'#ffebd7');cheek.addColorStop(1,'#ffebd700')
+    oval(-43,-18,31,31,cheek)
+    c.restore()
+   }
+   // 专属闲置动作，物件绕握点转动。切回待客时道具先入袖，避免叠在食盘上。
+   const lift=beat*4+(id===4?Math.sin(5*idle)*16:0)
+   const toolX=x+(id===2?26:id===3?81:0)
+   const toolY=y+(id===3?-118:id===4?-91:-93)-lift
+   if(id<4)prop(id,toolX,toolY,id===3?beat*.22:beat*.03,free)
+   if(free&&motion){
+    c.save()
+    c.translate(toolX,toolY)
+    c.globalAlpha=free
+    // 米粒、茶汽和灯光都在实际的道具坐标里，收起时一起消失。
+    if(id===0)for(let i=0;i<3;i++){
+     const arc=Math.max(0,Math.sin(4*idle-i*.43))
+     if(arc)oval((i-1)*11,-43-arc*17,3.4,6,'#fffefa','#ecbf8e',.32*i-.13)
+    }
+    if(id===1)for(let i=0;i<2;i++){
+     const f=(idle*.86+i*.5)%1
+     c.save()
+     c.globalAlpha=free*Math.sin(f*Math.PI)
+     c.translate(-14+16*i,-51-f*29)
+     c.strokeStyle='#fffef2';c.lineWidth=5
+     c.stroke(new Path2D('M0 0Q-7 -9 0 -14T0 -29'))
+     c.restore()
+    }
+    if(id===3){
+     const halo=c.createRadialGradient(0,47,2,0,47,57)
+     halo.addColorStop(0,'#ffef9a');halo.addColorStop(1,'#ffb82300')
+     c.globalAlpha=free*(.5+beat*.26);oval(0,47,58,58,halo)
+    }
+    c.restore()
+   }
+   if(id===4)prop(6,toolX,toolY,beat*.26,free)
+   // 盘底接触点与堂食轨迹一致。左右爪间距为画框宽的 34%，不随重心跳动。
+   for(const side of [-1,1]){
+    const lead=side===d
+    let a=x+side*[49,54,40,41,20,31][id],b=y-81-lift
+    if(id===2){a+=21;b-=side*9}
+    if(id===3&&side===1){a=toolX-7;b=toolY}
+    if(id===4)b-=side*7
+    let u=x+side*37,v=y-69
+    if(pass){
+     const hold=pulse(0,.48,1.58,2)
+     u+=(165+d*62*reach+side*56.1-u)*hold
+     v+=(260.4-22.32*reach-v)*hold
+    }else{
+     const salute=lead?wave:0
+     const clap=pat*(.5+.5*Math.cos(t*13.8))
+     u+=side*(salute*(59+13*Math.cos(16*t))+glance*10-22*clap-16*bow)
+     v-=salute*(74+6*Math.sin(16*t))+pat*27+glance*(lead?34:7)+bow*5
+    }
+    const blend=ready
+    arm(x+side*60,y-88,a+(u-a)*blend,b+(v-b)*blend,color,lead&&wave>.47)
+   }
+   if(id===4)prop(4,x,y-68,0,free)
+   if(id===5&&free){
+    c.save();c.globalAlpha=free;c.translate(x,y-82-lift);c.rotate(beat*.16)
+    c.fillStyle='#fff4ac';c.strokeStyle='#dba24a';c.lineWidth=3
+    const star=new Path2D('M0 -25 Q4 -5 24 0Q4 5 0 25Q-4 5 -24 0Q-4 -5 0 -25Z')
+    c.fill(star);c.stroke(star);c.restore()
+   }
+  }
+  const wake=()=>{cancelAnimationFrame(frame);last=-Infinity;paint(performance.now())}
+  const changes=new MutationObserver(wake)
+  changes.observe(parent,{attributes:true,attributeFilter:['data-welcome','data-since','data-toward']})
+  reduce.addEventListener('change',wake)
+  this.stop=()=>{stopped=true;cancelAnimationFrame(frame);changes.disconnect();reduce.removeEventListener('change',wake)}
+  Promise.all(assets.map(a=>a.decode())).then(()=>{loaded=true;wake()}).catch(()=>{
+   if(!stopped)this.innerHTML=mouse(id)
+  })
+ }
+ disconnectedCallback(){this.stop?.();this.stop=null}
+}
+customElements.define('mipu-deckhand',DiningMouse)
+
+function mouse(i,stage){
+ if(stage==='dining')return '<mipu-deckhand class="mdArt md'+i+'" data-wear="'+i+'" aria-label="米兜 · '+suits[i][1]+'" role="img"></mipu-deckhand>'
  if(i===5)return '<img class="mdArt starMouse" alt="米兜 · 拾星使" src="'+ART.starMouse+'">'
  const [view,eyes]=frames[i]
  const art=i?'<use href="#mdCostumes"/>':'<g clip-path="url(#mdShape)"><use href="#mdOriginal"/></g>'

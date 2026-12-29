@@ -48,7 +48,11 @@
    const mealY=hand+15
    const steam=[0,1].map(k=>at(cx-35+k*67,mealY-72,wrap(path('M0 0q12-18 0-32t-1-29','none',9,'#fff7e2'),'class="pePuff"'))).join('')
    const dish=wrap('',`class="peSnack" transform="translate(${cx-94} ${mealY-96}) scale(1.96)"`)
-   return joint('peMeal',cx,mealY,steam+dish+left+right,'opacity="0"')
+   const cloth=['#b990c0','#689675','#de944f','#596e9f'][id]
+   const forearm=at(cx,mealY,wrap(path('M-168 45Q-182 26 -165 -12Q-105 -8 -63 -39L14 -48Q44 -21 38 27Q-67 56 -168 45Z',cloth,5)+
+    path('M-39 -43Q-14 -19 -18 33L0 32Q4 -12 -17 -46Z','#fce4b4',4)+path('M-147 19Q-111 29 -57 3','none',4,'#f6d189'),'class="peForearm" opacity="0"'))
+   return joint('peMeal',cx,mealY,forearm+steam+dish+joint('peCatchL',cx-87,mealY,left)+joint('peCatchR',cx+87,mealY,right),
+    `opacity="0" data-palm="${mealY-top}"`)
   }
   let cleanCoat='',torso='',legs='',back='',head='',front='',palms=''
   if(id===1){

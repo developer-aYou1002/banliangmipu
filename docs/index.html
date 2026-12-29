@@ -2213,18 +2213,18 @@ dialog[open]{animation:popin .24s ease}
 @keyframes peStride{22%{transform:rotate(2deg)}73%{transform:rotate(-2deg)}}
 @keyframes peFoot{0%,100%{transform:translate(calc(-12px * var(--pe-side)),0)}29%{transform:translateY(-16px) rotate(8deg)}53%{transform:translate(calc(12px * var(--pe-side)),0)}}
 :is(.dnSeat[data-phase=serve],.dnSeat[data-phase=ready]) .peLook{animation:none;transform:translate(calc(5px * var(--pe-side)),6px);transition:transform .33s}
-.dnSeat[data-phase=serve] .peHead{animation:peSniff 1.4s ease-in-out both}
+
 .peCarry,.peMeal{transition:opacity .16s}
-.dnSeat[data-phase=serve] .peCarry{opacity:0;transition-delay:.99s}
+
 .dnSeat[data-phase=eat] .peCarry,.bzStage.giving .bzGuest .peCarry,.kwPass .peCarry{opacity:0}
 :is(.bzStage.giving .bzGuest,.kwPass) .peMeal{opacity:1}
 :is(.bzStage.giving .bzGuest,.kwPass) .peMeal :is(.peSnack,.pePuff){display:none}
-.dnSeat[data-phase=eat] .peMeal{opacity:1;animation:peBite 1.59s ease-in-out both}
-.dnSeat[data-phase=eat] .peHead{animation:peChew 1.59s ease-in-out both}
+.dnSeat[data-phase=eat] .peMeal{opacity:1;animation:peBite 1.66s ease-in-out both}
+.dnSeat[data-phase=eat] .peHead{animation:peChew 1.66s ease-in-out both}
 .pePuff{animation:peSteam 1.3s ease-out infinite}
 .peMeal>g:nth-child(2) .pePuff{animation-delay:-.5s}
 @keyframes peSteam{0%{opacity:0}32%{opacity:.7}100%{transform:translate(7px,-22px);opacity:0}}
-@keyframes peSniff{60%,100%{transform:translate(calc(6px * var(--pe-side)),7px) rotate(calc(3deg * var(--pe-side)))}}
+
 @keyframes peBite{0%,100%{transform:none}20%,29%{transform:translateY(-32px) rotate(2deg)}46%{transform:translateY(-12px)}65%,73%{transform:translateY(-26px) rotate(-1deg)}93%{transform:translateY(2px)}}
 @keyframes peChew{0%,100%{transform:none}24%,72%{transform:translateY(10px) rotate(-2deg)}37%,86%{transform:translateY(-3px) rotate(2deg)}53%{transform:translateY(3px)}}
 @media(prefers-reduced-motion:reduce){.peActor *{animation:none!important;transition:none!important}.rxHappy .peJoy{opacity:1}}
@@ -2232,7 +2232,6 @@ dialog[open]{animation:popin .24s ease}
 .peStreetWear,.peTableWear{transition:opacity .12s}
 :is(.dnSeat[data-phase=eat],.dnSeat[data-phase=serve],.bzStage.giving .bzGuest,.kwPass) .peStreetWear{opacity:0}
 :is(.dnSeat[data-phase=eat],.dnSeat[data-phase=serve],.bzStage.giving .bzGuest,.kwPass) .peTableWear{opacity:1}
-.dnSeat[data-phase=serve] :is(.peTableWear,.peStreetWear){transition-delay:1.03s}
 
 /* 场景、对话和家具柜分层，底栏与其他模式保持在同一位置。 */
 #counter[data-mode="7"] .scene,#counter[data-mode="7"] #porch:before{display:none}
@@ -2632,6 +2631,8 @@ button.wallPic{gap:.28cqw;background:#ebc98a}
 .mdShop .moulding button.wood2:not([aria-pressed=true]):before{content:'✿'}
 .mdShop .moulding button.wood3:not([aria-pressed=true]):before{content:'✦'}
 
+#dnHelper mipu-deckhand canvas{display:block;width:100%;height:100%;pointer-events:none}
+
 #counter[data-mode="8"]>:not(#dining):not(#toast){display:none}
 header h1 span{cursor:pointer}
 #dining{position:absolute;inset:var(--top) 0 var(--foot);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 22cqw;--gx:32%;--gy:88%;--hx:47%;--hy:60%;--dx:32%;--dy:calc(88% - 2cqw);--walk:-40cqw;--rise:6cqw;--reach:-8cqw;--drop:0cqw}
@@ -2648,9 +2649,9 @@ header h1 span{cursor:pointer}
 #dnHint{bottom:3.3%;width:max-content;max-width:96%;font-size:3.6cqw;text-align:center;white-space:normal;z-index:5;background:#542b1de8;padding:1.7cqw 4cqw}
 .dnRoom .wallPic{top:16%;left:76%;z-index:3}
 #dnHost,#dnHelper,.dnGuest,.dnDish,.dnTalk,.dnCoins{position:absolute;left:var(--gx);top:var(--gy);transform:translate(-50%,-100%);width:30cqw;filter:drop-shadow(0 1cqw .6cqw #63332145)}
-#dnHost{width:38cqw;height:43cqw;left:var(--hx);top:var(--hy);transition:margin .8s ease-in-out}
+#dnHost{width:38cqw;height:43cqw;left:var(--hx);top:var(--hy)}
+#dnHelper{width:21cqw;height:24cqw;left:72%;top:56%}
 #dnHost img,#dnHost canvas,#dnHelper>* ,.dnGuest svg,.dnDish .dnPlate{inset:0;width:100%;height:100%;object-position:center bottom}
-#dnHelper{width:21cqw;height:24cqw;left:72%;top:56%;animation:dnWork 4s infinite ease-in-out}
 .dnGuest{width:35.4cqw;height:38cqw;filter:none;touch-action:manipulation}
 .dnGuest:focus-visible{outline:.6cqw solid #ffefad;border-radius:48%}
 .dnTalk{width:auto;white-space:nowrap;top:calc(var(--gy) - 39cqw);font-size:3.7cqw;min-height:10.5cqw;padding:1.2cqw 3cqw;animation:dnPop .4s both;z-index:3}
@@ -2659,16 +2660,11 @@ header h1 span{cursor:pointer}
 .dnDish{display:none;left:var(--dx);top:var(--dy);width:16cqw;height:16cqw;pointer-events:none}
 .dnDish i{position:absolute;bottom:80%;left:40%;width:1.5cqw;height:7cqw;background:#fff;filter:blur(.8cqw);animation:dnSteam 1.4s infinite}
 .dnDish i+i{left:65%;animation-delay:-.6s}
-:is(.dnSeat[data-phase=cook],.dnSeat[data-phase=ready],.dnSeat[data-phase=serve],.dnSeat[data-phase=eat]) .dnDish{display:block}
+:is(.dnSeat[data-phase=cook],.dnSeat[data-phase=ready],.dnSeat[data-phase=serve]) .dnDish{display:block}
 :is(.dnSeat[data-phase=cook],.dnSeat[data-phase=ready]) .dnDish{left:var(--kx,var(--hx));top:var(--ky,var(--hy))}
 .dnSeat[data-phase=cook] .dnDish{animation:dnCook .45s infinite alternate}
-#dining[data-serving="0"] #dnHost{margin-left:var(--reach);margin-top:var(--drop)}
-#dining[data-serving="1"] #dnHost{margin-left:calc(-1 * var(--reach));margin-top:var(--drop)}
-.dnSeat[data-phase=serve] .dnDish{animation:dnServe 1.4s ease-in-out both}
-.dnSeat[data-phase=eat] .dnDish{animation:dnEat 1.65s both}
 .dnSeat[data-phase=enter] .dnGuest{animation:dnEnter 1.5s ease-out both}
 .dnSeat[data-phase=leave] .dnGuest{animation:dnEnter 1.25s .4s ease-in reverse both}
-#dining:not([data-serving="-1"]) #dnHost>*{animation:dnStep .32s infinite}
 .dnCoins{inset:0;width:100%;height:100%;transform:none;z-index:6;pointer-events:none}
 .dnCoins svg{position:absolute;left:calc(var(--gx) - 4cqw);top:calc(var(--gy) - 25cqw);width:9cqw;height:9cqw;animation:dnCash 1s both}
 .dnCoins svg:nth-child(2){animation-delay:.12s}.dnCoins svg:nth-child(3){animation-delay:.24s}.dnCoins svg:nth-child(4){animation-delay:.36s}
@@ -2687,19 +2683,9 @@ header h1 span{cursor:pointer}
 @keyframes dnEnter{from{margin-left:var(--walk);margin-top:var(--rise);opacity:0}22%{opacity:1}to{margin:0}}
 @keyframes dnCash{0%{opacity:0}30%{transform:translate(4cqw,-12cqw);opacity:1}95%,100%{left:5cqw;top:2%;transform:scale(.5);opacity:0}}
 @keyframes dnStep{50%{transform:translateY(-1.5cqw) rotate(4deg)}}
-@keyframes dnWork{50%{margin-left:-6cqw;rotate:-3deg}}
 @keyframes dnPop{from{transform:translate(-50%,-70%) scale(.15)}70%{transform:translate(-50%,-110%) scale(1.06)}}
 @keyframes dnUp{from{opacity:0;transform:translateY(5cqw)}}
 @keyframes dnCook{from{transform:translate(-50%,-90%) scale(.7)}}
-/* 从手边绕开客人的眼睛，再落到掌心。 */
-#dining[data-stage="0"]{--pass:22cqw}
-#dining[data-stage="1"]{--pass:16cqw}
-#dining[data-stage="2"]{--pass:16cqw}
-#dining:not([data-stage="0"]) .side1{--pass:-16cqw}
-@keyframes dnServe{from{left:var(--kx,var(--hx));top:var(--ky,var(--hy))}46%{left:calc(var(--gx) + var(--pass));top:calc(var(--hy) + var(--drop) - 3cqw)}
- 76%{left:calc(var(--gx) + var(--pass));top:calc(var(--gy) - 2cqw)}
- 100%{left:var(--gx);top:calc(var(--gy) - 2cqw);transform:translate(-50%,-100%) scale(.8)}}
-@keyframes dnEat{0%{left:var(--gx);top:calc(var(--gy) - 2cqw);transform:translate(-50%,-100%) scale(.8)}14%,100%{transform:translate(-50%,-112%) scale(.32);opacity:0}}
 @keyframes dnSteam{to{transform:translate(1cqw,-6cqw);opacity:0}}
 .dnTables{position:absolute;inset:0;background-size:100% 100%;z-index:1;pointer-events:none;display:none}
 [data-stage="1"] .dnTables{display:block;clip-path:polygon(10% 73%,26% 68%,39% 72%,39% 84%,57% 84%,57% 72%,72% 68%,90% 73%,90% 90%,10% 90%)}
@@ -2727,7 +2713,6 @@ header h1 span{cursor:pointer}
 #dining:not([data-stage="0"]) .wallPic{top:32%;left:76%}
 .dnSeat[data-phase=bill] .dnTalk svg{animation:dnPay 1.25s infinite ease-in-out}
 @keyframes dnPay{50%{transform:rotate(18deg) translateY(-.6cqw)}}
-.dnSeat[data-phase=eat] .dnDish{left:var(--gx);top:calc(var(--gy) - 2cqw)}
 .dnSeat:not(.current) .dnTalk{padding:.7cqw 2cqw;font-size:3.25cqw}
 .dnSeat.current .dnTalk{border-color:#b55320}
 .dnGuest{cursor:pointer}
@@ -2878,10 +2863,6 @@ svg.iceCup{display:block;width:12cqw;height:12cqw;margin:auto;flex:none}
 #dnPrep .crFruit.liUsed{background:#f5deaa;color:#804922;box-shadow:none}
 @media(prefers-reduced-motion:no-preference){
  .shRoom.runner .shStaff{animation:shRun 4s infinite}
- #dining[data-stage="0"]:has(#dnHelper.crRun) #dnHost{margin-left:-19cqw}
- #dnHelper.crRun{animation:crRun 1.4s ease-in-out}
- #dnHelper.crRun .mdArt{animation:dnStep .31s infinite}
- @keyframes crRun{55%{margin-left:var(--crX);margin-top:var(--crY)}}
 }
 #dnPrep span.crFruit:not(.liUsed){background:#ffecad;color:#794319;border:.4cqw dashed #b76f31;box-shadow:none}
 
@@ -3019,6 +3000,98 @@ svg.iceCup{display:block;width:12cqw;height:12cqw;margin:auto;flex:none}
 #dining #dnStars.sdActive{background:linear-gradient(#466949,#1e5543);color:#fff4c3}
 #sdChoices b,#sdChoices small{display:block;line-height:1.35;font-size:3.6cqw}
 #sdChoices small{font-size:3cqw;color:#7e4e28}
+
+/* 一桌一次交接。走位在迎客.js，客人的视线、抓握和衣袖使用原画关节。 */
+#dnHost,#dnHelper{pointer-events:none}
+.dnSeat[data-phase=serve] .dnDish{top:0;left:0;height:16cqw;opacity:0;transform-origin:center}
+.dnSeat[data-phase=serve] .dnDish::before{
+ content:"";position:absolute;left:50%;bottom:2%;width:var(--trayWidth);height:17%;z-index:-1;
+ transform:translateX(-50%);border-radius:50% 50% 37% 37%;background:linear-gradient(#ffde95,#c97636);
+ border:.42cqw solid #713211;box-shadow:inset 0 -.6cqw #c67633,0 .45cqw #713211;
+ animation:dnTray 2s both
+}
+@keyframes dnTray{0%,3%,76%,100%{opacity:0}15%,68%{opacity:1}}
+.dnHello{display:none}
+.dnSeat[data-phase=enter][data-welcome=hello] .dnHello{
+ display:block;position:absolute;left:var(--gx);top:calc(var(--gy) - 39cqw);transform:translate(-50%,-100%);
+ padding:1.25cqw 2.6cqw;font:700 3.65cqw/1.4 var(--kai);white-space:nowrap;
+ color:#7c3820;background:#fff7de;border:.55cqw solid #984e26;border-radius:5cqw;
+ box-shadow:0 .6cqw #9e622c;animation:dnSalute .97s both;pointer-events:none
+}
+@keyframes dnSalute{0%{opacity:0;translate:0 2cqw}19%,84%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -1cqw}}
+.dnSeat[data-phase=bill] .dnTalk{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1cqw;line-height:1.16;min-width:26cqw}
+.dnSeat[data-phase=bill] .dnTalk strong{display:block;flex-basis:100%;font:700 3.6cqw/1.35 var(--kai);color:#ac492c}
+.dnSeat[data-welcome=hello] .peLook{animation:none;transform:translate(calc(5px * var(--pe-side)),-4px)}
+.dnSeat[data-welcome=hello] .peWave{animation:peHello 1.1s ease-in-out}
+.dnSeat[data-welcome=hello] .peBuns{animation:peOffer 1.14s ease-in-out}
+.dnSeat[data-welcome=hello] .peWing{animation:peFlap 1s ease-in-out}
+.dnSeat[data-welcome=hello] .peSew{animation:peShow 1.2s ease-in-out}
+.dnSeat[data-welcome=hello] .peEar{animation:peHopEar 1.06s ease-in-out}
+.dnSeat[data-phase=serve] .peHead{animation:dnFollow 2s ease-in-out both}
+.dnSeat[data-phase=serve] .peLook{animation:dnWatch 2s ease-in-out both}
+.dnSeat[data-phase=serve] .peCarry{animation:dnTuck 2s ease-in-out both}
+.dnSeat[data-phase=serve] :is(.peTableWear,.peStreetWear){transition-delay:.69s}
+.dnSeat[data-phase=serve] .peMeal{animation:dnReach 2s ease-in-out both}
+.dnSeat[data-phase=serve] :is(.peSnack,.pePuff){opacity:0;animation:dnHold 2s linear both}
+.dnSeat[data-phase=serve] .peCatchL{--open:-1;animation:dnCup 2s ease-in-out both}
+.dnSeat[data-phase=serve] .peCatchR{--open:1;animation:dnCup 2s ease-in-out both}
+@keyframes dnWatch{0%,28%{transform:translate(calc(6px * var(--pe-side)),-5px)}66%{transform:translate(calc(7px * var(--pe-side)),5px)}92%,100%{transform:translateY(6px)}}
+@keyframes dnFollow{0%,100%{transform:none}28%{transform:rotate(calc(3deg * var(--pe-side)))}57%,70%{transform:translate(calc(-14px * var(--pe-side)),5px) rotate(calc(5deg * var(--pe-side)))}87%{transform:translateY(10px)}}
+@keyframes dnTuck{0%,29%{opacity:1;transform:none}39%,100%{opacity:0;transform:translateY(27px)}}
+@keyframes dnReach{
+ 0%,34%{opacity:0;transform:translateY(21px)}
+ 41%{opacity:1;transform:none}
+ 60%,70%{opacity:1;transform:translate(calc(var(--catch,203px) * var(--pe-side)),-38px)}
+ 94%,100%{opacity:1;transform:none}
+}
+@keyframes dnCup{0%,35%,94%,100%{transform:none}50%{transform:translate(calc(10px * var(--open)),-7px) rotate(calc(-12deg * var(--open)))}60%,74%{transform:translate(calc(-34px * var(--open)),6px)}}
+.dnSeat[data-phase=serve] .peForearm{transform:scaleX(var(--pe-side));animation:dnSleeve 2s both}
+@keyframes dnSleeve{0%,43%,89%,100%{opacity:0}54%,78%{opacity:1}}
+.dnSeat[data-phase=serve] .peBody{animation:dnLean 2s ease-in-out both}
+@keyframes dnLean{0%,33%,95%,100%{transform:none}60%,70%{transform:translateX(calc(30px * var(--pe-side))) rotate(calc(2deg * var(--pe-side)))}}
+@keyframes dnHold{0%,79.5%{opacity:0}84.5%,100%{opacity:1}}
+.dnSeat[data-phase=eat] .peSnack{animation:dnTaste 1.66s ease-in-out both}
+.dnSeat[data-phase=eat] .pePuff{animation-iteration-count:1}
+@keyframes dnTaste{0%,30%{translate:0 0}45%,66%{translate:0 6px}78%{opacity:1;translate:0 0}99%,100%{opacity:0;translate:0 13px}}
+/* 道谢时让空着的小爪先合拢，低头再抬头。收钱不必等演完。 */
+.dnSeat[data-welcome=thanks] :is(.peSnack,.pePuff){display:none}
+.dnSeat[data-welcome=thanks] :is(.peStreetWear,.peCarry){animation:dnRestore 1.34s both}
+.dnSeat[data-welcome=thanks] :is(.peTableWear,.peMeal){animation:dnFold 1.34s both}
+.dnSeat[data-welcome=thanks] .peCatchL{--open:1;animation:dnClap 1.05s ease-in-out both}
+.dnSeat[data-welcome=thanks] .peCatchR{--open:-1;animation:dnClap 1.05s ease-in-out both}
+.dnSeat[data-welcome=thanks] .peBody{animation:dnBow 1.28s ease-in-out both}
+.dnSeat[data-welcome=thanks] .peEar{animation:peHopEar 1.14s .06s ease-in-out}
+.dnSeat[data-welcome=thanks] .peHat{animation:peTip 1.2s .05s ease-in-out}
+@keyframes dnRestore{0%,68%{opacity:0}85%,100%{opacity:1}}
+@keyframes dnFold{0%,69%{opacity:1}84%,100%{opacity:0}}
+@keyframes dnClap{23%,48%{transform:translate(calc(53px * var(--open)),-14px) rotate(calc(15deg * var(--open)))}34%{transform:translate(calc(36px * var(--open)),-8px)}}
+@keyframes dnBow{0%,100%{transform:none}24%{transform:translateY(11px) scale(1.01,.96)}51%{transform:translateY(-10px) rotate(calc(2deg * var(--pe-side)))}73%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){
+ .dnSeat[data-phase=serve] .peCarry{opacity:0}
+ .dnSeat[data-phase=serve] .peSnack{opacity:1}
+ .dnSeat[data-phase=serve] .peMeal{opacity:1}
+ .dnSeat[data-phase=serve] .dnDish,.dnSeat[data-phase=serve] .dnDish::before{display:none}
+}
+
+#dnHelper{transform-origin:50% 100%}
+.kwScene .kwBunny,.kwScene .kwMouse,.bzStage .bzHost{animation:none;pointer-events:none}
+.kwScene .kwBunny .lopLive,.bzStage .bzHost .lopLive{inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.kwMouse mipu-deckhand,.bzAides mipu-deckhand{display:block;width:100%;aspect-ratio:330/372}
+.kwMouse mipu-deckhand canvas,.bzAides mipu-deckhand canvas{display:block;width:100%;height:100%}
+.kwCounter,.kwFood,.kwPaper{pointer-events:none}
+.kwKid[role=button]{cursor:pointer;touch-action:manipulation}
+.kwKid[role=button]:focus-visible{outline:.55cqw solid #fff0ba;border-radius:50%}
+#bz .giving .bzDish{animation-duration:1.06s;animation-timing-function:ease-in-out}
+.bzStage.giving .bzGuest,.kwPass .kwKid{animation:dnReceiveBag 1.36s ease-in-out both;--lean:-1}
+.kwPass .kwKid{--lean:1}
+@keyframes dnReceiveBag{
+ 0%,36%,100%{transform:none}
+ 61%{transform:translate(calc(var(--lean) * 1cqw),.45cqw) rotate(calc(var(--lean) * 3deg))}
+ 79%{transform:translateY(-.8cqw)}
+}
+@media(prefers-reduced-motion:reduce){
+ .kwScene *,.bzStage *{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -3693,11 +3766,162 @@ svg.iceCup{display:block;width:12cqw;height:12cqw;margin:auto;flex:none}
   }
   c.restore()
  }
+ // 堂食沿用试穿的头发、耳朵和衣裙。衣身原图烘入了双爪及随身物，先把这
+ // 一小块补成同色交领，再沿各自的肩关节画袖管。腾出的手可以招呼、托盘和作揖。
+ const cloth=['f38c86','b2b679','bdc499','d64945','d4b6ef','d7cea5','cb4543','91b6d6',
+  'ffa957','cfb2ec','955447','4b5c89','f7c173','bccc97','518653','de7049',
+  'af5735','595094','56a9a1','a6badc','b84149','f49e8d','c3cf81','f6a1b4',
+  'ab7152','526697','be82cd','387679','dbbdea','c5422a','337e9d','349a86']
+ function fabric(c,id,y1,y2){
+  const g=c.createLinearGradient(0,y1,0,y2)
+  g.addColorStop(0,'#fff1d5');g.addColorStop(.42,'#'+cloth[id]);g.addColorStop(1,'#'+cloth[id])
+  return g
+ }
+ const lapel=new Path2D('M-94 -285 Q0 -330 94 -285 L106 -226 Q100 -178 63 -172 Q0 -162 -63 -172 Q-100 -178 -106 -226Z')
+ function collar(c,id){
+  c.save()
+  c.fillStyle=fabric(c,id,-307,-176)
+  c.fill(lapel)
+  c.clip(lapel)
+  ink(c,'M-89 -299L44 -205 M97 -304L-34 -192','#975530',22)
+  ink(c,'M-89 -299L44 -205 M97 -304L-34 -192','#ffefc6',15)
+  ink(c,'M-100 -201Q0 -177 100 -201','#8a3e27',27)
+  ink(c,'M-100 -201Q0 -177 100 -201','#f6ba67',19)
+  ink(c,'M-100 -206Q0 -182 100 -206','#fff2cd',5)
+  c.restore()
+ }
+ function serveGesture(room,now){
+  const {welcome,toward,since}=room.dataset
+  const t=now-Number(since),dir=toward==='right'?1:-1
+  // 和托盘共用一只钟，切到另一桌、后台恢复或中间丢帧都能追上进度。
+  const beat=(a,b,c,d)=>smooth((t-a)/(b-a))*(1-smooth((t-c)/(d-c)))
+  const g={dir,wave:0,swing:0,reach:0,carry:0,bow:0,smile:0,say:0,look:0,skip:0,lift:0}
+  if(!welcome||!Number.isFinite(t)||t<0)return g
+  if(welcome==='pass'){
+   const hold=beat(0,500,1580,2000)
+   g.carry=hold
+   g.reach=dir*hold*(27+95*smooth((t-500)/700))
+   g.bow=beat(25,170,195,385)*.5+beat(990,1300,1440,1810)
+   g.look=beat(150,560,1550,1930)*dir
+   g.smile=beat(1330,1460,1570,1720)
+   g.say=beat(930,1070,1160,1340)*.75
+   // 手腕跟住托盘，耳朵和衣摆随左右脚交替轻摆。
+   const step=Math.max(0,Math.min(1,(t-500)/700))
+   g.stride=Math.sin(step*Math.PI*2)*Math.sin(step*Math.PI)
+   g.lift=.09*hold+.11*Math.abs(g.stride)
+  }else if(welcome==='offer'){
+   // 矮窗前站着递纸包，手肘只需越过台面。
+   g.carry=beat(0,160,600,880)
+   g.reach=dir*g.carry*(22+81*smooth((t-100)/410))
+   g.look=dir*beat(0,170,1080,1400)
+   g.bow=.87*beat(290,570,714,931)+.6*beat(905,1120,1190,1450)
+   g.smile=beat(685,855,1180,1440)
+   g.say=.65*beat(68,231,410,618)
+  }else if(welcome==='thanks'){
+   g.look=dir*beat(0,215,860,1280)
+   g.bow=beat(90,434,568,905)+.19*beat(895,1010,1020,1220)
+   g.smile=beat(120,255,750,915)
+   g.say=.81*beat(4,126,260,412)
+   g.lift=.32*beat(550,840,914,1190)
+  }else if(welcome==='receive'){
+   g.look=dir*beat(0,385,960,1340)
+   g.bow=.67*beat(715,890,1000,1270)
+   g.smile=beat(820,945,1090,1270)
+   g.lift=.21*beat(80,310,600,970)
+  }else if(welcome==='hello'||welcome==='cheer'){
+   const cheer=welcome==='cheer'
+   g.look=dir*beat(0,279,826,1290)
+   g.wave=beat(45,347,847,1190)
+   g.swing=Math.sin((t-320)*.021)*g.wave
+   g.smile=beat(290,415,733,872)
+   g.say=.91*beat(152,263,395,534)+.67*beat(506,595,688,800)
+   g.skip=(cheer?19:12)*beat(96,339,356,584)
+   g.lift=(cheer?.54:.35)*beat(152,388,463,1010)
+   g.bow=.51*beat(0,120,126,269)+.35*beat(460,580,620,800)
+  }
+  return g
+ }
+ function serveSleeves(c,id,g,body,dy,rise){
+  const opening=122
+  for(const side of [-1,1]){
+   const wave=side===g.dir?g.wave:0
+   const swing=wave?g.swing:0
+   const ax=340+side*88+g.look*8,ay=403-dy-rise*.74
+   // 抓盘后腕部锁定盘沿，走路时让肩膀吸收起伏，避免盘子跟着呼吸上下飘。
+   const restX=side*(53-g.bow*21+(g.wave-wave)*16)+g.look*8
+   const restY=442-dy-rise*.69-g.bow*20-(g.wave-wave)*14
+   const x=340+restX*(1-g.carry)+g.reach+side*(opening*g.carry+wave*129+swing*32)
+   const y=restY+(480-restY)*g.carry-155*wave+swing*12
+   const dx=x-ax,dyArm=y-ay
+   const r=Math.atan2(dyArm,dx),len=Math.max(22,Math.hypot(dx,dyArm)-21)
+   c.save();c.translate(ax,ay);c.rotate(r)
+   // 手臂抬起时肘部朝外，袖口最后才翻转。
+   c.scale(1,side===-1?1:-1)
+   const bend=12+wave*20
+   const sleeve=new Path2D()
+   sleeve.moveTo(-23,-26)
+   sleeve.quadraticCurveTo(len*.32,-38+bend,len,-40)
+   sleeve.quadraticCurveTo(len+28,-6,len,40)
+   sleeve.quadraticCurveTo(len*.51,62+bend,-17,31)
+   sleeve.quadraticCurveTo(-46,5,-23,-26)
+   c.fillStyle=fabric(c,id,-51,42);c.fill(sleeve)
+   c.lineWidth=4;c.strokeStyle='#8a4332';c.stroke(sleeve)
+   c.save();c.clip(sleeve)
+   c.globalAlpha=.69
+   c.drawImage(body,body.width*.765,body.height*.31,body.width*.102,body.height*.19,-38,-40,len+47,101)
+   c.restore()
+   c.translate(len,0)
+   ink(c,'M-16 -37Q9 -3 -16 37','#85402f',19)
+   ink(c,'M-16 -37Q9 -3 -16 37','#fff0d0',13)
+   ink(c,'M-20 -37Q6 -3 -20 37','#efb267',3)
+   c.restore()
+   c.save();c.translate(x,y);c.rotate(.65*side*(1-wave)+swing*.42)
+   const paw=c.createRadialGradient(-10,-13,1,0,3,39)
+   paw.addColorStop(0,'#fff9ea');paw.addColorStop(.67,'#ffebda');paw.addColorStop(1,'#f6c3a9')
+   c.beginPath();c.ellipse(0,0,31,36,0,0,TAU)
+   c.fillStyle=paw;c.fill();c.strokeStyle='#883c29';c.lineWidth=4;c.stroke()
+   if(wave>0){
+    c.globalAlpha=wave;c.fillStyle='#fa9e8a'
+    for(const [x,y,r] of [[-14,-10,5],[0,-15,5],[14,-10,5],[0,9,12]]){
+     c.beginPath();c.ellipse(x,y,r,r*.91,0,0,TAU);c.fill()
+    }
+   }
+   c.restore()
+  }
+ }
  function create(host){
+  const room=host.parentElement?.matches('#dnHost,.bzHost,.kwBunny')?host.parentElement:null
+  // 迎客未收爪就被玩家点到，或隔壁桌同时招手时，从上一帧的关节继续。
+  let stampSeen,previous,bridge
+  function diningPose(now){
+   const next=serveGesture(room,now),since=room.dataset.since
+   if(since!==stampSeen){
+    if(previous)bridge={start:now,from:previous}
+    stampSeen=since
+   }
+   if(bridge){
+    const ease=smooth((now-bridge.start)/165)
+    const old=bridge.from
+    if(ease>=1)bridge=null
+    else{
+     for(const key of ['bow','smile','say','look','skip','lift'])next[key]=old[key]+(next[key]-old[key])*ease
+     // 跨桌时先放下原来那只爪，再抬起对侧。
+     const swap=old.dir!==next.dir
+     for(const key of ['wave','swing']){
+      next[key]=swap?(ease<.5?old[key]*(1-ease*2):next[key]*(ease*2-1)):old[key]+(next[key]-old[key])*ease
+     }
+     if(swap&&ease<.5)next.dir=old.dir
+    }
+   }
+   previous=next
+   return next
+  }
   const canvas=document.createElement('canvas')
   canvas.className='lopLive';canvas.setAttribute('aria-hidden','true')
-  canvas.width=canvas.height=host.id==='pet'?420:host.closest('.large')?600:280
+  const pixels=room?Math.round(2*(room.clientWidth||114)*devicePixelRatio):280
+  canvas.width=canvas.height=host.id==='pet'?420:host.closest('.large')?600:Math.min(396,pixels)
   const c=canvas.getContext('2d')
+  if(room)c.imageSmoothingQuality='high'
   let phase=0,id=-1,pose='',assets,last=0,stamp=0,frame,life=0,nextBlink=1.8,second=false
   // 触碰只叠加在当前表情上，松开后恢复原来的试穿姿态。
   let hand=null,released=-1
@@ -3728,7 +3952,8 @@ svg.iceCup{display:block;width:12cqw;height:12cqw;margin:auto;flex:none}
    if((host.closest('dialog')&&!host.closest('dialog[open]'))||!host.getClientRects().length||(!host.closest('dialog')&&document.querySelector('dialog[open]'))){last=now;return}
    const dt=last?Math.min(.06,(now-last)/1000):.033
    last=now;life+=dt
-   const age=life-stamp,happy=pose==='happy',shy=pose==='shy',sleep=pose==='sleep'
+   const service=room?diningPose(now):null
+   const age=life-stamp,happy=pose==='happy'&&!service?.carry,shy=pose==='shy',sleep=pose==='sleep'
    const elapsed=life-released
    if(released>=0&&elapsed>1.15)hand=null
    const held=hand&&released<0,side=hand?.side||0,t=hand?life-hand.time:0
@@ -3756,20 +3981,20 @@ svg.iceCup{display:block;width:12cqw;height:12cqw;margin:auto;flex:none}
    c.head=head
    c.setTransform(canvas.width/680,0,0,canvas.height/680,0,0)
    c.clearRect(0,0,680,680)
-   const rise=breathe*(6+z*3)-compress*21-q*7-z*13+pat*(5+6*Math.sin(t*8))-poke*8
+   const rise=breathe*(6+z*3)-(service?.bow||0)*16-compress*21-q*7-z*13+pat*(5+6*Math.sin(t*8))-poke*8
    const shared=host.partner
-   const lean=(shared?.lean||0)+turn+.022*Math.sin(life*2)+q*.072+z*.094-j*.045
+   const lean=(shared?.lean||0)+(service?.look||0)*.073+turn+.022*Math.sin(life*2)+q*.072+z*.094-j*.045
    // 只有跳起才移动脚底，胸口的呼吸和落地缓冲以脚为支点。
-   const dy=jump*35
+   const dy=jump*35+(service?.skip||0)
    function headSpace(){
-    c.save();c.translate(340,210-rise-dy);c.rotate(lean);c.scale(1.06,1.06)
+    c.save();c.translate(340+(service?.look||0)*19,210-rise-dy+(service?.bow||0)*10);c.rotate(lean);c.scale(1.06,1.06)
    }
-   const momentum=(shared?.wind||0)*1.65+lean*1.4+(rise+dy)*.005+.05*Math.sin(phase*1.6)
+   const momentum=(shared?.wind||0)*1.65+(service?.stride||0)*.27+lean*1.4+(rise+dy)*.005+.05*Math.sin(phase*1.6)
    const drift=skirt(momentum,dt),swing=jewel(momentum,dt),trail=pendant(swing,dt)
    const bones=ears.map(o=>{
     const side=o.side
     const twitch=Math.max(0,1-Math.abs((life+(side>0?4:0))%8-3.3)/.28)
-    const sway=18*twitch+Math.sin(2.4*life+side*.53)*12+Math.sin(4.8*life)*3
+    const sway=18*twitch+(service?.stride||0)*12+Math.sin(2.4*life+side*.53)*12+Math.sin(4.8*life)*3
     const offset=o.follow(side*(sway+lean*180)*(1-z*.58)+j*4,dt)
     const grabbed=pulling&&hand.side===side
     const dx=o.dx(grabbed?(held?Math.tanh(side*hand.x/60)*32:20*flick):0,dt)
@@ -3777,7 +4002,7 @@ svg.iceCup{display:block;width:12cqw;height:12cqw;margin:auto;flex:none}
     const bend=lift+o.bounce(rise*.65+dy*.55+side*5*Math.sin(life*2.4),dt)
     // 给耳尖留出圆弧半径和歪头时的垂直距离。
     const limit=39+(rise+dy)/1.06-Math.max(0,side*lean)*213
-    return [side,Math.min(bend,limit),o.up(Math.max(j,(shared?.lift||0)*.78),dt),o.inward(q,dt),z,Math.min(45,offset+dx)]
+    return [side,Math.min(bend,limit),o.up(Math.max(j,(shared?.lift||0)*.78,(service?.lift||0)*(o.side===service?.dir?1:.58)),dt),o.inward(q,dt),z,Math.min(45,offset+dx)]
    })
    headSpace();for(const bone of bones)ear(c,...bone);c.restore()
    c.save();c.translate(340,640-dy);c.scale(1+compress*.036,1+rise/316)
@@ -3792,6 +4017,7 @@ svg.iceCup{display:block;width:12cqw;height:12cqw;margin:auto;flex:none}
     c.drawImage(body,0,top*body.height,body.width,body.height/16,-width/2,0,width,316/16+.45)
     c.restore()
    }
+   if(service)collar(c,id)
    c.restore()
    if(shared&&!host.cuff){
     const a=canvas.width/680
@@ -3800,8 +4026,9 @@ svg.iceCup{display:block;width:12cqw;height:12cqw;margin:auto;flex:none}
    }
    headSpace();c.save();c.translate(-327,-205);c.clip(face)
    c.drawImage(head,66,57)
-   eyes(c,Math.max(blink,j,z,pat,shared?.smile||0),Math.max(j,pat,shared?.smile||0),z,poke*side)
-   mouth(c,Math.max(j,poke*.58,pulling?strength*.82:0))
+   const smile=Math.max(j,pat,shared?.smile||0,service?.smile||0)
+   eyes(c,Math.max(blink,z,smile),smile,z,poke*side)
+   mouth(c,Math.max(j,poke*.58,pulling?strength*.82:0,service?.say||0))
    if(poke){
     const x=327+side*103,g=c.createRadialGradient(x,279,0,x,279,46)
     g.addColorStop(0,'#ff6868');g.addColorStop(1,'#ff686800')
@@ -3830,6 +4057,7 @@ svg.iceCup{display:block;width:12cqw;height:12cqw;margin:auto;flex:none}
     }
    }
    c.restore()
+   if(service)serveSleeves(c,id,service,body,dy,rise)
    if(hand&&t<1.05){
     c.save();c.translate(340+side*(hand.kind==='pat'?79:183)+12*Math.sin(t*6),hand.kind==='pat'?80-t*55:204-t*102)
     c.globalAlpha=smooth(t/.13)*(1-smooth((t-.58)/.45))
@@ -4388,7 +4616,13 @@ function visit(room,suit,wear){
  }
  setTimeout(show,6500)
 }
-window.shopFriends={duets,paired,specials,play,stage,visit}
+// 让堂食也能使用奇遇里的空手原画、袖子与挂饰。只给出当前衣装的画笔。
+function diningBrush(c,id){
+ const {hamster,arm,oval}=draw(c),img=atlas(id)
+ const assets=id===5?[img,cape,pin]:[img]
+ return {hamster,arm,oval,img,color:roles[id][3],assets}
+}
+window.shopFriends={duets,paired,specials,play,stage,visit,diningBrush}
 })()
 
 // 存档只记录照片编号、格位与相框。两处场景共用原图，各自布置。
@@ -6013,9 +6247,10 @@ window.mountLetters=ctx=>{
   const text=msg=>'<p class="bzSlip">'+msg+'</p>'
   function page(title,body,handlers,t=0){
    popup('<section id="bz" class="bzT'+t+'">'+heading(title)+body+'</section>')
+   const respond=window.counterGreeting(document.querySelector('#bz .bzStage'))
    for(const el of document.querySelectorAll('#bz .bzStage [data-greet]')){
     el.setAttribute('aria-label','招呼'+el.dataset.greet)
-    window.bindGreeting(el)
+    window.bindGreeting(el,()=>respond(el))
    }
    for(const el of document.querySelectorAll('#bz [data-bz]'))el.onclick=()=>{if(el.isConnected)handlers[el.dataset.bz]?.()}
   }
@@ -6088,8 +6323,8 @@ window.mountLetters=ctx=>{
   function stage(r,id,passing=false,basic=false){
    const x=r.look||window.sewing.take(),team=r.team.filter(i=>!(id===5&&i===3))
    return '<div class="bzStage bzBg'+r.t+(passing?' giving':'')+'" style="--room:url(&quot;'+art['dining'+s.mido.level]+'&quot;)">'+
-    '<div class="bzAides">'+team.map(i=>'<span class="bzFace"'+(i>=1&&i<=3?' data-greet="'+crew[i]+'"':'')+'>'+actor(i,x)+'</span>').join('')+'</div>'+
-    '<div class="bzHost">'+shot('suit'+x.suit)+(x.apron?'<i>'+window.needle.emblem(x.apron)+'</i>':'')+'</div><div class="bzBar"></div>'+
+    '<div class="bzAides">'+team.map(i=>'<span class="bzFace"'+(i>=1&&i<=3?' data-greet="'+crew[i]+'"':'')+'>'+(i===0?api.mido.mouse(s.mido.wear,'dining'):actor(i,x))+'</span>').join('')+'</div>'+
+    '<div class="bzHost" data-suit="'+x.suit+'">'+shot('suit'+x.suit)+(x.apron?'<i>'+window.needle.emblem(x.apron)+'</i>':'')+'</div><div class="bzBar"></div>'+
     '<div class="bzGuest'+(passing?' rxHappy"':'" data-greet="'+orders[id][0]+'"')+'>'+face(id,passing)+'</div><div class="bzDish">'+platter(basic?9:id,!basic&&id%3===r.main)+'</div>'+window.sewing.fabric(x.shop)+'</div>'
   }
   function queue(){
@@ -7586,7 +7821,7 @@ window.mountLetters=ctx=>{
   const button=(id,label,style='soft')=>'<button class="'+style+'" id="kw'+id+'">'+label+'</button>'
   const link=(id,fn)=>{const b=$('#kw'+id);if(b)b.onclick=()=>{if(b.isConnected)fn()}}
   const scene=(i,pass=false)=>'<div class="kwScene '+(pass?'kwPass':'')+'" data-guest="'+cast[i]+'" style="--room:url(&quot;'+art['dining'+s.mido.level]+'&quot;)">'+(window.sewing?.curtain('shop')||'')+
-    '<div class="kwBunny">'+shot('suit'+s.suit)+'</div><div class="kwCounter"></div>'+(k.seen?artNote():'')+'<div class="kwKid'+(pass?' rxHappy':'')+'">'+portrait(i,!pass)+'</div><div class="kwMouse">'+api.mido.mouse(s.mido.wear)+'</div>'+
+    '<div class="kwBunny" data-suit=' + s.suit + '>'+shot('suit'+s.suit)+'</div><div class="kwCounter"></div>'+(k.seen?artNote():'')+'<div aria-label="招呼'+name(i)+'" class="kwKid'+(pass?' rxHappy':'')+'">'+portrait(i,!pass)+'</div><div class="kwMouse">'+api.mido.mouse(s.mido.wear,'dining')+'</div>'+
     '<div class="kwFood">'+shot(pass?'bag':tickets[i][3])+'</div></div>'
   let back=hide
   function hud(){
@@ -7609,7 +7844,15 @@ window.mountLetters=ctx=>{
    b.id='kwLink';b.innerHTML=pic('kid')+'<span>点心窗 <small>'+(k.closed?'重新开窗':k.active>=0?'续做 · '+name(k.active):k.count?'已交 '+k.count+' 单':'月牙想自己挑糕')+'</small></span> ›'
    root.prepend(b);b.onclick=()=>open(ret)
   }
-  function page(title,body){popup('<section class="kw">'+heading(title)+body+'</section>')}
+  function page(title,body){
+   popup('<section class="kw">'+heading(title)+body+'</section>')
+   const windowScene=$('.kw .kwScene')
+   if(windowScene){
+    const respond=window.counterGreeting(windowScene)
+    const child=windowScene.querySelector('.kwKid')
+    if(!windowScene.classList.contains('kwPass'))window.bindGreeting(child,()=>respond(child))
+   }
+  }
   function open(ret=hide){
    back=ret
    if(!ready())return
@@ -11318,7 +11561,11 @@ const festival=(()=>{
    const mealY=hand+15
    const steam=[0,1].map(k=>at(cx-35+k*67,mealY-72,wrap(path('M0 0q12-18 0-32t-1-29','none',9,'#fff7e2'),'class="pePuff"'))).join('')
    const dish=wrap('',`class="peSnack" transform="translate(${cx-94} ${mealY-96}) scale(1.96)"`)
-   return joint('peMeal',cx,mealY,steam+dish+left+right,'opacity="0"')
+   const cloth=['#b990c0','#689675','#de944f','#596e9f'][id]
+   const forearm=at(cx,mealY,wrap(path('M-168 45Q-182 26 -165 -12Q-105 -8 -63 -39L14 -48Q44 -21 38 27Q-67 56 -168 45Z',cloth,5)+
+    path('M-39 -43Q-14 -19 -18 33L0 32Q4 -12 -17 -46Z','#fce4b4',4)+path('M-147 19Q-111 29 -57 3','none',4,'#f6d189'),'class="peForearm" opacity="0"'))
+   return joint('peMeal',cx,mealY,forearm+steam+dish+joint('peCatchL',cx-87,mealY,left)+joint('peCatchR',cx+87,mealY,right),
+    `opacity="0" data-palm="${mealY-top}"`)
   }
   let cleanCoat='',torso='',legs='',back='',head='',front='',palms=''
   if(id===1){
@@ -12820,7 +13067,162 @@ function motion(i,art,eyes){
  const grains=[0,1,2,3].map(v=>'<ellipse class="puff p'+v+'" cx="'+(932+16*v)+'" cy="1076" rx="7" ry="10" fill="#fff9df" stroke="#deaf76" stroke-width="2"/>').join('')
  return joint('heave',946,1180,chest+rest('mortar','hammer')+patch+fur)+tool+joint('mochi',963,1216,piece('mortar'))+grains+accents[4]
 }
-function mouse(i){
+// 堂食时沿用双人奇遇的衣、脸与袖口。原画中的随身物另画一层，接盘前先腾出双爪。
+const counterProps=[
+ [372,362,.55,'M289 316L320 306Q351 242 412 289L435 305L457 313L456 351Q423 366 450 391L362 410L326 397Q353 351 290 346Z'],
+ [402,352,.49,'M286 354L286 339L304 329Q254 300 279 281Q291 263 321 280Q343 255 348 259Q351 233 375 255Q405 267 414 279L437 273L439 283L426 295L425 302Q486 290 492 324L518 344L511 368Q491 359 470 387L333 393Q320 364 287 363Z'],
+ [1058,396,.5,'M966 472L998 432Q1050 424 1026 383L1082 294Q1100 277 1129 302L1139 319L1128 343Q1073 393 1135 459L1114 490L1086 449L1070 438L1024 500Q981 522 966 472Z'],
+ [546,925,.50,shapes.lantern],
+ [955,1104,.51,'M865 1091Q866 1072 906 1072Q953 1054 982 1068Q1055 1074 1054 1098L1032 1184L1034 1213Q950 1243 888 1211V1182Z'],
+ [0,0,1,''],
+ [973,994,.5,shapes.hammer]
+].map(([x,y,s,d])=>({x,y,s,clip:new Path2D(d)}))
+class DiningMouse extends HTMLElement{
+ connectedCallback(){
+  if(this.stop)this.stop()
+  const id=Number(this.dataset.wear),parent=this.parentElement
+  const canvas=document.createElement('canvas'),c=canvas.getContext('2d')
+  // 根据实际显示宽度给近景留两倍采样，避免 495 像素直接压成几十像素的锯齿。
+  canvas.width=Math.min(495,Math.round(2*(parent.clientWidth||68)*devicePixelRatio))
+  canvas.height=Math.round(canvas.width*372/330)
+  this.replaceChildren(canvas)
+  c.scale(canvas.width/330,canvas.height/372)
+  c.imageSmoothingQuality='high'
+  c.lineJoin=c.lineCap='round'
+  const {hamster,arm,oval,img,color,assets}=window.shopFriends.diningBrush(c,id)
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)')
+  const smooth=(a,b,t)=>{const f=Math.max(0,Math.min(1,(t-a)/(b-a)));return f*f*(3-2*f)}
+  function prop(index,x,y,angle,weight){
+   if(!weight)return
+   const {x:u,y:v,s,clip}=counterProps[index]
+   c.save()
+   c.globalAlpha=weight
+   c.translate(x,y+(1-weight)*24)
+   c.rotate(angle)
+   c.scale(s,s)
+   c.translate(-u,-v)
+   c.clip(clip)
+   c.drawImage(img,0,0)
+   c.restore()
+  }
+  let frame=0,last=-Infinity,lastPose='',start=0,fromIdle=true,loaded=false,stopped=false
+  function paint(now){
+   frame=0
+   if(!loaded||stopped||!parent.isConnected)return
+   const motion=!reduce.matches,mode=parent.dataset.welcome||'',pass=mode==='pass'
+   if(motion)frame=requestAnimationFrame(paint)
+   if(motion&&now-last<(mode?14:39)&&mode===lastPose)return
+   last=now
+   if(lastPose!==mode){fromIdle=!lastPose;lastPose=mode;start=now}
+   const d=parent.dataset.toward==='right'?1:-1
+   const t=motion?Math.max(0,now-(Number(parent.dataset.since)||start))/1000:(pass?1.32:.54)
+   const curve=(a,b)=>smooth(a,b,t)
+   const pulse=(a,b,end,fall)=>curve(a,b)*(1-curve(end,fall))
+   const hello=mode==='hello',thanks=mode==='thanks',cheer=mode==='cheer',watch=mode==='receive'
+   const ready=mode?(fromIdle?curve(0,.23):1):1-curve(.04,.29)
+   const free=mode?(fromIdle?1-curve(0,.16):0):curve(.08,.28)
+   const idle=motion?now*.001:0
+   const beat=motion?Math.sin(idle*3.4+id):0
+   const wave=hello?pulse(.05,.36,.87,1.28):0
+   const pat=cheer?pulse(.04,.32,.82,1.24):0
+   const bow=thanks?pulse(.08,.47,.61,1.14):0
+   const glance=watch?pulse(.03,.38,.91,1.29):0
+   const reach=pass?pulse(.5,1.2,1.58,2):0
+   const greeting=wave+pat+bow+glance
+   const leap=motion?(pat*9+wave*4)*Math.sin(t*11.8-.7):0
+   const lean=d*(.11*wave+.06*pat+.08*bow+.13*glance+.07*reach)
+   const mantle=lean*.68+.012*beat
+   const bounce=motion?Math.sin(t*12-1)*.13*greeting:0
+   const blink=motion?Math.max(0,1-Math.abs((idle+id/2)%4.3-2.15)*11):0
+   const grin=hello||cheer||thanks?pulse(.12,.27,.74,1.07):0
+   const stride=id===2?5*free*Math.sin(idle*12):0
+   const x=165+d*(3*greeting+6*reach),y=345+1.5*beat+9*bow+leap+stride
+   c.clearRect(0,0,330,372)
+   oval(165,346,91,10,'#8a432129')
+   hamster(id,x,y,lean+.016*beat,Math.max(grin,blink),leap+2*beat-7*bow,mantle,2*mantle+bounce)
+   if(id===4){
+    // 捣米杵顶端原本挡住左腮，挥手后按头部转角补齐，避免留下一小段杵沿。
+    c.save();c.translate(x,y-116);c.rotate(lean+.016*beat)
+    const cheek=c.createRadialGradient(-43,-18,14,-43,-18,31)
+    cheek.addColorStop(0,'#ffebd7');cheek.addColorStop(1,'#ffebd700')
+    oval(-43,-18,31,31,cheek)
+    c.restore()
+   }
+   // 专属闲置动作，物件绕握点转动。切回待客时道具先入袖，避免叠在食盘上。
+   const lift=beat*4+(id===4?Math.sin(5*idle)*16:0)
+   const toolX=x+(id===2?26:id===3?81:0)
+   const toolY=y+(id===3?-118:id===4?-91:-93)-lift
+   if(id<4)prop(id,toolX,toolY,id===3?beat*.22:beat*.03,free)
+   if(free&&motion){
+    c.save()
+    c.translate(toolX,toolY)
+    c.globalAlpha=free
+    // 米粒、茶汽和灯光都在实际的道具坐标里，收起时一起消失。
+    if(id===0)for(let i=0;i<3;i++){
+     const arc=Math.max(0,Math.sin(4*idle-i*.43))
+     if(arc)oval((i-1)*11,-43-arc*17,3.4,6,'#fffefa','#ecbf8e',.32*i-.13)
+    }
+    if(id===1)for(let i=0;i<2;i++){
+     const f=(idle*.86+i*.5)%1
+     c.save()
+     c.globalAlpha=free*Math.sin(f*Math.PI)
+     c.translate(-14+16*i,-51-f*29)
+     c.strokeStyle='#fffef2';c.lineWidth=5
+     c.stroke(new Path2D('M0 0Q-7 -9 0 -14T0 -29'))
+     c.restore()
+    }
+    if(id===3){
+     const halo=c.createRadialGradient(0,47,2,0,47,57)
+     halo.addColorStop(0,'#ffef9a');halo.addColorStop(1,'#ffb82300')
+     c.globalAlpha=free*(.5+beat*.26);oval(0,47,58,58,halo)
+    }
+    c.restore()
+   }
+   if(id===4)prop(6,toolX,toolY,beat*.26,free)
+   // 盘底接触点与堂食轨迹一致。左右爪间距为画框宽的 34%，不随重心跳动。
+   for(const side of [-1,1]){
+    const lead=side===d
+    let a=x+side*[49,54,40,41,20,31][id],b=y-81-lift
+    if(id===2){a+=21;b-=side*9}
+    if(id===3&&side===1){a=toolX-7;b=toolY}
+    if(id===4)b-=side*7
+    let u=x+side*37,v=y-69
+    if(pass){
+     const hold=pulse(0,.48,1.58,2)
+     u+=(165+d*62*reach+side*56.1-u)*hold
+     v+=(260.4-22.32*reach-v)*hold
+    }else{
+     const salute=lead?wave:0
+     const clap=pat*(.5+.5*Math.cos(t*13.8))
+     u+=side*(salute*(59+13*Math.cos(16*t))+glance*10-22*clap-16*bow)
+     v-=salute*(74+6*Math.sin(16*t))+pat*27+glance*(lead?34:7)+bow*5
+    }
+    const blend=ready
+    arm(x+side*60,y-88,a+(u-a)*blend,b+(v-b)*blend,color,lead&&wave>.47)
+   }
+   if(id===4)prop(4,x,y-68,0,free)
+   if(id===5&&free){
+    c.save();c.globalAlpha=free;c.translate(x,y-82-lift);c.rotate(beat*.16)
+    c.fillStyle='#fff4ac';c.strokeStyle='#dba24a';c.lineWidth=3
+    const star=new Path2D('M0 -25 Q4 -5 24 0Q4 5 0 25Q-4 5 -24 0Q-4 -5 0 -25Z')
+    c.fill(star);c.stroke(star);c.restore()
+   }
+  }
+  const wake=()=>{cancelAnimationFrame(frame);last=-Infinity;paint(performance.now())}
+  const changes=new MutationObserver(wake)
+  changes.observe(parent,{attributes:true,attributeFilter:['data-welcome','data-since','data-toward']})
+  reduce.addEventListener('change',wake)
+  this.stop=()=>{stopped=true;cancelAnimationFrame(frame);changes.disconnect();reduce.removeEventListener('change',wake)}
+  Promise.all(assets.map(a=>a.decode())).then(()=>{loaded=true;wake()}).catch(()=>{
+   if(!stopped)this.innerHTML=mouse(id)
+  })
+ }
+ disconnectedCallback(){this.stop?.();this.stop=null}
+}
+customElements.define('mipu-deckhand',DiningMouse)
+
+function mouse(i,stage){
+ if(stage==='dining')return '<mipu-deckhand class="mdArt md'+i+'" data-wear="'+i+'" aria-label="米兜 · '+suits[i][1]+'" role="img"></mipu-deckhand>'
  if(i===5)return '<img class="mdArt starMouse" alt="米兜 · 拾星使" src="'+ART.starMouse+'">'
  const [view,eyes]=frames[i]
  const art=i?'<use href="#mdCostumes"/>':'<g clip-path="url(#mdShape)"><use href="#mdOriginal"/></g>'
@@ -14070,6 +14472,165 @@ window.diningPlate=(()=>{
  return {init,read,mount}
 })()
 
+// 堂食的接待表演与订单分离。进度仍由经营.js 保存，每桌只控制自己的客人和一只盘。
+window.welcomeTables=(root,reduced)=>{
+ const host=root.querySelector('#dnHost'),helper=root.querySelector('#dnHelper')
+ const room=root.querySelector('.dnRoom')
+ const actors=new Map(),pending=new Set(),moves=new Set()
+ const aside=v=>v.node.classList.contains('side1')?'right':'left'
+ const first=root.dataset.stage==='0'
+ const after=(ms,fn)=>{
+  const key=setTimeout(()=>{pending.delete(key);fn()},ms)
+  pending.add(key)
+ }
+ // 正在托盘时不打断双爪动作。另一桌仍可以迎客、回礼或招呼掌柜。
+ function play(el,beat,side,duration=1350){
+  if(!el||!el.isConnected)return
+  const prev=actors.get(el)
+  if(prev?.beat==='pass'&&beat!=='pass')return
+  if(prev?.beat==='cheer'&&beat==='hello')return
+  if(prev?.beat==='receive'&&beat==='cheer')return
+  const cue={beat}
+  actors.set(el,cue)
+  el.dataset.since=performance.now()
+  el.dataset.toward=side
+  el.dataset.welcome=beat
+  after(reduced.matches?240:duration,()=>{
+   if(actors.get(el)!==cue)return
+   actors.delete(el)
+   delete el.dataset.welcome
+   delete el.dataset.toward
+   delete el.dataset.since
+  })
+ }
+ const reply=(v,beat)=>{
+  const side=aside(v),node=v.node
+  const answerer=beat==='thanks'&&v.runner&&helper?helper:host
+  const partner=answerer===host?helper:host
+  const otherSide=first?'left':side
+  if(beat==='cheer'&&v.phase==='serve')return
+  play(node,beat,side)
+  play(answerer,beat,otherSide)
+  if(partner)after(reduced.matches?0:185,()=>{
+   if(!node.isConnected||node!==v.node||node.dataset.welcome!==beat)return
+   play(partner,beat,partner===helper&&!first?'right':otherSide)
+  })
+ }
+ function hello(v){
+  const node=v.node
+  // 临近落脚才互相招呼，打招呼不延长可接单时间。
+  after(reduced.matches?0:530,()=>{
+   if(node===v.node&&v.phase==='enter')reply(v,'hello')
+  })
+ }
+ function animate(element,frames){
+  const anim=element.animate(frames,{duration:2000,fill:'none'})
+  moves.add(anim)
+  anim.onfinish=anim.oncancel=()=>moves.delete(anim)
+ }
+ function pass(v){
+  const node=v.node,guest=node.querySelector('.dnGuest'),dish=node.querySelector('.dnDish')
+  const who=v.runner&&helper?helper:host
+  const toRight=aside(v)==='right',dir=toRight?-1:1
+  const toward=toRight?'right':'left'
+  v.resetGreeting()
+  play(node,'receive',toward,2000)
+  play(who,'pass',toward,2000)
+  // 两人联送时后一桌会接管自己的送餐员，不会把第一桌的盘抢走。
+  const partner=who===helper?host:helper
+  if(partner)play(partner,'receive',partner===helper&&!first?'right':toward)
+  if(reduced.matches)return
+  // 用当下桌位和爪心定位，不依赖手机长宽比。坐标以 .dnRoom 左上角为原点。
+  const u=room.clientWidth/100
+  const gx=guest.offsetLeft, gy=guest.offsetTop
+  const sx=who.offsetLeft,sy=who.offsetTop,sw=who.offsetWidth,sh=who.offsetHeight
+  const runner=who===helper
+  const hand=guest.querySelector('.peMeal')
+  const endX=gx,endY=gy-guest.offsetHeight/2+(Number(hand.dataset.palm)-315)*guest.offsetWidth/600
+  // 交接处两方都握住盘沿。小店里桃夭绕出柜台，双桌时米兜从左边走过来。
+  const lane=first?0:root.dataset.stage==='1'?(toRight?7:6.35):5.35
+  const gap=runner?(first?15.6:14.2):(first?17.6:17.2)
+  const gripX=gx+dir*(gap-lane)*u,gripY=endY-2.25*u
+  const edge=runner ? .14 : .18
+  const size=runner?7.8:first?11.5:10
+  const dx=gripX+dir*(edge*sw+(runner?3.95:2.1)*u)-sx,dy=gripY+(runner?sh*.415:sw*.22+size*u*.5)-sy
+  const pickupX=room.clientWidth*(first ? .47 : toRight ? .58 : .42)
+  const pickupY=room.clientHeight*(first?.60:.55)-dish.offsetHeight/2
+  const stageX=runner?(first?pickupX+11*u:pickupX-dir*7*u):sx-dir*sw*.04
+  const stageY=runner?pickupY+1*u:sy-sw*.22-size*u*.5
+  dish.style.setProperty('--trayWidth',runner?'125%':'138%')
+  node.style.setProperty('--catch',runner?(first?'188px':'170px'):'203px')
+  const actorFrames=[],dishFrames=[],guestFrames=[]
+  // 杯碟与掌心各有自己的抓握点，交换时杯底和盘沿相接。计算一次即可交给浏览器合成。
+  const mix=(a,b,t)=>a+(b-a)*t
+  const ease=x=>{const t=Math.min(1,Math.max(x,0));return t*t*(3-2*t)}
+  // 从备餐位取盘 → 两小步 → 停稳 → 客人往回收手 → 退回。两条轨迹共用同一时钟。
+  for(let j=0;j<=100;j++){
+   const t=j/100,pick=ease(t/.25),walk=ease((t-.25)/.35),give=ease((t-.70)/.24),back=ease((t-.79)/.21)
+   const f=(t-.25)/.35
+   const step=t>.25&&t<.60?Math.sin(f*Math.PI*2)**2:Math.sin(back*Math.PI)**2*.7
+   const bob=-step*u*.92
+   const aX=runner?stageX-sx:0,aY=runner?stageY+sh*.337-sy:0
+   const x=mix(aX*pick,dx,walk)*(1-back),y=mix(aY*pick,dy,walk)*(1-back)+bob
+   const shift=dir*(.8*step-1.5*walk*(1-back))
+   actorFrames.push({offset:t,transform:`translate(-50%,-100%) translate(${x}px,${y}px) rotate(${shift}deg) scale(${runner?1+(.14*pick+.21*walk)*(1-back):1})`})
+   const px=mix(mix(mix(pickupX,stageX,pick),gripX,walk),endX,give)
+   const py=mix(mix(mix(pickupY,stageY,pick)-Math.sin(pick*Math.PI)*u,gripY,walk)+bob,endY,give)
+   guestFrames.push({offset:t,transform:`translate(-50%,-100%) translateX(${-dir*lane*u*walk*(1-give)}px)`})
+   const scale=mix(mix(1,size/16,pick),.694,give)
+   dishFrames.push({offset:t,transform:`translate(-50%,-50%) translate(${px}px,${py}px) scale(${scale})`,opacity:1-ease((t-.795)/.05)})
+  }
+  if(first&&runner)animate(host,[
+   {transform:'translate(-50%,-100%)'},
+   {offset:.24,transform:'translate(-76%,-100%)'},
+   {offset:.57,transform:'translate(-76%,-100%)'},
+   {transform:'translate(-50%,-100%)'}
+  ])
+  animate(who,actorFrames)
+  if(lane)animate(guest,guestFrames)
+  animate(dish,dishFrames)
+ }
+ return {hello,pass,cheer:v=>reply(v,'cheer'),thanks:v=>reply(v,'thanks'),
+  destroy(){
+   pending.forEach(clearTimeout)
+   pending.clear()
+   moves.forEach(a=>a.cancel())
+   moves.clear()
+   actors.clear()
+  }}
+}
+
+// 点心窗和早市使用同一套衣装骨骼。纸包递出后，米兜晚半拍向客人点头。
+window.counterGreeting=stage=>{
+ if(!stage)return
+ const bunny=stage.querySelector('.kwBunny,.bzHost')
+ const mouse=stage.querySelector('mipu-deckhand')?.parentElement
+ const guest=stage.querySelector('.kwKid,.bzGuest')
+ const serving=stage.matches('.kwPass,.giving')
+ const quiet=matchMedia('(prefers-reduced-motion: reduce)')
+ window.lopPose(bunny.querySelector('img'),Number(bunny.dataset.suit),'suit',true)
+ let turn=0
+ function respond(el,action='cheer'){
+  const n=++turn
+  const side=el.closest('.bzGuest')?'right':'left'
+  const pose=(who,move,toward,ms)=>{
+   if(!who||!stage.isConnected||n!==turn)return
+   who.dataset.toward=toward
+   who.dataset.since=performance.now()
+   who.dataset.welcome=move
+   setTimeout(()=>{
+    if(n!==turn)return
+    delete who.dataset.welcome;delete who.dataset.since;delete who.dataset.toward
+   },quiet.matches?240:ms)
+  }
+  pose(bunny,action,side,1500)
+  if(mouse)setTimeout(()=>pose(mouse,serving?'thanks':action,stage.matches('.kwScene')?'left':'right',1350),
+    quiet.matches?0:serving?470:170)
+ }
+ respond(guest,serving?'offer':'hello')
+ return respond
+}
+
 // 堂食每桌单独存单据。动画只占用当前桌，上菜时才需要共用桃夭。
 window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hide,alley,nat})=>{
  const root=document.createElement('section')
@@ -14129,7 +14690,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  const fresh=freshKitchen.mount({s,shot,heading,popup,hide,save,sfx,draw,go,menu})
  const charge=t=>12+m.level*2+(3-t.miss)*2+freshKitchen.bonus(t)
  const readyGift=()=>!d.claimed&&d.perfect>=3
- let key='',tipTimer
+ let key='',tipTimer,welcome
  const identity=shopIdentity.mount({s,root,find,popup,heading,hide,sfx,save,pay,draw,events})
  const openMarket=()=>nightMarket.open({s,art,icon,shot,popup,heading,hide,save,sfx,pay,draw})
  function events(){
@@ -14167,12 +14728,13 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   }
  }
  function layout(){
+  welcome?.destroy()
   key=sceneKey()
   root.dataset.stage=m.level
   root.innerHTML='<div class="dnRoom"><div class="dnTop"><button id="dnLedger" aria-label="查看今日堂食账本">'+icon('coin')+'<span></span></button><strong><button id="dnEvents" aria-label="我的米铺 · 水巷晚市" aria-haspopup="dialog">'+stages[m.level]+'</button></strong>'+(m.level?'<button id="dnNight"></button>':'')+'<button id="dnSettings" aria-label="设置">'+icon('gear')+'</button></div>'+
    '<button id="dnStars"></button><button id="dnSignature"></button><div id="dnSeats"></div>'+window.mipuFrame('shop')+
    '<div id="dnHost">'+shot('suit'+s.suit,'桃夭')+'</div>'+
-   (m.joined&&m.job!=='rest'?'<div id="dnHelper">'+mido.mouse(m.wear)+'</div>'+(m.job==='counter'?'<button id="dnCollect" hidden></button>':m.job==='runner'?'<button id="dnRun" hidden></button>':''):'')+
+   (m.joined&&m.job!=='rest'?'<div id="dnHelper">'+mido.mouse(m.wear,'dining')+'</div>'+(m.job==='counter'?'<button id="dnCollect" hidden></button>':m.job==='runner'?'<button id="dnRun" hidden></button>':''):'')+
    '<div class="dnTables"></div><div id="dnPrep"></div><div id="dnHint" aria-live="polite"></div></div>'+
    '<div class="dnDock"><button id="dnHome">'+alley.houseIcon+'小家</button><button id="dnSuit">'+shot('dress')+'衣橱</button><button id="dnAct"></button><button id="dnPlay">'+shot('basket')+'闯关</button><button id="dnShop">'+shot('book')+'铺务</button></div>'
   const room=find('.dnRoom')
@@ -14215,15 +14777,16 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    clearTimeout(tipTimer)
    tipTimer=setTimeout(()=>helper.classList.remove('dnPaid'),1350)
   }
+  welcome=window.welcomeTables(root,reduced)
   views.forEach((v,i)=>{
    const node=v.node=document.createElement('div')
    node.className='dnSeat side'+i
-   node.innerHTML='<div class="dnGuest"></div><div class="dnDish"></div><button class="dnTalk"></button><div class="dnCoins"></div>'
+   node.innerHTML='<div class="dnGuest"></div><span class="dnHello" aria-hidden="true"></span><div class="dnDish"></div><button class="dnTalk"></button><div class="dnCoins"></div>'
    room.append(node)
    v.talk=node.querySelector('.dnTalk')
    v.talk.onclick=()=>i===d.active?act(i):select(i)
    const guest=node.querySelector('.dnGuest')
-   v.resetGreeting=window.bindGreeting(guest,()=>select(i))
+   v.resetGreeting=window.bindGreeting(guest,()=>{select(i);welcome.cheer(v)})
    if(views.length===2){
     const tab=v.tab=document.createElement('button')
     tab.dataset.seat=i
@@ -14238,6 +14801,9 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   v.resetGreeting()
   guest.setAttribute('aria-label','招呼'+guestName(v.t)+'，看这一桌')
   guest.innerHTML=window.visitorSprites[v.t.guest]
+  v.node.querySelector('.dnHello').textContent=[
+   '桃夭，忙着呢？', '桃夭，我来啦！', '刚靠岸，好香呀！', '捎封信来啦！'
+  ][v.t.guest]
   v.node.querySelector('.dnDish').innerHTML=plate(v.t.recipe)+'<i></i><i></i>'
   v.node.querySelector('.dnCoins').replaceChildren()
   window.loft.admire(v.node,v.t.guest)
@@ -14295,12 +14861,19 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   talk.id=active?'dnTalk':''
   const name=menu[t.recipe][0]
   const label=phase==='bill'?charge(t)+' 文':phase==='ready'?'这边～':name
+  const thanks=phase==='bill'?(v.runner?'谢谢米兜！':['真香，辛苦啦！','谢谢桃夭！','好吃！多谢啦！','谢谢款待！'][t.guest]):''
   talk.disabled=false
   talk.hidden=!['order','ready','bill'].includes(phase)
-  talk.setAttribute('aria-label',(active?labels[phase]:'切换到'+seatName(i))+' · '+guestName(t)+' · '+label)
-  if(talk.dataset.label!==label){
-   talk.dataset.label=label
+  talk.setAttribute('aria-label',(phase==='bill'?guestName(t)+'说'+thanks+' ':'')+(active?labels[phase]:'切换到'+seatName(i))+' · '+guestName(t)+' · '+label)
+  // 保留原来的收款点击区域，客人说完谢谢后仍能直接结账。
+  if(talk.dataset.label!==label+thanks){
+   talk.dataset.label=label+thanks
    talk.innerHTML=(phase==='bill'?icon('coin'):phase==='ready'?'':plate(t.recipe))+label
+   if(thanks){
+    const msg=document.createElement('strong')
+    msg.textContent=thanks
+    talk.prepend(msg)
+   }
   }
   if(tab){
    tab.dataset.phase=phase
@@ -14355,12 +14928,6 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   views.forEach(updateSeat)
   const v=views[d.active],{phase}=v,t=offer(v.t),[name,a,b]=menu[t.recipe],button=find('#dnAct')
   const serving=views.findIndex(w=>w.phase==='serve'&&!w.runner)
-  const drop=views.findIndex(w=>w.phase==='serve'&&w.runner),helper=find('#dnHelper')
-  if(helper&&m.job==='runner'){
-   helper.classList.toggle('crRun',drop!==-1)
-   helper.style.setProperty('--crX',m.level?(drop===1?'44cqw':'15cqw'):'-27cqw')
-   helper.style.setProperty('--crY',m.level?'23cqw':'9cqw')
-  }
   const busy=phase==='ready'&&serving>=0
   v.talk.disabled=busy
   root.dataset.phase=phase
@@ -14372,7 +14939,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    enter:'来客啦，准备接单',order:guestName(t)+' · '+(s.regulars.visits[t.guest]?'第 '+(s.regulars.visits[t.guest]+1)+' 次来':'初次来')+' · '+(t.signature?'♥ +1':'主菜最高 '+charge(t)+' 文'),
    prep:name+' · '+(t.picked?'还差 '+pantry[t.picked===1?b:a]:(t.miss?'再找找 ':'点选 ')+pantry[a]+' 和 '+pantry[b])+' · '+'★'.repeat(3-t.miss),
    cook:name+'在锅里'+prompt,ready:busy?'桃夭正在送菜，稍等一下':name+'出锅啦，趁热送去吧',
-   serve:'小心烫，慢慢吃～',eat:'客人用餐中'+prompt,bill:'★'.repeat(3-t.miss)+'　收取 '+charge(t)+' 文'+(t.fresh&&t.signature?'（含加菜 '+freshKitchen.bonus(t)+' 文）':''),
+   serve:v.runner?'米兜送来啦，小心烫～':'小心烫，慢慢吃～',eat:'客人用餐中'+prompt,bill:'★'.repeat(3-t.miss)+'　收取 '+charge(t)+' 文'+(t.fresh&&t.signature?'（含加菜 '+freshKitchen.bonus(t)+' 文）':''),
    leave:'已收 '+v.paid+' 文 · 下一位 '+guestName(d.seats[d.active])
   }
   button.disabled=busy||!['order','prep','ready','bill'].includes(phase)
@@ -14410,6 +14977,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   if(!views.some(other=>other!==v&&other.phase==='leave'))window.lopPose(find('#dnHost img'),s.suit,'suit')
   v.t=d.seats[views.indexOf(v)];fill(v)
   run(v,'enter',1500,()=>settle(v,1))
+  welcome.hello(v)
  }
  function ship(v,runner){
   // 保存到待结账，离店或重开不会让出锅的餐点再做一遍。
@@ -14419,7 +14987,10 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   const dish=v.node.querySelector('.dnDish .dnPlate')
   snack.replaceChildren(...Array.from(dish.children,part=>part.cloneNode(true)))
   v.t.step=4;save();sfx('pop')
-  run(v,'serve',1400,()=>run(v,'eat',1600,()=>{sfx('pop');settle(v,4)}))
+  run(v,'serve',2000,()=>run(v,'eat',1660,()=>{
+   sfx('pop');settle(v,4);welcome.thanks(v)
+  }))
+  welcome.pass(v)
  }
  function act(i){
   const v=views[i],t=v.t
@@ -14466,7 +15037,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   draw()
  }
  redraw()
- return {redraw,addSide:fresh.open,destroy(){clearTimeout(tipTimer);for(const v of views)clearTimeout(v.timer);root.remove()}}
+ return {redraw,addSide:fresh.open,destroy(){welcome?.destroy();clearTimeout(tipTimer);for(const v of views)clearTimeout(v.timer);root.remove()}}
 }
 
 ;(function(){

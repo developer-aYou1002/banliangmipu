@@ -10,8 +10,8 @@ if [[ -n "${JAVA_HOME:-}" ]]; then export PATH="$JAVA_HOME/bin:$PATH"; fi
 for tool in java javac jar keytool openssl zip; do command -v "$tool" >/dev/null || { echo "Missing: $tool"; exit 1; }; done
 [[ -s "$platform" && -x "$bt/aapt2" && -x "$bt/d8" && -x "$bt/apksigner" && -x "$bt/zipalign" ]] || { echo 'Set ANDROID_SDK_ROOT or BUILD_TOOLS + ANDROID_JAR'; exit 1; }
 [[ -s "$src/assets/game.html" ]] || { echo 'Run node 生成游戏.cjs first'; exit 1; }
-version=1.42.0
-buildCode=520
+version=1.43.0
+buildCode=530
 output="${MIPU_APK:-$PWD/../半两米铺-$version.apk}"
 build="$(mktemp -d "${TMPDIR:-/tmp}/mipu-XXXXXXXX")"
 trap 'rm -rf "$build"' EXIT

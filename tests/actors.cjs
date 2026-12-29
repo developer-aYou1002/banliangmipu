@@ -54,6 +54,7 @@ const report=()=>fs.writeFileSync(path.join(dir,'动作.json'),JSON.stringify(le
   const reload=()=>p.reload({timeout:80000})
   await p.goto(source,{timeout:90000})
   if(!reduced){if(await p.locator('#dining[data-phase=enter]').count()){await p.waitForTimeout(700);await log('入铺')}}
+  if(!reduced)await wait('#dnHost[data-welcome="hello"]')
   await phase('order')
   const v0=await state()
   assert.equal(v0.dining.served,0)
@@ -69,6 +70,7 @@ const report=()=>fs.writeFileSync(path.join(dir,'动作.json'),JSON.stringify(le
    const guest=p.locator('.dnSeat.current .dnGuest')
    await guest.tap()
    await wait('.dnGuest.rxHappy')
+   await wait('#dnHost[data-welcome=cheer]')
    await p.waitForTimeout(reduced?15:205)
    await log(i+'-'+name+'招呼',undefined,process.env.ALL_SHOTS==='1')
    assert.equal(await guest.locator('.peSquint').first().evaluate(el=>getComputedStyle(el).opacity),'1')
@@ -79,12 +81,25 @@ const report=()=>fs.writeFileSync(path.join(dir,'动作.json'),JSON.stringify(le
    for(const foodName of wanted)await food(foodName)
    await phase('ready');await log(i+'-'+name+'催菜');await tap('#dnAct')
    if(!reduced){
-    await phase('serve');await p.waitForTimeout(850);await log(i+'-'+name+'接菜',undefined,process.env.ALL_SHOTS==='1')
+    await phase('serve')
+    await wait('#dnHost[data-welcome=pass]')
+    await p.waitForFunction(()=>performance.now()-Number(document.querySelector('#dnHost').dataset.since)>=1240)
+    await log(i+'-'+name+'接菜',undefined,process.env.ALL_SHOTS==='1')
     await phase('eat');await p.waitForTimeout(270)
     assert(await p.locator('.dnSeat.current').evaluate(r=>r.querySelector('.peSnack').innerHTML===r.querySelector('.dnDish .dnPlate').innerHTML),'实际餐点与手持菜品不一致')
+    // CSS 变换误覆盖原画坐标时，Chrome 的餐点会瞬移到角色左上角。
+    assert(await guest.evaluate(el=>{
+     const {x,y,width:w,height:h}=el.getBoundingClientRect()
+     const plate=el.querySelector('.peSnack').getBoundingClientRect()
+     return Math.abs(plate.x+plate.width/2-x-w/2)<.16*w&&plate.y>y+.35*h&&plate.bottom<y+h
+    }),'餐点离开了双爪 '+name)
     await log(i+'-'+name+'尝一口',undefined,i===0&&process.env.SERVE_SHOT==='1'||process.env.ALL_SHOTS==='1')
    }
-   await phase('bill');await log(i+'-'+name+'结账');await tap('#dnAct')
+   // 减少动态时这一步只有 240ms，按帧观察回礼与结账同时出现。
+   await p.waitForFunction(()=>!!document.querySelector('.dnSeat.current[data-phase=bill][data-welcome=thanks]'))
+   assert.match(await p.innerText('#dnTalk strong'),/谢|辛苦/)
+   assert.equal((await state()).coins,prior.coins)
+   await log(i+'-'+name+'结账');await tap('#dnAct')
    assert.equal((await state()).dining.served,i+1)
    if(!reduced){await phase('leave');await log(i+'-'+name+'送别')}
    console.log('堂食',i+1,name)
@@ -127,10 +142,12 @@ const report=()=>fs.writeFileSync(path.join(dir,'动作.json'),JSON.stringify(le
    const marker='[data-greet="'+who+'"]'
    await tap(marker)
    await wait(marker+'.rxHappy')
+   await wait('.bzHost[data-welcome=cheer]')
   }
   assert.deepEqual((await state()).bazaar,unopened.bazaar)
   assert.equal((await state()).coins,unopened.coins)
   await many('right','buy')
+  await wait('.bzHost[data-welcome=offer]')
   await p.waitForTimeout(reduced?20:665)
   await log('渡口递糕','.bzGuest',true)
   await log('栗栗值窗','.bzAides')

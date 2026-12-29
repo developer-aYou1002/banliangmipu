@@ -14,9 +14,9 @@ header h1 span{cursor:pointer}
 #dnHint{bottom:3.3%;width:max-content;max-width:96%;font-size:3.6cqw;text-align:center;white-space:normal;z-index:5;background:#542b1de8;padding:1.7cqw 4cqw}
 .dnRoom .wallPic{top:16%;left:76%;z-index:3}
 #dnHost,#dnHelper,.dnGuest,.dnDish,.dnTalk,.dnCoins{position:absolute;left:var(--gx);top:var(--gy);transform:translate(-50%,-100%);width:30cqw;filter:drop-shadow(0 1cqw .6cqw #63332145)}
-#dnHost{width:38cqw;height:43cqw;left:var(--hx);top:var(--hy);transition:margin .8s ease-in-out}
+#dnHost{width:38cqw;height:43cqw;left:var(--hx);top:var(--hy)}
+#dnHelper{width:21cqw;height:24cqw;left:72%;top:56%}
 #dnHost img,#dnHost canvas,#dnHelper>* ,.dnGuest svg,.dnDish .dnPlate{inset:0;width:100%;height:100%;object-position:center bottom}
-#dnHelper{width:21cqw;height:24cqw;left:72%;top:56%;animation:dnWork 4s infinite ease-in-out}
 .dnGuest{width:35.4cqw;height:38cqw;filter:none;touch-action:manipulation}
 .dnGuest:focus-visible{outline:.6cqw solid #ffefad;border-radius:48%}
 .dnTalk{width:auto;white-space:nowrap;top:calc(var(--gy) - 39cqw);font-size:3.7cqw;min-height:10.5cqw;padding:1.2cqw 3cqw;animation:dnPop .4s both;z-index:3}
@@ -25,16 +25,11 @@ header h1 span{cursor:pointer}
 .dnDish{display:none;left:var(--dx);top:var(--dy);width:16cqw;height:16cqw;pointer-events:none}
 .dnDish i{position:absolute;bottom:80%;left:40%;width:1.5cqw;height:7cqw;background:#fff;filter:blur(.8cqw);animation:dnSteam 1.4s infinite}
 .dnDish i+i{left:65%;animation-delay:-.6s}
-:is(.dnSeat[data-phase=cook],.dnSeat[data-phase=ready],.dnSeat[data-phase=serve],.dnSeat[data-phase=eat]) .dnDish{display:block}
+:is(.dnSeat[data-phase=cook],.dnSeat[data-phase=ready],.dnSeat[data-phase=serve]) .dnDish{display:block}
 :is(.dnSeat[data-phase=cook],.dnSeat[data-phase=ready]) .dnDish{left:var(--kx,var(--hx));top:var(--ky,var(--hy))}
 .dnSeat[data-phase=cook] .dnDish{animation:dnCook .45s infinite alternate}
-#dining[data-serving="0"] #dnHost{margin-left:var(--reach);margin-top:var(--drop)}
-#dining[data-serving="1"] #dnHost{margin-left:calc(-1 * var(--reach));margin-top:var(--drop)}
-.dnSeat[data-phase=serve] .dnDish{animation:dnServe 1.4s ease-in-out both}
-.dnSeat[data-phase=eat] .dnDish{animation:dnEat 1.65s both}
 .dnSeat[data-phase=enter] .dnGuest{animation:dnEnter 1.5s ease-out both}
 .dnSeat[data-phase=leave] .dnGuest{animation:dnEnter 1.25s .4s ease-in reverse both}
-#dining:not([data-serving="-1"]) #dnHost>*{animation:dnStep .32s infinite}
 .dnCoins{inset:0;width:100%;height:100%;transform:none;z-index:6;pointer-events:none}
 .dnCoins svg{position:absolute;left:calc(var(--gx) - 4cqw);top:calc(var(--gy) - 25cqw);width:9cqw;height:9cqw;animation:dnCash 1s both}
 .dnCoins svg:nth-child(2){animation-delay:.12s}.dnCoins svg:nth-child(3){animation-delay:.24s}.dnCoins svg:nth-child(4){animation-delay:.36s}
@@ -53,19 +48,9 @@ header h1 span{cursor:pointer}
 @keyframes dnEnter{from{margin-left:var(--walk);margin-top:var(--rise);opacity:0}22%{opacity:1}to{margin:0}}
 @keyframes dnCash{0%{opacity:0}30%{transform:translate(4cqw,-12cqw);opacity:1}95%,100%{left:5cqw;top:2%;transform:scale(.5);opacity:0}}
 @keyframes dnStep{50%{transform:translateY(-1.5cqw) rotate(4deg)}}
-@keyframes dnWork{50%{margin-left:-6cqw;rotate:-3deg}}
 @keyframes dnPop{from{transform:translate(-50%,-70%) scale(.15)}70%{transform:translate(-50%,-110%) scale(1.06)}}
 @keyframes dnUp{from{opacity:0;transform:translateY(5cqw)}}
 @keyframes dnCook{from{transform:translate(-50%,-90%) scale(.7)}}
-/* 从手边绕开客人的眼睛，再落到掌心。 */
-#dining[data-stage="0"]{--pass:22cqw}
-#dining[data-stage="1"]{--pass:16cqw}
-#dining[data-stage="2"]{--pass:16cqw}
-#dining:not([data-stage="0"]) .side1{--pass:-16cqw}
-@keyframes dnServe{from{left:var(--kx,var(--hx));top:var(--ky,var(--hy))}46%{left:calc(var(--gx) + var(--pass));top:calc(var(--hy) + var(--drop) - 3cqw)}
- 76%{left:calc(var(--gx) + var(--pass));top:calc(var(--gy) - 2cqw)}
- 100%{left:var(--gx);top:calc(var(--gy) - 2cqw);transform:translate(-50%,-100%) scale(.8)}}
-@keyframes dnEat{0%{left:var(--gx);top:calc(var(--gy) - 2cqw);transform:translate(-50%,-100%) scale(.8)}14%,100%{transform:translate(-50%,-112%) scale(.32);opacity:0}}
 @keyframes dnSteam{to{transform:translate(1cqw,-6cqw);opacity:0}}
 .dnTables{position:absolute;inset:0;background-size:100% 100%;z-index:1;pointer-events:none;display:none}
 [data-stage="1"] .dnTables{display:block;clip-path:polygon(10% 73%,26% 68%,39% 72%,39% 84%,57% 84%,57% 72%,72% 68%,90% 73%,90% 90%,10% 90%)}
@@ -93,7 +78,6 @@ header h1 span{cursor:pointer}
 #dining:not([data-stage="0"]) .wallPic{top:32%;left:76%}
 .dnSeat[data-phase=bill] .dnTalk svg{animation:dnPay 1.25s infinite ease-in-out}
 @keyframes dnPay{50%{transform:rotate(18deg) translateY(-.6cqw)}}
-.dnSeat[data-phase=eat] .dnDish{left:var(--gx);top:calc(var(--gy) - 2cqw)}
 .dnSeat:not(.current) .dnTalk{padding:.7cqw 2cqw;font-size:3.25cqw}
 .dnSeat.current .dnTalk{border-color:#b55320}
 .dnGuest{cursor:pointer}

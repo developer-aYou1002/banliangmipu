@@ -103,11 +103,162 @@
   }
   c.restore()
  }
+ // 堂食沿用试穿的头发、耳朵和衣裙。衣身原图烘入了双爪及随身物，先把这
+ // 一小块补成同色交领，再沿各自的肩关节画袖管。腾出的手可以招呼、托盘和作揖。
+ const cloth=['f38c86','b2b679','bdc499','d64945','d4b6ef','d7cea5','cb4543','91b6d6',
+  'ffa957','cfb2ec','955447','4b5c89','f7c173','bccc97','518653','de7049',
+  'af5735','595094','56a9a1','a6badc','b84149','f49e8d','c3cf81','f6a1b4',
+  'ab7152','526697','be82cd','387679','dbbdea','c5422a','337e9d','349a86']
+ function fabric(c,id,y1,y2){
+  const g=c.createLinearGradient(0,y1,0,y2)
+  g.addColorStop(0,'#fff1d5');g.addColorStop(.42,'#'+cloth[id]);g.addColorStop(1,'#'+cloth[id])
+  return g
+ }
+ const lapel=new Path2D('M-94 -285 Q0 -330 94 -285 L106 -226 Q100 -178 63 -172 Q0 -162 -63 -172 Q-100 -178 -106 -226Z')
+ function collar(c,id){
+  c.save()
+  c.fillStyle=fabric(c,id,-307,-176)
+  c.fill(lapel)
+  c.clip(lapel)
+  ink(c,'M-89 -299L44 -205 M97 -304L-34 -192','#975530',22)
+  ink(c,'M-89 -299L44 -205 M97 -304L-34 -192','#ffefc6',15)
+  ink(c,'M-100 -201Q0 -177 100 -201','#8a3e27',27)
+  ink(c,'M-100 -201Q0 -177 100 -201','#f6ba67',19)
+  ink(c,'M-100 -206Q0 -182 100 -206','#fff2cd',5)
+  c.restore()
+ }
+ function serveGesture(room,now){
+  const {welcome,toward,since}=room.dataset
+  const t=now-Number(since),dir=toward==='right'?1:-1
+  // 和托盘共用一只钟，切到另一桌、后台恢复或中间丢帧都能追上进度。
+  const beat=(a,b,c,d)=>smooth((t-a)/(b-a))*(1-smooth((t-c)/(d-c)))
+  const g={dir,wave:0,swing:0,reach:0,carry:0,bow:0,smile:0,say:0,look:0,skip:0,lift:0}
+  if(!welcome||!Number.isFinite(t)||t<0)return g
+  if(welcome==='pass'){
+   const hold=beat(0,500,1580,2000)
+   g.carry=hold
+   g.reach=dir*hold*(27+95*smooth((t-500)/700))
+   g.bow=beat(25,170,195,385)*.5+beat(990,1300,1440,1810)
+   g.look=beat(150,560,1550,1930)*dir
+   g.smile=beat(1330,1460,1570,1720)
+   g.say=beat(930,1070,1160,1340)*.75
+   // 手腕跟住托盘，耳朵和衣摆随左右脚交替轻摆。
+   const step=Math.max(0,Math.min(1,(t-500)/700))
+   g.stride=Math.sin(step*Math.PI*2)*Math.sin(step*Math.PI)
+   g.lift=.09*hold+.11*Math.abs(g.stride)
+  }else if(welcome==='offer'){
+   // 矮窗前站着递纸包，手肘只需越过台面。
+   g.carry=beat(0,160,600,880)
+   g.reach=dir*g.carry*(22+81*smooth((t-100)/410))
+   g.look=dir*beat(0,170,1080,1400)
+   g.bow=.87*beat(290,570,714,931)+.6*beat(905,1120,1190,1450)
+   g.smile=beat(685,855,1180,1440)
+   g.say=.65*beat(68,231,410,618)
+  }else if(welcome==='thanks'){
+   g.look=dir*beat(0,215,860,1280)
+   g.bow=beat(90,434,568,905)+.19*beat(895,1010,1020,1220)
+   g.smile=beat(120,255,750,915)
+   g.say=.81*beat(4,126,260,412)
+   g.lift=.32*beat(550,840,914,1190)
+  }else if(welcome==='receive'){
+   g.look=dir*beat(0,385,960,1340)
+   g.bow=.67*beat(715,890,1000,1270)
+   g.smile=beat(820,945,1090,1270)
+   g.lift=.21*beat(80,310,600,970)
+  }else if(welcome==='hello'||welcome==='cheer'){
+   const cheer=welcome==='cheer'
+   g.look=dir*beat(0,279,826,1290)
+   g.wave=beat(45,347,847,1190)
+   g.swing=Math.sin((t-320)*.021)*g.wave
+   g.smile=beat(290,415,733,872)
+   g.say=.91*beat(152,263,395,534)+.67*beat(506,595,688,800)
+   g.skip=(cheer?19:12)*beat(96,339,356,584)
+   g.lift=(cheer?.54:.35)*beat(152,388,463,1010)
+   g.bow=.51*beat(0,120,126,269)+.35*beat(460,580,620,800)
+  }
+  return g
+ }
+ function serveSleeves(c,id,g,body,dy,rise){
+  const opening=122
+  for(const side of [-1,1]){
+   const wave=side===g.dir?g.wave:0
+   const swing=wave?g.swing:0
+   const ax=340+side*88+g.look*8,ay=403-dy-rise*.74
+   // 抓盘后腕部锁定盘沿，走路时让肩膀吸收起伏，避免盘子跟着呼吸上下飘。
+   const restX=side*(53-g.bow*21+(g.wave-wave)*16)+g.look*8
+   const restY=442-dy-rise*.69-g.bow*20-(g.wave-wave)*14
+   const x=340+restX*(1-g.carry)+g.reach+side*(opening*g.carry+wave*129+swing*32)
+   const y=restY+(480-restY)*g.carry-155*wave+swing*12
+   const dx=x-ax,dyArm=y-ay
+   const r=Math.atan2(dyArm,dx),len=Math.max(22,Math.hypot(dx,dyArm)-21)
+   c.save();c.translate(ax,ay);c.rotate(r)
+   // 手臂抬起时肘部朝外，袖口最后才翻转。
+   c.scale(1,side===-1?1:-1)
+   const bend=12+wave*20
+   const sleeve=new Path2D()
+   sleeve.moveTo(-23,-26)
+   sleeve.quadraticCurveTo(len*.32,-38+bend,len,-40)
+   sleeve.quadraticCurveTo(len+28,-6,len,40)
+   sleeve.quadraticCurveTo(len*.51,62+bend,-17,31)
+   sleeve.quadraticCurveTo(-46,5,-23,-26)
+   c.fillStyle=fabric(c,id,-51,42);c.fill(sleeve)
+   c.lineWidth=4;c.strokeStyle='#8a4332';c.stroke(sleeve)
+   c.save();c.clip(sleeve)
+   c.globalAlpha=.69
+   c.drawImage(body,body.width*.765,body.height*.31,body.width*.102,body.height*.19,-38,-40,len+47,101)
+   c.restore()
+   c.translate(len,0)
+   ink(c,'M-16 -37Q9 -3 -16 37','#85402f',19)
+   ink(c,'M-16 -37Q9 -3 -16 37','#fff0d0',13)
+   ink(c,'M-20 -37Q6 -3 -20 37','#efb267',3)
+   c.restore()
+   c.save();c.translate(x,y);c.rotate(.65*side*(1-wave)+swing*.42)
+   const paw=c.createRadialGradient(-10,-13,1,0,3,39)
+   paw.addColorStop(0,'#fff9ea');paw.addColorStop(.67,'#ffebda');paw.addColorStop(1,'#f6c3a9')
+   c.beginPath();c.ellipse(0,0,31,36,0,0,TAU)
+   c.fillStyle=paw;c.fill();c.strokeStyle='#883c29';c.lineWidth=4;c.stroke()
+   if(wave>0){
+    c.globalAlpha=wave;c.fillStyle='#fa9e8a'
+    for(const [x,y,r] of [[-14,-10,5],[0,-15,5],[14,-10,5],[0,9,12]]){
+     c.beginPath();c.ellipse(x,y,r,r*.91,0,0,TAU);c.fill()
+    }
+   }
+   c.restore()
+  }
+ }
  function create(host){
+  const room=host.parentElement?.matches('#dnHost,.bzHost,.kwBunny')?host.parentElement:null
+  // 迎客未收爪就被玩家点到，或隔壁桌同时招手时，从上一帧的关节继续。
+  let stampSeen,previous,bridge
+  function diningPose(now){
+   const next=serveGesture(room,now),since=room.dataset.since
+   if(since!==stampSeen){
+    if(previous)bridge={start:now,from:previous}
+    stampSeen=since
+   }
+   if(bridge){
+    const ease=smooth((now-bridge.start)/165)
+    const old=bridge.from
+    if(ease>=1)bridge=null
+    else{
+     for(const key of ['bow','smile','say','look','skip','lift'])next[key]=old[key]+(next[key]-old[key])*ease
+     // 跨桌时先放下原来那只爪，再抬起对侧。
+     const swap=old.dir!==next.dir
+     for(const key of ['wave','swing']){
+      next[key]=swap?(ease<.5?old[key]*(1-ease*2):next[key]*(ease*2-1)):old[key]+(next[key]-old[key])*ease
+     }
+     if(swap&&ease<.5)next.dir=old.dir
+    }
+   }
+   previous=next
+   return next
+  }
   const canvas=document.createElement('canvas')
   canvas.className='lopLive';canvas.setAttribute('aria-hidden','true')
-  canvas.width=canvas.height=host.id==='pet'?420:host.closest('.large')?600:280
+  const pixels=room?Math.round(2*(room.clientWidth||114)*devicePixelRatio):280
+  canvas.width=canvas.height=host.id==='pet'?420:host.closest('.large')?600:Math.min(396,pixels)
   const c=canvas.getContext('2d')
+  if(room)c.imageSmoothingQuality='high'
   let phase=0,id=-1,pose='',assets,last=0,stamp=0,frame,life=0,nextBlink=1.8,second=false
   // 触碰只叠加在当前表情上，松开后恢复原来的试穿姿态。
   let hand=null,released=-1
@@ -138,7 +289,8 @@
    if((host.closest('dialog')&&!host.closest('dialog[open]'))||!host.getClientRects().length||(!host.closest('dialog')&&document.querySelector('dialog[open]'))){last=now;return}
    const dt=last?Math.min(.06,(now-last)/1000):.033
    last=now;life+=dt
-   const age=life-stamp,happy=pose==='happy',shy=pose==='shy',sleep=pose==='sleep'
+   const service=room?diningPose(now):null
+   const age=life-stamp,happy=pose==='happy'&&!service?.carry,shy=pose==='shy',sleep=pose==='sleep'
    const elapsed=life-released
    if(released>=0&&elapsed>1.15)hand=null
    const held=hand&&released<0,side=hand?.side||0,t=hand?life-hand.time:0
@@ -166,20 +318,20 @@
    c.head=head
    c.setTransform(canvas.width/680,0,0,canvas.height/680,0,0)
    c.clearRect(0,0,680,680)
-   const rise=breathe*(6+z*3)-compress*21-q*7-z*13+pat*(5+6*Math.sin(t*8))-poke*8
+   const rise=breathe*(6+z*3)-(service?.bow||0)*16-compress*21-q*7-z*13+pat*(5+6*Math.sin(t*8))-poke*8
    const shared=host.partner
-   const lean=(shared?.lean||0)+turn+.022*Math.sin(life*2)+q*.072+z*.094-j*.045
+   const lean=(shared?.lean||0)+(service?.look||0)*.073+turn+.022*Math.sin(life*2)+q*.072+z*.094-j*.045
    // 只有跳起才移动脚底，胸口的呼吸和落地缓冲以脚为支点。
-   const dy=jump*35
+   const dy=jump*35+(service?.skip||0)
    function headSpace(){
-    c.save();c.translate(340,210-rise-dy);c.rotate(lean);c.scale(1.06,1.06)
+    c.save();c.translate(340+(service?.look||0)*19,210-rise-dy+(service?.bow||0)*10);c.rotate(lean);c.scale(1.06,1.06)
    }
-   const momentum=(shared?.wind||0)*1.65+lean*1.4+(rise+dy)*.005+.05*Math.sin(phase*1.6)
+   const momentum=(shared?.wind||0)*1.65+(service?.stride||0)*.27+lean*1.4+(rise+dy)*.005+.05*Math.sin(phase*1.6)
    const drift=skirt(momentum,dt),swing=jewel(momentum,dt),trail=pendant(swing,dt)
    const bones=ears.map(o=>{
     const side=o.side
     const twitch=Math.max(0,1-Math.abs((life+(side>0?4:0))%8-3.3)/.28)
-    const sway=18*twitch+Math.sin(2.4*life+side*.53)*12+Math.sin(4.8*life)*3
+    const sway=18*twitch+(service?.stride||0)*12+Math.sin(2.4*life+side*.53)*12+Math.sin(4.8*life)*3
     const offset=o.follow(side*(sway+lean*180)*(1-z*.58)+j*4,dt)
     const grabbed=pulling&&hand.side===side
     const dx=o.dx(grabbed?(held?Math.tanh(side*hand.x/60)*32:20*flick):0,dt)
@@ -187,7 +339,7 @@
     const bend=lift+o.bounce(rise*.65+dy*.55+side*5*Math.sin(life*2.4),dt)
     // 给耳尖留出圆弧半径和歪头时的垂直距离。
     const limit=39+(rise+dy)/1.06-Math.max(0,side*lean)*213
-    return [side,Math.min(bend,limit),o.up(Math.max(j,(shared?.lift||0)*.78),dt),o.inward(q,dt),z,Math.min(45,offset+dx)]
+    return [side,Math.min(bend,limit),o.up(Math.max(j,(shared?.lift||0)*.78,(service?.lift||0)*(o.side===service?.dir?1:.58)),dt),o.inward(q,dt),z,Math.min(45,offset+dx)]
    })
    headSpace();for(const bone of bones)ear(c,...bone);c.restore()
    c.save();c.translate(340,640-dy);c.scale(1+compress*.036,1+rise/316)
@@ -202,6 +354,7 @@
     c.drawImage(body,0,top*body.height,body.width,body.height/16,-width/2,0,width,316/16+.45)
     c.restore()
    }
+   if(service)collar(c,id)
    c.restore()
    if(shared&&!host.cuff){
     const a=canvas.width/680
@@ -210,8 +363,9 @@
    }
    headSpace();c.save();c.translate(-327,-205);c.clip(face)
    c.drawImage(head,66,57)
-   eyes(c,Math.max(blink,j,z,pat,shared?.smile||0),Math.max(j,pat,shared?.smile||0),z,poke*side)
-   mouth(c,Math.max(j,poke*.58,pulling?strength*.82:0))
+   const smile=Math.max(j,pat,shared?.smile||0,service?.smile||0)
+   eyes(c,Math.max(blink,z,smile),smile,z,poke*side)
+   mouth(c,Math.max(j,poke*.58,pulling?strength*.82:0,service?.say||0))
    if(poke){
     const x=327+side*103,g=c.createRadialGradient(x,279,0,x,279,46)
     g.addColorStop(0,'#ff6868');g.addColorStop(1,'#ff686800')
@@ -240,6 +394,7 @@
     }
    }
    c.restore()
+   if(service)serveSleeves(c,id,service,body,dy,rise)
    if(hand&&t<1.05){
     c.save();c.translate(340+side*(hand.kind==='pat'?79:183)+12*Math.sin(t*6),hand.kind==='pat'?80-t*55:204-t*102)
     c.globalAlpha=smooth(t/.13)*(1-smooth((t-.58)/.45))

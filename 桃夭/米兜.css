@@ -281,3 +281,5 @@ button.wallPic{gap:.28cqw;background:#ebc98a}
 #picStatus img{width:100%;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default;pointer-events:auto}
 .mdShop .moulding button.wood2:not([aria-pressed=true]):before{content:'✿'}
 .mdShop .moulding button.wood3:not([aria-pressed=true]):before{content:'✦'}
+
+#dnHelper mipu-deckhand canvas{display:block;width:100%;height:100%;pointer-events:none}

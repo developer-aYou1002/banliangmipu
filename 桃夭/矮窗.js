@@ -40,7 +40,7 @@
   const button=(id,label,style='soft')=>'<button class="'+style+'" id="kw'+id+'">'+label+'</button>'
   const link=(id,fn)=>{const b=$('#kw'+id);if(b)b.onclick=()=>{if(b.isConnected)fn()}}
   const scene=(i,pass=false)=>'<div class="kwScene '+(pass?'kwPass':'')+'" data-guest="'+cast[i]+'" style="--room:url(&quot;'+art['dining'+s.mido.level]+'&quot;)">'+(window.sewing?.curtain('shop')||'')+
-    '<div class="kwBunny">'+shot('suit'+s.suit)+'</div><div class="kwCounter"></div>'+(k.seen?artNote():'')+'<div class="kwKid'+(pass?' rxHappy':'')+'">'+portrait(i,!pass)+'</div><div class="kwMouse">'+api.mido.mouse(s.mido.wear)+'</div>'+
+    '<div class="kwBunny" data-suit=' + s.suit + '>'+shot('suit'+s.suit)+'</div><div class="kwCounter"></div>'+(k.seen?artNote():'')+'<div aria-label="招呼'+name(i)+'" class="kwKid'+(pass?' rxHappy':'')+'">'+portrait(i,!pass)+'</div><div class="kwMouse">'+api.mido.mouse(s.mido.wear,'dining')+'</div>'+
     '<div class="kwFood">'+shot(pass?'bag':tickets[i][3])+'</div></div>'
   let back=hide
   function hud(){
@@ -63,7 +63,15 @@
    b.id='kwLink';b.innerHTML=pic('kid')+'<span>点心窗 <small>'+(k.closed?'重新开窗':k.active>=0?'续做 · '+name(k.active):k.count?'已交 '+k.count+' 单':'月牙想自己挑糕')+'</small></span> ›'
    root.prepend(b);b.onclick=()=>open(ret)
   }
-  function page(title,body){popup('<section class="kw">'+heading(title)+body+'</section>')}
+  function page(title,body){
+   popup('<section class="kw">'+heading(title)+body+'</section>')
+   const windowScene=$('.kw .kwScene')
+   if(windowScene){
+    const respond=window.counterGreeting(windowScene)
+    const child=windowScene.querySelector('.kwKid')
+    if(!windowScene.classList.contains('kwPass'))window.bindGreeting(child,()=>respond(child))
+   }
+  }
   function open(ret=hide){
    back=ret
    if(!ready())return
