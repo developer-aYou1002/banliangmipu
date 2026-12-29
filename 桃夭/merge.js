@@ -11,6 +11,7 @@
     null,'rice',null,'rice'
   ]
 
+  window.poundTemplate=()=>first.slice()
   window.mountMerge=(root,api)=>{
     const state=api.state.merge
     const hamster=api.hamster
@@ -318,6 +319,7 @@
     if(!valid(state.pocket)) state.pocket=null
     commit()
     return {
+      selectedRice:()=>state.board[selected]==='rice'?selected:-1,
       add,pocket:()=>pocket(false),refreshSupply,
       refreshLesson(){selected=-1;paint()},
       destroy(){

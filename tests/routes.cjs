@@ -130,6 +130,23 @@ function simulation(){
   assert.notEqual(umbrella.mission.umb[0],-1)
   trail.control(umbrella.mission,'umbrella',0)
  }
+ const wheel=trail.restore(320),rowers=Array(25).fill(''),holder={next:first.slice()},turned=new Set()
+ rowers[12]='row'
+ const rotated=trail.rotate(wheel,[17],turned,holder,rowers)
+ assert.equal(holder.next[18],first[12])
+ assert.equal(holder.next[12],first[16])
+ assert.equal(rowers[18],'row')
+ assert.equal(rowers[12],'')
+ assert.equal(rotated.arcs.length,4)
+ assert.equal(trail.rotate(wheel,[17],turned,holder,rowers),undefined)
+ for(let i=320;i<total;i++){
+  const ring=trail.restore(i)
+  if(!ring.spun)continue
+  const pins=trail.advance({mission:ring,ice:[],wood:[]},Array.from({length:25},(_,k)=>k)).mission.spun
+  const sites=pins.flatMap(p=>[p,...trail.wheelLanes(p)])
+  assert.equal(new Set(sites).size,sites.length,'水车风斗重叠 '+(i+1))
+  assert(!sites.some(p=>(stages[i-100][5]||[]).includes(p)),'木箱不可落在风斗 '+(i+1))
+ }
  const rates=[]
  const start=Math.max(1,Number(process.env.FROM||1))
  let worst=36
@@ -220,7 +237,14 @@ async function ui(){
  // 试学每种已上线的新机制，不改动主盘或任何真实库存。
  for(let level=101;level<=total;level+=20){
   await page.evaluate(level=>window.previewRoute(null,level),level)
-  if(level===301){
+  if(level===321){
+   const before=await page.innerText('#rScore')
+   await tap('#rBoard .rainWheel')
+   assert.equal(await page.locator('.rainPreview').count(),4)
+   assert.equal(await page.innerText('#rScore'),before)
+   await shot('转向预告')
+   await tap('#rBoard [data-i="17"]');await tap('#rBoard [data-i="22"]')
+  }else if(level===301){
    const knob=page.locator('#rBoard .rainKnob').first()
    const before=await page.innerText('#rScore')
    await knob.tap()

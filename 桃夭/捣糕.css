@@ -1,0 +1,75 @@
+/* 小石臼的两侧都保留角色，米团和动作按钮有独立的大触区。 */
+#pdPage{color:#693517;font-size:3.7cqw;text-align:center}
+#pdScene{position:relative;isolation:isolate;aspect-ratio:700/378;width:100%;background-position:50% 30%;background-size:cover;border:.55cqw solid #b36636;border-radius:3.6cqw;overflow:hidden}
+#pdScene:before{position:absolute;content:"";inset:0;background:linear-gradient(90deg,#fff0bd3d,#fff1c97a,#fff1c038)}
+#pdRabbit,#pdMouse{position:absolute;pointer-events:none;filter:drop-shadow(0 .5cqw .55cqw #53311366)}
+#pdRabbit{left:1.5%;width:43%;height:85%;bottom:17%;transform-origin:50% 89%}
+#pdRabbit img,#pdRabbit .lopLive{width:100%;height:100%;object-fit:contain}
+#pdRabbit .lopLive{position:absolute;inset:0;pointer-events:none}
+#pdMouse{width:40%;height:80%;left:57%;bottom:13%;transform:scaleX(-1);transform-origin:50% 76%}
+#pdMouse .mdStill,#pdMouse .offer{display:none}
+#pdMouse .mdLive{display:inline}
+#pdMouse .proud{animation:none}
+.pdStage{position:absolute;inset:0;height:100%;width:100%;overflow:visible;pointer-events:none}
+.pdArm,.pdLift,#pdRice,.pdApron,#pdSplash{transform-box:view-box}
+.pdArm{transform-origin:520px 185px}
+.pdLift{transform-origin:163px 208px;transform:rotate(18deg) translateX(-23px)}
+#pdRice{transform-origin:350px 277px;transform:scaleY(var(--pdSmooth,1))}
+.pdApron{transform-origin:525px 173px}
+#pdSplash{opacity:0}
+#pdScene[data-pose="ready"] .pdArm{transform:rotate(-7deg)}
+#pdScene[data-pose="ready"] #pdRice path:first-child{fill:#fffcf3;stroke:#d99051}
+#pdScene[data-pose="ready"]{border-color:#398976;box-shadow:inset 0 0 2cqw #83b39b}
+.pdRow,.pdStock,#pdBalls{display:flex;gap:1.8cqw;margin-top:2cqw;align-items:stretch;justify-content:center}
+#pdPage button{background:linear-gradient(#fffdea,#ffdfaa);border:.52cqw solid #ae5d2f;color:#763214;font:800 3.82cqw/1.3 var(--kai);border-radius:3.4cqw;box-shadow:0 .73cqw #804122;min-height:10.8cqw;padding:1cqw .55cqw;flex:1}
+#pdPage button.pdGreen,#pdPage button[aria-pressed=true],#pdPage button.pdChosen{background:linear-gradient(#329686,#1b6357);color:#ffface;border-color:#1a604e;box-shadow:0 .73cqw #294e3d}
+#pdPage button:disabled{filter:saturate(.38);opacity:.58}
+#pdPage button:active:not(:disabled){transform:translateY(.52cqw)}
+#pdPage #pdMode[aria-pressed=true]{background:#edce9a;color:#7c3e1e}
+#pdPage #pdHit{font-size:4.3cqw;min-height:12cqw;border-radius:6cqw}
+#pdNote,.pdMsg{display:flex;align-items:center;justify-content:center;background:#fff2d3;border-radius:2cqw;line-height:1.42;font-size:3.55cqw;font-weight:650;padding:1cqw 1.8cqw;margin-top:2cqw;color:#834020;min-height:8cqw}
+#pdNote{min-height:12.3cqw;color:#246859}
+#pdBalls button{font-size:3.45cqw;min-height:16cqw;flex-direction:column;gap:.65cqw;touch-action:none}
+#pdBalls button:only-child{flex-direction:row;gap:5cqw;font-size:4.15cqw}
+#pdBalls i{display:block;position:relative;width:12cqw;height:7.3cqw;border:.5cqw solid #804321;border-radius:55% 55% 45% 45% /85% 85% 40% 40%;background:radial-gradient(ellipse at 48% 30%,#ffe7b1,#e49149);box-shadow:0 .7cqw .1cqw #70472b55;pointer-events:none}
+#pdBalls i:after,#pdBalls i:before{position:absolute;content:"";width:2cqw;height:1cqw;background:#fff6d0;left:17%;top:23%;border-radius:80%;transform:rotate(-28deg)}
+#pdBalls i:after{left:44%;top:35%;width:1.15cqw}
+#pdBalls [data-state=light] i{background:#fff8dc;box-shadow:0 0 2.4cqw #ffffad}
+#pdBalls [data-state=coat] i{background:#ffeab5}
+#pdBalls [data-state=done] i{background:#bf9662}
+.pdRounds,#pdGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5cqw;margin-top:1.6cqw}
+#pdPage .pdRounds button{min-height:9cqw;font:bold 4.1cqw/1 Georgia,var(--kai);border-radius:2.35cqw}
+#pdPage #pdGrid button{min-height:10.2cqw;padding:.5cqw 0}
+#pdGrid{max-width:54cqw;margin:2cqw auto}
+#pdGrid img{height:10.2cqw;width:10.2cqw;object-fit:contain}
+.pdStock{align-items:center;background:#ffe9af;border:1px solid #dda14e;border-radius:3cqw}
+.pdStock b{display:flex;align-items:center;gap:.8cqw;font-size:3.22cqw}
+.pdStock svg{width:11.8cqw;height:11.8cqw}
+.pdSmall{font-size:3.2cqw;margin-top:2cqw}
+#czBar #czSnack{font-size:3.13cqw;padding-inline:0;background:#2f7667;color:#fffadc}
+@media(prefers-reduced-motion:no-preference){
+ #pdScene[data-pose=turn] .pdLift{animation:pdFlip .39s ease-in-out}
+ #pdScene[data-pose=turn] #pdRice{animation:pdRoll .39s ease-out}
+ #pdScene[data-pose=turn] #pdRabbit{animation:pdLean .405s ease-in-out}
+ #pdScene.pdHit .pdArm{animation:pdKnock .39s ease-out}
+ #pdScene.pdHit #pdMouse{animation:pdBend .39s ease-out}
+ #pdScene.pdHit .pdApron{animation:pdCloth .42s ease-out}
+ #pdScene.pdHit #pdSplash{animation:pdPing .38s ease-out}
+ #pdScene.pdHit #pdRice{animation:pdBounce .39s ease-out}
+ #pdScene.pdWin #pdMouse{animation:pdYay .8s ease-out}
+ #pdScene.pdWin .pdApron{animation:pdTie .8s ease-out}
+ #pdScene.pdWin .pdArm{animation:pdWave .8s ease-out}
+ #pdBalls [data-state=light] i{animation:pdLight .3s ease-out}
+}
+@keyframes pdLean{50%{transform:rotate(7deg) translate(3%,2%)}}
+@keyframes pdFlip{0%,100%{transform:rotate(18deg) translateX(-23px)}32%{transform:translate(66px,3px) rotate(6deg)}60%{transform:translate(40px,-16px) rotate(-3deg)}}
+@keyframes pdRoll{43%{transform:translate(0,-46px) rotate(-16deg) scaleY(.54)}73%{transform:scaleY(1.12)}}
+@keyframes pdKnock{0%{transform:rotate(-7deg)}42%{transform:translate(-6px,10px) rotate(-27deg)}65%{transform:translate(-3px,5px) rotate(-22deg)}100%{transform:none}}
+@keyframes pdBend{50%{transform:translate(-3%,5%) rotate(-7deg) scaleX(-1)}}
+@keyframes pdCloth{54%{transform:translate(-5px,11px) rotate(-7deg)}}
+@keyframes pdPing{0%,38%{opacity:0;transform:translateY(18px)}50%{opacity:1}100%{opacity:0;transform:translateY(-13px)}}
+@keyframes pdBounce{0%,35%{transform:none}49%{transform:scale(1.1,.6)}76%{transform:scale(.93,1.13)}}
+@keyframes pdYay{24%,73%{transform:translateY(-5%) scaleX(-1) rotate(3deg)}45%{transform:translateY(1%) scaleX(-1)}}
+@keyframes pdTie{24%,73%{transform:translateY(-15px) rotate(-3deg)}45%{transform:translateY(2px)}}
+@keyframes pdWave{24%,73%{transform:translateY(-15px) rotate(6deg)}45%{transform:translateY(2px)}}
+@keyframes pdLight{50%{transform:scaleY(.38)}}

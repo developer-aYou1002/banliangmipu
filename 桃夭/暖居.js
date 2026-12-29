@@ -296,6 +296,7 @@
    const g=r.guest,h=hosts[g.id],available=r.items.some(p=>p[0]===g.id)
    const choices=[btn('Yes',h[3]),btn('No',h[4])]
    if((time().tick+g.id)%2)choices.reverse()
+   if(s.pound.box.some(Boolean))choices.push(btn('Snack','请吃糍粑'))
    sign(msg||(g.step?h[2]+'　选一样招待我吧。':h[1]+(available?'点对应的物件。':'「布置」里找找？')))
    $('czBar').innerHTML='<div class="czActions">'+(g.step?choices.join(''):btn('Edit','去布置')+btn('Bring','递'+name(g.id),'czGo'))+'</div><div class="czActions">'+btn('Leave','改天再约')+btn('Later','稍后继续')+'</div>'
    bind('Later',close)
@@ -313,12 +314,22 @@
     }
     bind('No',()=>sign('谢谢你呀，我更想要一份'+h[3]+'。'))
     bind('Yes',()=>finish(g))
+    if($('czSnack'))bind('Snack',()=>{
+     sign('点一种糍粑招待'+h[0]+'。吃下一份才从食盒里扣除。')
+     const cakes=s.pound.box.map((n,i)=>n?btn('Cake'+i,window.pound.name(i)+' × '+n,'czGo'):'').join('')
+     $('czBar').innerHTML='<div class="czActions">'+cakes+'</div><div class="czActions">'+btn('UndoSnack','收回食盒')+'</div>'
+     bind('UndoSnack',()=>visit())
+     for(const i of [0,1])if($('czCake'+i))bind('Cake'+i,()=>{
+      if(g!==r.guest||!window.pound.use(s,i))return
+      finish(g,i)
+     })
+    })
    }else{
     bind('Edit',edit)
     bind('Bring',()=>available?tryItem(g.id):sign('先在「布置」中把'+name(g.id)+'摆进屋，点「摆好」保存。'))
    }
   }
-  function finish(g){
+  function finish(g,cake=-1){
    if(r.guest!==g||g.step!==1)return
    const i=g.id,first=!r.visits[i],h=hosts[i]
    r.last[i]=time().tick
@@ -340,7 +351,7 @@
    gift.innerHTML=first?artFor(i+4):window.ruralArt('tea')
    $('czScene').append(gift)
    window.lopPose($('czHost').querySelector('img'),s.suit,'happy',true)
-   sign(line)
+   sign(cake>=0?h[0]+'吃了一份'+window.pound.name(cake)+'。'+['软软的，正合我的口味！','嘴角沾了粉，像花蕊一样。','这口糯米真顶饿！','吃完还有一封信要送呢！'][i]:line)
    $('czBar').innerHTML='<div class="czLine">'+(first?'收到'+h[6]+' · '+h[0]+'好感 +1':'第 '+r.visits[i]+' 次招待'+h[0]+' · 下回见！')+'</div><div class="czActions">'+btn('Back','送到门口')+btn('Gift',first?'去摆礼物':'看伴手礼','czGo')+'</div>'
    bind('Back',()=>show('home','下个时段还能再约，也可以请别的街坊。'))
    bind('Gift',()=>{if(!first)return show('album');edit();select(i+4)})

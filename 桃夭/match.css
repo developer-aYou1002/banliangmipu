@@ -164,3 +164,23 @@
 .rainKnob svg{width:98%;height:98%;pointer-events:none}
 .rainKnob b{position:absolute;pointer-events:none;top:1%;left:-49%;font:900 4.3cqw/1 sans-serif;background:#864219;color:white;padding:0 .28cqw;border-radius:1.2cqw}
 .mb-tile .rainKnob:active{background:#ffc549;transform:translateY(8%)}
+
+.mb-tile .riverMark.rainWheel{border-radius:50%;font:900 5.2cqw/1 sans-serif;background:radial-gradient(#eeffff,#79dfdd);color:#105957;border-color:#145e6a;box-shadow:0 .47cqw #183d48}
+.mb-tile .riverMark.rainWheel.ran{color:#fff5c1;background:#227260}
+.mb-tile .rainPaddle{font:900 3.7cqw/1 sans-serif;color:#fff;background:#146c71;width:35%;height:33%;border-radius:3cqw;right:0;top:0}
+.mb-tile .rainPaddle.p1{top:auto;bottom:0}
+.mb-tile .rainPaddle.p2{right:auto;left:0;top:auto;bottom:0}
+.mb-tile .rainPaddle.p3{right:auto;left:0}
+.mb-tile .rainPreview{background:#e8ffff;position:absolute;inset:1%;z-index:7;border-radius:18%;pointer-events:none;box-shadow:inset 0 0 0 .75cqw #24787b}
+.mb-tile .rainPreview img{width:100%;height:100%;object-fit:contain}
+
+.mb-tile:has(.bud,.ice) .rainPaddle.p3{bottom:0;top:auto}
+.mb-tile:has(.firework) .rainPaddle.p1{right:auto;left:0}
+.mb-tile .rainPaddle{font-weight:900;line-height:1}
+
+/* 三位章号给右上角的关闭键留空。小屏仍能直接看到试学和回关卡。 */
+#page:has(.rNav) #dtitle,#page:has(.rBoard) #dtitle{font-size:4.85cqw;line-height:1.25;padding-inline:6cqw;text-wrap:balance}
+@media(max-height:690px){
+ #page:has(.rNav) .routeArt{height:14cqw}
+ #page:has(.rNav)>p{font-size:3.5cqw;line-height:1.35;margin:1cqw 0}
+}

@@ -129,7 +129,7 @@
     let grid=swap(board,i,j),hits=runs(grid),powers=swap(old,i,j)
     for(const x of [i,j])if(powers[x]&&!hits.includes(x))hits.push(x)
     if(!hits.length)return null
-    const counts={},waves=[],bag=keys.concat(wanted)
+    const counts={},waves=[],bag=keys.concat(wanted),seen=new Set()
     while(hits.length&&waves.length<12){
       const {born,blast,axes}=resolve(grid,hits,powers,waves.length?[]:[j,i],zone?.mission)
       const fired=blast.some(pos=>powers[pos])
@@ -141,7 +141,8 @@
         const dst=powers[x]?fall.origin.findIndex((src,k)=>src<0&&!powers[k]):Number(x)
         if(dst>=0)powers[dst]=born[x]
       }
-      waves.push({hits:blast,axes,...fall,powers,fired,created:Object.values(born)[0]})
+      const spin=window.riverTrail.rotate(zone?.mission,blast,seen,fall,powers)
+      waves.push({hits:blast,axes,...fall,powers,fired,spin,created:Object.values(born)[0]})
       grid=fall.next;hits=runs(grid)
       if(zone?.mission){
         const wave=waves.at(-1)
@@ -262,7 +263,7 @@
       await wait(180)
       if(disposed) return
       for(const pos of wave.hits) cells[pos].classList.remove('mb-burst')
-      draw(wave.next,wave.powers)
+      draw(wave.spin?.before||wave.next,wave.spin?.badges||wave.powers)
       if(wave.zone)window.riverTrail.paint(grid,wave.zone.mission,wave.from)
       let duration=0
       wave.origin.forEach((src,dst)=>{
@@ -278,6 +279,18 @@
         ],ms,'cubic-bezier(.36,.08,.65,1)')
       })
       await wait(duration)
+      if(disposed)return
+      if(wave.spin){
+        draw(wave.next,wave.powers)
+        for(const [a,b,p] of wave.spin.arcs){
+          const offset=i=>[cells[i].offsetLeft-cells[p].offsetLeft,cells[i].offsetTop-cells[p].offsetTop]
+          const [x,y]=offset(a),[u,v]=offset(b)
+          const frame=(dx,dy)=>({transform:'translate('+(dx-u)+'px,'+(dy-v)+'px)'})
+          const route=[frame(x,y),frame((x+u)*.707,(y+v)*.707),frame(u,v)]
+          for(const el of cells[b].querySelectorAll('img,.firework'))play(el,route,300)
+        }
+        await wait(300)
+      }
       if(!disposed) grid.querySelector('.mb-chain')?.remove()
     }
     function mix(){
@@ -313,7 +326,7 @@
     }
     async function attempt(i,j){
       if(busy||disposed||!near(i,j)) return
-      clearHint();select(-1)
+      dismissWheel();clearHint();select(-1)
       if(!api.left())return api.out()
       busy=true
       api.lesson?.clear()
@@ -351,9 +364,31 @@
       }
     }
 
+    let previewTimer
+    function dismissWheel(){
+      clearTimeout(previewTimer)
+      grid.querySelectorAll('.rainPreview').forEach(e=>e.remove())
+    }
+    function peekWheel(p){
+      dismissWheel()
+      const lane=window.riverTrail.wheelLanes(p)
+      lane.forEach((a,k)=>{
+        const e=document.createElement('span')
+        e.className='rainPreview'
+        e.appendChild(cells[a].firstChild.cloneNode(true))
+        const badge=cells[a].querySelector('.firework')
+        if(badge)e.appendChild(badge.cloneNode(true))
+        cells[lane[(k+1)%4]].appendChild(e)
+      })
+      previewTimer=setTimeout(dismissWheel,1450)
+      const msg='预看四格转向，实际会先补食材再转'
+      api.note(msg);announce.textContent=msg
+      if(grid.closest('#rBoard'))hint(true)
+    }
     function control(btn){
       if(busy||disposed)return
       const zone=api.obstacles()
+      if(btn.dataset.rain==='wheel')return peekWheel(+btn.dataset.k)
       const msg=window.riverTrail.control(zone.mission,btn.dataset.rain,+btn.dataset.k)
       if(!msg)return
       select(-1)
@@ -387,6 +422,7 @@
     grid.addEventListener('pointerdown',e=>{
       const el=e.target.closest('.mb-tile')
       if(!el||busy||disposed||pointer||e.button!==0||!e.isPrimary) return
+      dismissWheel()
       clearHint()
       const i=+el.dataset.i
       // Chrome 触屏会把中心轻点吸附到伞边。按实际落点判断，格子中心始终能交换。
@@ -459,7 +495,7 @@
       shuffle,
       destroy(){
         if(disposed) return
-        disposed=true
+        disposed=true;dismissWheel()
         clearHint()
         stopDrag()
         for(const entry of timers){clearTimeout(entry.id);entry.resolve()}

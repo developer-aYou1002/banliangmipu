@@ -178,7 +178,7 @@ const continuing=challenge.used>0||Object.keys(s.progress).length>0
 const oldRound=s.route?.span===60||(s.route?.edition===2&&s.orders>=60&&continuing)
 // 累计交单号、已走完的主线关数与当前关卡分开记。保留旧循环的未完单，交付后接首个未玩新关。
 const oldPath=s.route||{}
-const former=legacy?12:oldRound?60:[100,120,140,160,180,200,220,240,260,280,300,320].includes(oldPath.span)?Math.min(oldPath.span,total):100
+const former=legacy?12:oldRound?60:[100,120,140,160,180,200,220,240,260,280,300,320,340].includes(oldPath.span)?Math.min(oldPath.span,total):100
 const frontier=Math.min(s.orders,former,oldPath.edition===4&&oldPath.frontier?nat(oldPath.frontier):s.orders)
 const previous=oldPath.edition===4&&oldPath.cursor?Math.min(s.orders,nat(oldPath.cursor)):s.orders
 const hold=former<total&&previous>=former&&(continuing||s.dispatch.pick!==0||!!s.mido?.used)
@@ -257,7 +257,7 @@ function showRoute(page=Math.floor(route.cursor/4)){
  if(base%range>=200){
   const trial=201+20*Math.floor((base%range-200)/20)
   const b=document.createElement('button')
-  b.className='soft';b.id='kwTrial';b.textContent='免费试学 · '+['两碗趁热','翻面竹筛','引水过花畦','穿梭送布','全巷开张','小黄伞'][(trial-201)/20]
+  b.className='soft';b.id='kwTrial';b.textContent='免费试学 · '+['两碗趁热','翻面竹筛','引水过花畦','穿梭送布','全巷开张','小黄伞','四叶水车'][(trial-201)/20]
   b.onclick=()=>window.previewRoute(()=>showRoute(page),trial)
   $('.routeGift').before(b)
  }
@@ -598,7 +598,8 @@ function mergeTools(){
  $('#stash').onclick=()=>engine.pocket()
 }
 function recipe(){
- popup(heading('一笼桃花糕')+'<div class="chain">'+['rice','bag','flour','mochi','cake'].map((k,i)=>'<span>'+shot(k)+['稻穗','米袋','米粉','桂花糕','桃花糕'][i]+'</span>').join('')+'</div><p>拖到一起，或依次点两份相同的食材。平时出笼自动卖出。小窗有分装单时，可以压两枚糕，交齐 24 文。接外送委托后，点「留一笼」可改为送到后结账。</p><p class="muted">稻穗每束 1 文，一次最多取 2 束。<br>从头做一笼用 16 束，卖 20 文，净赚 4 文。</p><p>消消乐每交一单，就能免费取两次米袋。优先用米袋，能省下买稻穗的钱。</p><p>选一格，再点小掌柜存进袖袋。再点一下就能取回。袖袋和所选格里各有食材时可以互换，相同就能合成。</p>'+main('ok','知道啦'))
+ popup(heading('一笼桃花糕')+'<div class="chain">'+['rice','bag','flour','mochi','cake'].map((k,i)=>'<span>'+shot(k)+['稻穗','米袋','米粉','桂花糕','桃花糕'][i]+'</span>').join('')+'</div><p>拖到一起，或依次点两份相同的食材。平时出笼自动卖出。小窗有分装单时，可以压两枚糕，交齐 24 文。接外送委托后，点「留一笼」可改为送到后结账。</p><p class="muted">稻穗每束 1 文，一次最多取 2 束。<br>从头做一笼用 16 束，卖 20 文，净赚 4 文。</p><p>消消乐每交一单，就能免费取两次米袋。优先用米袋，能省下买稻穗的钱。</p><p>选一格，再点小掌柜存进袖袋。再点一下就能取回。袖袋和所选格里各有食材时可以互换，相同就能合成。</p>'+(s.pound.done&&window.poundFromBoard?tool('pdRecipe','选稻穗做糍粑'):'')+main('ok','知道啦'))
+ if($('#pdRecipe'))$('#pdRecipe').onclick=()=>window.poundFromBoard(recipe,engine.selectedRice(),()=>engine.refreshLesson())
  $('#ok').onclick=hide
 }
 function go(index,route={}){
@@ -886,7 +887,9 @@ window.townClock.slots.push(['townHome','我的暖阁','请街坊做客',window.
 window.townClock.slots.push(['townBusiness','米铺大掌柜','进货与练手',window.merchant])
 window.townClock.slots.push(['townSeasons','四季桃花巷','过节与收藏',window.seasons])
 window.umbrella.init(s)
+window.pound.init(s)
 window.townDay=window.townClock.mount({...windowApi,icon})
+window.umbrella.slots.push(['rainPound','米兜捣糍粑',window.pound])
 window.rainDesk=window.umbrella.mount({...windowApi,icon})
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:8)

@@ -291,6 +291,31 @@
    ['过河的糯米','03304',14,[7,11,17],'row',{canopies:[13,18],bags:[7]},[],[16,17]],
    ['船头迎客','43004',14,[6,8,16,-18],'col',{canopies:[12,17],bags:[6,8]},[16,17,18]],
    ['一起回渡口','44004',16,[-6,8,16,-18],'cross',{canopies:[11,13,12],bags:[5,9]},[10,14],[15,19]])
+  add('水车转一格',
+   ['石臼下的雨','33000',12,[12,16,18],null,{wheels:[17]}],
+   ['舀一勺清水','30300',12,[7,11,13],null,{wheels:[12]}],
+   ['抬槌落槌','03004',12,[3,7,9,13],null,{wheels:[8]}],
+   ['滚圆的粑粑','04300',12,[12,16,18,22],'row',{wheels:[17]}])
+  add('预判连消',
+   ['蘸一点桂蜜','40300',12,[5,7,11],null,{wheels:[6]},[7,11]],
+   ['簸箕里的桃','04004',13,[11,17,21],null,{wheels:[16]},[11,17,21]],
+   ['雨滴绕一圈','33003',13,[-7,11,13,17],null,{wheels:[12]},[7,11,13,17]],
+   ['磨坊午后','30403',12,[8,-12,16],'row',{wheels:[11]},[6,10,12,16],[3,23]])
+  add('带着花炮转',
+   ['花生碎碎','44000',12,[6,8,12],'col',{wheels:[7]},[2,6,8]],
+   ['烟花裹粉','03303',13,[11,13,17],'row',{wheels:[17]},[16,18,22]],
+   ['抹上芝麻','30403',13,[2,-6,12,20],'row',{wheels:[11]},[10,12,16],[1,3,21,23]],
+   ['小春雷','44003',13,[-6,8,-16,18],'cross',{wheels:[13]},[8,14,18],[0,10,20]])
+  add('双车错位',
+   ['转动的雨珠','34000',12,[7,11,13,17],null,{wheels:[6,18]}],
+   ['东家的臼','40303',13,[6,8,16,18],'row',{wheels:[7,16]},[2,12,21]],
+   ['西家的磨','03404',14,[-7,11,-13,17],'col',{wheels:[11,18]},[6,12,17,23],[4,20]],
+   ['两朵水花','43004',14,[6,-8,12,16,-18],'cross',{wheels:[8,16]},[3,7,17,21],[1,5,19,23]])
+  add('送到伞沿',
+   ['纸伞挡雨','44000',13,[11,13,17],'col',{wheels:[12],canopies:[17]}],
+   ['跟着水流走','43003',14,[-6,12,18],'row',{wheels:[8],canopies:[13,18]},[3,7,9]],
+   ['水光映桃花','50304',14,[7,11,-13,17],'col',{wheels:[16,8],canopies:[12]},[5,9,15,19],[2,22]],
+   ['卷袖迎客','44004',16,[-6,8,16,-18],'cross',{wheels:[7,18],canopies:[11,13]},[0,4,6,8,17,20,23],[10,14]])
   // 新章接在这里。
  }
  const task=i=>stages[i-100]
@@ -308,6 +333,25 @@
  function brim(p,dir){
   const d=[-5,1,5,-1][dir],k=dir%2?5:1,q=p+d
   return [q-k,q,q+k]
+ }
+ const wheelLanes=p=>[p-5,p+1,p+5,p-1]
+ // 只移动可掉落的符号与花炮。先完成各列补位，再沿四个风斗走一格。
+ function rotate(m,hits,seen,fall,powers){
+  if(!m?.spun)return
+  const moved=task(m.stage).wheels.filter(p=>hits.includes(p)&&!seen.has(p))
+  if(!moved.length)return
+  const before=fall.next.slice(),badges=powers.slice(),arcs=[]
+  for(const p of moved){
+   seen.add(p)
+   const ring=wheelLanes(p)
+   ring.forEach((a,k)=>{
+    const b=ring[(k+1)%4]
+    fall.next[b]=before[a]
+    powers[b]=badges[a]
+    arcs.push([a,b,p])
+   })
+  }
+  return {before,badges,arcs}
  }
  function spill(m,p,marked){
   if(!m)return
@@ -351,6 +395,7 @@
    const d=prior.umb?.[k]
    return Number.isInteger(d)&&d>=-1&&d<4?d:0
   })
+  if(def.wheels)result.spun=def.wheels.filter(p=>Array.isArray(prior.spun)&&prior.spun.includes(p))
   return result
  }
  function describe(i){
@@ -366,6 +411,7 @@
   if(t.canal)rules.push('消掉虚线框里的食材，接通蓝色水滴与花畦。只走上下左右，选一条路通水就行。')
   if(t.loom)rules.push('在实线高亮行或列消除就能织布，每步最多一段。有效交换后布梭移向虚线，错过可等它回来。')
   if(t.canopies)rules.push('点黄伞转向，不扣步。消掉伞扣上的食材，扫开虚线内三格。每把伞只开一次。')
+  if(t.wheels)rules.push('消到水车中心，补齐后周围四格顺时针换位。每台至少转一次，点圆轮看去向。')
   return rules.join('')
  }
  const flips=m=>m.faces.reduce((n,x)=>n+(x&1)+(x>>1),0)
@@ -384,6 +430,10 @@
   }
   if(m.woven<task(m.stage).loom?.count)todo.push('织布'+(task(m.stage).loom.count-m.woven))
   if(m.umb?.some(x=>x>=0))todo.push('伞'+m.umb.filter(x=>x>=0).length)
+  if(m.spun){
+   const left=task(m.stage).wheels.length-m.spun.length
+   if(left)todo.push('车'+left)
+  }
   return todo.join(' · ')
  }
  // 一次消除与每一轮连消都各自推进。木箱被拆后，从这一轮起就可通过。
@@ -445,6 +495,7 @@
    }else if(touched)Object.defineProperty(next,'caught',{value:true})
   }
   if(m.umb)next.umb=m.umb.map((d,k)=>hits.includes(def.canopies[k])?-1:d)
+  if(m.spun)next.spun=def.wheels.filter(p=>m.spun.includes(p)||hits.includes(p))
   return {ice,wood,mission:next}
  }
  function value(zone,hits,axes){
@@ -467,6 +518,7 @@
   }
   if(m.woven<n.woven)score+=63
   if(m.umb)score+=81*m.umb.filter((d,k)=>d>=0&&n.umb[k]<0).length
+  if(m.spun)score+=80*(n.spun.length-m.spun.length)
   return score
  }
  function paint(root,m,old){
@@ -489,6 +541,12 @@
    const btn=pin(p,'rainKnob','伞扣朝'+'上右下左'[d]+'，点按转向','<svg viewBox="0 0 36 36"><path d="M18 4V28Q16 35 12 31" fill="none" stroke="#73350f" stroke-width="3" stroke-linecap="round"/><path d="M2 20Q5 -7 34 20Q30 17 26 21Q18 16 11 21Q6 18 2 20" fill="#ffc435" stroke="#813606" stroke-width="2.6"/><path d="M11 20Q15 0 18 8Q24 12 25 20" stroke="#cb6620" stroke-width="1.8" fill="#ffdf53"/></svg><b>'+'↑→↓←'[d]+'</b>')
    btn.dataset.rain='umbrella';btn.dataset.k=k
   })
+  if(m.spun)for(const p of def.wheels){
+   const turned=m.spun.includes(p)
+   const wheel=pin(p,'rainKnob rainWheel'+(turned?' ran':''),turned?'已经转过，点看水车':'水车中心，点看转向',turned?'✓':'↻')
+   wheel.dataset.rain='wheel';wheel.dataset.k=p
+   wheelLanes(p).forEach((q,k)=>pin(q,'rainPaddle p'+k,'顺时针下一格','↘↙↖↗'[k]))
+  }
   if(def.bowls&&!m.served)for(const i of def.bowls){
    const hot=i===m.hot
    pin(i,'riverBowl'+(hot?' hot':m.hot>=0?' target':''),hot?'热碗，剩 '+m.heat+' 步':'在这里消除热一碗',
@@ -583,7 +641,7 @@
  // 练习只借用棋盘引擎，真实的订单、米兜蓄力、菜篮与花炮均不接入。
  function practice({idx,demo,onBack,popup,hide,sfx,route,entries,art,shot,save,budgets,barriers,petals,layers,boosts,decorateBoard}){
   const [dish,goal]=entries[idx]
-  const lesson=idx>=300?['小黄伞','点伞转向，虚线三格会一起消。交换亮起的两格开伞。','伞开啦！换个方向能帮你拆箱、碎冰或开别的伞。']:idx>=280?['热碗送米','交换亮起的两格，一起热两碗，还能送米上船。','米袋上船、两碗趁热！两项任务都做好才算送达。']:idx>=260?['穿梭送布','交换亮起的两格，在实线带里织一段布。','织好啦！每次成功交换后，虚线变实线。']:idx>=240?['引水过花畦','交换亮起的两格，凿开一条水道。','泉眼通到花畦啦！岔路任选，浇到花就好。']:idx>=220?['翻面竹筛','把十字花炮移到竹筛上，横竖各翻一面。','翻好两面啦！平常也可以分两次消。']:idx>=200?['两碗趁热','交换亮起的两格，一起点亮两只碗。','两碗都热啦！分开点亮时，第二碗要在三步内赶上。']:idx>=180?['渡口送香','交换亮起的两格，一次送米又添香。','两笼沾桂香，米袋也装船啦！']:idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
+  const lesson=idx>=320?['四叶水车','点圆轮预看去向。交换亮格，让米兜的水车走一格。','水车转动啦！花炮和食材一起转，桃花留在原格。']:idx>=300?['小黄伞','点伞转向，虚线三格会一起消。交换亮起的两格开伞。','伞开啦！换个方向能帮你拆箱、碎冰或开别的伞。']:idx>=280?['热碗送米','交换亮起的两格，一起热两碗，还能送米上船。','米袋上船、两碗趁热！两项任务都做好才算送达。']:idx>=260?['穿梭送布','交换亮起的两格，在实线带里织一段布。','织好啦！每次成功交换后，虚线变实线。']:idx>=240?['引水过花畦','交换亮起的两格，凿开一条水道。','泉眼通到花畦啦！岔路任选，浇到花就好。']:idx>=220?['翻面竹筛','把十字花炮移到竹筛上，横竖各翻一面。','翻好两面啦！平常也可以分两次消。']:idx>=200?['两碗趁热','交换亮起的两格，一起点亮两只碗。','两碗都热啦！分开点亮时，第二碗要在三步内赶上。']:idx>=180?['渡口送香','交换亮起的两格，一次送米又添香。','两笼沾桂香，米袋也装船啦！']:idx>=160?['铃枝穿针','交换亮起的两格，顺着红色针脚走。','两针连成线啦！']:idx>=140?['冰啵滑行','交换中间一列最下两格，滑开整排冰。','整条冰道都滑开啦！']:idx>=120?['蒸笼添香','交换亮起的两格，在桂花碟旁消除。','这一笼沾上桂花香啦！']:['米袋上船','交换亮起的两格，把米袋送入船舱。','米袋到了船舱，随时可以再练。']
   const $=id=>document.getElementById(id)
   const max=demo?6:budgets[idx]
   let game,run,zone,state,progress,finished,exited
@@ -672,6 +730,7 @@
   }
   if(next.woven>before.woven)effects.push(next.woven===task(next.stage).loom.count?'织好整匹布啦':'织布 +1')
   if(before.umb?.some((d,k)=>d>=0&&next.umb[k]<0))effects.push('黄伞撑开啦')
+  if(next.spun?.length>before.spun?.length)effects.push('水车转了一格')
   return effects.join(' · ')
  }
  function request(i,alley,dish){
@@ -679,6 +738,8 @@
   const guest={...alley.order(id)}
   if(i===300)return {...alley.order(1),wish:'小心，雨要落到花苗上了。点一下黄伞就能转向。',reply:'花没淋着，倒是我的耳朵湿了一点。'}
   if(i===319)return {...alley.order(2),wish:'替我撑伞挡一挡，船上的米可不能淋湿。',reply:'等雨停了，我也去送两个人回家。'}
+  if(i===320)return {...alley.order(0),wish:'水车慢慢转，刚磨好的米浆更细腻。',reply:'你看，米兜把两边袖口都卷好啦。'}
+  if(i===339)return {...alley.order(1),wish:'从水车底下过来，手里的伞还滴着水呢。',reply:'米兜那份，帮我多滚两圈花生碎。'}
   if(i===200)return {...alley.order(0),wish:'月牙今天自己去挑糕。劳你把盘子端低些呀。',reply:'她自己付的钱，回来一路都在笑。'}
   if(i===219)return {...alley.order(0),wish:'今天她说要请我一起吃，两只碗都得是热的。',reply:'这块价牌是月牙写的，挂在小窗正合适。'}
   if(i===220)return {...alley.order(1),wish:'我从笼仔那儿借了个筛子，横竖都得过一次。',reply:'细细的米粉，刚好做个花样子。'}
@@ -697,5 +758,5 @@
   if(i===100)return {...guest,wish:'我去捎最后一船客人，还能给我留一笼青团吗？',reply:'是热的！掰一半给在岸边等我的浮浮。'}
   return {...guest,wish:['绣坊的姑娘们想尝','替花铺的客人捎一份','今晚靠岸，我来领','送完信想吃'][id]+dish+'。',reply:['把空盒留下，下次给你带绣样。','明早我把花送到窗前。','浮浮已经把空盘子洗好啦！','这次我把信送到船上了！'][id]}
  }
-  return {spill,control,notice,request,practice,install,restore,describe,label,advance,value,paint}
+  return {wheelLanes,rotate,spill,control,notice,request,practice,install,restore,describe,label,advance,value,paint}
 })()

@@ -47,6 +47,11 @@
     entry.id='dnUmbrella';entry.setAttribute('aria-haspopup','dialog')
     entry.onclick=()=>open()
     room.appendChild(entry)
+    const mortar=document.createElement('button')
+    mortar.id='dnMortar';mortar.setAttribute('aria-label','柜台的石臼，和米兜捣糍粑')
+    mortar.innerHTML='<svg viewBox="0 0 90 84" aria-hidden="true" stroke="#743e22" stroke-linejoin="round" stroke-width="3.8"><ellipse cx="44" cy="75" rx="38" ry="6" stroke="none" fill="#713a2255"/><path d="M18 67L23 49H63L70 67Q49 78 18 67Z" fill="#91816b"/><path fill="#bbab93" d="M8 39Q9 67 43 67Q79 66 81 39Z"/><ellipse cx="44" cy="39" rx="37" ry="15" fill="#fce6bb"/><ellipse cx="44" cy="39" rx="26" ry="9" fill="#a37d59"/><path d="M41 40L66 6Q78 3 80 17L52 43Z" fill="#dc9347"/><path d="M20 44Q20 32 31 33Q42 23 48 36Q61 34 60 47Q33 51 20 44Z" fill="#fffdf2" stroke="#a77744" stroke-width="2"/><path fill="none" d="M16 16L32 24M32 7L40 20" stroke="#fff2af"/></svg><span>捣糕</span>'
+    mortar.onclick=()=>parts.find(x=>x.key==='rainPound').view.open(finish)
+    room.appendChild(mortar)
    }
    const message=notice()?'回信':!lent()&&s.dining.served?'借伞':'伞架'
    const tag=message+u.first+!!gift()

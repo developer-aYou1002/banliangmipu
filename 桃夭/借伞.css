@@ -34,3 +34,9 @@
 @keyframes ysPeek{0%,100%{transform:translateY(12%);opacity:0}13%,82%{transform:none;opacity:1}}
 @keyframes ysHello{from{transform:translateY(18%)}58%{transform:translateY(-4%)}}
 .ysPop b{white-space:nowrap}.ysNote{color:#fff6c6;display:block;text-shadow:0 0 .9cqw #7b3209;font:900 12cqw/1.1 serif}
+
+#dnMortar{position:absolute;left:16.6%;bottom:41.4%;display:flex;flex-direction:column;width:13.3cqw;height:15cqw;z-index:2;gap:0;padding:0;background:none;color:#fffbdf;filter:drop-shadow(0 .7cqw .4cqw #77340a66)}
+#dnMortar svg{width:12.3cqw;height:11.3cqw}
+#dnMortar span{font:900 3cqw/1.45 var(--kai);padding:0 1.7cqw;border-radius:3cqw;background:#77441d;margin-top:-1.5cqw}
+#dining:not([data-stage="0"]) #dnMortar{bottom:auto;left:17.4%;top:calc(18.4% + 13.1cqw)}
+#dining.sdEditing #dnMortar,#dining[data-phase="prep"] #dnMortar,.dnRoom:has(.ysPop) #dnMortar{visibility:hidden}
