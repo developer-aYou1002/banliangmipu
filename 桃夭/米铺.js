@@ -877,6 +877,8 @@ window.cook=window.cookClub({...windowApi,lesson,refresh:()=>engine?.refreshLess
 window.loft=window.loftHouse(windowApi)
 window.sewing=window.tailorShop({...windowApi,wardrobe(){category='全';selected=s.suit;closet(true)}})
 window.bazaar=window.mountBazaar(windowApi)
+window.stroll.init(s)
+window.townClock.slots.push(['townStroll','桃花巷漫游','逛四家小铺',window.stroll])
 window.townDay=window.townClock.mount({...windowApi,icon})
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:8)

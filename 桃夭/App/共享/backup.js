@@ -217,6 +217,7 @@
     }
     if (v.dining !== undefined) result.dining = diningData(v.dining, result.mido?.level)
     if (window.townClock) result.daybook = window.townClock.read(v.daybook)
+    if (window.stroll) result.stroll = window.stroll.read(v.stroll)
     if (window.neighborBonds) result.friendships = window.neighborBonds.read(v.friendships)
     if(v.market!==undefined)result.market=nightMarket.read(v.market,result.mido?.level)
     if(window.tableLog)result.dinner=window.tableLog.read(v)
