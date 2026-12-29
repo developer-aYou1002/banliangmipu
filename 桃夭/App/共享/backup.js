@@ -219,6 +219,7 @@
     if (window.townClock) result.daybook = window.townClock.read(v.daybook)
     if (window.stroll) result.stroll = window.stroll.read(v.stroll)
     if (window.cozyRoom) result.cozyRoom = window.cozyRoom.read(v.cozyRoom)
+    if (window.merchant) result.merchant = window.merchant.read(v.merchant)
     if (window.neighborBonds) result.friendships = window.neighborBonds.read(v.friendships)
     if(v.market!==undefined)result.market=nightMarket.read(v.market,result.mido?.level)
     if(window.tableLog)result.dinner=window.tableLog.read(v)

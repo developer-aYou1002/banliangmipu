@@ -3504,6 +3504,67 @@ svg.iceCup{display:block;width:12cqw;height:12cqw;margin:auto;flex:none}
 
 .czRack button[data-czpick]{min-width:0;padding:0;font-size:3.05cqw;line-height:1.3}
 .czRack #czMore small{font-size:3.1cqw}
+
+/* 仓架、价签与日用食材同用米色底。货色直画在坛上，颜色之外还有花、叶、盏三种轮廓。 */
+#page:has(#mc){padding-block:3cqw}
+#page:has(#mc) h2{margin-bottom:1cqw}
+#mc{font-size:3.65cqw;line-height:1.44;color:#653318}
+#mc .mcScene{position:relative;display:flex;align-items:center;justify-content:space-around;height:20cqw;border-radius:3.4cqw;border:.58cqw solid #92471f;background:linear-gradient(#ffe3ab22 56%,#efae61 56%,#cc7a35 90%,#974418 91%),var(--mcRoom) 50% 38% / cover;overflow:hidden}
+#mc .mcScene:after{content:"";position:absolute;inset:0 0 auto;height:3.5cqw;border-radius:0 0 2cqw 2cqw;background:repeating-linear-gradient(90deg,#963c24 0 5cqw,#ffe3af 5cqw 10cqw);box-shadow:0 1cqw 1cqw #61331833}
+#mc .mcScene[data-up="1"]:after{background:repeating-linear-gradient(90deg,#346557 0 5cqw,#ffe3af 5cqw 10cqw)}
+#mc .mcScene[data-up="2"]:after{background:repeating-linear-gradient(90deg,#814d77 0 5cqw,#ffe3af 5cqw 10cqw)}
+#mc .mcScene[data-up="3"]:after{background:repeating-linear-gradient(90deg,#862c23 0 5cqw,#ffc54f 5cqw 10cqw)}
+#mc .mcStore{position:relative;z-index:1;display:grid;padding:1.4cqw 3cqw;border:.5cqw solid #ffc465;outline:.5cqw solid #743416;border-radius:2.8cqw;background:linear-gradient(#924522,#663118);color:#fff5d7;box-shadow:0 1cqw .6cqw #51250e55}
+#mc .mcStore b{font:900 4.7cqw/1.5 var(--kai);color:#fffad2}
+#mc .mcFace{display:block;position:relative;isolation:isolate;flex:none;width:20cqw;height:19cqw;z-index:1;margin:auto 0;filter:drop-shadow(0 .65cqw .35cqw #4a251844)}
+#mc .mcFace>*{position:relative;display:block;inset:auto;max-width:100%;height:100%;width:100%;object-fit:contain}
+#mc .mcRow,#mc .mcBar,#mc .mcGrade{display:flex;gap:1.4cqw;align-items:center;justify-content:space-between;margin:1.45cqw auto}
+#mc button{min-width:0;min-height:max(10cqw,38px);padding:1.3cqw .5cqw;line-height:1.3;font-size:3.85cqw;color:#783916;background:linear-gradient(#fffdf2,#f7d693);border:.5cqw solid #975022;border-radius:3cqw;box-shadow:inset 0 0 0 .45cqw #fff6d3,0 .6cqw #854624}
+#mc button:active{transform:translateY(.35cqw)}
+#mc button:disabled{background:#f1dcbd;border-color:#b69570;box-shadow:none;color:#80563c}
+#mc button.mcGreen:enabled,#mc button.mcPick{color:#fffde7;border-color:#1a5444;background:linear-gradient(#45937d,#226755);box-shadow:inset 0 0 0 .34cqw #fff7b659,0 .6cqw #654220}
+#mc .mcRow button{flex:1}
+#mc .mcTabs button{border-radius:8cqw}
+#mc .mcBar{padding-inline:1.4cqw .3cqw}
+#mc .mcBar button{min-height:9.7cqw;font-size:3.45cqw;padding-inline:2.7cqw}
+#mc .mcPeople,#mc .mcShelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.35cqw;margin:1.45cqw auto}
+#mc .mcPeople button,#mc .mcShelf button{position:relative;display:grid;justify-items:center;gap:.45cqw;background:linear-gradient(#ffdf9f,#fff7dc);box-shadow:inset 0 0 0 .5cqw #fff6d3,0 .8cqw #aa5829;padding:.6cqw .2cqw 1.4cqw}
+#mc :is(.mcPeople,.mcShelf) button.mcPick{background:linear-gradient(#b7dfbb,#f6fff1);border-color:#216652;color:#154e3e;box-shadow:inset 0 0 0 .45cqw #fffdea,0 .95cqw #256553}
+#mc :is(.mcPeople,.mcShelf) button.mcPick:before{content:"✓";position:absolute;left:.6cqw;top:.6cqw;border-radius:50%;color:#fff;background:#236550;font-weight:900;width:5cqw;height:5cqw;line-height:5cqw;z-index:2}
+#mc .mcPeople .mcFace{width:14cqw;height:13cqw}
+#mc button b{font-size:3.63cqw}
+#mc small{display:block;font-size:3.22cqw;font-weight:600;line-height:1.45}
+#mc .mcShelf svg{width:15cqw;height:15cqw}
+#mc .mcShelf i{position:absolute;font:800 3cqw/5cqw var(--kai);inset:.65cqw .55cqw auto auto;border-radius:50%;width:5cqw;color:#fff6c9;background:#b0421a}
+#mc .mcMoney,#mc .mcPromote{padding:1.4cqw .4cqw;border-radius:2cqw;color:#863d16;background:#ffd990}
+#mc .mcPromote{color:#1e6348;background:#e5efcf;line-height:1.5}
+#mc .mcExplain{padding:.48cqw 0;color:#814520;font-size:3.35cqw;line-height:1.48}
+#mc .mcGrade{padding:1.6cqw 2.4cqw;background:#fff6dc;border:.4cqw solid #d3ad79;border-radius:2.4cqw;text-align:left;font-size:3.75cqw}
+#mc .mcGrade.next{color:#195839;border-color:#598962;background:#edf7d5}
+#mc button.mcFull{width:100%}
+#mc .mcCheck{padding:6cqw 1.6cqw}
+#mc .mcCheck>b{display:block;margin:2.4cqw auto;font-size:5cqw;font-family:var(--kai)}
+#mc .mcCheck>svg{width:25cqw;height:25cqw}
+#mc .mcCheck .mcMoney{font-size:5cqw}
+#mc .mcCheck .mcExplain{font-size:4cqw;padding-top:4cqw}
+#mc [role="status"]:not(:empty){color:#17583c;margin:.8cqw 0;font-size:3.5cqw}
+#dining #dnAct[data-m-extra]:after{content:attr(data-m-extra);position:absolute;right:-2cqw;top:-1cqw;font-size:3cqw;border-radius:4cqw;background:#245f50;color:#fffde4;border:.45cqw solid #ffdd98;line-height:1.35;white-space:nowrap;padding:.55cqw 1.4cqw;pointer-events:none;text-shadow:none}
+#dining .dnTop strong .mcGrains{display:flex;padding:0 .8cqw;background:#92421e;border:.35cqw solid #f7c783;border-radius:3cqw;pointer-events:none;position:absolute;bottom:-1.35cqw;left:50%;transform:translateX(-50%);box-shadow:0 .4cqw #803819;z-index:3}
+#dining .dnTop strong .mcGrains svg{display:block;height:3.4cqw;width:3.3cqw}
+@media(prefers-reduced-motion:no-preference){
+ #mc .mcScene .mcFace{animation:mcTilt 3.5s ease-in-out infinite;transform-origin:50% 88%}
+ #mc .mcShelf button.mcPick svg{animation:mcArrive .47s ease-out}
+}
+@keyframes mcTilt{45%{transform:rotate(-4deg) translateY(-2%)}78%{transform:rotate(2deg)}}
+@keyframes mcArrive{0%{transform:translateY(-13%) rotate(-14deg)}72%{transform:rotate(6deg)}}
+#mc .mcGrade span{line-height:1.3}
+#mc .mcPeople button:disabled{color:#865532;box-shadow:none;background:#f1ddbf;border-color:#bc915e}
+@media(max-height:630px){
+ #page #mc button{min-height:10.5cqw}
+ #page #mc .mcBar button{min-height:9cqw}
+ #mc .mcShelf svg{height:13.5cqw}
+ #mc .mcRow,#mc .mcBar,#mc .mcGrade{margin:1.18cqw auto}
+}
 </style>
 </head>
 <body>
@@ -16372,6 +16433,226 @@ window.friendKeepsake=(()=>{
  return {init,read,count,mount,yard}
 })()
 
+// 进货只给堂食添香。货筐存每份的买入价，接单时按桌留下那一份，结账时才记手艺和赚头。
+;window.merchant=(()=>{
+ const crew=['米兜','栗栗','芋圆','冰啵','笼仔','绵绵']
+ const expert=[2,0,1,1,0,2]
+ const ranks=['小货筐','双层货架','雕花货柜','金穗老字号']
+ const costs=[0,24,80,180],goal=[0,3,10,24],space=[3,5,8,12]
+ const goods=['桂花蜜','春茶油','荷叶盏']
+ const buy=[5,5,3],sale=[8,9,5]
+ const sweet=[0,2,4,6,8]
+ const match=recipe=>sweet.includes(recipe)?0:1
+ const tier=n=>n>=10?2:n>=3?1:0
+ const hands=['学徒','熟手','师傅']
+ const total=m=>m.xp.reduce((a,b)=>a+b,0)
+ const count=s=>s.merchant?total(s.merchant):0
+ const used=m=>m.stock.reduce((n,a)=>n+a.length,0)
+ const empty=()=>({rank:0,auto:true,who:1,stock:[[],[],[]],xp:crew.map(()=>0),hold:[null,null],net:0,last:null})
+ function read(v){
+  if(v===undefined)return empty()
+  const ok=x=>{if(!x)throw Error('米铺进货账不完整')}
+  const nat=(n,max=100000000)=>Number.isInteger(n)&&n>=0&&n<=max
+  const vec=(v,n)=>Array.isArray(v)&&v.length===n
+  ok(v&&nat(v.rank,3)&&nat(v.who,5)&&typeof v.auto==='boolean'&&nat(v.net,Number.MAX_SAFE_INTEGER))
+  ok(vec(v.stock,3)&&vec(v.xp,6)&&vec(v.hold,2)&&v.xp.every(n=>nat(n))&&total(v)>=goal[v.rank])
+  const price=(k,c)=>c===buy[k]||c===buy[k]-1
+  const stock=v.stock.map((a,k)=>{
+   ok(Array.isArray(a)&&a.length<=space[v.rank]&&a.every(c=>price(k,c)))
+   return [...a]
+  })
+  ok(used(v)<=space[v.rank])
+  const receipt=r=>{
+   if(r===null)return null
+   const {guest,recipe,k,who,paid,extra}=r
+   ok(nat(guest,3)&&nat(recipe,8)&&nat(k,2)&&(k===2||k===match(recipe))&&nat(who,5)&&price(k,paid))
+   ok(nat(extra,sale[k]+v.rank+3)&&extra>=sale[k])
+   return {guest,recipe,k,who,paid,extra}
+  }
+  const n=total(v)
+  ok(n*2<=v.net&&v.net<=n*11&&(n===0)===(v.last===null))
+  return {rank:v.rank,auto:v.auto,who:v.who,stock,xp:[...v.xp],hold:v.hold.map(receipt),net:v.net,last:receipt(v.last)}
+ }
+ function init(s){
+  try{s.merchant=read(s.merchant)}catch{s.merchant=empty()}
+  const m=s.merchant
+  m.hold.forEach((r,i)=>{
+   const t=s.dining?.seats?.[i]
+   if(r&&(!t||t.step<2||r.recipe!==t.recipe||r.guest!==t.guest))m.hold[i]=null
+  })
+ }
+ const joined=s=>[s.mido.joined,true,s.stalls.rows[0].joined,s.stalls.rows[1].joined,s.cook.joined,s.sewing.joined]
+ function quote(m,k){
+  const skill=tier(m.xp[m.who])
+  return sale[k]+m.rank+skill+(skill&&expert[m.who]===k?1:0)
+ }
+ function pick(m,recipe){
+  if(!m.auto)return -1
+  const k=match(recipe)
+  return m.stock[k].length?k:m.stock[2].length?2:-1
+ }
+ function reserve(s,t){
+  const m=s.merchant,i=s.dining.seats.indexOf(t),k=pick(m,t.recipe)
+  if(i<0||t.step!==1||m.hold[i]||k<0)return
+  if(!joined(s)[m.who])m.who=1
+  m.hold[i]={guest:t.guest,recipe:t.recipe,k,who:m.who,paid:m.stock[k].shift(),extra:quote(m,k)}
+ }
+ function bonus(s,t){
+  const m=s.merchant
+  if(t.step>=2)return m.hold[s.dining.seats.indexOf(t)]?.extra||0
+  const k=pick(m,t.recipe)
+  return k<0?0:quote(m,k)
+ }
+ function finish(s,t){
+  const m=s.merchant,i=s.dining.seats.indexOf(t),r=m.hold[i]
+  if(!r||t.step!==4)return
+  m.hold[i]=null
+  m.last=r;m.net+=r.extra-r.paid;m.xp[r.who]++
+ }
+ // 徽记挂在店匾里。加价写在接单键上，避免盖住客人的对白和食材按钮。
+ function paint(s,root,v,phase,t){
+  const m=s.merchant,btn=root.querySelector('#dnAct'),sign=root.querySelector('.dnTop strong')
+  const rank=String(m.rank)
+  if(sign.dataset.merch!==rank){
+   sign.dataset.merch=rank
+   sign.querySelector('.mcGrains')?.remove()
+   if(m.rank){
+    const stamp='<svg viewBox="0 0 28 30" stroke="#8f4b28" stroke-width="1.4" fill="#ffe47d"><path d="M14 2Q5 6 14 16Q23 6 14 2ZM3 7Q1 16 13 19Q13 9 3 7ZM25 7Q27 16 15 19Q15 9 25 7ZM2 17Q1 28 13 27Q14 18 2 17ZM26 17Q27 28 15 27Q14 18 26 17Z"/></svg>'
+    sign.insertAdjacentHTML('beforeend','<span aria-hidden="true" class="mcGrains">'+stamp.repeat(m.rank)+'</span>')
+   }
+  }
+  const r=m.hold[s.dining.active]
+  const k=phase==='order'?pick(m,t.recipe):r?.k
+  const text=k>=0&&['order','prep','ready','bill'].includes(phase)?goods[k]+' +'+bonus(s,t):''
+  if(text)btn.dataset.mExtra=text
+  else delete btn.dataset.mExtra
+ }
+ // 按时段变化的批货价。退货按原买入价，不靠来回倒货赚差价。
+ function prices(s){
+  const now=window.townClock.now(s)
+  const discount=now.phase===3?2:now.weather==='小雨'||now.phase===1?1:0
+  return buy.map((c,i)=>c-Number(i===discount))
+ }
+ function jar(k){
+  const [rim,body,wash]=[['#a95524','#f6a629','#ffdf67'],['#397368','#78af78','#c4dc7d'],['#387662','#5fac7c','#bee489']][k]
+  const line=(d,fill,stroke='#713f21',w=3)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'
+  const flower=(x,y,z)=>'<g transform="translate('+x+' '+y+') scale('+z+')">'+
+   line('M0 -6Q10 -24 14 -9Q15 -6 10 -3Q30 1 14 10L7 8Q6 27 -4 13L-5 9Q-26 17 -15 1L-10 0Q-17 -18 -4 -12Z','#fff6cd','#ad6035',2)+'<circle r="5" fill="#ef8b2e"/></g>'
+  const leaf=line('M46 72Q46 43 75 41Q76 70 46 72Z',wash,rim,2.4)+line('M46 71Q32 40 16 46Q16 70 46 71Z',wash,rim,2.4)
+  return '<svg viewBox="0 0 96 96" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="86" rx="37" ry="6" fill="#693827" opacity=".22"/>'+
+   (k===2?line('M10 44Q4 16 40 21Q61 4 77 22Q105 30 77 61Q41 73 10 44Z','#bfd682')+
+    line('M11 37Q31 53 46 41Q52 22 65 35Q76 41 87 35Q82 84 47 85Q14 84 11 37Z',body)+
+    line('M45 82Q48 64 46 42M45 77L23 53M49 73L72 48','none',rim,3)+flower(71,66,.95):
+    line('M26 22H70V31Q84 37 82 60L76 79Q71 89 26 84Q18 82 14 60Q11 40 26 31Z',body)+
+    line('M17 51Q41 58 80 51L74 74Q45 82 22 74Z','#fff7d6',rim,2)+
+    line('M25 12Q50 6 71 12L68 20H28Z','#e69c48')+
+    line('M22 18H74Q87 24 79 34Q70 37 64 31Q55 39 47 32Q38 40 29 32Q12 39 14 27Z',k===0?'#ee7858':'#58a79b')+
+    line('M20 23Q50 18 76 23','none','#ffe498',3)+
+    line('M23 47Q24 41 30 39','none','#fff5bf',4)+
+    (k?leaf:flower(48,63,.88))+flower(70,31,.63))+'</svg>'
+ }
+ function mount({s,art,mido,popup,heading,hide,save,sfx,pay,refresh}){
+  const m=s.merchant,el=id=>document.getElementById(id)
+  const name=r=>window.specials.menu[r][0]
+  const face=i=>[()=>mido.mouse(s.mido.wear),()=>window.shopCrew.lili(),()=>window.alleyBook.avatar(1),()=>window.alleyBook.avatar(2),()=>window.cook.portrait(),()=>window.sheepArt()][i]()
+  const room=()=>space[m.rank]-used(m)
+  const btn=(key,label,cls='',off=false)=>'<button id="mc'+key+'" class="'+cls+'" '+(off?'disabled':'')+'>'+label+'</button>'
+  const done=()=>{save();refresh();sfx('pop')}
+  function orderedRecipe(t){
+   const sp=s.regulars.special
+   return t.step<2&&window.specials.likes(t.guest,sp)?sp:t.recipe
+  }
+  function open(back){
+   if(!joined(s)[m.who])m.who=1
+   let tab=0,sel=match(orderedRecipe(s.dining.seats[s.dining.active])),task=''
+   const pending=()=>{
+    const i=s.dining.active,t=s.dining.seats[i]
+    const r=m.hold[i],recipe=orderedRecipe(t)
+    const k=pick(m,recipe)
+    const hint=r?'已配'+goods[r.k]+' +'+r.extra:t.step>=2?'已接单，不再配货':k<0?'宜配'+goods[match(recipe)]:'可添'+goods[k]
+    return (s.dining.seats.length>1?(i?'右桌 ':'左桌 '):'')+name(recipe)+' · '+hint
+   }
+   function stock(){
+    const pricesToday=prices(s),price=pricesToday[sel],n=m.stock[sel].length
+    const possible=Math.min(room(),Math.floor(s.coins/price),3)
+    const offer=goods.map((g,k)=>btn('Kind'+k,jar(k)+'<b>'+g+' ×'+m.stock[k].length+'</b><small>'+(k<2?k?'青团等':'糕点等':'全菜')+' · '+pricesToday[k]+' 文</small>'+(pricesToday[k]<buy[k]?'<i>惠</i>':''),k===sel?'mcPick':'')).join('')
+    const now=window.townClock.now(s)
+    const quoteText=goods[sel]+'　进 '+price+' 文　收 +'+quote(m,sel)+' 文　净赚 '+(quote(m,sel)-price)+' 文'
+    const desc=sel===2?'所有菜都能用，先用相配的蜜或油。':window.specials.menu.flatMap((a,i)=>match(i)===sel?[a[0]]:[]).join('、')
+    const txt='新单先接先用货，已接单不变。'
+    return '<div class="mcBar"><span>'+now.period+' · '+now.weather+'</span>'+btn('Auto',m.auto?'自动添香 ✓':'暂停中 · 开启',m.auto?'mcPick':'')+'</div>'+
+     '<div class="mcPromote">'+pending()+'</div><div class="mcShelf">'+offer+'</div><div class="mcMoney">'+quoteText+'</div>'+
+     '<div class="mcExplain">'+desc+'</div><div class="mcRow">'+btn('Buy','进一份', 'mcGreen',possible<1)+
+     btn('Multi','进三份','',possible<3)+btn('Return','退一份','',!n)+'</div>'+
+     '<div class="mcExplain">'+(!room()?'仓位已满，可原价退货或升级。':!possible&&used(m)===0?'铜钱不够了，普通单也能赚铜钱。':m.auto?txt:'已暂停，开启后从下一份新单用货。')+'</div>'
+   }
+   function train(){
+    const joinedList=joined(s)
+    const list=crew.map((h,i)=>btn('Who'+i,'<span class="mcFace">'+face(i)+'</span><b>'+h+'</b><small>'+(joinedList[i]?hands[tier(m.xp[i])]+' · '+m.xp[i]+' 单':'未入伙')+'</small>',i===m.who?'mcPick':'',!joinedList[i])).join('')
+    const who=m.who,x=m.xp[who],r=tier(x)
+    return '<div class="mcPeople">'+list+'</div><div class="mcMoney">'+crew[who]+' · '+hands[r]+'　擅长'+goods[expert[who]]+'</div>'+
+     '<div class="mcExplain">'+(r===2?'每单多赚 2 文':r===1?'每单多赚 1 文，再做 '+(10-x)+' 单升师傅':'再做 '+(3-x)+' 单成熟手，每单多赚 1 文')+'。熟手、师傅做擅长的货，再多 1 文。</div>'+
+     '<div class="mcExplain">点伙伴换徒弟，不改原排班。用货结账练一次手艺，已接单仍由原徒弟跟完。</div>'
+   }
+   function upgrade(){
+    const r=m.rank,n=r+1,a=total(m),last=m.last
+    const next=goal[n]
+    const list=ranks.slice(1).map((title,j)=>{
+     const i=j+1
+     return '<div class="mcGrade '+(n===i?'next':'')+'"><span>'+title+'<small>仓位 '+space[i]+' 格 · 每单 +'+i+' 文</small></span><b>'+(r>=i?'已建好':goal[i]+' 单 · '+costs[i]+' 文')+'</b></div>'
+    }).join('')
+    return '<div class="mcMoney">添香 '+a+' 单 · 扣除货本共赚 '+m.net+' 文</div><div class="mcExplain">'+(last?'上次 '+name(last.recipe)+' · '+crew[last.who]+' · 净赚 '+(last.extra-last.paid)+' 文':'用货结账后，这里会记下每单的赚头。')+'</div>'+list+
+     (n<4?btn('Build',a<next?'还差 '+(next-a)+' 单添香'+(s.coins<costs[n]?' · '+(costs[n]-s.coins)+' 文':' · 钱已够'):s.coins<costs[n]?'还差 '+(costs[n]-s.coins)+' 文':'花 '+costs[n]+' 文升级', 'mcGreen mcFull',a<next||s.coins<costs[n]):'<div class="mcMoney">金穗满堂 · 三重匾已挂起</div>')
+   }
+   function ask(){
+    const n=task==='Multi'?3:1,build=task==='Build',ret=task==='Return'
+    const amount=build?costs[m.rank+1]:ret?-m.stock[sel][m.stock[sel].length-1]:prices(s)[sel]*n
+    const title=build?'升级为'+ranks[m.rank+1]:ret?'退回一份'+goods[sel]:'进'+n+'份'+goods[sel]
+    const detail=build?'仓位增加到 '+space[m.rank+1]+' 格，店匾加一颗金穗。以后接新单添香，每单再多赚 1 文。':ret?'退回最近进的那份货，按原价退钱。':(m.auto?'新接的合适订单会自动用货，货尽照常接单。':'已暂停添香，启用后才会用货。')+'未用的货可原价退。'
+    const expand=[90,200][s.mido.level]
+    const plan=expand&&amount>0&&(build||s.coins>=expand&&s.coins-amount<expand)?'<div class="mcPromote">铺务扩建另需 '+expand+' 文，'+(s.coins-amount<expand?'付款后还差 '+(expand-s.coins+amount)+' 文':'还能留足钱')+'。</div>':''
+    return '<div class="mcCheck">'+(build?'<b>金穗添新</b>':jar(sel))+'<b>'+title+'</b><div class="mcMoney">'+s.coins+' 文 → '+(s.coins-amount)+' 文</div><div class="mcExplain">'+detail+'</div>'+plan+'</div>'+
+     '<div class="mcRow">'+btn('Cancel','再想想')+btn('Spend',amount<0?'退回 '+(-amount)+' 文':'付 '+amount+' 文','mcGreen')+'</div>'
+   }
+   function show(msg=''){
+    const title=['进货','带徒','升级']
+    const tabs='<div class="mcRow mcTabs">'+title.map((t,i)=>btn('Tab'+i,t,i===tab?'mcPick':'')).join('')+'</div>'
+    const banner='<div class="mcScene" data-up="'+m.rank+'"><span class="mcFace">'+face(m.who)+'</span><div class="mcStore"><b>'+ranks[m.rank]+' · '+crew[m.who]+'</b><span>'+s.coins+' 文　存货 '+used(m)+' / '+space[m.rank]+'</span></div></div>'
+    const html=heading('米铺大掌柜')+'<section id="mc">'+banner+(task?ask():tabs+[stock,train,upgrade][tab]())+
+     '<div role="status">'+msg+'</div>'+(task?'':'<div class="mcRow">'+btn('Back','回桃花巷')+btn('Exit','回去招待','mcGreen')+'</div>')+'</section>'
+    if(el('mc'))el('page').innerHTML=html
+    else popup(html)
+    const box=el('mc')
+    box.querySelector('.mcScene').style.setProperty('--mcRoom','url("'+art['dining'+s.mido.level]+'")')
+    const on=(id,f)=>{const b=el('mc'+id);if(b)b.onclick=()=>{if(!b.disabled&&box.isConnected)f()}}
+    title.forEach((t,i)=>on('Tab'+i,()=>{tab=i;show()}))
+    goods.forEach((g,i)=>on('Kind'+i,()=>{sel=i;show()}))
+    crew.forEach((h,i)=>on('Who'+i,()=>{m.who=i;done();show(h+'跟下一份添香单。')}))
+    on('Auto',()=>{m.auto=!m.auto;done();show(m.auto?'已恢复添香':'新单先不用货')})
+    for(const key of ['Buy','Multi','Return','Build'])on(key,()=>{task=key;show()})
+    on('Cancel',()=>{task='';show()})
+    on('Spend',()=>{
+     let amount=0,msg=''
+     const n=task==='Multi'?3:1,p=prices(s)[sel],next=m.rank+1
+     if(task==='Build'&&next<4&&total(m)>=goal[next]&&s.coins>=costs[next]){
+      amount=costs[next];m.rank=next;msg=ranks[next]+'建好啦！'
+     }else if(task==='Return'&&m.stock[sel].length){
+      amount=-m.stock[sel].pop();msg='退回 '+(-amount)+' 文'
+     }else if(['Buy','Multi'].includes(task)&&room()>=n&&s.coins>=p*n){
+      amount=p*n;m.stock[sel].push(...Array(n).fill(p));msg=goods[sel]+'入库 '+n+' 份'
+     }
+     if(amount){pay(-amount);done()}
+     task='';show(msg)
+    })
+    on('Back',back||hide);on('Exit',hide)
+   }
+   show()
+  }
+  return {open,summary:()=>ranks[m.rank]+' · '+used(m)+'/'+space[m.rank]+' 格'}
+ }
+ return {init,read,count,mount,reserve,bonus,finish,paint}
+})()
+
 // 堂食每桌单独存单据。动画只占用当前桌，上菜时才需要共用桃夭。
 window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hide,alley,nat})=>{
  const root=document.createElement('section')
@@ -16430,7 +16711,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  const guestName=t=>alley.neighbors[t.guest][0]
  const seatName=i=>i?'右桌':'左桌'
  const fresh=freshKitchen.mount({s,shot,heading,popup,hide,save,sfx,draw,go,menu})
- const charge=t=>12+m.level*2+(3-t.miss)*2+freshKitchen.bonus(t)
+ const charge=t=>12+m.level*2+(3-t.miss)*2+freshKitchen.bonus(t)+window.merchant.bonus(s,t)
  const readyGift=()=>!d.claimed&&d.perfect>=3
  let key='',tipTimer,welcome,friends
  const identity=shopIdentity.mount({s,root,find,popup,heading,hide,sfx,save,pay,draw,events})
@@ -16714,6 +16995,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   }
   ingredients(v)
   friends.sync()
+  window.merchant.paint(s,root,v,phase,t)
  }
  function run(v,phase,ms,done){
   v.phase=phase
@@ -16747,6 +17029,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   if(v.phase==='prep')return fresh.open()
   if(v.phase==='order'){
    Object.assign(t,offer(t))
+   window.merchant.reserve(s,t)
    v.node.querySelector('.dnDish').innerHTML=plate(t.recipe)+'<i></i><i></i>'
    sfx('tap');settle(v,2)
   }
@@ -16760,6 +17043,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   for(const v of bills){
    const t=v.t,i=views.indexOf(v)
    v.paid=charge(t)
+   window.merchant.finish(s,t)
    const message=regular.record(t)
    v.review=identity.record(t)||message
    const nextSeat=waiting()
@@ -17671,10 +17955,12 @@ window.cook=window.cookClub({...windowApi,lesson,refresh:()=>engine?.refreshLess
 window.loft=window.loftHouse(windowApi)
 window.sewing=window.tailorShop({...windowApi,wardrobe(){category='全';selected=s.suit;closet(true)}})
 window.bazaar=window.mountBazaar(windowApi)
+window.merchant.init(s)
 window.cozyRoom.init(s)
 window.stroll.init(s)
 window.townClock.slots.push(['townStroll','桃花巷漫游','逛四家小铺',window.stroll])
 window.townClock.slots.push(['townHome','我的暖阁','请街坊做客',window.cozyRoom])
+window.townClock.slots.push(['townBusiness','米铺大掌柜','进货与练手',window.merchant])
 window.townDay=window.townClock.mount({...windowApi,icon})
 // 带 #garden 的链接直接进入游园；普通入口沿用米铺首页。
 go(s.fair.resume>=0||location.hash==='#garden'?6:8)

@@ -56,7 +56,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
  const guestName=t=>alley.neighbors[t.guest][0]
  const seatName=i=>i?'右桌':'左桌'
  const fresh=freshKitchen.mount({s,shot,heading,popup,hide,save,sfx,draw,go,menu})
- const charge=t=>12+m.level*2+(3-t.miss)*2+freshKitchen.bonus(t)
+ const charge=t=>12+m.level*2+(3-t.miss)*2+freshKitchen.bonus(t)+window.merchant.bonus(s,t)
  const readyGift=()=>!d.claimed&&d.perfect>=3
  let key='',tipTimer,welcome,friends
  const identity=shopIdentity.mount({s,root,find,popup,heading,hide,sfx,save,pay,draw,events})
@@ -340,6 +340,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   }
   ingredients(v)
   friends.sync()
+  window.merchant.paint(s,root,v,phase,t)
  }
  function run(v,phase,ms,done){
   v.phase=phase
@@ -373,6 +374,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   if(v.phase==='prep')return fresh.open()
   if(v.phase==='order'){
    Object.assign(t,offer(t))
+   window.merchant.reserve(s,t)
    v.node.querySelector('.dnDish').innerHTML=plate(t.recipe)+'<i></i><i></i>'
    sfx('tap');settle(v,2)
   }
@@ -386,6 +388,7 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   for(const v of bills){
    const t=v.t,i=views.indexOf(v)
    v.paid=charge(t)
+   window.merchant.finish(s,t)
    const message=regular.record(t)
    v.review=identity.record(t)||message
    const nextSeat=waiting()
