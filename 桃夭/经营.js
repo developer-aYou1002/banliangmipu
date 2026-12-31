@@ -105,7 +105,8 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
    '<button id="dnStars"></button><button id="dnSignature"></button><div id="dnSeats"></div>'+window.mipuFrame('shop')+
    '<div id="dnHost">'+shot('suit'+s.suit,'桃夭')+'</div>'+
    (m.joined&&m.job!=='rest'?'<div id="dnHelper">'+mido.mouse(m.wear,'dining')+'</div>'+(m.job==='counter'?'<button id="dnCollect" hidden></button>':m.job==='runner'?'<button id="dnRun" hidden></button>':''):'')+
-   '<div class="dnTables"></div><div id="dnPrep"></div><div id="dnHint" aria-live="polite"></div></div>'+
+   '<div class="dnTables"></div></div>'+
+   '<div class="dnService"><div id="dnSlip"></div><div id="dnHint" aria-live="polite"></div><div id="dnPrep"></div></div>'+
    '<div class="dnDock"><button id="dnHome">'+alley.houseIcon+'小家</button><button id="dnSuit">'+shot('dress')+'衣橱</button><button id="dnAct"></button><button id="dnPlay">'+shot('basket')+'闯关</button><button id="dnShop">'+shot('book')+'铺务</button></div>'
   const room=find('.dnRoom')
   bonds.connect(room)
@@ -335,6 +336,13 @@ window.mountDining=({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hi
   if(phase==='leave')voice=v.review
   if(phase==='prep'&&m.lili==='guard'&&t.wrong&&!t.miss)
    voice=t.fresh?'栗栗拦下错料，不扣星 · 已加菜可退':'栗栗拦下了错料，这次不扣星'
+  // 横屏单据只读当前桌。转屏不重建备料按钮，保留手指下的食材。
+  const slip=find('#dnSlip'),ticket=[d.active,t.guest,t.recipe].join('-')
+  if(slip.dataset.ticket!==ticket){
+   slip.dataset.ticket=ticket
+   slip.innerHTML='<b>'+icon('flower')+prefix+guestName(t)+'的点单'+icon('flower')+'</b>'+
+    plate(t.recipe)+'<strong>'+name+'</strong><small>'+shot(a)+pantry[a]+'<i>＋</i>'+shot(b)+pantry[b]+'</small>'
+  }
   const hintNode=find('#dnHint')
   if(hintNode.dataset.line!==line+voice){
    hintNode.dataset.line=line+voice;hintNode.textContent=line

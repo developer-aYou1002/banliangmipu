@@ -817,6 +817,31 @@ function story(back=false){
  if(s.orders>=12)$('#viewEnding').onclick=()=>ending(0)
  $('#ok').onclick=back?guide:hide
 }
+// 从主屏幕启动时已经是独立窗口。浏览器全屏只在用户点按时申请。
+function screenOption(){
+ const doc=document,el=doc.documentElement
+ const active=()=>doc.fullscreenElement||doc.webkitFullscreenElement
+ if(!active()&&(!matchMedia('(min-width:540px) and (min-height:500px)').matches||
+    navigator.standalone||matchMedia('(display-mode:standalone)').matches))return
+ const enter=el.requestFullscreen||el.webkitRequestFullscreen,exit=doc.exitFullscreen||doc.webkitExitFullscreen
+ const tip='在 Safari 里点“共享” → “添加到主屏幕”，再从图标打开。'
+ const canSwitch=enter&&exit&&(doc.fullscreenEnabled||doc.webkitFullscreenEnabled)
+ const heading=$('#dtitle')
+ if(!canSwitch){
+  if('standalone' in navigator)heading.insertAdjacentHTML('afterend','<p class="muted">'+tip+'</p>')
+  return
+ }
+ heading.insertAdjacentHTML('afterend',tool('screenMode',active()?'退出全屏':'全屏游玩'))
+ $('#screenMode').onclick=async()=>{
+  hide()
+  try{
+   if(active())await exit.call(doc)
+   else await enter.call(el)
+  }catch{
+   note('standalone' in navigator?tip:'浏览器未允许全屏，仍可在窗口内游玩。')
+  }
+ }
+}
 function guide(){
  const school='<section class="school"><b>开店教学</b><small>选一项跟着玩，保留当前进度</small><div class="options">'+[
   ['Match','basket','消消乐'],['Merge','steam','合米糕'],['Fish','pole','钓鱼'],
@@ -836,6 +861,7 @@ function guide(){
   ['dress','衣橱','点造型试穿。用铜钱购入常服，或用锦缎兑换花签服装。试衣镜能保存已拥有的立绘。'],
   ['book','手账','收集食材与鱼获，完成成就后到「手账」领取铜钱。']
  ].map(v=>'<section>'+shot(v[0])+'<p><b>'+v[1]+'</b>　'+v[2]+'</p></section>').join('')+'</div><p class="muted">'+(storage?'进度自动保存在当前浏览器。换设备或清除浏览数据会失去此处存档。':'当前浏览器限制本地存储，关闭页面后进度可能丢失。')+'</p>'+main('ok','继续开店'))
+ screenOption()
  lesson.bind()
  $('#audio').onclick=()=>{s.sound=!s.sound;save();$('#audio').textContent='音效 · '+(s.sound?'开':'关');if(s.sound){unlock();sfx('tap')}}
  $('#ok').onclick=hide

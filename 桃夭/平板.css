@@ -1,0 +1,133 @@
+/* 场景、单据、棋盘共用一套触控节点。手机上仍然用原来的单列。 */
+.stageScale,.bookScale{display:contents}
+.dnRoom,.dnService{grid-area:1/1}
+.dnService{position:relative;pointer-events:none}
+#dnPrep{pointer-events:auto}
+#dnSlip{display:none}
+
+@media (min-width:540px) and (min-height:500px){
+ /* cqw 用棋盘的参考宽度。可视区域则包含整个窗口，不用 transform 改写点击坐标。 */
+ #app{
+  --board:min(100vw,calc(var(--live)*.496));
+  --scene:min(100vw,calc(var(--live)*.507));
+  width:100vw;border-radius:0;outline:none;box-shadow:none
+ }
+ body:before,body:after{display:none}
+ .stageScale,.bookScale{display:block;container-type:inline-size}
+ .stageScale{width:var(--board)}
+ .stageScale:has(#dining){width:var(--scene)}
+ .bookScale{width:min(100vw,calc(var(--live)*.592),610px)}
+ #counter{width:100vw;height:var(--vh);overflow:hidden}
+ #dialog #page{max-height:min(158cqw,calc(var(--live) - 12cqw))}
+ #dialog.silkdialog #page{max-height:min(174cqw,calc(var(--live) - 10cqw))}
+ #dining{inset:var(--top) env(safe-area-inset-right,0px) var(--foot) env(safe-area-inset-left,0px)}
+ #dining .dnDock{padding-inline:3%}
+ .dnDock button{width:18%;height:94%}
+ .dnTop #townEntry{left:max(20.8%,calc(50% - 33cqw))}
+ .dnTop #dnNight{left:min(70.5%,calc(50% + 21cqw))}
+ #dining #dnPrep{width:min(94%,104cqw);left:50%;translate:-50% 0}
+ #dining #dnHint{font-size:max(15px,3.55cqw)}
+ /* 扩建后，来信与两桌在同一行，跑堂、石臼分别占一层。 */
+ #dining:not([data-stage="0"]) .dnRoom:has(#alMail:not([hidden])) #dnSeats{
+  left:calc(4% + 15cqw);width:calc(92% - 15cqw)
+ }
+ #dining:not([data-stage="0"]) :is(#dnRun,#dnCollect){top:calc(18.4% + 29cqw)}
+ #dining:not([data-stage="0"]) #alSign{top:41%;left:2%}
+ #dining.sdEditing :is(#alMail,#alSign){visibility:hidden}
+ #porch .scene{width:min(100%,119cqw);margin-inline:auto}
+ #tabs{padding-inline:2%}
+ #counter #tools{width:min(95%,102cqw)}
+ #screenMode{margin:0 auto 3cqw;width:80%;font-size:4cqw;min-height:max(44px,10cqw);color:#23624e}
+ #counter #toast{font-size:max(15px,3.5cqw)}
+ #counter[data-mode="8"] #toast{bottom:calc(var(--foot) + 46cqw)}
+ #porch:before{background-size:cover;background-position:center 70%}
+ #counter[data-mode="7"] #porch{background-size:cover}
+}
+
+@media (min-width:540px) and (min-height:500px) and (max-aspect-ratio:10/11){
+ #porch #mdSign{right:50%}
+ #dining .dnDock #dnAct{margin-top:-3cqw;height:23cqw;width:24cqw}
+ #dining[data-stage="0"] .dnChat{top:calc(var(--gy) - 5.5cqw)}
+ #dining[data-stage="0"][data-friends] #dnHint:has(.dnLine){bottom:2.6%}
+}
+
+/* 横屏把接单、备料和收银放在右手边，舞台留给桃夭和客人。 */
+@media (min-width:540px) and (min-height:500px) and (min-aspect-ratio: 10/11){
+ #app{
+  --board:min(54vw,calc(var(--live)*.848));
+  --room:clamp(49%,calc(var(--live)*.765),60%)
+ }
+ .stageScale:has(#dining){width:min(54vw,calc(var(--live)*.525))}
+ #dining{
+  grid-template-columns:var(--room) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) 27%;
+  background:repeating-linear-gradient(0deg,#72260913 0 1px,transparent 2px 6px),
+   radial-gradient(ellipse at 75% 24%,#ffcc76,#d78644 53%,#9c4924)
+ }
+ .dnRoom{grid-row:1/-1;box-shadow:.8cqw 0 #6f301d,1.25cqw 0 #ecaf67,1.5cqw 0 2cqw #752d1480}
+ .dnService{
+  grid-area:1/2;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;
+  margin:4cqw 4cqw 1.3cqw 5.5cqw;padding:1.5cqw 1cqw 2cqw;
+  border:.66cqw solid #874521;border-radius:5cqw;
+  background:radial-gradient(ellipse at 50% 38%,#fffef0,#ffedcb 73%,#ffdaa0);
+  box-shadow:inset 0 0 0 .8cqw #fffbdf,inset 0 0 0 1.19cqw #e9b468,0 1cqw #914827,0 2cqw 2cqw #74371640
+ }
+ #dnSlip{display:contents;text-align:center}
+ #dnSlip b{display:flex;align-items:center;justify-content:center;gap:2cqw;color:#8d3c1e;font:900 5.6cqw/1.2 var(--kai)}
+ #dnSlip b svg{width:6cqw;height:6cqw;transform:rotate(-15deg)}
+ #dnSlip b svg+svg{transform:rotate(20deg)}
+ #dnSlip .dnPlate{height:41cqw;width:75%;filter:drop-shadow(0 1.4cqw .8cqw #7e371a38)}
+ #dnSlip strong{font:900 7.8cqw/1.2 var(--kai);letter-spacing:.09em}
+ #dnSlip small{display:flex;align-items:center;gap:1.5cqw;font-size:4cqw;color:#246451}
+ #dnSlip small img{width:9cqw;height:9cqw}
+ #dnSlip i{font-style:normal;color:#ae6a32}
+ #dining .dnService #dnHint{
+  position:static;transform:none;max-width:94%;width:94%;color:#843516;background:none;
+  font-size:max(14px,3.8cqw);border:0;border-top:.44cqw dashed #e9ba82;border-radius:0;
+  box-shadow:none;padding:3cqw 0 0;line-height:1.5;text-wrap:balance
+ }
+ #dnHint .dnLine{color:#834f32;font-size:max(13px,3.6cqw);margin-top:1cqw}
+ #dining[data-phase=prep] #dnSlip small{display:none}
+ #dining[data-phase=prep] #dnSlip .dnPlate{height:28cqw}
+ #dining[data-phase=prep] #dnPrep{
+  position:static;width:94%;translate:none;padding:2cqw .5cqw;border-radius:4cqw;
+  background:linear-gradient(#ffe6a5,#ffce7b);box-shadow:inset 0 .7cqw #f8bb60,0 .7cqw #a45727
+ }
+ #dnPrep button,#dnPrep .crFruit{flex:1;min-width:0;font-size:max(13px,3.6cqw)}
+ #dnPrep button img{max-width:90%}
+ #dining .dnDock{
+  grid-area:2/2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:51% 49%;
+  padding:0 3% 0 5%;box-shadow:none;background:linear-gradient(transparent 50%,#ffd393 50%,#d27935 53%,#944523 55%,#a45527 82%,#7a3618)
+ }
+ .dnDock button{width:100%;font-size:max(14px,3.7cqw)}
+ .dnDock #dnAct{
+  grid-area:1/1/2/-1;justify-self:center;flex-direction:row;gap:2cqw;width:74%;height:72%;
+  border-radius:20cqw;margin:-1cqw 0 0;font-size:6cqw;letter-spacing:.07em
+ }
+ #dnAct img,#dnAct>svg{width:11cqw;height:11cqw}
+ #dining.sdEditing .dnService{visibility:hidden}
+ #dining #sdEdit{left:var(--room);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4cqw}
+ #sdEdit .sdActions,#sdEdit .sdDrawer{position:static;width:94%}
+ #sdEdit .sdActions button,#sdEdit .sdTabs button{padding-inline:1.5cqw}
+ #counter[data-mode="8"] #toast{left:calc(var(--room) * .5);bottom:calc(var(--foot) + 4cqw)}
+
+ /* 横屏左侧是场景、指引和导航，右侧是正方形棋盘与工具。 */
+ #counter:not([data-mode="8"]){
+  display:grid;grid-template-columns:minmax(0,1fr) var(--board);grid-template-rows:minmax(0,1fr) auto auto;
+  align-items:center;justify-items:center;padding:var(--top) env(safe-area-inset-right,0px) var(--foot) env(safe-area-inset-left,0px)
+ }
+ #porch{grid-area:1/1;width:100%;height:100%;padding:0;container-type:inline-size}
+ #porch:before{background-position:center bottom}
+ #porch .scene{max-height:98cqw;margin-top:auto}
+ #counter[data-mode="7"] #porch{margin-bottom:0}
+ #counter[data-mode="7"] .yard-art{height:100%}
+ #lesson,#yardInfo{grid-area:2/1;width:95%;container-type:inline-size}
+ #tabs{grid-area:3/1;container-type:inline-size;height:min(21.8cqw,calc((100vw - var(--board))*.222))}
+ #lesson{height:min(16cqw,calc((100vw - var(--board))*.17))}
+ #tray,#counter #tools{grid-area:1/2/-1/3;width:94.2cqw}
+ #tray{margin-bottom:16.3cqw}
+ #counter #tools{align-self:end;margin-bottom:calc((var(--live) - 110.5cqw)/2)}
+ #counter[data-mode="7"] #tools{margin-bottom:calc((var(--live) - 64.8cqw)/2)}
+ #counter[data-mode="7"] #yardScene{top:0}
+ #counter[data-mode]:not([data-mode="8"]) #toast{left:calc((100% - var(--board))*.5);bottom:calc(23cqw + var(--foot));max-width:calc(100% - var(--board) - 2cqw)}
+}

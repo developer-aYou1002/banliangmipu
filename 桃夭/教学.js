@@ -105,7 +105,7 @@
         }else if(Object.keys(s.progress).length){
           say(wants[0],'还差'+(wants.length===3?'三样食材':' '+remaining),'凑齐就过关，清完粉花格多得一星')
         }else{
-          say('basket','先点 ①，再点 ② 交换位置','横竖连成三个，凑齐右上角的订单')
+          say('basket','先点 ①，再点 ② 交换位置','横竖连成三个，凑齐订单里的食材')
         }
       }
       return true

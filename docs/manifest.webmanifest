@@ -4,7 +4,7 @@
   "description": "和桃夭一起打理江南小铺",
   "lang": "zh-CN",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "start_url": "./",
   "scope": "./",
   "theme_color": "#813919",

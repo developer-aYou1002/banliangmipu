@@ -41,7 +41,7 @@ const safeRole=JSON.stringify(role).replaceAll('<','\\u003c')
 
 if(rolePath)delete art.part0
 const parts=['节服','赴宴','水巷明信片','兔兔动作','同伴','照片墙','画架','摆渡','河畔','量窗','新关','来信','早市','街景','百窗','羊咩','裁衣','花房','笼仔','矮窗','长桌','航线','绣坊','刺绣','雪花','小摊','蒸笼','match','merge','fish','外送','花签','锦衣阁','pairs','bamboo','catch','garden','街坊','家具','农趣图','小家','田园','教学','分工','米兜','餐点','招牌','自家菜','晚市','铺装','招牌铺','迎客','同桌','信物','约饭','时辰','漫游','暖居','掌柜','四季','借伞','捣糕','传伞','雨摊','听雨','经营','米铺']
-const block=s=>(s==='js'?parts:['画架','摆渡','河畔','量窗','新关','来信','早市','街景','百窗','羊咩','裁衣','花房','笼仔','矮窗','长桌','航线','绣坊','刺绣','雪花','小摊','蒸笼','match','merge','fish','外送','米铺','锦衣阁','pairs','bamboo','catch','garden','教学','街坊','小家','田园','米兜','经营','招牌','自家菜','分工','晚市','铺装','招牌铺','迎客','同桌','约饭','时辰','漫游','暖居','掌柜','四季','借伞','捣糕','传伞','雨摊','听雨']).map(n=>get(n+'.'+s)).join('\n')
+const block=s=>(s==='js'?parts:['画架','摆渡','河畔','量窗','新关','来信','早市','街景','百窗','羊咩','裁衣','花房','笼仔','矮窗','长桌','航线','绣坊','刺绣','雪花','小摊','蒸笼','match','merge','fish','外送','米铺','锦衣阁','pairs','bamboo','catch','garden','教学','街坊','小家','田园','米兜','经营','招牌','自家菜','分工','晚市','铺装','招牌铺','迎客','同桌','约饭','时辰','漫游','暖居','掌柜','四季','借伞','捣糕','传伞','雨摊','听雨','平板']).map(n=>get(n+'.'+s)).join('\n')
 const js='const ROLE='+safeRole+';\n'+block('js')
 new Function(js)
 const html=get('米铺模板.html').replaceAll('{{name}}',()=>role.name).replaceAll('{{species}}',()=>role.species).replace('/*styles*/',()=>block('css')).replace('/*art*/{}',()=>pack).replace('/*logic*/',()=>js)
@@ -53,7 +53,7 @@ const iconFile=n=>{
 const icon=fs.readFileSync(iconFile(180)).toString('base64')
 put('半两米铺.html',html.replace('<!--install-->','<link rel="icon" href="data:image/png;base64,'+icon+'">').replace('<!--worker-->',''))
 for(const n of [180,192,512]) fs.copyFileSync(iconFile(n),file(dist+'icon'+n+'.png'))
-const manifest={name:'半两米铺',short_name:'半两米铺',description:'和'+role.name+'一起打理江南小铺',lang:'zh-CN',display:'standalone',orientation:'portrait',start_url:'./',scope:'./',theme_color:'#813919',background_color:'#f7c07a',icons:[192,512].map(n=>({src:'icon'+n+'.png',sizes:n+'x'+n,type:'image/png'}))}
+const manifest={name:'半两米铺',short_name:'半两米铺',description:'和'+role.name+'一起打理江南小铺',lang:'zh-CN',display:'standalone',orientation:'any',start_url:'./',scope:'./',theme_color:'#813919',background_color:'#f7c07a',icons:[192,512].map(n=>({src:'icon'+n+'.png',sizes:n+'x'+n,type:'image/png'}))}
 put(dist+'manifest.webmanifest',JSON.stringify(manifest,null,2))
 const web=html.replace('<!--install-->','<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon192.png"><link rel="apple-touch-icon" href="./icon180.png">').replace('<!--worker-->','<script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))</script>')
 put(dist+'index.html',web)
