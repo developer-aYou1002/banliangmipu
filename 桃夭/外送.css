@@ -62,3 +62,20 @@
 @media(prefers-reduced-motion:reduce){.dyReceipt *{animation:none!important}}
 
 #dyTrial{display:block;margin:0 auto 1.2cqw;padding:1.8cqw 3cqw;min-height:10cqw;color:#235d59;background:#ddedc9;border:1px solid #87aa85;border-radius:4cqw;font-size:3.7cqw}
+
+/* 取用点心柜的六张委托，现货排在前面。 */
+.dySweetList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6cqw;margin:1.6cqw 0 2.8cqw}
+.dySweet{
+ display:grid;grid-template-columns:42% 58%;align-items:center;justify-items:center;
+ border:.42cqw solid #c69358;border-radius:3.2cqw;background:linear-gradient(#fffef5,#ffebc2);
+ box-shadow:0 .58cqw #bd824c;padding:1cqw .5cqw 1.4cqw;row-gap:1cqw;color:#704022;font-size:3.9cqw
+}
+.dySweet img{width:12cqw;height:12cqw}
+.dySweet span{justify-self:stretch}
+.dySweet b,.dySweet small{white-space:nowrap}
+.dyDock .dySweet small{font-size:3.25cqw;color:var(--brown)}
+.dySweet em{max-width:100%;padding:.3cqw .95cqw;border-radius:3cqw;background:#f5dcae;font-style:normal;font-size:3cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dySweet strong{font-size:3.7cqw;color:#9e441c;white-space:nowrap}
+.dyHave{border-color:#3b8165;background:linear-gradient(#fffff6,#d5f2d1);box-shadow:0 .58cqw #2f795b}
+.dyHave em{color:#fff8d6;background:#277056}
+.dySweet:active{transform:translateY(.35cqw)}

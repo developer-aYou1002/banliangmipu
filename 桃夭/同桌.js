@@ -145,12 +145,12 @@
    root.dataset.friends=scene=toast?'toast':'share'
    giver.node.dataset.social='offer'
    friend.node.dataset.social=toast?'clink':'taste'
-   const recipe=giver.t.recipe,food=specials.menu[recipe][0]
+   const recipe=giver.t.snack?snackCounter.recipe(giver.t.snack):giver.t.recipe,food=snackCounter.food(giver.t)
    if(!toast){
     // 把刚出锅的同一道菜分一小碟，使用对方掌心的原画坐标，不触碰该桌自己的餐盘。
     const sample=friend.node.querySelector('.peSnack').cloneNode(false)
     sample.setAttribute('class','peSample')
-    sample.dataset.recipe=recipe
+    sample.dataset.recipe=recipe??giver.t.snack
     const source=giver.node.querySelector('.peSnack')
     const bite=document.createElementNS(source.namespaceURI,'g')
     bite.append(...Array.from(source.children,n=>n.cloneNode(true)))

@@ -105,7 +105,7 @@
       thread:integer(h.thread), gift:flag(h.gift), history}
   }
 
-  function diningData(value, level) {
+  function diningData(value, level, sweets) {
     const d = record(value)
     const totals = {served:integer(d.served), stars:integer(d.stars), day:integer(d.day),
       today:integer(d.today), income:integer(d.income)}
@@ -120,7 +120,14 @@
       const seat = record(item)
       const fresh=seat.fresh===undefined?'':seat.fresh
       check(['','rice','leaf','yam','carp','blue','shrimp','pink'].includes(fresh)&&(!fresh||seat.step>=2))
+      const snack=seat.snack===undefined?'':seat.snack
+      if(snack!==''){
+        check(sweets?.stock && Object.keys(sweets.stock).includes(snack))
+        check((seat.step===3||seat.step===4) && !seat.picked && !seat.miss && !seat.wrong &&
+          !fresh && !seat.signature && !seat.ice)
+      }
       return {guest:integer(seat.guest,3), recipe:integer(seat.recipe,8), step:integer(seat.step,4),
+        ...(snack?{snack}:{}),
         picked:integer(seat.picked,2), miss:integer(seat.miss,2), wrong:integer(seat.wrong,255),
         ...(seat.ice===true&&['rice','leaf','yam'].includes(fresh)?{ice:true}:{}),fresh, signature:seat.signature===undefined?false:flag(seat.signature)}
     })
@@ -164,9 +171,22 @@
     const d = record(value)
     const dishes = Object.keys(window.pastry.menu)
     check(d.focus === 'cake' || dishes.includes(d.focus))
-    const sold = counts(d.sold,dishes)
-    check(Object.keys(sold).length === dishes.length)
-    return {focus:d.focus, sold}
+    const allCounts=(table,keys)=>{
+      const values=counts(table,keys)
+      check(Object.keys(values).length===keys.length)
+      return values
+    }
+    const sold=allCounts(d.sold,dishes)
+    // 1.56 只有售出的新品。不能把残缺的点心柜当成空柜，丢掉半路上的货。
+    if(d.keep===undefined){
+      check(['stock','served','made','guests'].every(key=>d[key]===undefined))
+      return {focus:d.focus,sold}
+    }
+    const products=['cake',...dishes]
+    const stock=allCounts(d.stock,products),served=allCounts(d.served,products)
+    const guests=list(d.guests,4).map(n=>integer(n))
+    check(guests.reduce((a,b)=>a+b,0)===Object.values(served).reduce((a,b)=>a+b,0))
+    return {focus:d.focus,sold,keep:flag(d.keep),stock,served,guests,made:allCounts(d.made,dishes)}
   }
 
   // 不展开文件中的对象。仅新建游戏认识的字段，未识别的额外字段不会写入本机。
@@ -207,17 +227,25 @@
       const tank=list(d.tank,4).map((n,i)=>integer(n,found[i]))
       const box=flag(d.box),armed=flag(d.armed),sailing=flag(d.sailing)
       const sent=integer(d.sent),released=integer(d.released,sent),nonce=integer(d.nonce)
-      const order=d.order,cargo=d.cargo
-      check(['','cake','fish','pair'].includes(order))
+      const order=d.order,cargo=d.cargo,packed=d.packed===undefined?'':d.packed
+      const dessert=sweets?.stock && Object.keys(sweets.made).includes(order)
+      const cake=order==='cake'||order==='pair',fish=order==='fish'||order==='pair'
+      check(order===''||dessert||cake||fish)
       check(['','carp','pink','pollen','reed','starfin','moon'].includes(cargo))
-      check(!armed||!box&&(order==='cake'||order==='pair'))
+      check(!armed||cake&&!box&&!sailing)
       const fishIndex=['pollen','reed','starfin','moon'].indexOf(cargo)
       check(fishIndex<0||tank[fishIndex]<found[fishIndex])
       check(nonce>=sent)
-      check(sailing?nonce>sent&&order&&(order==='fish'||box)&&((order!=='cake')===!!cargo):!cargo)
+      if(sailing){
+        check(nonce>sent && order && fish===!!cargo)
+        // 现做的桃花糕走原有留笼位。点心柜装船的货单独记录，撤单时按来源退回。
+        if(cake)check(box?packed==='':sweets?.stock&&packed==='cake')
+        else check(packed===(dessert?order:''))
+      }else check(!cargo && packed==='')
       const path=d.path===undefined?[]:d.path
       check(Array.isArray(path)&&path.length<=32&&(sailing||!path.length))
-      result.ferry={spot:integer(d.spot,2),path:path.map(n=>integer(n,8)),found,tank,box,armed,order,cargo,nonce,sailing,sent,released}
+      result.ferry={spot:integer(d.spot,2),path:path.map(n=>integer(n,8)),found,tank,box,armed,order,cargo,
+        ...(sweets?.stock?{packed}:{}),nonce,sailing,sent,released}
     }
     if(v.dispatch!==undefined){
       const d=record(v.dispatch),sent=list(d.sent,4).map(n=>integer(n))
@@ -233,7 +261,15 @@
       if(m.inPlay!==undefined){check(jobs.includes(m.inPlay));result.mido.inPlay=m.inPlay}
       if(m.lili!==undefined){check(['pick','guard','rest'].includes(m.lili));result.mido.lili=m.lili}
     }
-    if (v.dining !== undefined) result.dining = diningData(v.dining, result.mido?.level)
+    if (v.dining !== undefined) result.dining = diningData(v.dining, result.mido?.level, sweets)
+    if(sweets?.stock){
+      // 取出后尚未结账、送达的点心既不在柜里也未计销量，不能重复装在桌上、船上。
+      for(const k of Object.keys(sweets.made)){
+        const plated=(result.dining?.seats||[]).filter(seat=>seat.snack===k).length
+        const packed=Number(result.ferry?.packed===k)
+        check(sweets.made[k]>=sweets.sold[k]+sweets.served[k]+sweets.stock[k]+plated+packed)
+      }
+    }
     if (window.rainHome) {
       result.rainHome = window.rainHome.read(v.rainHome)
       for(const suit of result.rainHome.photos)check(suit===-1||owned.includes(suit))
@@ -455,6 +491,11 @@
           const storage = window.mipuStorage || localStorage
           storage.setItem(store,json)
           check(storage.getItem(store) === json)
+          // reload 前进店或送餐的旧定时器仍可能触发自动保存。只拦截旧页面对本存档的回写。
+          window.mipuStorage = {
+            getItem: key => storage.getItem(key),
+            setItem(key, value) { if (key !== store) storage.setItem(key, value) }
+          }
         } catch {
           apply.disabled = false
           return message('未能保存。请检查本机可用空间和存储权限后重试。',true)

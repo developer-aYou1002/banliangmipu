@@ -1,0 +1,72 @@
+/* 点心柜占用原外送行，保留后厨棋盘高度和四个配料格。 */
+.snBar{display:flex;align-items:center;justify-content:center;gap:.85cqw;width:100%}
+#counter[data-mode="1"] #order .snBar .feature{font-size:3.12cqw;min-height:7.3cqw;line-height:1.2;white-space:nowrap;justify-content:center;padding:.3cqw 1.25cqw;margin-top:1cqw}
+#order .snBar #dyDockButton img{display:none}
+#order #snCabinet{color:#883911;border-color:#d6973c}
+#order #snCabinet[aria-pressed=true]{background:#1d6c56;border-color:#264d36;color:#fff4c7}
+@media(min-aspect-ratio:1/2) and (max-aspect-ratio:10/11){
+ #counter[data-mode="1"] #order .snBar .feature{margin-top:.6cqw;min-height:6.5cqw}
+}
+.snModes{display:flex;justify-content:space-between;gap:2cqw;align-items:stretch}
+.snModes>div{display:flex;flex:1;background:#efd5a4;border-radius:6cqw;padding:.65cqw;box-shadow:inset 0 .35cqw .8cqw #7a3c203b}
+.snModes button{font-size:3.75cqw;color:#80421c;letter-spacing:0;min-height:9.3cqw;border-radius:6cqw;flex:1}
+.snModes [aria-pressed=true]{background:linear-gradient(#39876e,#1a604c);color:#fff8d2;box-shadow:0 .45cqw .65cqw #58240538}
+.snModes #mgCabinet{flex:none;padding:0 2.4cqw;background:linear-gradient(#fff3cd,#ffda90);border:.43cqw solid #be7735}
+#page .mgBook #snModeText{font-size:3.2cqw;margin:1.2cqw auto 1.65cqw}
+#page .mgBook .mgList i.snCount{background:#97451e}
+#page .snBox .snLead{font-size:3.45cqw;line-height:1.4;margin:2.1cqw auto}
+.snHero{position:relative;margin:2cqw auto;width:39cqw}
+.snHero img{width:100%;height:30cqw;filter:drop-shadow(0 .8cqw .6cqw #7c411b35)}
+.snHero b{width:max-content;display:block;padding:.65cqw 3cqw;margin:-1.1cqw auto 0;position:relative;background:#206952;color:#fff3c4;border-radius:5cqw;font-size:3.65cqw}
+.snPrices,.snCard{font-size:3.9cqw;font-weight:700;color:#23644c;border-radius:3cqw;padding:2.3cqw 1.2cqw;background:#f4e3b7;margin-top:2.4cqw}
+.snCard>b{display:block;line-height:1.5;font-size:4.2cqw;color:#763515}
+.snCard>div{margin-top:1cqw}
+#page .snBox .buttons{margin:2.7cqw auto 0;gap:1.65cqw}
+#page .snBox .buttons button{font-size:3.9cqw;padding:0 1cqw;white-space:nowrap;min-height:11cqw}
+.snBox #mgContinue,.snBox #snBack,.snBox #snFresh{min-height:10cqw;color:#93481c;font-size:3.8cqw;margin:2.4cqw auto 0;padding:0 2cqw}
+.snGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25cqw;margin:2.8cqw 0 3cqw}
+.snGrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;border:.43cqw solid #cb8b4d;border-radius:2.75cqw;background:linear-gradient(#fffdf2,#ffeabf);box-shadow:0 .65cqw #bb783e77;padding:.6cqw 0 1.2cqw;color:#713513}
+.snGrid button:active{translate:0 .35cqw}
+.snGrid img{width:14.5cqw;height:14.5cqw;margin-bottom:.65cqw}
+.snGrid b{font-size:3.52cqw;white-space:nowrap;line-height:1.42}
+.snGrid small{font-size:3.22cqw;font-weight:750;line-height:1.4;color:#195f4c}
+.snGrid .snEmpty:not([aria-pressed=true]) img{opacity:.59}
+.snGrid [aria-pressed=true]{border-color:#186047;background:linear-gradient(#fcffdd,#ceeabf);box-shadow:inset 0 0 0 .35cqw #226e51,0 .65cqw #40705177}
+#snRecipes small{font-size:2.76cqw}
+.snGrid:has([data-sn-serve]:last-child:nth-child(-n+3)){display:flex;justify-content:center}
+.snGrid [data-sn-serve]{flex:1}
+.snWish{display:flex;align-items:center;gap:2.6cqw;border-radius:4cqw;background:#ffebcb;padding:1.4cqw 2.5cqw;line-height:1.5;color:#823c19;text-align:left}
+.snWish .visitor{margin:0;width:15cqw;height:15cqw}
+#snPlate{font-size:4.5cqw;padding:0 6cqw;min-width:55cqw;min-height:12cqw;margin:0 auto;justify-content:center}
+#dining #dnHint:has(.snChoice){padding:1.3cqw 2.5cqw;bottom:2.8%}
+#dining #dnHint .snChoice{
+ display:flex;align-items:center;justify-content:center;gap:1cqw;color:#63401d;pointer-events:auto;
+ border:.38cqw solid #ffe7af;border-radius:5.5cqw;background:linear-gradient(#fff8cf,#ffd78e);
+ min-height:9.3cqw;font-size:3.7cqw;padding:.35cqw 3.8cqw;line-height:1.2;margin:1cqw auto 0
+}
+#dnSnack img{width:7cqw;height:7cqw}
+#dining #dnHint #snUndo{color:#fff6de;background:#28674f}
+@media (min-width:540px) and (min-height:500px) and (min-aspect-ratio:10/11){
+ #dining #dnHint .snChoice{border-color:#cc8844;font-size:max(15px,3.9cqw);margin-top:2cqw;min-height:max(42px,10cqw)}
+}
+/* 给对话和取餐各留一行。矮屏的米兜跑堂键排在伞架下方。 */
+#dining #dnHint:has(.snChoice){
+ display:flex;align-items:center;justify-content:center;gap:1.5cqw;max-width:96%;
+ padding:.8cqw 1.1cqw .8cqw 2.5cqw;bottom:1.75%;line-height:1.2;font-size:3.45cqw
+}
+#dining #dnHint .snChoice{margin:0;flex:none;min-height:9cqw;padding:0 2.35cqw}
+#dining #dnHint #snUndo{min-width:28cqw}
+#snOpenLog{display:flex;width:100%;min-height:10cqw;align-items:center;justify-content:center;color:#1d604f;gap:2cqw;font-size:3.9cqw;border:.36cqw solid #8cb480;border-radius:3cqw;background:#e8f2cb;margin:2cqw auto}
+#snOpenLog img{height:8.3cqw;width:8.3cqw}
+@media(max-width:539px),(max-height:499px){
+ #dining:not([data-stage="0"]) :is(#dnRun,#dnCollect){top:calc(18.4% + 29.4cqw)}
+}
+@media (min-width:540px) and (min-height:500px) and (min-aspect-ratio:10/11){
+ #dining #dnHint:has(.snChoice){display:block}
+ #dining #dnHint .snChoice{margin:1.6cqw auto 0;min-height:max(42px,10cqw)}
+}
+#page:has(.mgBook){padding-block:3.8cqw}
+#page .mgBook .mgList button:not([data-dish=cake]){grid-template-rows:7cqw 6.2cqw 5.2cqw}
+#page .mgBook .mgList button:not([data-dish=cake]) i{top:9.6cqw}
+#page .mgBook .mgMilestone{padding:1.2cqw 0;margin-bottom:.7cqw}
+#page .mgBook #ok{margin-top:.65cqw}

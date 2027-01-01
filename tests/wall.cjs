@@ -103,6 +103,7 @@ run().catch(e=>{console.error(e);process.exitCode=1})
 
 function verifyBackup(s){
  global.window={}
+ require('../桃夭/百味.js')
  require('../桃夭/招牌铺.js');global.shopIdentity=window.shopIdentity
  require('../桃夭/晚市.js');global.nightMarket=window.nightMarket
  require('../桃夭/招牌.js');global.specials=window.specials

@@ -129,7 +129,8 @@
       if(!result||disposed)return
       const split=choice&&choice!=='whole'
       if(choice&&(disposed||state.board[dst]!=='mochi'||(src<0?state.pocket:state.board[src])!=='mochi'))return
-      if(!choice&&result==='cake'&&api.cook?.ask(ticket=>merge(src,dst,dragged,ticket))){selected=-1;paint();return}
+      const keep=result==='cake'&&api.state.sweets.keep&&!api.state.ferry.armed
+      if(!keep&&!choice&&result==='cake'&&api.cook?.ask(ticket=>merge(src,dst,dragged,ticket))){selected=-1;paint();return}
       if(split&&!api.cook.approve(choice))return
       if(!dragged) flight(incoming,src<0?hamster:cells[src],cells[dst])
       if(src<0) state.pocket=null
@@ -149,7 +150,8 @@
       if(result==='cake'){
         flight('cake',cells[dst],cells[dst],true)
         api.sfx('pop')
-        if(split)api.cook.settle(choice)
+        if(keep)api.sweets.pantry.store('cake')
+        else if(split)api.cook.settle(choice)
         else api.collect()
       }else{
         bump(dst,dragged?0:95)

@@ -18,12 +18,12 @@ const entries=[
 ]
 const tasks=[
  ['开门见喜','完成第 1 单',s=>s.orders,1,10,0],
- ['有点甜','蒸出一笼桃花糕',s=>s.cakes,1,16,1],
+ ['有点甜','蒸出一笼桃花糕',pastry.cakes,1,16,1],
  ['鱼跃小桥','收齐石桥 4 种鱼获',s=>s.foundFish(),4,24,2],
  ['春衫初试','拥有 2 套衣装',s=>s.owned.length,2,12,3],
  ['邻里相传','累计完成 6 单',s=>s.orders,6,30,0],
  ['稳稳当当','完美提竿 3 次',s=>s.fish.perfectCount||0,3,32,2],
- ['糕香满巷','蒸出 5 笼桃花糕',s=>s.cakes,5,36,1],
+ ['糕香满巷','蒸出 5 笼桃花糕',pastry.cakes,5,36,1],
  ['水乡小宴','累计完成 12 单',s=>s.orders,12,45,0],
  ['满柜春秋','拥有 5 套衣装',s=>s.owned.length,5,50,3],
  ['花朝初游','三项游园各通关 1 次',s=>festival.sets(s.fair),1,20,6],
@@ -408,14 +408,14 @@ function head(){
    return '<div class="need">'+shot(k,names[k])+'<b class="'+(have>=n?'done':'')+'">'+(have>=n?icon('tick'):'')+have+'/'+n+'</b></div>'
   }).join('')+'</div>'+prize('<button id="moveMeter" class="'+(left()<=3?'lastMoves':'')+'"><i style="width:'+left()/limit()*100+'%"></i><b>剩 '+left()+'/'+limit()+' 步 ›</b></button>'+icon('coin')+fee)
  }else if(mode===1){
-  html=sweets.order()+delivery.dockButton()
+  html=sweets.order()+sweets.pantry.headBar(delivery.dockButton())
  }else if(mode===2){
   html=delivery.fishHead()
  }else if(mode===3){
   html=ribbon(!s.owned.includes(selected)?'试穿中':selected===s.suit?'穿戴中':'已拥有')+'<h2>'+looks[selected]+'</h2><p>'+about[selected]+'</p>'
  }else {
   const chapter=Math.min(Math.floor(s.orders/4),3)
-  html=ribbon('掌柜手账')+'<h2>'+tales[chapter][0]+'</h2><p>交单 '+s.orders+' 份　桃糕 '+s.cakes+' 笼</p>'+feature('图鉴 '+(keys.filter(k=>s.found[k]).length+delivery.seenCount())+'/17 · 衣装 '+s.owned.length+'/'+looks.length)
+  html=ribbon('掌柜手账')+'<h2>'+tales[chapter][0]+'</h2><p>交单 '+s.orders+' 份　桃糕 '+pastry.cakes(s)+' 笼</p>'+feature('图鉴 '+(keys.filter(k=>s.found[k]).length+delivery.seenCount())+'/17 · 衣装 '+s.owned.length+'/'+looks.length)
  }
  if(mode===0)markFlowers()
  row('#order',html);showMoney()
@@ -426,7 +426,7 @@ function head(){
   popup(heading('步数与花炮')+rules(stage())+'<p>成功交换或手动重排消耗 1 步。无效交换和连消不扣额外步数。</p><p class="quote">横四连 ↔ 清一行　竖四连 ↕ 清一列<br>五连、L 形或 T 形 ✚ 清十字</p><p>把带箭头的食材和邻格交换，或消掉它，就能引爆。扫到别的花炮会接着炸。</p><p class="muted">交单得 1 花印，剩至少 '+par()+' 步再得 1 枚。现有 '+challenge.stamps+' 枚。</p>'+main('resumeMoves','继续挑战'))
   $('#resumeMoves').onclick=hide
  }
- if(mode===1)$('#mgMenu').onclick=sweets.book
+ if(mode===1){$('#mgMenu').onclick=sweets.book;sweets.pantry.bindHead()}
  if(mode===1||mode===2)delivery.bindHead()
  if(mode===0||mode===1)$('#whoOrdered').onclick=readOrder
  if(mode===0&&Object.keys(farmstead.portion(s,current().goal)).length)$('#whoOrdered').classList.add('has-produce')
@@ -599,7 +599,7 @@ const base={state:s,art,lesson,hamster:ham,note,save,sfx,discover,pouch,supply,r
 const tool=(id,label,pic='')=>'<button id="'+id+'" class="soft">'+(pic?icon(pic):'')+label+'</button>'
 const main=(id,label)=>'<button id="'+id+'" class="primary">'+label+'</button>'
 const tip=t=>'<div class="tip">'+t+'</div>'
-const sweets=pastry.kitchen({s,shot,icon,heading,popup,hide,main,tool,head,save,pay,sfx,spark,note,lesson,engine:()=>engine,
+const sweets=pastry.kitchen({s,shot,icon,heading,popup,hide,main,tool,head,save,pay,sfx,spark,note,lesson,go,engine:()=>engine,
  reward:()=>tasks.filter((t,i)=>t[2]===pastry.variety&&isReady(t,i)).reduce((v,t)=>v+t[4],0),
  ledger:()=>{hide();book=2;go(4)}})
 function mergeTools(){
@@ -611,9 +611,10 @@ function mergeTools(){
 }
 function go(index,route={}){
  if(index===2&&route.fishingForMeal)s.ferry.spot=0
- if(index===1&&route.recipe==='cake'&&s.sweets.focus!=='cake'){
-  if(mode===1)return sweets.track('cake')
-  s.sweets.focus='cake'
+ if(index===1&&pastry.products.includes(route.recipe)){
+  if(route.keep!==undefined)s.sweets.keep=route.keep
+  if(mode===1)return sweets.track(route.recipe)
+  s.sweets.focus=route.recipe
  }
  if(index===mode)return
  react('suit')
@@ -629,6 +630,13 @@ function go(index,route={}){
  $$('#tabs button').forEach((b,i)=>b.setAttribute('aria-current',String(index===Number(b.dataset.game))))
  if(mode===8){engine=window.mountDining({s,art,icon,shot,go,mido,pay,save,sfx,guide,popup,heading,hide,alley,nat})
   if(route.addSide)engine.addSide()
+  if(route.fromCabinet){
+   const i=s.dining.seats.findIndex(t=>t.step<2)
+   if(s.dining.seats[s.dining.active]?.step>=2){
+    if(i>=0)$('#dnSeats [data-seat="'+i+'"]')?.click()
+    else note('先完成手上的单，下一位客人就能点柜中甜品')
+   }
+  }
   return
  }
  if(mode===3){category='全';selected=s.suit}
@@ -643,6 +651,7 @@ function go(index,route={}){
   mergeTools()
   engine=window.mountMerge(tray,{...base,cook:window.cook,sweets,collect:sell,pouch:(k,b)=>{pouch(k,b);$('#stash').textContent=k?'取回':'暂存'}})
   window.cook.mount()
+  if(route.cabinet)sweets.pantry.cabinet()
  }else if(mode===2){
   tools.innerHTML=tip(shot('carp')+'上钩 6 文 · 完美 12 文')+main('cast','抛竿')
   engine=window.mountFish(tray,{...base,collect:caught,pick:delivery.pick,names});delivery.styleLake();$('#cast').onclick=()=>engine.cast()
@@ -865,7 +874,7 @@ function guide(){
   ['rice','菜园','点「小家」里的菜园，收菜后点空地播种，点幼苗浇水。点消消乐的街坊头像，确认用收成补单。'],
   ['yam','宠物','选橘饼或芝麻作伴。用收成喂它，菜会长得更快。喂到 3 心，作伴时每块地多收一份。'],
   ['leaf','街坊簿','交单或送糕加 1 点好感，送喜欢的菜加 2 点。好感到 5 和 10 时，街坊有新话想对你说。盖屋认识两位街坊后，备茶点请他们一起喝茶，交情到 3 和 6 时有新故事。'],
-  ['steam','合米糕','交一单可免费取两次米袋，用完后稻穗每束 1 文。点「食谱」选择新品。两份配料合成馅，再与米粉、桂花糕或另一种馅合成。按实际出品收钱。桃花糕整笼 20 文，小窗分装 24 文，外送只留桃花糕。点桃夭可以暂存食材。'],
+  ['steam','合米糕','交一单可免费取两次米袋，用完后稻穗每束 1 文。点「食谱」选直接卖或先存柜。存柜后，等客人点单时取出上菜，也能接外送。两份配料合成馅，再与米粉、桂花糕或另一种馅合成。桃花糕整笼卖 20 文，小窗分装 24 文。外送装船才取货，撤单退回，送到再收钱。点桃夭可以暂存食材。'],
   ['pole','钓鱼','点水面抛竿，咬钩后再点提竿。命中金色区奖 12 文，首次钓到每种鱼获另奖 4 文。点钓点牌能换水域，石桥鱼获可加菜，另两处只护送放流。'],
   ['lantern','游园','翻花牌、接桃子、引水开花各通关一次就能凑成一套章。集齐 1、3、6 套章解锁限定新衣。'],
   ['box','抽卡','开阁礼送 20 文和 2 花印。单抽 20 文加 2 印、十连 180 文加 16 印，重复衣裳会变成锦缎。'],

@@ -12,6 +12,7 @@
   starfin:['星砂鲷','一身小星点，夜里游到灯影边。'],
   moon:['月牙鲫','背着一弯小月亮，在船尾打盹。']
  }
+ const {pastry}=window,flavors=Object.keys(pastry.menu)
  const clean=n=>Number.isSafeInteger(n)&&n>=0?n:0
  const old=s.ferry||{},countList=a=>Array.from({length:4},(_,i)=>clean(a?.[i]))
  const data=s.ferry={
@@ -19,16 +20,20 @@
   path:Array.isArray(old.path)&&old.path.length<=32&&old.path.every(n=>Number.isInteger(n)&&n>=0&&n<9)?old.path.slice():[],
   found:countList(old.found),tank:countList(old.tank),
   box:old.box===true,armed:old.armed===true,
-  order:['fish','cake','pair'].includes(old.order)?old.order:'',
+  order:['fish','cake','pair',...flavors].includes(old.order)?old.order:'',
+  packed:old.packed||'',
   cargo:protectedFish.includes(old.cargo)?old.cargo:'',
   nonce:clean(old.nonce),sailing:old.sailing===true,sent:clean(old.sent),released:clean(old.released)
  }
  for(let i=0;i<4;i++)data.tank[i]=Math.min(data.tank[i],data.found[i])
  const needsCake=()=>data.order==='cake'||data.order==='pair'
  const needsFish=()=>data.order==='fish'||data.order==='pair'
- if(!needsCake()||data.box)data.armed=false
- if(!data.nonce||!data.order||needsCake()&&!data.box||needsFish()!==!!data.cargo)data.sailing=false
- if(!data.sailing){data.cargo='';data.path=[]}
+ // 码头留笼、已从点心柜扣下的货和鱼篓各自记账。航至一半的旧留笼单没有 packed。
+ const sweetOrder=()=>flavors.includes(data.order)
+ const fromShelf=()=>sweetOrder()?data.order:needsCake()&&!data.box?'cake':''
+ if(!data.nonce||!data.order||data.packed!==fromShelf()||needsFish()!==!!data.cargo)data.sailing=false
+ if(!data.sailing){data.cargo='';data.packed='';data.path=[]}
+ if(!needsCake()||data.box||data.sailing)data.armed=false
  // 各地鱼影都有不同的轮廓。图鉴初见前也能辨出鱼尾、背鳍与体型。
  const designs=[
   ['#9b4634','#ffdaa1','#ff887d','#ff5675',
@@ -188,7 +193,7 @@
   return '<button id="dyPoint" class="ribbon">'+points[i]+' · 换钓点 ›</button><h2>'+(i?'浮浮护生篓':'春溪鱼篓')+'</h2><p>'+(i?'已放流 '+data.released:'可加菜 '+freshKitchen.total(s))+' · 发现 '+(n-undiscovered(i))+'/'+n+'</p>'+dockButton()
  }
  function dockButton(){
-  return '<button class="feature" id="dyDockButton">'+shot(data.order==='fish'?'pole':'cake')+(data.armed?'外送预留中':dockTitle())+' ›</button>'
+  return '<button class="feature" id="dyDockButton">'+shot(sweetOrder()?data.order:data.order==='fish'?'pole':'cake')+(data.armed?'外送预留中':dockTitle())+' ›</button>'
  }
  function bindHead(){
   const point=$('#dyPoint'),dock=$('#dyDockButton')
@@ -201,6 +206,12 @@
   cake:{fee:24,title:'热糕送花铺',desc:'桃花糕一笼',lv:1},
   fish:{fee:6,title:'护送到荷塘',desc:'观赏鱼一尾',lv:1},
   pair:{fee:30,title:'一船两单',desc:'糕笼和观赏鱼各一',lv:4}
+ }
+ const stops=['绣坊','花铺','船埠','驿站']
+ const routes={green:1,violet:2,cherry:3,blossom:2,swirl:3,iced:1}
+ for(const k of flavors){
+  const {name,price,who}=pastry.menu[k],guest=window.alley.neighbors[who][0]
+  jobs[k]={title:name+'送'+stops[who],desc:guest+'点了'+name,guest,destination:stops[who],lv:routes[k],fee:price+4}
  }
  const hold=()=>{
   if(!needsCake()||!data.armed||data.box||data.sailing)return false
@@ -216,19 +227,24 @@
  function finish(token,lv){
   const trip=active()
   if(!trip||trip.token!==token||trip.lv!==lv)return ''
-  const job=jobs[data.order],box=needsCake(),fish=data.cargo
+  const job=jobs[data.order],box=needsCake(),fish=data.cargo,dish=sweetOrder()?data.order:''
   // 先清除航次标记再持久化。与自动售卖共用成功交单数，取消和未送达均不计。
   data.sailing=false;data.path=[]
-  if(box){data.box=false;s.cakes++}
+  if(box){data.box=false;pastry.complete(s,'cake')}
+  if(dish)pastry.complete(s,dish)
   if(fish)data.released++
-  data.cargo='';data.order='';data.sent++
+  data.cargo='';data.packed='';data.order='';data.sent++
   pay(job.fee);head()
+  if(dish)return job.guest+'收下了'+pastry.menu[dish].name+'。<br>好感 +1 · 收到 '+job.fee+' 文'
   return (box?'糕笼送达':'')+(box&&fish?' · ':'')+(fish?names[fish]+'已放流':'')+'，收到 '+job.fee+' 文。'
  }
  function sail(fish){
   if(!data.order||!window.alleyBook?.play)return
   if(!data.sailing){
-   if(needsCake()&&!data.box||needsFish()&&(!protectedFish.includes(fish)||!stock(fish)))return
+   if(needsFish()&&(!protectedFish.includes(fish)||!stock(fish)))return
+   const k=fromShelf()
+   if(k&&!pastry.take(s,k))return draw()
+   data.packed=k;data.armed=false
    if(needsFish()){data.cargo=fish;shift(fish,-1)}
    data.sailing=true;data.nonce++
    balance()
@@ -242,7 +258,7 @@
   if(!trip||trip.token!==token||trip.lv!==level)return
   let live=true
   popup('<section class="dyDock dyTrip">'+heading(jobs[data.order].title)+
-   '<div class="dyCargoLabel">'+(needsCake()?'桃花糕 ×1':'')+
+   '<div class="dyCargoLabel">'+(needsCake()?'桃花糕 ×1':sweetOrder()?pastry.menu[data.order].name+' ×1':'')+
    (needsCake()&&needsFish()?'　':'')+(needsFish()?names[data.cargo]+' ×1':'')+
    ' · 送达 '+jobs[data.order].fee+' 文</div><div id="dyMapGame"></div>'+
    '<button id="dyPause">存好航线，回码头 ›</button></section>',()=>{live=false})
@@ -250,7 +266,7 @@
   const valid=()=>live&&root.isConnected&&cargo(token)
   $('#dyPause').onclick=draw
   window.riverGame({
-   root,level,cargo:cargo(token),state:data.path.length?{path:data.path.slice()}:null,art,icon,slow:!!s.slow,
+   root,level,cargo:cargo(token),destination:jobs[data.order].destination,state:data.path.length?{path:data.path.slice()}:null,art,icon,slow:!!s.slow,
    save:state=>{
     if(!valid())return
     data.path=state?.path?.slice()||[]
@@ -258,10 +274,10 @@
    },
    onWin:()=>{
     if(!valid())return
-    const report=finish(token,level)
+    const dish=sweetOrder()?data.order:'',report=finish(token,level)
     if(!report)return
     sfx('win')
-    souvenir(report)
+    souvenir(report,dish)
    }
   })
  }
@@ -292,14 +308,14 @@
     <path d="M67 47L68 38H86L88 47Q78 54 67 47Z" fill="#c4482e"/><ellipse cx="77" cy="38" rx="10" ry="5" fill="url(#dyGold)"/>
    </g>
   </g></svg>`
- function souvenir(report=''){
+ function souvenir(report='',dish=''){
   const first=data.sent===1&&report,showBox=first||!report
   const title=report?'送到啦':'阿笼的食盒'
   const line=s.letters?.done?'阿笼还回了第一晚的食盒。里面多放了一双筷子。':'阿笼送来一只朱红食盒，里面多放了一双筷子。'
   popup('<section class="dyDock">'+heading(title)+
-   '<div class="dyReceipt rxHappy">'+duck()+(showBox?boxArt:shot('basket'))+'<span>'+window.visitorSprites[2]+'</span></div>'+
+   '<div class="dyReceipt rxHappy">'+duck()+(dish?shot(dish):showBox?boxArt:shot('basket'))+'<span>'+window.visitorSprites[dish?pastry.menu[dish].who:2]+'</span></div>'+
    (report?'<p class="dyFare">'+report+'</p>':'')+
-   '<p>'+(showBox?line:'浮浮在码头的账本上画了第 '+data.sent+' 只小船。')+'</p>'+
+   '<p>'+(showBox?line:dish?'「'+pastry.menu[dish].reply+'」':'浮浮在码头的账本上画了第 '+data.sent+' 只小船。')+'</p>'+
    '<div class="buttons">'+tool('dyBack','回去')+main('dyAgain','回码头')+'</div></section>')
   $('#dyBack').onclick=back
   $('#dyAgain').onclick=draw
@@ -309,15 +325,17 @@
   const id=data.nonce,order=data.order
   popup('<section class="dyDock">'+heading('撤回委托？')+'<p>'+
    (data.cargo?names[data.cargo]+'退回鱼篓。':'')+
+   (data.packed?pastry.names[data.packed]+' ×1 退回点心柜。':'')+
    (needsCake()&&data.box?'未送出的桃花糕会退回码头，可另接委托或按 20 文卖出。':'')+
-   (data.armed?'下次出笼恢复自动售卖。':'')+
+   (data.armed?'下次出笼恢复'+(s.sweets.keep?'存柜':'自动售卖')+'。':'')+
    (data.sailing?'本次航程作废，不领报酬。':'尚未开船，不会扣货。')+
    '</p><div class="buttons">'+tool('dyCancel','确认撤回')+main('dyStay','保留委托')+'</div></section>')
   $('#dyStay').onclick=draw
   $('#dyCancel').onclick=e=>{
    if(!e.currentTarget.isConnected||data.nonce!==id||data.order!==order)return
    if(data.cargo)shift(data.cargo,1)
-   data.cargo='';data.sailing=false;data.path=[];data.order='';data.armed=false
+   if(data.packed)pastry.put(s,data.packed)
+   data.cargo='';data.packed='';data.sailing=false;data.path=[];data.order='';data.armed=false
    balance();draw()
   }
  }
@@ -333,22 +351,37 @@
   cb?.()
  }
  function dockList(){
-  return '<div class="dyDuck">'+duck()+'<span><b>浮浮的船能放两盒。</b><small>备好货，确认后开船。</small></span></div>'+
+  const cakeLabel=data.box?'桃花糕 · 已留笼':'桃花糕 · 存 '+pastry.stock(s,'cake')+' 笼'
+  const stocked=k=>pastry.stock(s,k)>0
+  const cards=flavors.slice().sort((a,b)=>Number(stocked(b))-Number(stocked(a))).map(k=>{
+   const j=jobs[k],n=pastry.stock(s,k)
+   return '<button data-job="'+k+'" class="dySweet'+(n?' dyHave':'')+'">'+shot(k)+
+    '<span><b>'+pastry.menu[k].name+'</b><small>'+j.guest+'</small></span>'+
+    '<em>'+(n?'柜中 ×'+n:'待做')+'</em><strong>'+j.fee+' 文 ›</strong></button>'
+  }).join('')
+  return '<div class="dyDuck">'+duck()+'<span><b>浮浮来接货啦！</b><small>装船才取货，送到再收钱。</small></span></div>'+
    (data.box?'<section class="dySpare">'+shot('cake')+'退回的糕笼 ×1<button id="dySell">卖 20 文 ›</button></section>':'')+
-   Object.entries(jobs).map(([id,j])=>'<button class="dyPick" data-job="'+id+'">'+
+   '<div class="dySweetList">'+cards+'</div>'+
+   ['cake','fish','pair'].map(id=>'<button class="dyPick" data-job="'+id+'">'+
     '<div>'+['cake','fish'].filter(k=>k===id||id==='pair').map(k=>shot(k==='fish'?'pollen':k)).join('')+'</div>'+
-    '<span><b>'+j.title+'</b><small>'+j.desc+'</small></span><strong>'+j.fee+' 文 ›</strong></button>').join('')+
+    '<span><b>'+jobs[id].title+'</b><small>'+(id==='cake'?cakeLabel:jobs[id].desc)+'</small></span><strong>'+jobs[id].fee+' 文 ›</strong></button>').join('')+
    '<button id="dyTrial">画航线 · 免费试航与明信片 ›</button><div class="dyDetail">已送达 '+data.sent+' 趟 · 护送放流 '+data.released+' 尾</div>'+
    (data.sent?'<button id="dyRecallBox">'+boxArt+'阿笼的食盒 ›</button>':'')+
    '<div class="buttons">'+tool('dyBack','返回')+tool('dyChart','查看钓点')+'</div>'
  }
  function jobPage(){
   const j=jobs[data.order],cake=needsCake(),fish=needsFish(),loaded=data.sailing
-  const possible=protectedFish.filter(k=>stock(k)),canLeave=loaded||(!cake||data.box)&&(!fish||possible.length>0)
+  const k=fromShelf(),count=k?pastry.stock(s,k):0
+  const possible=protectedFish.filter(k=>stock(k)),canLeave=loaded||!data.armed&&(!k||count>0)&&(!fish||possible.length>0)
+  const cakeHint=loaded?'已装船':data.box?'待装船 · 已留 1 笼':data.armed?'下一笼留给浮浮，送达后收钱':
+   count?'点心柜有 '+count+' 笼 · 可直接装船':s.sweets.keep?'留笼后直接交给浮浮，不入柜':'留笼后放弃本次自动售卖的 20 文'
   return '<div class="dyFare">'+j.desc+' · 送达收 '+j.fee+' 文</div>'+
+   (sweetOrder()?'<section class="dyCargo"><div>'+shot(k)+'<span><b>'+pastry.menu[k].name+' ×1 · '+j.destination+'</b><small>'+
+    (loaded?'已装船，撤回可退回点心柜':count?'点心柜有 '+count+' 份 · 可直接装船':'柜里还没有，去后厨做一份吧')+'</small></span></div>'+
+    (loaded||count?'':'<div class="dyChoices">'+main('dyCook','去合成并存柜')+'</div>')+'</section>':'')+
    (cake?'<section class="dyCargo"><div>'+shot('cake')+'<span><b>桃花糕 ×1</b><small>'+
-   (loaded?'已装船':data.box?'待装船 · 已留 1 笼':'留笼后放弃本次自动售卖的 20 文')+'</small></span></div>'+
-   (data.box?'':'<div class="dyChoices">'+(data.armed?tool('dyUndo','取消预留')+main('dyCook','去合成'):main('dyArm','留一笼'))+'</div>')+
+   cakeHint+'</small></span></div>'+
+   (data.box||loaded?'':'<div class="dyChoices">'+(data.armed?tool('dyUndo','取消预留')+main('dyCook','去合成'):main('dyArm',count?'另做一笼':'留一笼'))+'</div>')+
    '</section>':'')+
    (fish?'<section class="dyCargo"><div>'+shot(loaded?data.cargo:'moon')+'<span><b>护送观赏鱼 ×1</b><small>'+
     (loaded?names[data.cargo]+' · 已装船':possible.length?'选一尾，送到荷塘后放流。':'没有可护送的鱼，先去钓一尾。')+'</small></span></div>'+
@@ -390,14 +423,15 @@
    data.armed=true;balance()
    hide();go(1,{recipe:"cake"})
   })
-  click('dyCook',()=>{hide();go(1,{recipe:"cake"})})
+  click('dyCook',()=>{hide();go(1,sweetOrder()?{recipe:data.order,keep:true}:{recipe:'cake'})})
   click('dyUndo',()=>{data.armed=false;balance();draw()})
   click('dyFish',()=>chart(draw))
   const shoal=Array.from(document.querySelectorAll('#page [data-fin]'))
   let fish=shoal[0]?.dataset.fin
   function cost(){
    if(!$('#dyCost'))return
-   $('#dyCost').textContent='装船取用 '+[needsCake()?'糕笼 ×1':'',fish?names[fish]+' ×1':''].filter(Boolean).join(' · ')
+   const k=fromShelf()
+   $('#dyCost').textContent='装船取用 '+[k?'柜中'+pastry.names[k]+' ×1':needsCake()?'预留糕笼 ×1':'',fish?names[fish]+' ×1':''].filter(Boolean).join(' · ')
   }
   for(const b of shoal)b.onclick=()=>{
    for(const other of shoal)other.setAttribute('aria-pressed',String(other===b))

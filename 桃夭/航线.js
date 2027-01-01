@@ -1,5 +1,5 @@
 // 航线首位为出发点，再按单列出取、送码头。断桥和单向水闸用两个相邻码头表示。
-;window.riverGame=function({root,level,slow,onWin,save,state,cargo=''}){
+;window.riverGame=function({root,level,slow,onWin,save,state,cargo='',destination='花铺'}){
  const charts=[
   ['638','45 58'],['026','34'],['865','78 34'],
   ['63875','45 14'],['02738','34 58'],['85306','14 67'],
@@ -32,7 +32,7 @@
  const best=solve(start,empty())
  const limit=best.length+(level<=2||level===4?1:0)
  const titles=['柳堤','月门','塔湾','桥西','石桥','桥东','小渡','南埠','归船']
- titles[start]='码头';titles[a]=fish?'鱼篓':'米铺';titles[b]=fish?'荷塘':'花铺'
+ titles[start]='码头';titles[a]=fish?'鱼篓':'米铺';titles[b]=fish?'荷塘':destination
  if(pair){titles[c]='鱼篓';titles[d]='荷塘'}
  const spots=[[43,42],[146,36],[253,43],[49,113],[154,114],[249,122],[40,195],[143,198],[258,191]]
  const active=path=>path[path.length-1]

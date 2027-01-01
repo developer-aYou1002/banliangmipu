@@ -31,6 +31,32 @@
   if(a===b)return next[a]||null
   return dishes.find(k=>menu[k].pair.includes(a)&&menu[k].pair.includes(b))||null
  }
+ const products=['cake',...dishes]
+ const natural=n=>Number.isSafeInteger(n)&&n>0?n:0
+ const stock=(s,k)=>products.includes(k)?s.sweets.stock[k]:0
+ const price=k=>k==='cake'?20:menu[k].price
+ const total=s=>products.reduce((n,k)=>n+stock(s,k),0)
+ // 取出后先记在当前桌或船上，到结账或送达才记客人的好感。与调用方的单据一次存档。
+ function take(s,k){
+  if(!stock(s,k))return false
+  s.sweets.stock[k]--
+  return true
+ }
+ function put(s,k){
+  if(!products.includes(k))return false
+  s.sweets.stock[k]++
+  return true
+ }
+ function complete(s,k){
+  if(k==='cake')s.cakes++
+  else s.sweets.sold[k]++
+ }
+ function dine(s,k,guest){
+  s.sweets.served[k]++
+  s.sweets.guests[guest]++
+ }
+ const cakes=s=>s.cakes+stock(s,'cake')+s.sweets.served.cake+
+  (s.dining?.seats?.filter(t=>t.snack==='cake').length||0)+Number(s.ferry?.packed==='cake')
  function init(s,art){
   Object.assign(art,window.fillingArt)
   for(const k of dishes){
@@ -38,28 +64,30 @@
    art[k]=id?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(window.diningPlate(id)):art.peachTea
   }
   const old=s.sweets
-  s.sweets={focus:owns(menu,old?.focus)?old.focus:'cake',sold:{}}
-  for(const k of dishes){
-   const n=old?.sold?.[k]
-   s.sweets.sold[k]=Number.isSafeInteger(n)&&n>0?n:0
-  }
+  const counts=(group,keys=products)=>Object.fromEntries(keys.map(k=>[k,natural(old?.[group]?.[k])]))
+  const stock=counts('stock'),served=counts('served'),sold=counts('sold',dishes),made=counts('made',dishes)
+  // 1.56 没有库存，旧销量就是当时的制作次数。提货、退回或再次卖出均不算新制作。
+  for(const k of dishes)made[k]=Math.max(made[k],sold[k]+stock[k]+served[k])
+  s.sweets={focus:owns(menu,old?.focus)?old.focus:'cake',keep:old?.keep===true,
+   sold,made,stock,served,guests:Array.from({length:4},(_,i)=>natural(old?.guests?.[i]))}
  }
- const variety=s=>dishes.filter(k=>s.sweets.sold[k]).length
- const delivered=(s,id)=>dishes.reduce((n,k)=>n+(menu[k].who===id?s.sweets?.sold?.[k]||0:0),0)
+ const variety=s=>dishes.filter(k=>(s.sweets.made||s.sweets.sold)[k]).length
+ const delivered=(s,id)=>dishes.reduce((n,k)=>n+(menu[k].who===id?s.sweets?.sold?.[k]||0:0),s.sweets?.guests?.[id]||0)
  const customer=k=>{
   const {who,wish}=menu[k]
   return {id:who,wish,name:alley.neighbors[who][0],face:window.portraits[who]}
  }
 
- function kitchen({s,shot,icon,heading,popup,hide,main,tool,head,save,pay,sfx,spark,note,lesson,engine,reward,ledger}){
+ function kitchen({s,shot,icon,heading,popup,hide,main,tool,head,save,pay,sfx,spark,note,lesson,engine,reward,ledger,go}){
   const $=q=>document.querySelector(q)
   const data=s.sweets
+  const pantry=window.snackCounter.kitchen({s,shot,heading,popup,hide,main,tool,head,save,pay,sfx,spark,note,engine,go,book,track,milestones,ledger,lesson})
   const thumbnail=k=>shot(k,names[k])
   const title=k=>'<h2><button id="mgMenu" aria-label="换食谱，当前'+names[k]+'">'+shot(k)+names[k]+' <span>›</span></button></h2>'
   function order(){
    const k=data.focus,d=menu[k]
-   return (d?alley.badge(customer(k),d.price+' 文')+title(k)+'<p id="mgGuide">'+d.pair.map(v=>names[v]).join('＋')+'</p>':
-    alley.badge(alley.cake(s.cakes),'预订')+title('cake')+'<p>'+(s.ferry.armed?'已预留':window.cook.pair()?'整笼20 · 分装24文':'每笼 20 文')+' · 稻穗 1 文</p>')
+   return (d?alley.badge(customer(k),data.keep?'备货':d.price+' 文')+title(k)+'<p id="mgGuide">'+d.pair.map(v=>names[v]).join('＋')+'</p>':
+    alley.badge(alley.cake(s.cakes),s.ferry.armed?'外送':data.keep?'备货':'预订')+title('cake')+'<p>'+(s.ferry.armed?'已预留':data.keep?'合好入柜':window.cook.pair()?'整笼20 · 分装24文':'每笼 20 文')+' · 稻穗 1 文</p>')
   }
   function track(k){
    data.focus=k
@@ -73,7 +101,7 @@
    const k=data.focus,d=menu[k],guest=customer(k)
    popup(alley.face(guest)+heading(guest.name+'的'+d.name)+'<p class="quote">「'+guest.wish+'」</p>'+
     '<div class="mgFormula">'+d.pair.map(thumbnail).join('＋')+' → '+thumbnail(k)+'</div><p>'+steps(k)+'</p>'+
-    '<p class="muted">合好自动送达 · '+d.price+' 文 · 好感 +1</p><div class="buttons">'+tool('mgBook','换食谱')+main('backOrder','继续做')+'</div>')
+    '<p class="muted">'+(data.keep?'先存柜，堂食或外送后再收款':'合好自动送达 · '+d.price+' 文 · 好感 +1')+'</p><div class="buttons">'+tool('mgBook','换食谱')+main('backOrder','继续做')+'</div>')
    $('#backOrder').onclick=hide;$('#mgBook').onclick=book
   }
   function milestones(n){
@@ -84,18 +112,19 @@
   function book(){
    const n=variety(s)
    const cards=['cake',...dishes].map(k=>{
-    const d=menu[k],count=d?data.sold[k]:s.cakes
+    const d=menu[k],count=d?data.made[k]:cakes(s)
     return '<button data-dish="'+k+'" aria-pressed="'+(k===data.focus)+'">'+shot(k)+
      '<b>'+names[k]+'</b><strong>'+(d?d.price:20)+' 文</strong><small>'+
-     (d?d.pair.map(v=>names[v]).join(' ＋ '):'桂花糕 × 2')+'</small>'+(count?'<i>✓ '+count+'</i>':'')+'</button>'
+     (d?d.pair.map(v=>names[v]).join(' ＋ '):'桂花糕 × 2')+'</small>'+(stock(s,k)?'<i class="snCount">余 '+stock(s,k)+'</i>':count?'<i>✓ '+count+'</i>':'')+'</button>'
    }).join('')
-   popup(heading('百味食谱')+'<section class="mgBook"><p>点一道跟着做，换菜保留盘中食材</p>'+
+   popup(heading('百味食谱')+'<section class="mgBook">'+pantry.switches()+'<p id="snModeText">'+pantry.modeText()+'</p>'+
     '<div class="mgList">'+cards+'</div>'+
     milestones(n)+
     (s.pound.done&&window.poundFromBoard?tool('pdRecipe','选稻穗做糍粑'):'')+
-    '<details><summary>取料、合成与外送</summary><p>点两格或拖到一起。新鲜配料每份有两件，先合成馅料，再按食谱配对。点桃夭暂存食材，取出也能合。换菜不花钱，实际配对决定卖哪道。</p>'+
-    '<p>'+steps('cake')+'每束稻穗 1 文，消消乐交单送两次米袋。桃花糕从头做花 16 文，整笼卖 20 文，有小窗单可分装卖 24 文。外送预留只收桃花糕。</p></details>'+
+    '<details><summary>取料、合成与外送</summary><p>点两格或拖到一起。新鲜配料每份有两件，先合成馅料，再按食谱配对。点桃夭暂存食材，取出也能合。换菜不花钱。选「先存柜」后，合好不收钱，等堂食结账、外送送达或从柜中卖出才收钱。</p>'+
+    '<p>'+steps('cake')+'每束稻穗 1 文，消消乐交单送两次米袋。桃花糕从头做花 16 文，整笼卖 20 文，有小窗单可分装卖 24 文。已答应外送的下一笼会先留给码头。</p></details>'+
     main('ok','回到后厨')+'</section>')
+   pantry.bindBook()
    for(const b of document.querySelectorAll('[data-dish]'))b.onclick=()=>track(b.dataset.dish)
    if($('#pdRecipe'))$('#pdRecipe').onclick=()=>window.poundFromBoard(book,engine().selectedRice(),()=>engine().refreshLesson())
    if($('#mgReward'))$('#mgReward').onclick=ledger
@@ -103,7 +132,9 @@
   }
   function sell(k){
    const d=menu[k],guest=customer(k),first=!data.sold[k]
-   data.sold[k]++
+   data.made[k]++
+   if(data.keep)return pantry.store(k)
+   complete(s,k)
    $('#recipe .mgNew')?.remove()
    pay(d.price);head();engine().refreshSupply();spark();sfx('win')
    if(!first)return note(guest.name+'收下'+d.name+' · +'+d.price+' 文 · 好感 +1')
@@ -184,7 +215,7 @@
    }
    $('#mgGuide').textContent=tip||d.pair.map(k=>names[k]).join('＋')
   }
-  return {book,order,letter,sell,shelf,guide,track}
+  return {book,order,letter,sell,shelf,guide,track,pantry}
  }
- return {names,raw,menu,next,valid,result,init,variety,delivered,kitchen}
+ return {names,raw,menu,next,valid,result,init,variety,delivered,kitchen,products,stock,total,price,take,put,complete,dine,cakes}
 })()

@@ -150,7 +150,11 @@
       pair(a,b)
       const result=next[kind], action={rice:'装成米袋',bag:'磨成米粉',flour:'做成桂花糕',mochi:'蒸一笼桃花糕'}
       const title=selected>=0?'再点 ②，'+action[kind]:'点两份'+names[kind]+'，'+action[kind]
-      say(result,title,result==='cake'?(s.ferry?.armed?'这一笼留给外送，送达才收款':window.cook?.pair()?'整笼 20 文，或分装给小窗 24 文':'出笼自动卖出，收入 20 文'):'按 ① ② 点相同食材，不挨着也能合')
+      say(result,title,result==='cake'?(s.ferry?.armed?'这一笼留给外送，送达才收款':s.sweets.keep?'合好存进点心柜，结账时再收钱':window.cook?.pair()?'整笼 20 文，或分装给小窗 24 文':'出笼自动卖出，收入 20 文'):'按 ① ② 点相同食材，不挨着也能合')
+    }
+    function stored(){
+      if(mode!==1||progress.merge||s.sweets.focus!=='cake')return
+      celebrate('merge','cake','桃花糕存进点心柜啦','回米铺接待客人，或去码头接外送')
     }
     function boxed(){
       if(mode!==1||progress.merge||s.sweets.focus!=='cake')return false
@@ -326,7 +330,7 @@
         $('#learn'+name).onclick=()=>replay(index)
       }
     }
-    return {enter,clear,match,merge,boxed,sold,orderTip,fish,landed,dress,mirror,worn,home,finishHome:()=>finish('home'),
+    return {enter,clear,match,merge,boxed,stored,sold,orderTip,fish,landed,dress,mirror,worn,home,finishHome:()=>finish('home'),
       fair,fairDone,fairActive,draw,revealed,chosen,bind}
   }
 })()

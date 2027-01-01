@@ -7,6 +7,7 @@ const {pathToFileURL}=require('node:url')
 const {chromium,webkit}=require('playwright-core')
 
 global.window={}
+require('../桃夭/百味.js')
 require('../桃夭/招牌铺.js');global.shopIdentity=window.shopIdentity
 require('../桃夭/晚市.js');global.nightMarket=window.nightMarket
 require('../桃夭/招牌.js')
