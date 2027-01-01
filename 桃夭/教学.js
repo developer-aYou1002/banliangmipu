@@ -59,7 +59,7 @@
       mode=index
       active=modes[index]
       mirrored=false
-      display(!!active&&!progress[active])
+      display(!!active&&!progress[active]&&!(index===1&&s.sweets.focus!=='cake'))
     }
     function finish(topic){
       progress[topic]=true
@@ -79,7 +79,7 @@
     }
     function replay(index){
       hide()
-      if(index===1)progress.taken=false
+      if(index===1){progress.taken=false;s.sweets.focus='cake'}
       if(index===3)progress.previewOnly=false
       if(index===6)for(const name of stalls)progress[name]=false
       progress[modes[index]]=false
@@ -111,16 +111,24 @@
       return true
     }
     function merge(selected,next,supplied,stock){
-      if(mode!==1||progress.merge)return
+      if(mode!==1||progress.merge||s.sweets.focus!=='cake')return
       clear()
       const board=s.merge.board
       if(supplied&&board[supplied[0]]==='bag'){
         progress.taken=true
         save()
       }
-      // 优先做离出笼最近的一步。满盘至多四种食材，必有能合的一对。
+      // 原味教学只标记米糕路线，不占用其他食谱的原料。
       const order=['mochi','flour','bag','rice']
       const kind=selected>=0?board[selected]:order.find(k=>board.indexOf(k)!==board.lastIndexOf(k))
+      if(kind&&!order.includes(kind)){
+        say(kind,'选中了'+pastry.names[kind],'点「食谱」换口味，盘里的食材都会留下')
+        return
+      }
+      if(!kind&&stock.full){
+        say('book','先合一对配料腾出位置','点下方「找一对」，盘里能合的会亮起来')
+        return
+      }
       if(selected<0&&!stock.full&&(!kind||(!progress.taken&&s.bonus>0))){
         if(!kind&&s.merge.pocket){
           say(s.merge.pocket,'点「取回」拿出袖袋里的食材','先用手头的食材，再决定要不要补货',$('#stash'))
@@ -145,12 +153,12 @@
       say(result,title,result==='cake'?(s.ferry?.armed?'这一笼留给外送，送达才收款':window.cook?.pair()?'整笼 20 文，或分装给小窗 24 文':'出笼自动卖出，收入 20 文'):'按 ① ② 点相同食材，不挨着也能合')
     }
     function boxed(){
-      if(mode!==1||progress.merge)return false
+      if(mode!==1||progress.merge||s.sweets.focus!=='cake')return false
       celebrate('merge','cake','留好啦，点「回到委托」去装船','这一笼送到才收款，其余照常卖出')
       return true
     }
     function sold(buyer,split=false){
-      if(mode!==1||progress.merge)return false
+      if(mode!==1||progress.merge||s.sweets.focus!=='cake')return false
       celebrate('merge','cake',buyer+(split?'收到两枚小糕，+24 文':'收到了桃花糕，+20 文'),'交单送米袋，直接买稻穗每束 1 文')
       return true
     }

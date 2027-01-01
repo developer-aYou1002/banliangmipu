@@ -388,9 +388,9 @@
   click('dyRecall',cancel)
   click('dyArm',()=>{
    data.armed=true;balance()
-   hide();go(1)
+   hide();go(1,{recipe:"cake"})
   })
-  click('dyCook',()=>{hide();go(1)})
+  click('dyCook',()=>{hide();go(1,{recipe:"cake"})})
   click('dyUndo',()=>{data.armed=false;balance();draw()})
   click('dyFish',()=>chart(draw))
   const shoal=Array.from(document.querySelectorAll('#page [data-fin]'))

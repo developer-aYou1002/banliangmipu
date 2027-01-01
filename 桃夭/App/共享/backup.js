@@ -160,17 +160,29 @@
     return {wins, stars, rounds, seen:flag(f.seen), resume:integer(f.resume,2,-1)}
   }
 
+  function sweetsData(value) {
+    const d = record(value)
+    const dishes = Object.keys(window.pastry.menu)
+    check(d.focus === 'cake' || dishes.includes(d.focus))
+    const sold = counts(d.sold,dishes)
+    check(Object.keys(sold).length === dishes.length)
+    return {focus:d.focus, sold}
+  }
+
   // 不展开文件中的对象。仅新建游戏认识的字段，未识别的额外字段不会写入本机。
   function clean(value) {
     const v = record(value)
     const legacy = v.fair === undefined
+    // 旧版没有百味食谱，沿用当时的棋盘和手账范围。新食谱由当前游戏的配方表校验。
+    const sweets = v.sweets === undefined ? null : sweetsData(v.sweets)
     const owned = ids(v.owned, legacy ? 21 : 32)
     check(owned.includes(0) && owned.includes(v.suit))
     const match = {}, merge = {}, fish = {}
     if (!empty(v.match)) match.board = board(v.match.board,25,ingredients)
     if (!empty(v.merge)) {
-      merge.board = board(v.merge.board,16,stock)
-      check(stock.includes(v.merge.pocket))
+      const valid = sweets ? window.pastry.valid : k => stock.includes(k)
+      merge.board = list(v.merge.board,16).slice()
+      check(merge.board.every(valid) && valid(v.merge.pocket))
       merge.pocket = v.merge.pocket
     }
     if (!empty(v.fish)) {
@@ -180,8 +192,14 @@
     const result = {coins:integer(v.coins), orders:integer(v.orders),
       progress:counts(v.progress,ingredients,36), match, merge, fish,
       cakes:integer(v.cakes), bonus:integer(v.bonus), found:counts(v.found,collection),
-      owned, suit:v.suit, claimed:ids(v.claimed,legacy ? 9 : 12),
+      owned, suit:v.suit, claimed:ids(v.claimed,legacy ? 9 : sweets ? 14 : 12),
       sound:flag(v.sound), silk:silkData(v.silk), home:homeData(v.home), farm:farmData(v.farm)}
+    if (sweets) {
+      result.sweets = sweets
+      const kinds = window.pastry.variety(result)
+      check(!result.claimed.includes(12) || kinds >= 3)
+      check(!result.claimed.includes(13) || kinds >= 6)
+    }
     if(v.creel!==undefined)result.creel=counts(v.creel,['carp','blue','shrimp','pink'])
     if(v.ferry!==undefined){
       const d=record(v.ferry)

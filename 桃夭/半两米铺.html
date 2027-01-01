@@ -4100,6 +4100,91 @@ svg.iceCup{display:block;width:12cqw;height:12cqw;margin:auto;flex:none}
  #counter[data-mode="7"] #yardScene{top:0}
  #counter[data-mode]:not([data-mode="8"]) #toast{left:calc((100% - var(--board))*.5);bottom:calc(23cqw + var(--foot));max-width:calc(100% - var(--board) - 2cqw)}
 }
+
+/* 配料铺沿用教学条的位置和高度，选菜时不移动棋盘。 */
+#mgShelf{
+ position:relative;flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ width:94cqw;height:14.6cqw;gap:1cqw;margin:1.2cqw 0 1.9cqw
+}
+#counter.learning #mgShelf{display:none}
+#mgShelf button{
+ display:flex;align-items:center;justify-content:center;color:#6a391f;gap:.2cqw;
+ border-radius:3.2cqw;border:.52cqw solid #884425;background:linear-gradient(#fff9e2,#ffdb9a);
+ box-shadow:inset 0 0 0 .38cqw #fff4d2,0 .62cqw #8b4326,0 1cqw 1.25cqw #83402155;
+ font-size:3.6cqw;line-height:1.28;white-space:nowrap;font-weight:800
+}
+#mgShelf img{width:8.7cqw;height:9.7cqw}
+#mgShelf small{display:block;color:#984318;font-size:2.94cqw;font-weight:700;line-height:1.5}
+#mgShelf [data-held]:not([data-held=""]){background:#ffefce}
+#mgShelf [data-held]:not([data-held=""]) small{color:#196353}
+#mgShelf .mgWanted,#counter #add.mgWanted{
+ color:#fffce2;border-color:#114b41;background:linear-gradient(#318771,#156050);
+ box-shadow:inset 0 0 0 .44cqw #fff2af,0 .62cqw #1b5144,0 0 1.5cqw #ffdc65
+}
+#mgShelf .mgWanted small{color:#ffecb3}
+#mgShelf button:active,.mgList button:active{translate:0 .45cqw}
+#recipe{position:relative}
+#recipe .mgNew{position:absolute;right:-.9cqw;top:-1.9cqw;border-radius:50%;color:white;background:#bf401e;border:.38cqw solid #fff3bc;font-size:3cqw;width:5.8cqw;line-height:5.1cqw}
+#mgMenu{display:inline-flex;gap:.65cqw;align-items:center;font-size:inherit;line-height:1.25;color:inherit;font-weight:inherit}
+#mgMenu img{width:6.6cqw;height:6.6cqw}
+#mgMenu span{font:900 5.4cqw/1 sans-serif;color:#a6451c}
+#counter[data-mode="1"] #order{margin-top:2.8cqw}
+#counter[data-mode="1"] #pet{max-height:100%}
+#counter[data-mode="1"] #order #mgGuide{font-size:3.22cqw;line-height:1.4;color:#185c4b;font-weight:800}
+#counter[data-mode="1"] #toast{bottom:calc(150.7cqw + var(--foot))}
+@media(min-aspect-ratio:10/21){
+ #counter[data-mode="1"] #order{padding:2.35cqw 1cqw 1.15cqw}
+ #counter[data-mode="1"] #order h2{font-size:4.4cqw}
+ #counter[data-mode="1"] #order p{font-size:3.3cqw;line-height:1.28}
+}
+@media (min-width:540px) and (min-height:500px) and (min-aspect-ratio:10/11){
+ #mgShelf{grid-area:2/1;width:95%;container-type:inline-size;height:min(16cqw,calc((100vw - var(--board))*.17))}
+}
+#page .mgBook>p{margin:1cqw 0 2.1cqw;font-size:3.6cqw}
+.mgList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.7cqw}
+.mgList button{
+ position:relative;display:grid;grid-template-columns:43% 57%;align-items:center;
+ grid-template-rows:8.1cqw 6.6cqw 6cqw;overflow:hidden;padding:.95cqw .4cqw .7cqw;
+ border:.4cqw solid #dfb472;border-radius:3.2cqw;background:linear-gradient(#fffef5,#ffefca);color:#673317;
+ box-shadow:0 .62cqw #c4925966
+}
+.mgList button[aria-pressed=true]{border-color:#216b56;box-shadow:inset 0 0 0 .32cqw #216b56,0 .6cqw #205f4338;background:linear-gradient(#fcffef,#dbf2cc)}
+.mgList img{width:100%;height:100%;grid-area:1/1/3/2}
+.mgList b{align-self:end;font-size:3.95cqw;white-space:nowrap}
+.mgList strong{color:#9a471e;font-size:3.45cqw}
+.mgList small{grid-column:span 2;font-size:3.15cqw;font-weight:650;color:#6b482c;white-space:nowrap}
+.mgList i{position:absolute;left:1.05cqw;top:1cqw;border-radius:2cqw;padding:0 1.2cqw;color:#ffffef;background:#256653;font:700 2.68cqw/1.43 sans-serif}
+.mgList button:not([data-dish=cake]) i{top:10.5cqw}
+.mgList button[data-dish=cake]{grid-column:span 2;grid-template-columns:21% 32% 27% 20%;grid-template-rows:7cqw 6cqw}
+.mgList button[data-dish=cake] strong{grid-area:1/3/3/4}
+.mgList button[data-dish=cake] small{grid-column:2}
+.mgList button[data-dish=cake] i{position:static;grid-area:1/4/3/5;justify-self:center}
+.mgMilestone{background:#f8dda5;color:#793619;margin:2.6cqw auto 1.5cqw;font-weight:750;font-size:3.54cqw;border-radius:2.5cqw;padding:1.75cqw 0}
+.mgBook summary{font-size:3.4cqw;color:#25614f;font-weight:bold;cursor:pointer;padding:1.1cqw}
+#page .mgBook details p{text-align:left;font-size:3.5cqw}
+.mgBook #ok{margin-top:1.4cqw}
+.mgFormula{display:flex;align-items:center;justify-content:center;gap:1cqw}
+.mgFormula img{width:17cqw;height:17cqw}
+.mgFirst>div:first-child{background:radial-gradient(closest-side,#fff8cf 60%,transparent);margin:2cqw auto}
+.mgFirst>div:first-child img{width:37cqw;height:34cqw}
+.mgFirst>b{display:flex;align-items:center;justify-content:center;font-size:3.8cqw;color:#20614d}
+.mgFirst>b svg{width:5cqw;height:5cqw;margin-right:.7cqw}
+#page .mgFirst>div:first-child img{margin:auto}
+#page .mgBook #ok,#page .mgBook #pdRecipe{margin:1.7cqw auto 0;min-width:43cqw;justify-content:center}
+#mgReward{display:block;width:100%;color:#fff7db;background:linear-gradient(#34836a,#1a644f);min-height:10cqw}
+@media (min-aspect-ratio:1/2) and (max-aspect-ratio:10/11){
+ #counter[data-mode="1"] #order:has(#whoOrdered){margin-top:6.6cqw;padding:.85cqw .7cqw .7cqw}
+ #counter[data-mode="1"] #order #whoOrdered{top:-3.85cqw;font-size:3.25cqw;min-height:6.5cqw}
+ #counter[data-mode="1"] #whoOrdered span{width:8.5cqw;height:8.5cqw;left:-1cqw}
+ #counter[data-mode="1"] #order h2{margin-top:2.45cqw}
+ #counter[data-mode="1"] #mgMenu img{width:5.2cqw;height:5.2cqw}
+ #counter[data-mode="1"] #order p{padding:.45cqw .1cqw 0}
+ #counter[data-mode="1"] #order #dyDockButton{margin-top:.6cqw;padding-block:.1cqw;min-height:6.5cqw}
+ #counter[data-mode="1"] #dyDockButton img{width:5.2cqw;height:5.2cqw}
+}
+@media (min-width:540px) and (min-height:500px) and (min-aspect-ratio:10/11){
+ #counter[data-mode="1"]:not([data-mode="8"]) #toast{bottom:calc(24cqw + 17% + var(--foot))}
+}
 </style>
 </head>
 <body>
@@ -8991,7 +9076,7 @@ window.mountLetters=ctx=>{
     row(button('Back','返回'),button('Start',(data.run?'继续':data.stars===12?'重玩':'开始')+'第 '+n+' 题',true))+
     (data.stars>=4&&kitchen&&data.joined&&(data.tray||duty())?'<button id="ckHome">看看小家的点心盘 ›</button>':''))
    bind('Back',back);bind('Start',()=>start(n));bind('Hire',()=>{if(!data.joined)return invite();setOn(!data.on);book()})
-   bind('Kitchen',()=>{hide();go(1)});bind('Tray',tray);bind('Home',()=>home(book))
+   bind('Kitchen',()=>{hide();go(1,{recipe:"cake"})});bind('Tray',tray);bind('Home',()=>home(book))
    for(const b of document.querySelectorAll('[data-ck-stage]'))b.onclick=()=>start(+b.dataset.ckStage)
   }
   function start(n,reset=false){
@@ -9248,7 +9333,7 @@ window.mountLetters=ctx=>{
     keep();desk()
    })
    link('Wait',hide)
-   link('Stamp',()=>{hide();go(1)})
+   link('Stamp',()=>{hide();go(1,{recipe:"cake"})})
    link('Pay',()=>{if(!funds){hide();return} k.phase=1;pay(-cost);sfx('pop');ticket()})
    opts.forEach((n,j)=>link('Wrap'+j,()=>{
     if(n!==style){$('#kwInfo').textContent='再听听客人的嘱咐吧，试错不扣料。';return}
@@ -10864,12 +10949,277 @@ window.mountStalls=(ctx,book)=>{
   }
 })()
 
+// 合成盘和袖袋使用同一张矢量小图。每个 SVG 独立封装色板，缩放和拖放时无需引用页面元素。
+window.fillingArt=(()=>{
+ const ink='#783e27',glint='#fffde9'
+ const path=(d,c,s=ink,w=2.1)=>'<path d="'+d+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>'
+ const fill=(d,c)=>path(d,c,'none')
+ const line=(d,c=ink,w=1.6)=>path(d,'none',c,w)
+ const dot=(x,y,r,c,h=r)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+h+'" fill="'+c+'"/>'
+ const at=(x,y,r,k,body)=>'<g transform="translate('+x+' '+y+') rotate('+r+') scale('+k+')">'+body+'</g>'
+ const color=id=>'url(#'+id+')'
+ function icon(defs,body){
+  const gradients=Object.entries(defs).map(([id,[a,b,c]])=>'<linearGradient id="'+id+'" x2="25%" y2="100%">'+
+   '<stop stop-color="'+a+'"/><stop offset=".55" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient>').join('')
+  const xml='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" stroke-linecap="round" stroke-linejoin="round">'+
+   '<defs>'+gradients+'</defs>'+body+'</svg>'
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml)
+ }
+ const leaf=(x,y,r,s)=>at(x,y,r,s,path('M0 0Q-5-19 24-17Q21 5 0 0Z','#bddd49','#6d5326',1.8)+
+  fill('M1-1Q11-3 22-16Q15-1 1-1','#6ca833')+line('M-2 2L14-10','#627730',1.5)+line('M4-9L8-12','#f9ffb4',2))
+ const petal=(x,y,s,c)=>at(x,y,0,s,Array.from({length:5},(_,i)=>at(0,0,i*72,1,dot(0,-5,3.9,c,5.4))).join('')+dot(0,0,3.1,'#ffe589'))
+ const shine=(x,y)=>at(x,y,-44,1,dot(0,0,4,glint,1.9)+dot(7,0,1.5,glint))
+ const bowl=(base,inside,trim,pattern)=>
+  path('M32 72L33 81Q48 88 63 81L64 72Z',trim)+
+  path('M8 45C10 88 84 90 88 45Z',base)+
+  fill('M14 60C34 79 73 68 86 49C81 82 34 91 14 60','#88322130')+
+  line('M11 53C22 73 75 74 85 53',trim,2.5)+
+  path('M8 45C8 23 88 23 88 45S8 67 8 45Z','#fff4ca')+
+  path('M13 45C13 29 83 29 83 45S13 61 13 45Z',inside,trim,1.5)+pattern
+ const teaDust=icon({tea:['#ecfa73','#94ce37','#478427'],jade:['#d9ffed','#60cbac','#238282']},
+  bowl(color('jade'),'#9dda5c','#38795f',petal(48,70,.65,glint)+line('M20 60L25 64M32 68L33 68',glint,3))+
+  leaf(55,34,-24,1.06)+leaf(57,36,20,1.12)+
+  path('M14 45Q22 40 29 32Q46 13 60 29Q72 41 82 45Q78 56 48 56Q22 56 14 45Z',color('tea'),'#657626',1.8)+
+  fill('M34 54Q76 44 54 26Q70 40 80 46Q68 57 34 54','#62a82e')+
+  line('M29 40Q35 31 42 30M23 45L24 44','#fbffb5',3)+
+  dot(47,33,1.4,'#84bd25')+dot(56,40,1.9,'#6ca428')+dot(50,44,1,'#598825')+dot(34,46,1.2,'#ebff7a'))
+ const yamMash=icon({yam:['#ffd3ea','#da90ee','#9046bc'],honey:['#fff8d0','#ffd068','#e58a3b'],wood:['#fff4ac','#ffb356','#dc733c']},
+  bowl(color('honey'),'#8c499d','#b35e32',line('M20 60L24 64M31 67L33 68',glint,3)+petal(48,70,.67,'#fff2cd'))+
+  path('M52 38L75 8C81 1 92 10 85 17L61 42Z',color('wood'))+
+  line('M70 19L78 10',glint,2.8)+
+  path('M15 47Q12 36 26 31Q26 23 38 21Q49 19 51 12Q62 16 60 26Q72 27 72 36Q81 38 81 48Q56 66 15 47Z',color('yam'))+
+  fill('M60 28Q57 39 28 39Q65 43 69 35Q69 30 60 28M72 38Q66 50 31 52Q65 61 80 47Q80 42 72 38','#9f49b1')+
+  line('M28 31Q49 36 60 26M32 43Q61 49 72 36','#8b4093',2.1)+
+  line('M34 27L40 25M22 40L26 38M43 50L53 50','#ffe3f5',3.8)+dot(46,24,1.6,glint))
+ const glass=['#fffef4','#ffe9cd','#f0bda5']
+ const cherry=(x,y)=>at(x,y,0,1,path('M0-7C12-11 12 8 0 8C-12 8-12-10 0-7Z',color('fruit'),'#a93423',1.45)+dot(-3,-3,2.2,glint))
+ const rubyJam=icon({glass,fruit:['#ff957b','#ff4d46','#b9173c'],cloth:['#fffde1','#ffbc7b','#eb6739']},
+  path('M23 23C23 39 13 31 13 52L15 74Q16 87 48 87Q80 87 81 74L83 52C83 31 73 39 73 23Z',color('glass'))+
+  path('M18 47Q33 42 49 46T78 46L77 72Q78 82 48 82Q18 82 19 72Z',color('fruit'),'#bf4544',1.5)+
+  path('M35 43H61Q68 46 70 64Q68 77 48 78Q24 76 26 59Q26 49 35 43Z','#fff6cb','#de8935',1.6)+
+  line('M40 62Q39 48 49 46Q61 49 56 64','#6d7223',2.4)+leaf(47,47,14,.64)+cherry(40,62)+cherry(56,65)+
+  path('M20 19Q48 7 76 19L86 38Q81 44 72 39Q65 46 56 39Q48 46 40 39Q31 46 25 39Q16 44 10 38Z',color('cloth'))+
+  line('M24 26L18 37M39 25L34 40M56 26L60 40M71 26L77 38','#dd4e32',4)+
+  path('M20 16C22 6 74 6 76 16L75 26Q48 34 21 26Z',color('fruit'))+
+  line('M22 17Q48 24 74 17','#aa2724',1.7)+line('M28 14L41 12M19 51L20 62M72 69L72 71',glint,3))
+ const peach=(x,y,s)=>at(x,y,0,s,
+  path('M0 16C-21 12-17-6-9-10L0-17L9-10C23-1 16 12 0 16Z',color('pink'),'#ac4629',1.9)+
+  line('M0-14Q7-9 4 0','#ef775c',1.8)+shine(-8,-3)+leaf(-1,15,42,.68))
+ const peachJam=icon({glass,pink:['#ff858f','#ffb389','#fff0ae'],syrup:['#ffed90','#ffa643','#ed603b']},
+  path('M24 27C23 39 7 35 9 60Q11 86 48 86Q85 86 87 60C89 35 73 39 72 27Z',color('glass'))+
+  path('M15 49Q27 44 46 48Q64 52 81 48C88 68 74 81 48 81C22 81 8 68 15 49Z',color('syrup'),'#c76938',1.5)+
+  path('M20 21Q19 14 48 14Q77 14 76 21V31Q48 38 20 31Z',color('syrup'))+
+  line('M21 21Q48 28 75 21','#d77c38',2.2)+line('M25 20L39 18',glint,3)+
+  leaf(53,21,-6,.94)+leaf(53,21,42,.68)+petal(53,21,.73,'#ff9094')+
+  peach(47,56,1.3)+shine(19,48)+dot(22,66,2,glint)+line('M77 55Q78 61 75 64',glint,3))
+ const ice=(x,y,r)=>at(x,y,r,1,path('M-6-8H6Q9-8 9-5V5Q9 8 6 8H-6Q-9 8-9 5V-5Q-9-8-6-8Z','#fffcdbad','#fffcde',1.8)+line('M-5 1V-4H0',glint,2.6))
+ const peachTea=icon({glass,pink:['#ff8a81','#ffc695','#fff0ac'],tea:['#fff49b','#ffb149','#f47654']},
+  path('M18 32L24 78Q25 88 47 88Q69 88 70 78L76 32Z',color('glass'))+
+  path('M23 39Q47 45 71 39L66 76Q65 83 47 83Q29 83 28 76Z',color('tea'),'#bf6335',1.4)+
+  path('M19 27Q47 17 75 27Q85 35 76 39Q47 47 18 39Q10 34 19 27Z','#ffdc77')+
+  path('M41 34L28 15L9 11L11 4L32 8L48 32Z','#ff7369')+
+  line('M16 7L15 10M23 9L22 11M34 15L31 17M39 22L36 24',glint,3)+
+  leaf(51,31,-21,.97)+leaf(57,32,5,1.18)+
+  ice(32,33,-12)+ice(54,37,18)+ice(40,52,-12)+
+  peach(69,61,1.32)+line('M26 46L28 56M31 67L31 70',glint,3.7)+dot(39,73,2.4,'#e66b3d')+dot(47,76,2,glint))
+ return {teaDust,yamMash,rubyJam,peachJam,peachTea}
+})()
+
+// 百味后厨。配方只决定提示和买家，盘里的两份食材才决定实际出品。
+;window.pastry=(()=>{
+ 'use strict'
+ const raw={
+  leaf:{name:'茶叶',cost:3,paste:'teaDust',title:'茶粉'},
+  yam:{name:'紫薯',cost:4,paste:'yamMash',title:'紫薯泥'},
+  berry:{name:'樱桃',cost:4,paste:'rubyJam',title:'樱桃酱'},
+  peach:{name:'蜜桃',cost:5,paste:'peachJam',title:'蜜桃酱'}
+ }
+ const menu={
+  green:{name:'青团',pair:['teaDust','flour'],price:9,plate:1,who:1,wish:'我想带着青团去踏青，要有刚摘下来的茶香。',reply:'刚好和我今天扎的花束一个颜色！'},
+  violet:{name:'紫薯糕',pair:['yamMash','flour'],price:10,plate:2,who:0,wish:'绣坊歇午，想切一块软软的紫薯糕。',reply:'一层紫，一层白，我要把这花样绣到围裙上。'},
+  cherry:{name:'红果团',pair:['rubyJam','flour'],price:10,plate:4,who:3,wish:'给我串起来吧，路上还能腾出一只手送信。',reply:'送到巷尾，竹签上就剩最后一颗了。'},
+  blossom:{name:'桃花酿丸',pair:['peachJam','mochi'],price:16,plate:6,who:2,wish:'等末班船靠岸，想喝一碗带桂花香的甜汤。',reply:'船一晃，小丸子也跟着划起了船！'},
+  swirl:{name:'红果薯泥',pair:['rubyJam','yamMash'],price:10,plate:8,who:0,wish:'外孙女爱吃酸甜的，能给紫薯泥淋上樱桃酱吗？',reply:'她把最红的那一勺留给了我。'},
+  iced:{name:'蜜桃冰茶',pair:['peachJam','teaDust'],price:10,who:1,wish:'搬完花盆热得慌，来杯冰茶，多搁点桃子！',reply:'杯壁上的小水珠，够浇一颗小花籽了。'}
+ }
+ const flavors=Object.keys(raw),dishes=Object.keys(menu)
+ const next={rice:'bag',bag:'flour',flour:'mochi',mochi:'cake'}
+ const names={rice:'稻穗',bag:'米袋',flour:'米粉',mochi:'桂花糕',cake:'桃花糕笼'}
+ const base={}
+ for(const k of flavors){
+  const {name,paste,title}=raw[k]
+  next[k]=paste;base[paste]=k;names[k]=name;names[paste]=title
+ }
+ for(const k of dishes)names[k]=menu[k].name
+ const owns=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k)
+ const valid=k=>k===null||owns(next,k)||owns(base,k)
+ function result(a,b){
+  if(!a||!b)return null
+  if(a===b)return next[a]||null
+  return dishes.find(k=>menu[k].pair.includes(a)&&menu[k].pair.includes(b))||null
+ }
+ function init(s,art){
+  Object.assign(art,window.fillingArt)
+  for(const k of dishes){
+   const id=menu[k].plate
+   art[k]=id?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(window.diningPlate(id)):art.peachTea
+  }
+  const old=s.sweets
+  s.sweets={focus:owns(menu,old?.focus)?old.focus:'cake',sold:{}}
+  for(const k of dishes){
+   const n=old?.sold?.[k]
+   s.sweets.sold[k]=Number.isSafeInteger(n)&&n>0?n:0
+  }
+ }
+ const variety=s=>dishes.filter(k=>s.sweets.sold[k]).length
+ const delivered=(s,id)=>dishes.reduce((n,k)=>n+(menu[k].who===id?s.sweets?.sold?.[k]||0:0),0)
+ const customer=k=>{
+  const {who,wish}=menu[k]
+  return {id:who,wish,name:alley.neighbors[who][0],face:window.portraits[who]}
+ }
+
+ function kitchen({s,shot,icon,heading,popup,hide,main,tool,head,save,pay,sfx,spark,note,lesson,engine,reward,ledger}){
+  const $=q=>document.querySelector(q)
+  const data=s.sweets
+  const thumbnail=k=>shot(k,names[k])
+  const title=k=>'<h2><button id="mgMenu" aria-label="换食谱，当前'+names[k]+'">'+shot(k)+names[k]+' <span>›</span></button></h2>'
+  function order(){
+   const k=data.focus,d=menu[k]
+   return (d?alley.badge(customer(k),d.price+' 文')+title(k)+'<p id="mgGuide">'+d.pair.map(v=>names[v]).join('＋')+'</p>':
+    alley.badge(alley.cake(s.cakes),'预订')+title('cake')+'<p>'+(s.ferry.armed?'已预留':window.cook.pair()?'整笼20 · 分装24文':'每笼 20 文')+' · 稻穗 1 文</p>')
+  }
+  function track(k){
+   data.focus=k
+   hide();save();lesson.enter(1);head();engine().refreshLesson()
+  }
+  function steps(k){
+   if(k==='cake')return '稻穗 → 米袋 → 米粉 → 桂花糕 → 桃花糕。每步合两份相同食材。'
+   return menu[k].pair.map(v=>base[v]?names[base[v]]+' ×2 制成'+names[v]:v==='mochi'?'两份米粉做桂花糕':'两只米袋磨米粉').join('，')+'，最后把两样合在一起。'
+  }
+  function letter(){
+   const k=data.focus,d=menu[k],guest=customer(k)
+   popup(alley.face(guest)+heading(guest.name+'的'+d.name)+'<p class="quote">「'+guest.wish+'」</p>'+
+    '<div class="mgFormula">'+d.pair.map(thumbnail).join('＋')+' → '+thumbnail(k)+'</div><p>'+steps(k)+'</p>'+
+    '<p class="muted">合好自动送达 · '+d.price+' 文 · 好感 +1</p><div class="buttons">'+tool('mgBook','换食谱')+main('backOrder','继续做')+'</div>')
+   $('#backOrder').onclick=hide;$('#mgBook').onclick=book
+  }
+  function milestones(n){
+   const ready=reward()
+   if(ready)return '<button id="mgReward" class="mgMilestone">新品 '+n+'/6　·　去手账领 '+ready+' 文 ›</button>'
+   return '<div class="mgMilestone">新品 '+n+'/6　·　'+(n<3?'做出 3 种领 12 文':n<6?'做齐 6 种再领 24 文':'百味掌柜 · 已集齐')+'</div>'
+  }
+  function book(){
+   const n=variety(s)
+   const cards=['cake',...dishes].map(k=>{
+    const d=menu[k],count=d?data.sold[k]:s.cakes
+    return '<button data-dish="'+k+'" aria-pressed="'+(k===data.focus)+'">'+shot(k)+
+     '<b>'+names[k]+'</b><strong>'+(d?d.price:20)+' 文</strong><small>'+
+     (d?d.pair.map(v=>names[v]).join(' ＋ '):'桂花糕 × 2')+'</small>'+(count?'<i>✓ '+count+'</i>':'')+'</button>'
+   }).join('')
+   popup(heading('百味食谱')+'<section class="mgBook"><p>点一道跟着做，换菜保留盘中食材</p>'+
+    '<div class="mgList">'+cards+'</div>'+
+    milestones(n)+
+    (s.pound.done&&window.poundFromBoard?tool('pdRecipe','选稻穗做糍粑'):'')+
+    '<details><summary>取料、合成与外送</summary><p>点两格或拖到一起。新鲜配料每份有两件，先合成馅料，再按食谱配对。点桃夭暂存食材，取出也能合。换菜不花钱，实际配对决定卖哪道。</p>'+
+    '<p>'+steps('cake')+'每束稻穗 1 文，消消乐交单送两次米袋。桃花糕从头做花 16 文，整笼卖 20 文，有小窗单可分装卖 24 文。外送预留只收桃花糕。</p></details>'+
+    main('ok','回到后厨')+'</section>')
+   for(const b of document.querySelectorAll('[data-dish]'))b.onclick=()=>track(b.dataset.dish)
+   if($('#pdRecipe'))$('#pdRecipe').onclick=()=>window.poundFromBoard(book,engine().selectedRice(),()=>engine().refreshLesson())
+   if($('#mgReward'))$('#mgReward').onclick=ledger
+   $('#ok').onclick=hide
+  }
+  function sell(k){
+   const d=menu[k],guest=customer(k),first=!data.sold[k]
+   data.sold[k]++
+   $('#recipe .mgNew')?.remove()
+   pay(d.price);head();engine().refreshSupply();spark();sfx('win')
+   if(!first)return note(guest.name+'收下'+d.name+' · +'+d.price+' 文 · 好感 +1')
+   const n=variety(s)
+   popup(heading('新味道 · '+d.name)+'<section class="mgFirst"><div>'+shot(k)+'</div>'+
+    '<b>'+guest.name+'收到了 · '+icon('coin')+' +'+d.price+' 文 · 好感 +1</b>'+
+    '<p class="quote">「'+d.reply+'」</p>'+milestones(n)+
+    '<div class="buttons">'+tool('mgBook','换道试试')+main('mgAgain','继续合成')+'</div></section>')
+   if($('#mgReward'))$('#mgReward').onclick=ledger
+   $('#mgAgain').onclick=hide;$('#mgBook').onclick=book
+  }
+
+  // 每个口味同时做一批。还没用完时，点配料格会定位现货，不会再扣一次钱。
+  function shelf(take){
+   const bar=document.createElement('section')
+   bar.id='mgShelf';bar.setAttribute('aria-label','配料铺，每次取两件')
+   bar.innerHTML=flavors.map(k=>'<button data-buy="'+k+'">'+shot(k)+'<span>'+names[k]+'<small></small></span></button>').join('')
+   $('#tray').before(bar)
+   for(const b of bar.children)b.onclick=()=>{
+    const k=b.dataset.buy
+    if(k!=='yam'||!s.farm.produce.yam||b.dataset.held)return take(k)
+    popup(heading('取两块紫薯')+'<div class="gift">'+shot(k)+'</div><p>菜篮里还有 '+s.farm.produce.yam+' 个紫薯。<br>用一个切成两块，或直接买一份。</p>'+
+     '<div class="buttons">'+tool('mgPaid','买 · 4 文')+main('mgCrop','用 1 个紫薯')+'</div>')
+    $('#mgPaid').onclick=()=>{hide();take(k)}
+    $('#mgCrop').onclick=()=>{hide();take(k,true)}
+   }
+   return bar
+  }
+  function guide(bar,selected,cells){
+   const {board,pocket}=s.merge,d=menu[data.focus]
+   const has=k=>pocket===k||board.includes(k)
+   const need=d?.pair.find(k=>!has(k))
+   let cue=base[need],tip=''
+   const list=Array.from(bar.children)
+   for(const b of list){
+    const k=b.dataset.buy,{paste,cost}=raw[k]
+    const held=has(paste)?paste:has(k)?k:''
+    b.dataset.held=held
+    b.classList.toggle('mgWanted',cue===k&&!held)
+    const label=held?held===paste?'已制好':'盘中':k==='yam'&&s.farm.produce.yam?'可用菜篮':'×2 '+cost+'文'
+    b.querySelector('small').textContent=label
+    b.setAttribute('aria-label',held?'找'+names[held]:names[k]+' '+label)
+   }
+   if(!d){$('#add').classList.remove('mgWanted');return}
+   let pair=need?[cue,cue]:d.pair
+   if(need&&!cue){
+    const two=k=>board.filter(x=>x===k).length+Number(k===pocket)>=2
+    const key=['flour','bag','rice'].find(k=>(k!=='flour'||need==='mochi')&&two(k))
+    pair=key?[key,key]:[]
+    if(!key)tip=s.bonus?'先取免费米袋':'先取稻穗合米袋'
+   }else if(cue&&!has(cue))tip='先取两份'+names[cue]
+   const sel=board[selected]
+   if(sel){
+    const partner=[...board,pocket].find((v,i)=>i!==selected&&result(v,sel)&&d.pair.includes(sel)&&d.pair.includes(v))
+    if(partner)pair=[sel,partner]
+    else if(next[sel]&&board.indexOf(sel)!==board.lastIndexOf(sel))pair=[sel,sel]
+   }
+   $('#add').classList.toggle('mgWanted',!pair.length)
+   if(pair.length&&pair[0]){
+    const a=board.indexOf(pair[0]),b=board.findIndex((k,i)=>i!==a&&k===pair[1])
+    if(a>=0&&b>=0){
+     if(selected<0){cells[a].dataset.step=1;cells[b].dataset.step=2}
+     tip=pair[0]===pair[1]?'合两份'+names[pair[0]]+'→'+names[next[pair[0]]]:names[pair[0]]+'＋'+names[pair[1]]
+    }else if(pair.includes(pocket))tip='袖袋里有'+names[pocket]
+   }
+   if(sel){
+    const match=d.pair.includes(sel)?d.pair.find(k=>k!==sel):null
+    const any=[...board,pocket].find((k,i)=>i!==selected&&result(sel,k))
+    const other=match&&has(match)?match:any
+    if(other)tip=pocket===other&&!board.some((k,i)=>i!==selected&&k===other)?'点取回，合成'+names[result(sel,other)]:'配'+names[other]+' → '+names[result(sel,other)]
+    else if(match)tip='还需要'+names[match]
+   }
+   if(!sel&&cue&&!has(cue)){
+    const free=key=>key==='yam'&&s.farm.produce.yam>0
+    const cost=d.pair.reduce((sum,key)=>sum+(!base[key]||has(key)||has(base[key])||free(base[key])?0:raw[base[key]].cost),0)
+    if(cost>s.coins)tip='配料还差 '+(cost-s.coins)+' 文'
+    if(board.filter(k=>!k).length<2)tip='先腾出两个空格'
+   }
+   $('#mgGuide').textContent=tip||d.pair.map(k=>names[k]).join('＋')
+  }
+  return {book,order,letter,sell,shelf,guide,track}
+ }
+ return {names,raw,menu,next,valid,result,init,variety,delivered,kitchen}
+})()
+
 // 小掌柜 · 玉瓷蒸点盘。棋盘加一个袖袋储物位。落子时直接结算，动画不改变存档。
 ;(() => {
   'use strict'
-  const names={rice:'稻穗',bag:'米袋',flour:'米粉',mochi:'桂花糕',cake:'桃花糕笼'}
-  const next={rice:'bag',bag:'flour',flour:'mochi',mochi:'cake'}
-  const valid=k=>k===null || Object.prototype.hasOwnProperty.call(next,k)
+  const {names,next,valid,result:mix,menu,raw}=window.pastry
   const first=[
     'rice',null,'bag',null,
     null,'mochi','rice',null,
@@ -10884,7 +11234,7 @@ window.mountStalls=(ctx,book)=>{
     const grid=document.createElement('div')
     grid.className='mg-board'
     grid.setAttribute('role','group')
-    grid.setAttribute('aria-label','蒸点盘。点选或拖动两份相同食材合成，拖到小掌柜处暂存')
+    grid.setAttribute('aria-label','蒸点盘。点选或拖动两份食材合成，拖到桃夭处暂存')
     const cells=first.map((_,i)=>{
       const cell=document.createElement('button')
       cell.type='button'
@@ -10902,6 +11252,7 @@ window.mountStalls=(ctx,book)=>{
     live.setAttribute('aria-live','polite')
     grid.append(live)
     root.replaceChildren(grid)
+    const shelf=api.sweets.shelf(take)
     let selected=-1,pointer=null,disposed=false
     const decorative=new Set()
     const reduce=()=>!grid.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -10917,7 +11268,9 @@ window.mountStalls=(ctx,book)=>{
     function refreshSupply(supplied){
       const stock=offer()
       api.supply(stock)
+      for(const cell of cells)delete cell.dataset.step
       api.lesson?.merge(selected,next,supplied,stock)
+      api.sweets.guide(shelf,selected,cells)
     }
 
     function paint(supplied){
@@ -10932,7 +11285,7 @@ window.mountStalls=(ctx,book)=>{
           cell.setAttribute('aria-label','第'+(1+Math.floor(i/4))+'行第'+(1+i%4)+'列，'+(key?names[key]:'空格'))
         }
         cell.setAttribute('aria-pressed',String(i===selected))
-        cell.classList.toggle('mg-pair',!!same && same===key && i!==selected)
+        cell.classList.toggle('mg-pair',i!==selected && !!mix(same,key))
       })
       api.pouch(state.pocket,selected>=0)
       refreshSupply(supplied)
@@ -10990,21 +11343,27 @@ window.mountStalls=(ctx,book)=>{
 
     // src=-1 时从袖袋取出，可以直接与选中格合成。
     function merge(src,dst,dragged=false,choice=null){
+      const incoming=src<0?state.pocket:state.board[src],result=mix(incoming,state.board[dst])
+      if(!result||disposed)return
       const split=choice&&choice!=='whole'
       if(choice&&(disposed||state.board[dst]!=='mochi'||(src<0?state.pocket:state.board[src])!=='mochi'))return
-      if(!choice&&state.board[dst]==='mochi'&&api.cook?.ask(ticket=>merge(src,dst,dragged,ticket))){selected=-1;paint();return}
+      if(!choice&&result==='cake'&&api.cook?.ask(ticket=>merge(src,dst,dragged,ticket))){selected=-1;paint();return}
       if(split&&!api.cook.approve(choice))return
-      const incoming=state.board[dst],result=next[incoming]
       if(!dragged) flight(incoming,src<0?hamster:cells[src],cells[dst])
       if(src<0) state.pocket=null
       else state.board[src]=null
-      state.board[dst]=result==='cake'?null:result
+      state.board[dst]=result==='cake'||menu[result]?null:result
       // 成品留笼和售出由 collect 与本次棋盘变更一并落盘。
       selected=-1
       paint()
-      api.discover(result)
-      if(result!=='cake')api.save()
       live.textContent='合成了'+names[result]
+      if(menu[result]){
+        flight(result,cells[dst],cells[dst],true)
+        api.sweets.sell(result)
+        return
+      }
+      if(['bag','flour','mochi','cake'].includes(result))api.discover(result)
+      if(result!=='cake')api.save()
       if(result==='cake'){
         flight('cake',cells[dst],cells[dst],true)
         api.sfx('pop')
@@ -11030,11 +11389,11 @@ window.mountStalls=(ctx,book)=>{
         commit()
         bump(dst,dragged?0:85)
         api.sfx('tap')
-      }else if(item===other) merge(src,dst,dragged)
+      }else if(mix(item,other)) merge(src,dst,dragged)
       else{
         if(!dragged) choose(dst)
         else{api.sfx('fail');bump(src)}
-        note('把两份相同的食材放一起')
+        note('这两样不能合，点食谱看看搭配')
       }
     }
     function tap(i){
@@ -11051,7 +11410,7 @@ window.mountStalls=(ctx,book)=>{
       if(!stored && selected<0) return note('选一份食材，我帮你藏进袖袋')
       if(i<0) return note('选一格和我交换，或先合成腾空位')
       const item=state.board[i]
-      if(item && item===stored) return merge(-1,i,dragged)
+      if(mix(item,stored)) return merge(-1,i,dragged)
       if(!dragged && item) flight(item,cells[i],hamster)
       if(stored) flight(stored,hamster,cells[i])
       state.pocket=item
@@ -11062,13 +11421,41 @@ window.mountStalls=(ctx,book)=>{
       note(item?(stored?'换好啦，帮你保管'+names[item]:'藏好一份'+names[item]):'取回'+names[stored])
     }
 
+    // 一次进两件，先验空位、盘中余量和实付成本。换配方不扣料、不洗盘。
+    function take(key,crop=false){
+      if(disposed||pointer||!raw[key])return
+      const {cost,paste}=raw[key],held=[...state.board,state.pocket]
+      const prior=held.findIndex(v=>v===key||v===paste)
+      if(prior>=0){
+        if(prior===16)return note(names[held[prior]]+'在桃夭的袖袋里')
+        choose(prior)
+        return note('先用盘里的'+names[held[prior]]+'，没有扣钱')
+      }
+      const a=state.board.indexOf(null),b=state.board.indexOf(null,a+1)
+      if(a<0||b<0)return note('需要两个空格，先合一对或存进袖袋')
+      if(crop){
+        if(key!=='yam'||!api.state.farm.produce.yam)return note('菜篮里没有紫薯了')
+        api.state.farm.produce.yam--
+      }else{
+        if(api.state.coins<cost)return api.restockHelp(cost)
+        api.state.coins-=cost
+      }
+      state.board[a]=state.board[b]=key
+      commit([a,b]);bump(a);bump(b,70);api.sfx('pop')
+      note(names[key]+' ×2 · '+(crop?'菜篮 −1':'−'+cost+' 文'))
+    }
+
     let paidAfter=0
     function add(){
       if(disposed || pointer) return
       const {full,kind,count,cost}=offer()
       if(full){
-        // 盘内最多四种食材。满盘一定有配对，标出能直接合成的最高级食材。
-        const pair=['mochi','flour','bag','rice'].find(k=>state.board.indexOf(k)!==state.board.lastIndexOf(k))
+        const pair=['mochi','flour','bag','rice',...Object.keys(raw)].find(k=>state.board.indexOf(k)!==state.board.lastIndexOf(k))
+        if(!pair){
+          const at=state.board.findIndex((k,i)=>state.board.some((other,j)=>i!==j&&mix(k,other)))
+          if(at>=0)choose(at)
+          return note(at>=0?'合起亮着的两样食材':'用袖袋腾出一个空位')
+        }
         choose(state.board.indexOf(pair))
         return note('盘子满啦，合起亮着的'+names[pair])
       }
@@ -11149,7 +11536,7 @@ window.mountStalls=(ctx,book)=>{
       if(dst===-1) hamster.classList.add('mg-ready')
       if(dst>=0 && dst!==pointer.i){
         const target=state.board[dst]
-        cells[dst].classList.add(!target||key===target?'mg-drop':'mg-wrong')
+        cells[dst].classList.add(!target||mix(key,target)?'mg-drop':'mg-wrong')
       }
     })
     grid.addEventListener('pointerup',e=>{
@@ -11197,6 +11584,7 @@ window.mountStalls=(ctx,book)=>{
           img.getAnimations?.().forEach(a=>a.cancel())
           remove(img)
         }
+        shelf.remove()
         grid.remove()
       }
     }
@@ -11843,9 +12231,9 @@ window.mountStalls=(ctx,book)=>{
   click('dyRecall',cancel)
   click('dyArm',()=>{
    data.armed=true;balance()
-   hide();go(1)
+   hide();go(1,{recipe:"cake"})
   })
-  click('dyCook',()=>{hide();go(1)})
+  click('dyCook',()=>{hide();go(1,{recipe:"cake"})})
   click('dyUndo',()=>{data.armed=false;balance();draw()})
   click('dyFish',()=>chart(draw))
   const shoal=Array.from(document.querySelectorAll('#page [data-fin]'))
@@ -13473,7 +13861,7 @@ window.alley=(()=>{
   function count(list,n){
    return list.reduce((sum,[who],i)=>sum+(who===id?Math.floor(n/list.length)+Number(i<n%list.length):0),0)
   }
-  return (s.dispatch?.sent?.[id]??count(requests,s.orders))+count(cakes,s.cakes)
+  return (s.dispatch?.sent?.[id]??count(requests,s.orders))+count(cakes,s.cakes)+pastry.delivered(s,id)
  }
  function init(s){
   const h=s.home||{},level=[1,2].includes(h.level)?h.level:0
@@ -14045,7 +14433,7 @@ window.alley=(()=>{
       mode=index
       active=modes[index]
       mirrored=false
-      display(!!active&&!progress[active])
+      display(!!active&&!progress[active]&&!(index===1&&s.sweets.focus!=='cake'))
     }
     function finish(topic){
       progress[topic]=true
@@ -14065,7 +14453,7 @@ window.alley=(()=>{
     }
     function replay(index){
       hide()
-      if(index===1)progress.taken=false
+      if(index===1){progress.taken=false;s.sweets.focus='cake'}
       if(index===3)progress.previewOnly=false
       if(index===6)for(const name of stalls)progress[name]=false
       progress[modes[index]]=false
@@ -14097,16 +14485,24 @@ window.alley=(()=>{
       return true
     }
     function merge(selected,next,supplied,stock){
-      if(mode!==1||progress.merge)return
+      if(mode!==1||progress.merge||s.sweets.focus!=='cake')return
       clear()
       const board=s.merge.board
       if(supplied&&board[supplied[0]]==='bag'){
         progress.taken=true
         save()
       }
-      // 优先做离出笼最近的一步。满盘至多四种食材，必有能合的一对。
+      // 原味教学只标记米糕路线，不占用其他食谱的原料。
       const order=['mochi','flour','bag','rice']
       const kind=selected>=0?board[selected]:order.find(k=>board.indexOf(k)!==board.lastIndexOf(k))
+      if(kind&&!order.includes(kind)){
+        say(kind,'选中了'+pastry.names[kind],'点「食谱」换口味，盘里的食材都会留下')
+        return
+      }
+      if(!kind&&stock.full){
+        say('book','先合一对配料腾出位置','点下方「找一对」，盘里能合的会亮起来')
+        return
+      }
       if(selected<0&&!stock.full&&(!kind||(!progress.taken&&s.bonus>0))){
         if(!kind&&s.merge.pocket){
           say(s.merge.pocket,'点「取回」拿出袖袋里的食材','先用手头的食材，再决定要不要补货',$('#stash'))
@@ -14131,12 +14527,12 @@ window.alley=(()=>{
       say(result,title,result==='cake'?(s.ferry?.armed?'这一笼留给外送，送达才收款':window.cook?.pair()?'整笼 20 文，或分装给小窗 24 文':'出笼自动卖出，收入 20 文'):'按 ① ② 点相同食材，不挨着也能合')
     }
     function boxed(){
-      if(mode!==1||progress.merge)return false
+      if(mode!==1||progress.merge||s.sweets.focus!=='cake')return false
       celebrate('merge','cake','留好啦，点「回到委托」去装船','这一笼送到才收款，其余照常卖出')
       return true
     }
     function sold(buyer,split=false){
-      if(mode!==1||progress.merge)return false
+      if(mode!==1||progress.merge||s.sweets.focus!=='cake')return false
       celebrate('merge','cake',buyer+(split?'收到两枚小糕，+24 文':'收到了桃花糕，+20 文'),'交单送米袋，直接买稻穗每束 1 文')
       return true
     }
@@ -19372,7 +19768,9 @@ const tasks=[
  ['满柜春秋','拥有 5 套衣装',s=>s.owned.length,5,50,3],
  ['花朝初游','三项游园各通关 1 次',s=>festival.sets(s.fair),1,20,6],
  ['满园星光','游园三项都摘过三星',s=>s.fair.stars.filter(n=>n===3).length,3,60,6],
- ['灯火相伴','集齐 6 套游园章',s=>festival.sets(s.fair),6,88,6]
+ ['灯火相伴','集齐 6 套游园章',s=>festival.sets(s.fair),6,88,6],
+ ['初尝新味','做出 3 种后厨新品',pastry.variety,3,12,1],
+ ['百味掌柜','集齐 6 种后厨新品',pastry.variety,6,24,1]
 ]
 const keys=Object.keys(names),fishes=keys.slice(9)
 const STORE='miban-shop.v1'
@@ -19385,6 +19783,7 @@ try{
 s.slow=s.slow===true
 silkPool.init(s)
 festival.init(s)
+pastry.init(s,art)
 alley.init(s)
 // 旧档按原有轮次还原各家交单数，之后逐笔记给实际客人。
 const priorBook=s.dispatch
@@ -19749,14 +20148,14 @@ function head(){
    return '<div class="need">'+shot(k,names[k])+'<b class="'+(have>=n?'done':'')+'">'+(have>=n?icon('tick'):'')+have+'/'+n+'</b></div>'
   }).join('')+'</div>'+prize('<button id="moveMeter" class="'+(left()<=3?'lastMoves':'')+'"><i style="width:'+left()/limit()*100+'%"></i><b>剩 '+left()+'/'+limit()+' 步 ›</b></button>'+icon('coin')+fee)
  }else if(mode===1){
-  html=alley.badge(alley.cake(s.cakes),'预订')+'<h2>桃花糕笼</h2><p>'+(delivery.armed()?'已预留':window.cook.pair()?'整笼20 · 分装24文':'每笼 20 文')+' · 稻穗 1 文</p>'+delivery.dockButton()
+  html=sweets.order()+delivery.dockButton()
  }else if(mode===2){
   html=delivery.fishHead()
  }else if(mode===3){
   html=ribbon(!s.owned.includes(selected)?'试穿中':selected===s.suit?'穿戴中':'已拥有')+'<h2>'+looks[selected]+'</h2><p>'+about[selected]+'</p>'
  }else {
   const chapter=Math.min(Math.floor(s.orders/4),3)
-  html=ribbon('掌柜手账')+'<h2>'+tales[chapter][0]+'</h2><p>交单 '+s.orders+' 份　出笼 '+s.cakes+' 次</p>'+feature('图鉴 '+(keys.filter(k=>s.found[k]).length+delivery.seenCount())+'/17 · 衣装 '+s.owned.length+'/'+looks.length)
+  html=ribbon('掌柜手账')+'<h2>'+tales[chapter][0]+'</h2><p>交单 '+s.orders+' 份　桃糕 '+s.cakes+' 笼</p>'+feature('图鉴 '+(keys.filter(k=>s.found[k]).length+delivery.seenCount())+'/17 · 衣装 '+s.owned.length+'/'+looks.length)
  }
  if(mode===0)markFlowers()
  row('#order',html);showMoney()
@@ -19767,12 +20166,14 @@ function head(){
   popup(heading('步数与花炮')+rules(stage())+'<p>成功交换或手动重排消耗 1 步。无效交换和连消不扣额外步数。</p><p class="quote">横四连 ↔ 清一行　竖四连 ↕ 清一列<br>五连、L 形或 T 形 ✚ 清十字</p><p>把带箭头的食材和邻格交换，或消掉它，就能引爆。扫到别的花炮会接着炸。</p><p class="muted">交单得 1 花印，剩至少 '+par()+' 步再得 1 枚。现有 '+challenge.stamps+' 枚。</p>'+main('resumeMoves','继续挑战'))
   $('#resumeMoves').onclick=hide
  }
+ if(mode===1)$('#mgMenu').onclick=sweets.book
  if(mode===1||mode===2)delivery.bindHead()
  if(mode===0||mode===1)$('#whoOrdered').onclick=readOrder
  if(mode===0&&Object.keys(farmstead.portion(s,current().goal)).length)$('#whoOrdered').classList.add('has-produce')
 }
 function readOrder(){
  if($('.mb-grid[aria-busy="true"]'))return note('等这一手消完再看留言吧')
+ if(mode===1&&s.sweets.focus!=='cake')return sweets.letter()
  if(mode===1&&delivery.armed())return delivery.open()
  const kitchen=mode===1,guest=kitchen?alley.cake(s.cakes):current().guest
  const {name,goal,fee}=current()
@@ -19879,9 +20280,9 @@ function collectOrder(counts,combo,hits=[],after){
 }
 function pouch(key,chosen){
  const a=$('#cheek');a.hidden=false
- a.innerHTML=key?shot(key,names[key]):chosen?'存这里':'袖袋'
+ a.innerHTML=key?shot(key,pastry.names[key]):chosen?'存这里':'袖袋'
  a.classList.toggle('ready',chosen)
- ham.setAttribute('aria-label',key?'点我取回'+names[key]:'点我暂存选中的食材')
+ ham.setAttribute('aria-label',key?'点我取回'+pastry.names[key]:'点我暂存选中的食材')
 }
 function supply({full,kind,count,cost}){
  const button=$('#add')
@@ -19897,8 +20298,8 @@ function supply({full,kind,count,cost}){
   animate($('#cash'),'paid')
  }
 }
-function restockHelp(){
- popup('<div class="gift">'+shot('bag')+'</div>'+heading('铜钱用完啦')+
+function restockHelp(cost=0){
+ popup('<div class="gift">'+shot('bag')+'</div>'+heading(cost?'还差 '+(cost-s.coins)+' 文':'铜钱用完啦')+
   '<p>稻穗每束 1 文。去消消乐交一单，除了铜钱，还能免费取两次米袋。</p>'+
   '<p>也可以钓鱼赚铜钱。盘里的食材和袖袋都会留着。</p>'+
   '<div class="buttons">'+tool('earnFish','去钓鱼')+main('earnOrder','去消消乐')+'</div>'+tool('stayKitchen','留在后厨'))
@@ -19927,27 +20328,29 @@ const lesson=window.openSchool({s,names,current,targets,shot,go,hide,summon,
   if(mode===3){
    if(restart){category='全';selected=s.suit;closet(true)}
    else lesson.dress(selected,category)
-  }else engine?.refreshLesson?.(restart)
+  }else{if(mode===1&&restart)head();engine?.refreshLesson?.(restart)}
  }
 })
 const base={state:s,art,lesson,hamster:ham,note,save,sfx,discover,pouch,supply,restockHelp,targets,action}
 const tool=(id,label,pic='')=>'<button id="'+id+'" class="soft">'+(pic?icon(pic):'')+label+'</button>'
 const main=(id,label)=>'<button id="'+id+'" class="primary">'+label+'</button>'
 const tip=t=>'<div class="tip">'+t+'</div>'
+const sweets=pastry.kitchen({s,shot,icon,heading,popup,hide,main,tool,head,save,pay,sfx,spark,note,lesson,engine:()=>engine,
+ reward:()=>tasks.filter((t,i)=>t[2]===pastry.variety&&isReady(t,i)).reduce((v,t)=>v+t[4],0),
+ ledger:()=>{hide();book=2;go(4)}})
 function mergeTools(){
- tools.innerHTML=tool('recipe','食谱')+main('add','')+tool('stash',s.merge.pocket?'取回':'暂存')
- $('#recipe').onclick=recipe
+ tools.innerHTML=tool('recipe','食谱'+(pastry.variety(s)?'':'<span class="mgNew">新</span>'))+main('add','')+tool('stash',s.merge.pocket?'取回':'暂存')
+ $('#recipe').onclick=sweets.book
  $('#add').onclick=()=>engine.add()
  $('#add').onkeydown=e=>{if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault()}
  $('#stash').onclick=()=>engine.pocket()
 }
-function recipe(){
- popup(heading('一笼桃花糕')+'<div class="chain">'+['rice','bag','flour','mochi','cake'].map((k,i)=>'<span>'+shot(k)+['稻穗','米袋','米粉','桂花糕','桃花糕'][i]+'</span>').join('')+'</div><p>拖到一起，或依次点两份相同的食材。平时出笼自动卖出。小窗有分装单时，可以压两枚糕，交齐 24 文。接外送委托后，点「留一笼」可改为送到后结账。</p><p class="muted">稻穗每束 1 文，一次最多取 2 束。<br>从头做一笼用 16 束，卖 20 文，净赚 4 文。</p><p>消消乐每交一单，就能免费取两次米袋。优先用米袋，能省下买稻穗的钱。</p><p>选一格，再点小掌柜存进袖袋。再点一下就能取回。袖袋和所选格里各有食材时可以互换，相同就能合成。</p>'+(s.pound.done&&window.poundFromBoard?tool('pdRecipe','选稻穗做糍粑'):'')+main('ok','知道啦'))
- if($('#pdRecipe'))$('#pdRecipe').onclick=()=>window.poundFromBoard(recipe,engine.selectedRice(),()=>engine.refreshLesson())
- $('#ok').onclick=hide
-}
 function go(index,route={}){
  if(index===2&&route.fishingForMeal)s.ferry.spot=0
+ if(index===1&&route.recipe==='cake'&&s.sweets.focus!=='cake'){
+  if(mode===1)return sweets.track('cake')
+  s.sweets.focus='cake'
+ }
  if(index===mode)return
  react('suit')
  leaving=true;engine?.destroy?.();engine=null;leaving=false
@@ -19974,7 +20377,7 @@ function go(index,route={}){
   $('#hint').onclick=()=>engine.hint();$('#swap').onclick=()=>engine.shuffle()
  }else if(mode===1){
   mergeTools()
-  engine=window.mountMerge(tray,{...base,cook:window.cook,collect:sell,pouch:(k,b)=>{pouch(k,b);$('#stash').textContent=k?'取回':'暂存'}})
+  engine=window.mountMerge(tray,{...base,cook:window.cook,sweets,collect:sell,pouch:(k,b)=>{pouch(k,b);$('#stash').textContent=k?'取回':'暂存'}})
   window.cook.mount()
  }else if(mode===2){
   tools.innerHTML=tip(shot('carp')+'上钩 6 文 · 完美 12 文')+main('cast','抛竿')
@@ -20118,7 +20521,7 @@ function inspect(k){
  let msg={rice:'点选或滑动相邻两格，连起三束稻穗。',bag:'在后厨合起两束稻穗。',flour:'在后厨把两袋米磨成一碗米粉。',mochi:'两份米粉合到一起，撒上桂花。',cake:'两个桂花糕就能蒸出一笼，卖 20 文。'}[k]
  if(fishes.includes(k))msg='鱼篓还有 '+freshKitchen.stock(s,k)+' 尾，可在米铺备料时加菜。<br>去石桥边钓鱼，等游标进入金色区再提竿。'
  popup(heading(names[k])+'<div class="gift">'+shot(k)+'</div><p>'+(s.found[k]?'累计收集 '+s.found[k]+' 次':'还没收集到')+'</p><p>'+(msg||'在消消乐里把三个'+names[k]+'连成一排。')+'</p>'+main('find','去收集'))
- $('#find').onclick=()=>{if(fishes.includes(k))return delivery.visit(0);hide();go(keys.indexOf(k)>4?1:0)}
+ $('#find').onclick=()=>{if(fishes.includes(k))return delivery.visit(0);hide();go(keys.indexOf(k)>4?1:0,{recipe:"cake"})}
 }
 function ledger(){
  head()
@@ -20138,7 +20541,7 @@ function ledger(){
   $$('[data-task]').forEach(b=>b.onclick=()=>{
    const i=Number(b.dataset.task),t=tasks[i]
    if(s.claimed.includes(i))return
-   if(!isReady(t,i)){if(i===2)return delivery.visit(0);go(t[5]);return}
+   if(!isReady(t,i)){if(i===2)return delivery.visit(0);go(t[5],{recipe:t[2]===pastry.variety?null:'cake'});if(t[2]===pastry.variety)sweets.book();return}
    s.claimed.push(i);pay(t[4]);spark();sfx('win');note('领到 '+t[4]+' 文');ledger()
   })
  }else{
@@ -20198,7 +20601,7 @@ function guide(){
   ['rice','菜园','点「小家」里的菜园，收菜后点空地播种，点幼苗浇水。点消消乐的街坊头像，确认用收成补单。'],
   ['yam','宠物','选橘饼或芝麻作伴。用收成喂它，菜会长得更快。喂到 3 心，作伴时每块地多收一份。'],
   ['leaf','街坊簿','交单或送糕加 1 点好感，送喜欢的菜加 2 点。好感到 5 和 10 时，街坊有新话想对你说。盖屋认识两位街坊后，备茶点请他们一起喝茶，交情到 3 和 6 时有新故事。'],
-  ['steam','合米糕','交一单可免费取两次米袋，用完后稻穗每束 1 文。点两份相同食材合成，出笼自动卖 20 文，小窗分装单可选压糕卖 24 文，也可以先在外送委托里留一笼。选中一格再点小掌柜，可以寄存在袖袋里。'],
+  ['steam','合米糕','交一单可免费取两次米袋，用完后稻穗每束 1 文。点「食谱」选择新品。两份配料合成馅，再与米粉、桂花糕或另一种馅合成。按实际出品收钱。桃花糕整笼 20 文，小窗分装 24 文，外送只留桃花糕。点桃夭可以暂存食材。'],
   ['pole','钓鱼','点水面抛竿，咬钩后再点提竿。命中金色区奖 12 文，首次钓到每种鱼获另奖 4 文。点钓点牌能换水域，石桥鱼获可加菜，另两处只护送放流。'],
   ['lantern','游园','翻花牌、接桃子、引水开花各通关一次就能凑成一套章。集齐 1、3、6 套章解锁限定新衣。'],
   ['box','抽卡','开阁礼送 20 文和 2 花印。单抽 20 文加 2 印、十连 180 文加 16 印，重复衣裳会变成锦缎。'],

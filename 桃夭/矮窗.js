@@ -141,7 +141,7 @@
     keep();desk()
    })
    link('Wait',hide)
-   link('Stamp',()=>{hide();go(1)})
+   link('Stamp',()=>{hide();go(1,{recipe:"cake"})})
    link('Pay',()=>{if(!funds){hide();return} k.phase=1;pay(-cost);sfx('pop');ticket()})
    opts.forEach((n,j)=>link('Wrap'+j,()=>{
     if(n!==style){$('#kwInfo').textContent='再听听客人的嘱咐吧，试错不扣料。';return}

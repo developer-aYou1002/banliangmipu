@@ -150,7 +150,7 @@
     row(button('Back','返回'),button('Start',(data.run?'继续':data.stars===12?'重玩':'开始')+'第 '+n+' 题',true))+
     (data.stars>=4&&kitchen&&data.joined&&(data.tray||duty())?'<button id="ckHome">看看小家的点心盘 ›</button>':''))
    bind('Back',back);bind('Start',()=>start(n));bind('Hire',()=>{if(!data.joined)return invite();setOn(!data.on);book()})
-   bind('Kitchen',()=>{hide();go(1)});bind('Tray',tray);bind('Home',()=>home(book))
+   bind('Kitchen',()=>{hide();go(1,{recipe:"cake"})});bind('Tray',tray);bind('Home',()=>home(book))
    for(const b of document.querySelectorAll('[data-ck-stage]'))b.onclick=()=>start(+b.dataset.ckStage)
   }
   function start(n,reset=false){

@@ -1,9 +1,7 @@
 // 小掌柜 · 玉瓷蒸点盘。棋盘加一个袖袋储物位。落子时直接结算，动画不改变存档。
 ;(() => {
   'use strict'
-  const names={rice:'稻穗',bag:'米袋',flour:'米粉',mochi:'桂花糕',cake:'桃花糕笼'}
-  const next={rice:'bag',bag:'flour',flour:'mochi',mochi:'cake'}
-  const valid=k=>k===null || Object.prototype.hasOwnProperty.call(next,k)
+  const {names,next,valid,result:mix,menu,raw}=window.pastry
   const first=[
     'rice',null,'bag',null,
     null,'mochi','rice',null,
@@ -18,7 +16,7 @@
     const grid=document.createElement('div')
     grid.className='mg-board'
     grid.setAttribute('role','group')
-    grid.setAttribute('aria-label','蒸点盘。点选或拖动两份相同食材合成，拖到小掌柜处暂存')
+    grid.setAttribute('aria-label','蒸点盘。点选或拖动两份食材合成，拖到桃夭处暂存')
     const cells=first.map((_,i)=>{
       const cell=document.createElement('button')
       cell.type='button'
@@ -36,6 +34,7 @@
     live.setAttribute('aria-live','polite')
     grid.append(live)
     root.replaceChildren(grid)
+    const shelf=api.sweets.shelf(take)
     let selected=-1,pointer=null,disposed=false
     const decorative=new Set()
     const reduce=()=>!grid.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -51,7 +50,9 @@
     function refreshSupply(supplied){
       const stock=offer()
       api.supply(stock)
+      for(const cell of cells)delete cell.dataset.step
       api.lesson?.merge(selected,next,supplied,stock)
+      api.sweets.guide(shelf,selected,cells)
     }
 
     function paint(supplied){
@@ -66,7 +67,7 @@
           cell.setAttribute('aria-label','第'+(1+Math.floor(i/4))+'行第'+(1+i%4)+'列，'+(key?names[key]:'空格'))
         }
         cell.setAttribute('aria-pressed',String(i===selected))
-        cell.classList.toggle('mg-pair',!!same && same===key && i!==selected)
+        cell.classList.toggle('mg-pair',i!==selected && !!mix(same,key))
       })
       api.pouch(state.pocket,selected>=0)
       refreshSupply(supplied)
@@ -124,21 +125,27 @@
 
     // src=-1 时从袖袋取出，可以直接与选中格合成。
     function merge(src,dst,dragged=false,choice=null){
+      const incoming=src<0?state.pocket:state.board[src],result=mix(incoming,state.board[dst])
+      if(!result||disposed)return
       const split=choice&&choice!=='whole'
       if(choice&&(disposed||state.board[dst]!=='mochi'||(src<0?state.pocket:state.board[src])!=='mochi'))return
-      if(!choice&&state.board[dst]==='mochi'&&api.cook?.ask(ticket=>merge(src,dst,dragged,ticket))){selected=-1;paint();return}
+      if(!choice&&result==='cake'&&api.cook?.ask(ticket=>merge(src,dst,dragged,ticket))){selected=-1;paint();return}
       if(split&&!api.cook.approve(choice))return
-      const incoming=state.board[dst],result=next[incoming]
       if(!dragged) flight(incoming,src<0?hamster:cells[src],cells[dst])
       if(src<0) state.pocket=null
       else state.board[src]=null
-      state.board[dst]=result==='cake'?null:result
+      state.board[dst]=result==='cake'||menu[result]?null:result
       // 成品留笼和售出由 collect 与本次棋盘变更一并落盘。
       selected=-1
       paint()
-      api.discover(result)
-      if(result!=='cake')api.save()
       live.textContent='合成了'+names[result]
+      if(menu[result]){
+        flight(result,cells[dst],cells[dst],true)
+        api.sweets.sell(result)
+        return
+      }
+      if(['bag','flour','mochi','cake'].includes(result))api.discover(result)
+      if(result!=='cake')api.save()
       if(result==='cake'){
         flight('cake',cells[dst],cells[dst],true)
         api.sfx('pop')
@@ -164,11 +171,11 @@
         commit()
         bump(dst,dragged?0:85)
         api.sfx('tap')
-      }else if(item===other) merge(src,dst,dragged)
+      }else if(mix(item,other)) merge(src,dst,dragged)
       else{
         if(!dragged) choose(dst)
         else{api.sfx('fail');bump(src)}
-        note('把两份相同的食材放一起')
+        note('这两样不能合，点食谱看看搭配')
       }
     }
     function tap(i){
@@ -185,7 +192,7 @@
       if(!stored && selected<0) return note('选一份食材，我帮你藏进袖袋')
       if(i<0) return note('选一格和我交换，或先合成腾空位')
       const item=state.board[i]
-      if(item && item===stored) return merge(-1,i,dragged)
+      if(mix(item,stored)) return merge(-1,i,dragged)
       if(!dragged && item) flight(item,cells[i],hamster)
       if(stored) flight(stored,hamster,cells[i])
       state.pocket=item
@@ -196,13 +203,41 @@
       note(item?(stored?'换好啦，帮你保管'+names[item]:'藏好一份'+names[item]):'取回'+names[stored])
     }
 
+    // 一次进两件，先验空位、盘中余量和实付成本。换配方不扣料、不洗盘。
+    function take(key,crop=false){
+      if(disposed||pointer||!raw[key])return
+      const {cost,paste}=raw[key],held=[...state.board,state.pocket]
+      const prior=held.findIndex(v=>v===key||v===paste)
+      if(prior>=0){
+        if(prior===16)return note(names[held[prior]]+'在桃夭的袖袋里')
+        choose(prior)
+        return note('先用盘里的'+names[held[prior]]+'，没有扣钱')
+      }
+      const a=state.board.indexOf(null),b=state.board.indexOf(null,a+1)
+      if(a<0||b<0)return note('需要两个空格，先合一对或存进袖袋')
+      if(crop){
+        if(key!=='yam'||!api.state.farm.produce.yam)return note('菜篮里没有紫薯了')
+        api.state.farm.produce.yam--
+      }else{
+        if(api.state.coins<cost)return api.restockHelp(cost)
+        api.state.coins-=cost
+      }
+      state.board[a]=state.board[b]=key
+      commit([a,b]);bump(a);bump(b,70);api.sfx('pop')
+      note(names[key]+' ×2 · '+(crop?'菜篮 −1':'−'+cost+' 文'))
+    }
+
     let paidAfter=0
     function add(){
       if(disposed || pointer) return
       const {full,kind,count,cost}=offer()
       if(full){
-        // 盘内最多四种食材。满盘一定有配对，标出能直接合成的最高级食材。
-        const pair=['mochi','flour','bag','rice'].find(k=>state.board.indexOf(k)!==state.board.lastIndexOf(k))
+        const pair=['mochi','flour','bag','rice',...Object.keys(raw)].find(k=>state.board.indexOf(k)!==state.board.lastIndexOf(k))
+        if(!pair){
+          const at=state.board.findIndex((k,i)=>state.board.some((other,j)=>i!==j&&mix(k,other)))
+          if(at>=0)choose(at)
+          return note(at>=0?'合起亮着的两样食材':'用袖袋腾出一个空位')
+        }
         choose(state.board.indexOf(pair))
         return note('盘子满啦，合起亮着的'+names[pair])
       }
@@ -283,7 +318,7 @@
       if(dst===-1) hamster.classList.add('mg-ready')
       if(dst>=0 && dst!==pointer.i){
         const target=state.board[dst]
-        cells[dst].classList.add(!target||key===target?'mg-drop':'mg-wrong')
+        cells[dst].classList.add(!target||mix(key,target)?'mg-drop':'mg-wrong')
       }
     })
     grid.addEventListener('pointerup',e=>{
@@ -331,6 +366,7 @@
           img.getAnimations?.().forEach(a=>a.cancel())
           remove(img)
         }
+        shelf.remove()
         grid.remove()
       }
     }

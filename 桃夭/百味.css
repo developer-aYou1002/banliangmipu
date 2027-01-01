@@ -1,0 +1,84 @@
+/* 配料铺沿用教学条的位置和高度，选菜时不移动棋盘。 */
+#mgShelf{
+ position:relative;flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ width:94cqw;height:14.6cqw;gap:1cqw;margin:1.2cqw 0 1.9cqw
+}
+#counter.learning #mgShelf{display:none}
+#mgShelf button{
+ display:flex;align-items:center;justify-content:center;color:#6a391f;gap:.2cqw;
+ border-radius:3.2cqw;border:.52cqw solid #884425;background:linear-gradient(#fff9e2,#ffdb9a);
+ box-shadow:inset 0 0 0 .38cqw #fff4d2,0 .62cqw #8b4326,0 1cqw 1.25cqw #83402155;
+ font-size:3.6cqw;line-height:1.28;white-space:nowrap;font-weight:800
+}
+#mgShelf img{width:8.7cqw;height:9.7cqw}
+#mgShelf small{display:block;color:#984318;font-size:2.94cqw;font-weight:700;line-height:1.5}
+#mgShelf [data-held]:not([data-held=""]){background:#ffefce}
+#mgShelf [data-held]:not([data-held=""]) small{color:#196353}
+#mgShelf .mgWanted,#counter #add.mgWanted{
+ color:#fffce2;border-color:#114b41;background:linear-gradient(#318771,#156050);
+ box-shadow:inset 0 0 0 .44cqw #fff2af,0 .62cqw #1b5144,0 0 1.5cqw #ffdc65
+}
+#mgShelf .mgWanted small{color:#ffecb3}
+#mgShelf button:active,.mgList button:active{translate:0 .45cqw}
+#recipe{position:relative}
+#recipe .mgNew{position:absolute;right:-.9cqw;top:-1.9cqw;border-radius:50%;color:white;background:#bf401e;border:.38cqw solid #fff3bc;font-size:3cqw;width:5.8cqw;line-height:5.1cqw}
+#mgMenu{display:inline-flex;gap:.65cqw;align-items:center;font-size:inherit;line-height:1.25;color:inherit;font-weight:inherit}
+#mgMenu img{width:6.6cqw;height:6.6cqw}
+#mgMenu span{font:900 5.4cqw/1 sans-serif;color:#a6451c}
+#counter[data-mode="1"] #order{margin-top:2.8cqw}
+#counter[data-mode="1"] #pet{max-height:100%}
+#counter[data-mode="1"] #order #mgGuide{font-size:3.22cqw;line-height:1.4;color:#185c4b;font-weight:800}
+#counter[data-mode="1"] #toast{bottom:calc(150.7cqw + var(--foot))}
+@media(min-aspect-ratio:10/21){
+ #counter[data-mode="1"] #order{padding:2.35cqw 1cqw 1.15cqw}
+ #counter[data-mode="1"] #order h2{font-size:4.4cqw}
+ #counter[data-mode="1"] #order p{font-size:3.3cqw;line-height:1.28}
+}
+@media (min-width:540px) and (min-height:500px) and (min-aspect-ratio:10/11){
+ #mgShelf{grid-area:2/1;width:95%;container-type:inline-size;height:min(16cqw,calc((100vw - var(--board))*.17))}
+}
+#page .mgBook>p{margin:1cqw 0 2.1cqw;font-size:3.6cqw}
+.mgList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.7cqw}
+.mgList button{
+ position:relative;display:grid;grid-template-columns:43% 57%;align-items:center;
+ grid-template-rows:8.1cqw 6.6cqw 6cqw;overflow:hidden;padding:.95cqw .4cqw .7cqw;
+ border:.4cqw solid #dfb472;border-radius:3.2cqw;background:linear-gradient(#fffef5,#ffefca);color:#673317;
+ box-shadow:0 .62cqw #c4925966
+}
+.mgList button[aria-pressed=true]{border-color:#216b56;box-shadow:inset 0 0 0 .32cqw #216b56,0 .6cqw #205f4338;background:linear-gradient(#fcffef,#dbf2cc)}
+.mgList img{width:100%;height:100%;grid-area:1/1/3/2}
+.mgList b{align-self:end;font-size:3.95cqw;white-space:nowrap}
+.mgList strong{color:#9a471e;font-size:3.45cqw}
+.mgList small{grid-column:span 2;font-size:3.15cqw;font-weight:650;color:#6b482c;white-space:nowrap}
+.mgList i{position:absolute;left:1.05cqw;top:1cqw;border-radius:2cqw;padding:0 1.2cqw;color:#ffffef;background:#256653;font:700 2.68cqw/1.43 sans-serif}
+.mgList button:not([data-dish=cake]) i{top:10.5cqw}
+.mgList button[data-dish=cake]{grid-column:span 2;grid-template-columns:21% 32% 27% 20%;grid-template-rows:7cqw 6cqw}
+.mgList button[data-dish=cake] strong{grid-area:1/3/3/4}
+.mgList button[data-dish=cake] small{grid-column:2}
+.mgList button[data-dish=cake] i{position:static;grid-area:1/4/3/5;justify-self:center}
+.mgMilestone{background:#f8dda5;color:#793619;margin:2.6cqw auto 1.5cqw;font-weight:750;font-size:3.54cqw;border-radius:2.5cqw;padding:1.75cqw 0}
+.mgBook summary{font-size:3.4cqw;color:#25614f;font-weight:bold;cursor:pointer;padding:1.1cqw}
+#page .mgBook details p{text-align:left;font-size:3.5cqw}
+.mgBook #ok{margin-top:1.4cqw}
+.mgFormula{display:flex;align-items:center;justify-content:center;gap:1cqw}
+.mgFormula img{width:17cqw;height:17cqw}
+.mgFirst>div:first-child{background:radial-gradient(closest-side,#fff8cf 60%,transparent);margin:2cqw auto}
+.mgFirst>div:first-child img{width:37cqw;height:34cqw}
+.mgFirst>b{display:flex;align-items:center;justify-content:center;font-size:3.8cqw;color:#20614d}
+.mgFirst>b svg{width:5cqw;height:5cqw;margin-right:.7cqw}
+#page .mgFirst>div:first-child img{margin:auto}
+#page .mgBook #ok,#page .mgBook #pdRecipe{margin:1.7cqw auto 0;min-width:43cqw;justify-content:center}
+#mgReward{display:block;width:100%;color:#fff7db;background:linear-gradient(#34836a,#1a644f);min-height:10cqw}
+@media (min-aspect-ratio:1/2) and (max-aspect-ratio:10/11){
+ #counter[data-mode="1"] #order:has(#whoOrdered){margin-top:6.6cqw;padding:.85cqw .7cqw .7cqw}
+ #counter[data-mode="1"] #order #whoOrdered{top:-3.85cqw;font-size:3.25cqw;min-height:6.5cqw}
+ #counter[data-mode="1"] #whoOrdered span{width:8.5cqw;height:8.5cqw;left:-1cqw}
+ #counter[data-mode="1"] #order h2{margin-top:2.45cqw}
+ #counter[data-mode="1"] #mgMenu img{width:5.2cqw;height:5.2cqw}
+ #counter[data-mode="1"] #order p{padding:.45cqw .1cqw 0}
+ #counter[data-mode="1"] #order #dyDockButton{margin-top:.6cqw;padding-block:.1cqw;min-height:6.5cqw}
+ #counter[data-mode="1"] #dyDockButton img{width:5.2cqw;height:5.2cqw}
+}
+@media (min-width:540px) and (min-height:500px) and (min-aspect-ratio:10/11){
+ #counter[data-mode="1"]:not([data-mode="8"]) #toast{bottom:calc(24cqw + 17% + var(--foot))}
+}
