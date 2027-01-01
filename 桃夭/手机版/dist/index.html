@@ -20328,7 +20328,11 @@ const lesson=window.openSchool({s,names,current,targets,shot,go,hide,summon,
   if(mode===3){
    if(restart){category='全';selected=s.suit;closet(true)}
    else lesson.dress(selected,category)
-  }else{if(mode===1&&restart)head();engine?.refreshLesson?.(restart)}
+  }else{
+   // 教学进度单独保存。同页重学没有重新挂载棋盘，也要保存已切回的桃花糕食谱。
+   if(mode===1&&restart){save();head()}
+   engine?.refreshLesson?.(restart)
+  }
  }
 })
 const base={state:s,art,lesson,hamster:ham,note,save,sfx,discover,pouch,supply,restockHelp,targets,action}

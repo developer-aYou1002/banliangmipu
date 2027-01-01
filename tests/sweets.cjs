@@ -104,8 +104,17 @@ async function run(){
   await enter()
   assert.equal((await state()).coins,79)
   assert.deepEqual((await state()).sweets,complete.sweets)
+  // 同一页选择重学后，在操作食材之前就离开，回来也应继续显示原方教学。
+  await tap('#settings');await tap('#learnMerge')
+  assert.equal((await state()).sweets.focus,'cake')
+  await enter()
+  assert.equal(await q('#lesson').isVisible(),true)
+  assert.deepEqual((await state()).sweets.sold,complete.sweets.sold)
+  assert.equal((await state()).coins,79)
+  await tap('#recipe');await tap('[data-dish="iced"]')
+  assert.equal(await q('#mgShelf').isVisible(),true)
   assert.deepEqual(errors,[])
-  console.log('PASS',wk?'WebKit':'Chrome','六种新品、重取保护、袖袋重开、原方结算、两笔手账奖励')
+  console.log('PASS',wk?'WebKit':'Chrome','六种新品、重取保护、袖袋重开、原方结算、两笔手账奖励、重学后续玩')
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})
